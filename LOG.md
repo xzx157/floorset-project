@@ -244,3 +244,33 @@ git status --short
 ```
 
 本条不记录包含自身内容的提交哈希；以 `git log -1` 或 GitHub 分支提交记录为准。
+
+### 同步过程中的网络问题与处理
+
+文档主提交为 `96f0c60`。本地提交成功，但第一次 `git ls-remote` 和随后 `git push` 遇到 `Recv failure: Connection was reset`；重试以下命令仍无法直连 GitHub 443 端口：
+
+```powershell
+git -c http.version=HTTP/1.1 push origin project/baseline
+```
+
+随后通过 `python -` 中的 `urllib.request.urlopen()` 检查 `https://github.com` 和 `https://api.github.com`，均返回 HTTP 200；`urllib.request.getproxies()` 确认 Windows 已配置系统 HTTPS 代理，而当前 Git 进程没有代理环境变量。
+
+采用系统现有代理，仅传给本次 Git 子进程，不修改全局 Git 配置，也不记录代理地址或认证值。实际同步使用的 Python 主体如下，通过 `.venv\Scripts\python.exe -` 执行：
+
+```python
+import os, subprocess, urllib.request
+proxies = urllib.request.getproxies()
+proxy = proxies.get('https') or proxies.get('http')
+assert proxy, 'Expected an existing system proxy'
+env = os.environ.copy()
+env.update(HTTPS_PROXY=proxy, HTTP_PROXY=proxy,
+           GIT_TERMINAL_PROMPT='0', GCM_INTERACTIVE='never')
+subprocess.run(['git', 'push', 'origin', 'project/baseline'], env=env, check=True)
+remote = subprocess.check_output(
+    ['git', 'ls-remote', 'origin', 'refs/heads/project/baseline'],
+    env=env, text=True).split()[0]
+local = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+assert remote == local
+```
+
+网络诊断补充使用单独日志提交保存，再连同文档主提交推送；发布结果以本地/远端 SHA 一致及干净工作区为准。上述失败未改变算法、依赖或实验结果。
