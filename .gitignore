@@ -43,3 +43,15 @@ contest_venv/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local project additions (the upstream validation files remain tracked)
+.venv/
+floorset_lite/
+LiteTensorData/
+PrimeTensorData/
+*.tar.gz
+*.tgz
+*_solutions.json
+reports/smoke/
+reports/manual/
+checkpoints/
