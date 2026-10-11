@@ -1,11 +1,10 @@
-"""Regressions for one-file versions, code identity and result retention."""
+"""Regressions for version selection, immutable code and run retention."""
 
 from pathlib import Path
 import json
 import sys
 import tempfile
 import unittest
-
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -18,80 +17,67 @@ class ExperimentStoreTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(dir=ROOT / "reports/manual", prefix="store_test_")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.optimizer = self.root / "iccad2026contest/my_optimizer.py"
-        self.optimizer.parent.mkdir(parents=True)
-        self.optimizer.write_text("# initial algorithm\n", encoding="utf-8")
         self.store = ExperimentStore(self.root)
+        self.folder = self.root / "experiments/versions/v001"
+        self.folder.mkdir(parents=True)
+        self.optimizer = self.folder / "my_optimizer.py"
+        self.optimizer.write_text("# initial algorithm\n", encoding="utf-8")
+        (self.folder / "DESIGN.md").write_text("# Initial design", encoding="utf-8")
 
-    def test_changed_working_code_requires_new_version_but_saved_version_survives(self):
-        folder, manifest = self.store.prepare(self.optimizer, version="v001")
-        original = (folder / "my_optimizer.py").read_bytes()
+    def test_selects_existing_version_in_place_without_copying(self):
+        folder, metadata = self.store.prepare(self.optimizer)
+        self.assertEqual(folder, self.folder)
+        self.assertEqual(metadata["version"], "v001")
+        self.assertEqual(metadata["optimizer_sha256"], sha256(self.optimizer))
         self.assertEqual({p.name for p in folder.iterdir()}, {"my_optimizer.py", "DESIGN.md"})
+        self.assertEqual(list(folder.parent.iterdir()), [folder])
+
+    def test_refuses_code_changes_after_a_recorded_run(self):
+        folder, metadata = self.store.prepare(self.optimizer)
+        self.store.start_run(folder, metadata, {"run_id": "first"})
         self.optimizer.write_text("# changed algorithm\n", encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "different code"):
-            self.store.prepare(self.optimizer, version="v001")
-        saved, _ = self.store.prepare(self.optimizer, from_version="v001")
-        self.assertEqual((saved / "my_optimizer.py").read_bytes(), original)
-        _, newer = self.store.prepare(self.optimizer, version="v002")
-        self.assertNotEqual(manifest["optimizer_sha256"], newer["optimizer_sha256"])
-
-    def test_run_fingerprint_detects_archived_algorithm_tampering(self):
-        folder, manifest = self.store.prepare(self.optimizer, version="v001")
-        self.store.start_run(folder, manifest, {"run_id": "first"})
-        (folder / "my_optimizer.py").write_text("# tampered code\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "Archived optimizer changed"):
-            self.store.prepare(self.optimizer, from_version="v001")
+            self.store.prepare(self.optimizer)
+        newer = folder.with_name("v002")
+        newer.mkdir()
+        (newer / "my_optimizer.py").write_bytes(self.optimizer.read_bytes())
+        (newer / "DESIGN.md").write_text("# New design", encoding="utf-8")
+        self.assertEqual(self.store.prepare(newer / "my_optimizer.py")[1]["version"], "v002")
 
-    def test_single_design_and_failed_results_are_retained(self):
-        folder, manifest = self.store.prepare(self.optimizer, version="v001", note="design one")
-        outputs = self.root / "raw"
-        outputs.mkdir()
+    def test_rejects_paths_outside_the_single_version_convention(self):
+        for path in (self.root / "iccad2026contest/my_optimizer.py",
+                     self.root.parent / "outside.py", self.folder / "alternative.py",
+                     self.folder / "source/my_optimizer.py"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                self.store.prepare(path)
+        (self.folder / "DESIGN.md").unlink()
+        with self.assertRaisesRegex(ValueError, "DESIGN.md"):
+            self.store.prepare(self.optimizer)
+
+    def test_retains_failed_runs_and_previous_measurements(self):
+        folder, metadata = self.store.prepare(self.optimizer)
         def run(run_id, passed):
-            config = {"run_id": run_id, "note": "test note", "raw_output": str(outputs),
-                      "case_ids": [0], "seed": 1, "cpu_threads": 2,
-                      "comparison_key": fingerprint({"seed": 1})}
-            archive = self.store.start_run(folder, manifest, config)
+            config = {"run_id": run_id, "case_ids": [0], "seed": 1,
+                      "cpu_threads": 2, "comparison_key": fingerprint({"seed": 1})}
+            archive = self.store.start_run(folder, metadata, config)
             report = {"pipeline_passed": passed, "total_score": 10,
                       "cases": [{"is_feasible": False, "runtime_seconds": 1}] if passed else []}
-            self.store.finish_run(archive, config, report, outputs)
+            self.store.finish_run(archive, config, report)
             return archive
         first = run("run1", True)
-        first_summary = (first / "summary.json").read_bytes()
-        first_config = json.loads((first / "config.json").read_text(encoding="utf-8"))
-        (folder / "DESIGN.md").write_text("design two", encoding="utf-8")
+        original = (first / "summary.json").read_bytes()
+        old_config = json.loads((first / "config.json").read_text(encoding="utf-8"))
+        (folder / "DESIGN.md").write_text("# Added observations", encoding="utf-8")
         second = run("run2", False)
-        self.assertFalse((first / "DESIGN.md").exists())
+        self.assertEqual((first / "summary.json").read_bytes(), original)
+        self.assertNotEqual(old_config["design_sha256"], sha256(folder / "DESIGN.md"))
         self.assertFalse((second / "DESIGN.md").exists())
-        self.assertEqual((folder / "DESIGN.md").read_text(encoding="utf-8"), "design two")
-        self.assertNotEqual(first_config["design_sha256"], sha256(folder / "DESIGN.md"))
-        self.assertEqual((first / "summary.json").read_bytes(), first_summary)
         index = (self.store.path / "INDEX.md").read_text(encoding="utf-8")
         self.assertIn("run1", index)
         self.assertIn("run2", index)
         self.assertIn("失败", index)
-        self.assertFalse(json.loads((second / "summary.json").read_text(encoding="utf-8"))["pipeline_passed"])
-
-    def test_auto_version_and_path_boundaries(self):
-        first, _ = self.store.prepare(self.optimizer)
-        again, _ = self.store.prepare(self.optimizer)
-        self.assertEqual(first, again)
-        with self.assertRaises(ValueError):
-            self.store.prepare(self.optimizer, version="../escape")
-        with self.assertRaises(ValueError):
-            self.store.prepare(self.optimizer, version="nul")
-        with self.assertRaises(ValueError):
-            self.store.prepare(self.root.parent / "outside.py")
-
-    def test_manually_created_version_can_be_tested_in_place(self):
-        folder = self.store.path / "versions/v001"
-        folder.mkdir(parents=True)
-        (folder / "DESIGN.md").write_text("# My design", encoding="utf-8")
-        (folder / "my_optimizer.py").write_bytes(self.optimizer.read_bytes())
-        saved, metadata = self.store.prepare(folder / "my_optimizer.py", version="v001")
-        self.assertEqual(saved, folder)
-        run = self.store.start_run(folder, metadata, {"run_id": "first"})
-        self.assertEqual({p.name for p in folder.iterdir()}, {"my_optimizer.py", "DESIGN.md", "runs"})
-        self.assertEqual({p.name for p in run.iterdir()}, {"config.json"})
+        with self.assertRaises(FileExistsError):
+            self.store.start_run(folder, metadata, {"run_id": "run1"})
 
 
 if __name__ == "__main__":

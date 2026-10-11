@@ -65,16 +65,10 @@ def save_json(path, data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--optimizer", type=Path,
-                        help="Working optimizer inside the repo; default: iccad2026contest/my_optimizer.py")
+                        help="Required for tests: experiments/versions/<version>/my_optimizer.py")
     parser.add_argument("--snapshot", action=argparse.BooleanOptionalAction, default=True,
-                        help="Keep source/results/log snapshots (default); --no-snapshot keeps terminal output only")
-    versions = parser.add_mutually_exclusive_group()
-    versions.add_argument("--version", help="New/reused immutable version name; default: auto_<source hash>")
-    versions.add_argument("--from-version", help="Run archived code instead of the working optimizer")
-    parser.add_argument("--design", type=Path, help="Design Markdown file for a new version")
+                        help="Keep results/logs in this version's runs/ (default); --no-snapshot keeps terminal output only")
     parser.add_argument("--note", default="", help="Description of this test run")
-    parser.add_argument("--store-root", type=Path, default=ROOT / "experiments",
-                        help="Archive root; default: experiments/ (normally leave unchanged)")
     parser.add_argument("--rebuild-index", action="store_true", help="Rebuild INDEX.md without running tests")
     parser.add_argument("--data-path", type=Path, default=ROOT,
                         help="Directory containing LiteTensorDataTest/")
@@ -84,34 +78,27 @@ def main():
     cases.add_argument("--all", action="store_true", help="Test all 100 cases")
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--seed", type=int, default=20261011)
-    parser.add_argument("--output-dir", type=Path,
-                        help="New/empty raw-output directory; default run name includes optimizer and cases; requires --snapshot")
     parser.add_argument("--require-feasible", action="store_true",
                         help="Exit 2 if the pipeline passes but any layout is infeasible")
     args = parser.parse_args()
-    if not args.snapshot and (args.output_dir or args.rebuild_index):
-        parser.error("--no-snapshot cannot be combined with --output-dir or --rebuild-index")
+    if args.rebuild_index:
+        print(ExperimentStore(ROOT).rebuild_index())
+        return 0
+    if args.optimizer is None:
+        parser.error("Testing requires --optimizer experiments/versions/<version>/my_optimizer.py")
     if args.snapshot:
         return run(args, parser)
-    # Work in a private temporary directory: no persistent version, result,
-    # archived run or index is created when snapshots are disabled.
+    # Only results are temporary; the selected version's source is used in place.
     temporary_parent = ROOT / "reports/manual"
     temporary_parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".test_optimizer_", dir=temporary_parent) as temporary:
         exit_code = run(args, parser, Path(temporary))
-    print(f"Snapshots disabled: temporary source/results/logs removed; exit={exit_code}")
+    print(f"Snapshots disabled: temporary results/logs removed; exit={exit_code}")
     return exit_code
 
 
 def run(args, parser, temporary_root=None):
-    store_root = (temporary_root / "archive" if temporary_root and not args.from_version
-                  else args.store_root)
-    store = ExperimentStore(ROOT, store_root)
-    if args.rebuild_index:
-        print(store.rebuild_index())
-        return 0
-    if args.from_version and (args.optimizer or args.design):
-        parser.error("--from-version cannot be combined with --optimizer or --design")
+    store = ExperimentStore(ROOT)
     case_ids = list(range(100)) if args.all else (
         args.case_ids if args.case_ids is not None else [0, 49, 99])
     if args.threads < 1 or any(i < 0 or i > 99 for i in case_ids):
@@ -119,29 +106,26 @@ def run(args, parser, temporary_root=None):
     if len(set(case_ids)) != len(case_ids):
         parser.error("Case IDs must be unique")
     original_cwd = Path.cwd()
-    working_optimizer = (args.optimizer or ROOT / "iccad2026contest/my_optimizer.py").resolve()
+    working_optimizer = args.optimizer.resolve()
     try:
-        version_dir, metadata = store.prepare(
-            working_optimizer, version=args.version, from_version=args.from_version,
-            design=args.design, note=args.note)
+        version_dir, metadata = store.prepare(working_optimizer)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
-    optimizer_name = "my_optimizer" if args.from_version else working_optimizer.stem
+    optimizer_name = working_optimizer.stem
     # Keep directory names readable and bounded for larger case selections.
-    file_label = re.sub(r"[^\w.-]", "_", optimizer_name)[:48]
+    file_label = re.sub(r"[^\w.-]", "_", metadata["version"] + "__" + optimizer_name)
     case_label = "all100" if case_ids == list(range(100)) else "-".join(map(str, case_ids))
     if len(case_label) > 48:
         case_label = "-".join(map(str, case_ids[:6])) + f"-etc_{fingerprint(case_ids)[:12]}"
     run_id = (f"{file_label}__cases_{case_label}__"
               + datetime.now().strftime("%Y%m%d_%H%M%S_%f") + f"_seed{args.seed}")
     output_dir = (temporary_root / "results" if temporary_root else
-                  args.output_dir or version_dir / "runs" / run_id).resolve()
-    if output_dir.exists() and (not output_dir.is_dir() or any(output_dir.iterdir())):
-        parser.error("--output-dir must be new or empty; previous results are preserved")
+                  version_dir / "runs" / run_id).resolve()
     optimizer = version_dir / "my_optimizer.py"
     data_path = args.data_path.resolve()
     config = {
-        "schema_version": 2, "run_id": run_id, "note": args.note,
+        "schema_version": 3, "run_id": run_id, "note": args.note,
+        "optimizer_path": optimizer.relative_to(ROOT).as_posix(),
         "save_snapshot": args.snapshot, "optimizer_filename": optimizer_name + ".py",
         "command": sys.orig_argv, "started_at": datetime.now().astimezone().isoformat(),
         "case_ids": case_ids, "seed": args.seed, "cpu_threads": args.threads,
@@ -185,7 +169,7 @@ def run(args, parser, temporary_root=None):
             print(f"Optimizer: {optimizer_name}.py; cases: {case_ids}; snapshot={args.snapshot}")
             print(f"Version: {metadata['version']}; archive: {archived_run or 'disabled'}")
             if not args.snapshot:
-                print("Temporary output only; all new source/results/logs will be removed at exit")
+                print("Temporary results/logs only; the version's source is loaded in place")
             # Only the optimizer is versioned. All official runtime code is shared.
             os.chdir(ROOT)
             sys.dont_write_bytecode = True
@@ -340,7 +324,7 @@ def run(args, parser, temporary_root=None):
             save_json(output_dir / "summary.json", report)
             if args.snapshot:
                 try:
-                    store.finish_run(archived_run, config, report, output_dir)
+                    store.finish_run(archived_run, config, report)
                 except Exception as exc:
                     report.update(pipeline_passed=False, exit_code=1, stage="archive",
                                   failure=f"{type(exc).__name__}: {exc}")

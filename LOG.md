@@ -533,3 +533,90 @@ git commit -m 'Simplify each experiment version to design optimizer and runs'
 ```
 
 GitHub 同步沿用前述仅传给 Git 子进程的系统代理环境，推送 `project/baseline` 后核对远端 SHA 等于本地 HEAD、工作区干净；若远端有新增提交，先读取并合入，不强制推送。
+
+## 2026-10-11：算法直接放在版本目录，并加入 MaxRects 非基线验证
+
+### 本次目标与实际改动
+
+用户要求算法只放在 experiments 对应版本目录，测试用 --optimizer 直接选择，快照就地保存在同版本 runs/；后续测试遵循同一范式，并用他人的非基线方法验证流程。
+
+- `scripts/test_optimizer.py` 必须显式选择 `experiments/versions/<版本>/my_optimizer.py`，从父目录推断版本名，直接导入；移除 --version、--from-version、--design、--store-root、--output-dir 及默认比赛目录算法路径。
+- `experiment_store.py` 只选择与校验现有版本，不复制代码、不创建自动版本、不复制输出；结果直接写入本版 runs，运行名包含版本、算法、用例、时间和种子。配置格式升级为 3，补充实际算法相对路径。
+- 默认保留快照；--no-snapshot 只暂存结果与日志，直接使用版本代码，结束时清理；没有新源码副本。
+- 删除重复的 `iccad2026contest/my_optimizer.py`、旧 `scripts/run_baseline.py` 和 `scripts/smoke_test.py`。官方 optimizer_template、评测器、数据和依赖未改动。
+- 更新 GUIDE 的目录、调用图、输入输出表、测试命令和新版本操作；更新 experiments/README，并新增 AGENTS.md 固化未来工作约定。各版继续只维护 DESIGN.md、my_optimizer.py、runs/。
+- 新增 `experiments/versions/v001_maxrects/{DESIGN.md,my_optimizer.py}`。保留未修改的 v000_baseline 和真实历史测量。
+
+### 公开方案调研与实现来源
+
+查阅 Lawrence-eth/opc-eda-2026 的公开 ICCAD 2026 Problem C 实现，确认其求解器涉及多个文件。本次需要单文件、容易解释的流程验证，因此选择 Jukka Jylänki 的 MaxRects Best Short Side Fit 方法，重新实现为 Python，再适配 FloorSet 固定尺寸、预放置模块和连线输入。
+
+来源：https://github.com/juj/RectangleBinPack/blob/83e7e1132d93777e3732dfaae26b0f3703be2036/MaxRectsBinPack.cpp 。通过 GitHub commits API 固定提交 `83e7e1132d93777e3732dfaae26b0f3703be2036`，日期 2023-09-25；原文件声明 Public Domain。DESIGN 与代码保留署名和链接。本版是该公开方法的独立适配，并非第三方比赛提交的完整复现，也未引用第三方仓库宣称的成绩作为我们的结果。
+
+预算为 3 个盒子长宽因子 × 5 个尺度 × 2 种排序，共 30 次确定性构造；按 BSSF 选择空矩形，四角候选用输入连线打破平局；原样保留固定/预放置信息，选择面积和连线代理目标较好的完整布局。无需 GPU 或训练，不读取任何标签或数据文件；未专门优化分组、MIB 和边界软约束。
+
+### 实际执行的验证命令与结果
+
+以下命令均从 workarea/floorset-project 根目录执行：
+
+```powershell
+& '.\.venv\Scripts\python.exe' -X utf8 -m unittest discover -s tests -v
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v001_maxrects/my_optimizer.py --case-ids 0 49 99 --threads 2 --require-feasible --note 'MaxRects nonbaseline; version-path workflow acceptance'
+```
+
+4 项版本/归档回归测试全部通过：原地选择不复制、已记录代码不可覆盖、拒绝错误路径与缺少设计文件、保留失败及旧结果且拒绝覆盖同名运行。
+
+三用例真实测试退出 0，语法、依赖、官方虚拟接口、真实求解、输出格式、保存后的重新评分、诊断全部通过。2 个 CPU 线程、种子 20261011；3/3 布局合法，重叠/自由模块面积/固定及预放置尺寸硬约束违反均为 0。单例数据如下：
+
+| ID / 模块数 | 成本 | 求解秒数 |
+|---|---|---|
+| 0 / 21 | 4.289361692 | 0.029999 |
+| 49 / 70 | 9.391671434 | 0.678576 |
+| 99 / 120 | 8.502970273 | 5.641600 |
+
+求解合计约 6.350 秒，包含导入、评测和重评分的脚本总耗时约 9.632 秒。官方加权总成本 8.515450965；这只是三个公开用例的基本验证，软约束仍有违反，未运行全部 100 例、未在 newhina 实测，不宣称竞赛性能最优。
+
+主要结果目录：`experiments/versions/v001_maxrects/runs/v001_maxrects__my_optimizer__cases_0-49-99__20261011_174710_474157_seed20261011/`。前 3 个轻量 JSON 随 Git 保存，完整结果/坐标/重评分/日志留在同目录本地。
+
+另通过 Python subprocess 驱动以下 7 组 CLI 检查，精确 argv、退出码和捕获的终端输出保存于本地忽略文件 `reports/manual/workflow_acceptance.json`：
+
+```powershell
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v000_baseline/my_optimizer.py --case-ids 0 --note 'Baseline direct version path acceptance'
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v001_maxrects/my_optimizer.py --case-ids 0 --require-feasible --note 'Paired case 0 workflow check'
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v001_maxrects/my_optimizer.py --case-ids 0 --require-feasible --no-snapshot
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v001_maxrects/my_optimizer.py --case-ids 0 --data-path reports/manual/missing_validation --no-snapshot
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer iccad2026contest/optimizer_template.py --case-ids 0
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --case-ids 0
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v001_maxrects/my_optimizer.py --case-ids 0 0
+```
+
+预期并实际返回 0、0、0、1、2、2、2。成功和失败的 --no-snapshot 前后对 experiments 全部文件做 SHA-256 对比，完全一致；检查临时目录集合也一致。拒绝的参数没有新增结果。成对用例 0 的对比组同为 `3b1449c5b5be…`；基线不合法、成本 10，MaxRects 合法、成本 4.289362，保存与重新评分一致。
+
+### 清理与限制
+
+文档改写临时脚本位于忽略的 reports/manual，执行后已移除。对以下旧目录逐个 Resolve-Path，确认路径在仓库内、目录为空，再使用 PowerShell 非递归 Remove-Item 清理，成功：
+
+```text
+experiments/versions/v000_baseline/source/iccad2026contest
+experiments/versions/v000_baseline/source
+experiments/drafts
+```
+
+随后尝试进一步批量清理旧工具夹具与迁移备份（reports/manual/simplify_archive_20261011、slim_cli、snapopts、unified_fixtures_20261011）及已删除算法的旧 pyc 缓存；命令包含在仓库内逐路径校验后的 Remove-Item -Recurse -Force。自动审批在执行前拒绝该命令，仅提示“blocked by policy”；这些忽略的本地辅助目录与旧缓存仍保留，没有绕过拒绝。它们不参与当前测试，真实历史 runs 和原始结果保持完整。
+
+### 提交与 GitHub 同步
+
+提交前检查 Python 语法、指南中的 PowerShell 命令语法与 Markdown 链接、版本目录仅三项、每次成功运行七个文件同目录、基线与官方模板逐字节一致、官方程序及数据未变、Git 差异无空白错误。使用已授权分支 project/baseline 提交并推送；推送仅沿用系统代理到 Git 子进程，不改全局网络配置、不输出凭据，随后核对 GitHub 分支 SHA 与本地 HEAD 一致。
+
+本次检查确认 12 个 PowerShell 指南代码块可解析，两个版本目录均只有三项；新保存的三次真实运行均包含同目录七个文件。历史记录不重写。提交使用以下命令，推送使用前述 Python subprocess 代理方式执行 git push 与 git ls-remote，并断言远端 SHA 等于本地 HEAD、git status --porcelain 为空：
+
+```powershell
+git add AGENTS.md GUIDE.md LOG.md experiments scripts tests iccad2026contest/my_optimizer.py
+git diff --cached --check
+git diff --cached --stat
+git commit -m 'Run optimizers directly from version folders and add MaxRects'
+git push origin project/baseline
+git ls-remote origin refs/heads/project/baseline
+git rev-parse HEAD
+git status --short
+```

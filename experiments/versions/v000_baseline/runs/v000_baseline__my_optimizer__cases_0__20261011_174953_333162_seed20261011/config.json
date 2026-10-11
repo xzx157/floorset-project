@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "run_id": "v000_baseline__my_optimizer__cases_0__20261011_174953_333162_seed20261011",
+  "note": "Baseline direct version path acceptance",
+  "optimizer_path": "experiments/versions/v000_baseline/my_optimizer.py",
+  "save_snapshot": true,
+  "optimizer_filename": "my_optimizer.py",
+  "command": [
+    "C:\\Users\\zixiang\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-X",
+    "utf8",
+    "scripts/test_optimizer.py",
+    "--optimizer",
+    "experiments/versions/v000_baseline/my_optimizer.py",
+    "--case-ids",
+    "0",
+    "--note",
+    "Baseline direct version path acceptance"
+  ],
+  "started_at": "2026-10-11T17:49:53.334173+08:00",
+  "case_ids": [
+    0
+  ],
+  "seed": 20261011,
+  "cpu_threads": 2,
+  "require_feasible": false,
+  "data_path": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project",
+  "raw_output": "experiments\\versions\\v000_baseline\\runs\\v000_baseline__my_optimizer__cases_0__20261011_174953_333162_seed20261011",
+  "git": {
+    "commit": "2213821ad76efe7faa7a0ae458f33a9bee4eec28",
+    "branch": "project/baseline",
+    "working_tree_status": "M GUIDE.md\n M experiments/INDEX.md\n M experiments/README.md\n D iccad2026contest/my_optimizer.py\n M scripts/experiment_store.py\n D scripts/run_baseline.py\n D scripts/smoke_test.py\n M scripts/test_optimizer.py\n M tests/test_experiment_store.py\n?? AGENTS.md\n?? experiments/versions/v001_maxrects/"
+  },
+  "runtime_working_directory": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project",
+  "optimizer_sha256": "24bb34ad4935a671c23abee33de7780956212787de57a9652fce66c41de638e3",
+  "runner_files": {
+    "scripts\\test_optimizer.py": "9bf5453abd5101b972c3826f0d14038d73bec8510a0ff25b761b83187d3f1588",
+    "scripts\\experiment_store.py": "8f6adefafbda653a5b4018f6255149ee1907dbeeb81516e49933f749df5817f9"
+  },
+  "version": "v000_baseline",
+  "design_sha256": "be27d910cc3e5c165409019eb793196910a0d76d09f73ca99b50c7bcea5d1ee5",
+  "data_files": {
+    "LiteTensorDataTest/config_21/litedata_1.pth": "f6c509d12242404092a8ce0833232bc2eb7a83dabf6a13e0fda455c4832b0485",
+    "LiteTensorDataTest/config_21/litelabel_1.pth": "85fed99b9eb01fd4634f16a999b9a6d05d621ce1b6ca7fe39ecc7730f4e6432a"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "packages": {
+      "torch": "2.14.1+cpu",
+      "numpy": "2.5.4",
+      "shapely": "2.2.0",
+      "matplotlib": "3.11.2",
+      "tqdm": "4.70.1",
+      "requests": "2.34.2"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+    "host": "WIN-38O124R677J"
+  },
+  "runtime_files": {
+    "iccad2026contest/iccad2026_evaluate.py": "76d8690728697eac9632654bc4b28b8fa21703082ca0490ac6bf6c2166cea797",
+    "cost.py": "b23c0152782f34f1eedb584fbc189018a205a17a5fb3456ab0962fa78835fe0f",
+    "utils.py": "22f2bf03856697b17bea5e1f21fd8f5c1fca917167242fc180d78158b3b7f74f",
+    "visualize.py": "d27095f0a6a91e98937020cc9584c17a6580d8d965e4d382636aedbdb0e909cd",
+    "lite_dataset.py": "03e3fd7ab9bd8bdb50ee98ec33b19906b6717354ebabffeffc45b85136e33497",
+    "lite_dataset_test.py": "9c9ff96ca0ee16d7bbf2f3436f5665be56e5a4faeec4ca3d817c21e72d2ad790",
+    "liteLoader.py": "4afab1da2ec8266a7a75aa657e98996b248d314d3577f13b0d307e160c55653b",
+    "litetestLoader.py": "78158ee5ec84825243aac591a14866d828ff1ebc500d41d7b93d56325d2c6350",
+    "prime_dataset.py": "12c0b8578d265525954c5793d2c0acf01d1bbeefc4d6c1a6ad60111828ab88d2"
+  },
+  "comparison_key": "3b1449c5b5bea6fcd2b6de81d5af897c4482f6ae6cc75253cc16eded5e576d27"
+}

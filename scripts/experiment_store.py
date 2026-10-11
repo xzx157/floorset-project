@@ -6,9 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import shutil
 import subprocess
-import tempfile
 
 
 # Shared official code is fingerprinted for comparisons, never copied per version.
@@ -17,7 +15,6 @@ RUNTIME_FILES = (
     "lite_dataset.py", "lite_dataset_test.py", "liteLoader.py", "litetestLoader.py",
     "prime_dataset.py",
 )
-RESULT_FILES = ("result.json", "solutions.json", "rescore.json", "diagnostics.json", "run.log")
 
 
 def save_json(path, data):
@@ -58,9 +55,9 @@ def check_name(name):
 
 
 class ExperimentStore:
-    def __init__(self, root, store=None):
+    def __init__(self, root):
         self.root = Path(root).resolve()
-        self.path = Path(store or self.root / "experiments").resolve()
+        self.path = self.root / "experiments"
 
     def verify(self, folder, metadata=None):
         optimizer = folder / "my_optimizer.py"
@@ -81,44 +78,21 @@ class ExperimentStore:
             raise ValueError("Archived optimizer changed; use a new version or restore it from Git")
         return digest
 
-    def prepare(self, optimizer, version=None, from_version=None, design=None, note=""):
-        if from_version:
-            check_name(from_version)
-            folder = self.path / "versions" / from_version
-            digest = self.verify(folder)
-            return folder, {"version": from_version, "optimizer_sha256": digest}
+    def prepare(self, optimizer):
+        """Select the existing version in place; never copy or register code."""
         optimizer = Path(optimizer).resolve()
-        if not optimizer.is_relative_to(self.root):
-            raise ValueError("The optimizer must be inside the repository")
-        if not optimizer.is_file() or optimizer.suffix != ".py":
+        versions = (self.path / "versions").resolve()
+        folder = optimizer.parent
+        if (folder.parent != versions or optimizer.name != "my_optimizer.py"
+                or not optimizer.is_relative_to(versions)):
+            raise ValueError("Use --optimizer experiments/versions/<version>/my_optimizer.py")
+        check_name(folder.name)
+        if not optimizer.is_file():
             raise ValueError(f"Missing Python optimizer: {optimizer}")
         if optimizer.stat().st_size > 10 * 1024 * 1024:
             raise ValueError("Optimizer file exceeds 10 MiB")
-        digest = sha256(optimizer)
-        version = version or f"auto_{digest[:12]}"
-        check_name(version)
-        folder = self.path / "versions" / version
-        metadata = {"version": version, "optimizer_sha256": digest}
-        if folder.exists():
-            existing = self.verify(folder)
-            if existing != digest:
-                raise ValueError(f"Version {version} already contains different code; use a new --version")
-            if design:
-                raise ValueError("--design is only for a new version; edit its DESIGN.md directly")
-            return folder, metadata
-        design_text = (Path(design).read_text(encoding="utf-8") if design else
-                       f"# {version}\n\n## 设计目标\n\n{note or '待填写：本版解决什么问题？'}\n\n"
-                       "## 算法与参数\n\n待填写。\n\n## 相对上一版的变化\n\n待填写。\n\n"
-                       "## 测试结果与局限\n\n引用 runs/ 下的对应测试结果，并记录观察。\n")
-        folder.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(prefix=".snapshot_", dir=folder.parent) as staging:
-            staged = Path(staging) / "version"
-            staged.mkdir()
-            shutil.copyfile(optimizer, staged / "my_optimizer.py")
-            (staged / "DESIGN.md").write_text(design_text, encoding="utf-8")
-            self.verify(staged, metadata)
-            staged.rename(folder)
-        return folder, metadata
+        digest = self.verify(folder)
+        return folder, {"version": folder.name, "optimizer_sha256": digest}
 
     def start_run(self, folder, metadata, config):
         run = folder / "runs" / config["run_id"]
@@ -128,12 +102,7 @@ class ExperimentStore:
         save_json(run / "config.json", config)
         return run
 
-    def finish_run(self, run, config, report, output_dir):
-        if run.resolve() != output_dir.resolve():
-            for name in RESULT_FILES:
-                source = output_dir / name
-                if source.exists():
-                    shutil.copyfile(source, run / name)
+    def finish_run(self, run, config, report):
         save_json(run / "config.json", config)
         save_json(run / "summary.json", report)
         self.rebuild_index()
