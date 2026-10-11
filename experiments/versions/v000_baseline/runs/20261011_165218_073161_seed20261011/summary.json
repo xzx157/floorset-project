@@ -1,0 +1,92 @@
+{
+  "started_at": "2026-10-11T16:52:18.216201+08:00",
+  "command": [
+    "C:\\Users\\zixiang\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-X",
+    "utf8",
+    "scripts/test_optimizer.py",
+    "--from-version",
+    "v000_baseline",
+    "--note",
+    "归档基线：小中大三例完整测试"
+  ],
+  "cwd": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project",
+  "optimizer": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project\\experiments\\versions\\v000_baseline\\source\\iccad2026contest\\my_optimizer.py",
+  "version": "v000_baseline",
+  "run_id": "20261011_165218_073161_seed20261011",
+  "bundle_sha256": "f50eda41645d05d0300f5fb7faa7f8e3017b9c3afffa2af1854f177a6d584d8e",
+  "archive_dir": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project\\experiments\\versions\\v000_baseline\\runs\\20261011_165218_073161_seed20261011",
+  "data_path": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project",
+  "output_dir": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project\\reports\\experiments\\v000_baseline\\20261011_165218_073161_seed20261011",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "case_ids": [
+    0,
+    49,
+    99
+  ],
+  "seed": 20261011,
+  "cpu_threads": 2,
+  "require_feasible": false,
+  "pipeline_passed": true,
+  "all_feasible": false,
+  "stages_passed": [
+    "syntax_and_data",
+    "dependencies",
+    "official_interface",
+    "evaluate",
+    "output_format",
+    "rescore",
+    "diagnostics"
+  ],
+  "cases": [
+    {
+      "test_id": 0,
+      "block_count": 21,
+      "is_feasible": false,
+      "cost": 10.0,
+      "runtime_seconds": 1.3562347888946533,
+      "rescore_consistent": true,
+      "overlap_violations": 0,
+      "area_violations": 0,
+      "dimension_violations": 1
+    },
+    {
+      "test_id": 49,
+      "block_count": 70,
+      "is_feasible": false,
+      "cost": 10.0,
+      "runtime_seconds": 7.733565807342529,
+      "rescore_consistent": true,
+      "overlap_violations": 0,
+      "area_violations": 0,
+      "dimension_violations": 5
+    },
+    {
+      "test_id": 99,
+      "block_count": 120,
+      "is_feasible": false,
+      "cost": 10.0,
+      "runtime_seconds": 95.06097292900085,
+      "rescore_consistent": true,
+      "overlap_violations": 0,
+      "area_violations": 0,
+      "dimension_violations": 7
+    }
+  ],
+  "exit_code": 0,
+  "stage": "complete",
+  "optimizer_sha256": "24bb34ad4935a671c23abee33de7780956212787de57a9652fce66c41de638e3",
+  "packages": {
+    "torch": "2.14.1+cpu",
+    "numpy": "2.5.4",
+    "shapely": "2.2.0",
+    "matplotlib": "3.11.2",
+    "tqdm": "4.70.1",
+    "requests": "2.34.2"
+  },
+  "comparison_key": "ae9340e4bc50629a2ab9dbfb503cc1284c6a70e992ce614cfc64619d55a1bbdd",
+  "total_score": 10.0,
+  "finished_at": "2026-10-11T16:54:05.773101+08:00",
+  "wall_seconds": 107.43218440000783
+}

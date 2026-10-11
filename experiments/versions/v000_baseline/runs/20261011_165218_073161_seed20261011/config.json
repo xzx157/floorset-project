@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "run_id": "20261011_165218_073161_seed20261011",
+  "note": "归档基线：小中大三例完整测试",
+  "command": [
+    "C:\\Users\\zixiang\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-X",
+    "utf8",
+    "scripts/test_optimizer.py",
+    "--from-version",
+    "v000_baseline",
+    "--note",
+    "归档基线：小中大三例完整测试"
+  ],
+  "started_at": "2026-10-11T16:52:18.074171+08:00",
+  "case_ids": [
+    0,
+    49,
+    99
+  ],
+  "seed": 20261011,
+  "cpu_threads": 2,
+  "require_feasible": false,
+  "data_path": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project",
+  "raw_output": "reports\\experiments\\v000_baseline\\20261011_165218_073161_seed20261011",
+  "git": {
+    "commit": "2f6e28d45c796acb01d114341b1f277a5138dd49",
+    "branch": "project/baseline",
+    "working_tree_status": "M .gitignore\n M scripts/test_optimizer.py\n?? .gitattributes\n?? experiments/\n?? scripts/experiment_store.py"
+  },
+  "source_working_directory": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project\\experiments\\versions\\v000_baseline\\source",
+  "runner_files": {
+    "scripts\\test_optimizer.py": "0348e962a4c0da959c826e013ebf0ddd84fa3572386b2fc7e8bba1f185aafbdc",
+    "scripts\\experiment_store.py": "1ba167918b7efd5844d58dd792e70d5905204ec99a35f57dd212147f0332ca37"
+  },
+  "design_sha256": "be27d910cc3e5c165409019eb793196910a0d76d09f73ca99b50c7bcea5d1ee5",
+  "version": "v000_baseline",
+  "bundle_sha256": "f50eda41645d05d0300f5fb7faa7f8e3017b9c3afffa2af1854f177a6d584d8e",
+  "data_files": {
+    "LiteTensorDataTest/config_21/litedata_1.pth": "f6c509d12242404092a8ce0833232bc2eb7a83dabf6a13e0fda455c4832b0485",
+    "LiteTensorDataTest/config_21/litelabel_1.pth": "85fed99b9eb01fd4634f16a999b9a6d05d621ce1b6ca7fe39ecc7730f4e6432a",
+    "LiteTensorDataTest/config_70/litedata_1.pth": "494ef6459071e5e203136e02350930eef530cd2f186e0c2b2b679eabdc5e77ad",
+    "LiteTensorDataTest/config_70/litelabel_1.pth": "fefc6981ba8cf52baddd7bf00948d62b7e65fbbbc37423ebb3012f93a35391e7",
+    "LiteTensorDataTest/config_120/litedata_1.pth": "3cce63e6a5c242641e404b884faf22ab63edaac2fd17a334af102f3e2a493dfa",
+    "LiteTensorDataTest/config_120/litelabel_1.pth": "afb5afceb7503ca44147b11ac534361111ecbcca6f428cc0ec83b1d86bc26883"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "packages": {
+      "torch": "2.14.1+cpu",
+      "numpy": "2.5.4",
+      "shapely": "2.2.0",
+      "matplotlib": "3.11.2",
+      "tqdm": "4.70.1",
+      "requests": "2.34.2"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+    "host": "WIN-38O124R677J"
+  },
+  "comparison_key": "ae9340e4bc50629a2ab9dbfb503cc1284c6a70e992ce614cfc64619d55a1bbdd"
+}

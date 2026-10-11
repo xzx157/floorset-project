@@ -54,4 +54,7 @@ PrimeTensorData/
 *_solutions.json
 reports/smoke/
 reports/manual/
+reports/experiments/
+experiments/versions/.snapshot_*/
+experiments/.INDEX.tmp
 checkpoints/

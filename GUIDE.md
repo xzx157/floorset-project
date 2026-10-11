@@ -50,7 +50,13 @@ floorset-project/
 ├─ scripts/
 │  ├─ run_baseline.py               新增：固定种子、限制线程后调用官方 CLI
 │  ├─ smoke_test.py                 原始基线专用的一致性和集成检查
-│  └─ test_optimizer.py             新增：修改算法后的一键验证、测试和诊断
+│  ├─ test_optimizer.py             一键验证、测试、归档与版本重跑入口
+│  └─ experiment_store.py           版本快照、设计/结果绑定及索引生成
+├─ experiments/                     算法版本、设计说明与轻量结果；随 Git 保存
+│  ├─ INDEX.md / README.md           自动结果索引与版本使用说明
+│  ├─ DESIGN_TEMPLATE.md / drafts/   设计模板和草稿
+│  └─ versions/v000_baseline/        归档基线，含 source/ 与 runs/
+├─ tests/test_experiment_store.py    归档功能回归测试
 ├─ docs/
 │  └─ environment-windows-cpu.txt   本次环境的依赖版本快照
 └─ reports/
@@ -58,7 +64,8 @@ floorset-project/
    ├─ baseline_smoke_20261011.json   本次测试的机器可读记录
    ├─ MIGRATION_CHECK_20261011.md    移动目录后的复验与发布记录
    ├─ smoke/                        原始基线测试输出；不纳入 Git
-   └─ manual/                       部署复验及一键测试的原始输出；不纳入 Git
+   ├─ manual/                       早期部署复验和工具测试输出；不纳入 Git
+   └─ experiments/                  按版本/运行编号保存原始大输出；不纳入 Git
 ```
 
 建议阅读顺序：本文 → [`my_optimizer.py`](iccad2026contest/my_optimizer.py) 中的 `MyOptimizer` → [`iccad2026contest/README.md`](iccad2026contest/README.md) → [`iccad2026_evaluate.py`](iccad2026contest/iccad2026_evaluate.py) 中的 `ContestEvaluator.evaluate()`。
@@ -73,7 +80,8 @@ floorset-project/
 
 ```mermaid
 flowchart TD
-    A["启动 scripts/test_optimizer.py"] --> B["设置 CPU 线程数和随机种子"]
+    A["启动 scripts/test_optimizer.py"] --> V["experiment_store.py 校验或创建版本快照"]
+    V --> B["设置 CPU 线程数和随机种子"]
     B --> C["调用官方接口验证和评测函数"]
     C --> D["ContestEvaluator.evaluate()"]
     D --> E["litetestLoader.py 导出的验证 Dataset"]
@@ -88,6 +96,7 @@ flowchart TD
     K --> L["compute_cost() 计算单例成本"]
     L --> M["compute_total_score() 汇总加权分数"]
     M --> N["保存结果和布局 JSON，重评分并输出诊断"]
+    N --> O["绑定本次设计与配置，归档轻量结果并更新 INDEX.md"]
     style I fill:#fff0b3,stroke:#b8860b,stroke-width:3px
 ```
 
@@ -249,32 +258,47 @@ positions = [
 
 ### 4.4 修改后的一键验证与测试
 
-修改并保存 `iccad2026contest/my_optimizer.py` 后，在仓库根目录运行统一脚本 [`scripts/test_optimizer.py`](scripts/test_optimizer.py) 即可。它适用于原始基线和修改后的算法，无需分别执行语法检查、评测、保存坐标与重评分。
+在仓库根目录运行统一脚本 [`scripts/test_optimizer.py`](scripts/test_optimizer.py)，通过参数指定算法文件、用例及是否保留快照。可以同时维护 `my_optimizer1.py`、`my_optimizer2.py`、`my_optimizer3.py`，每次选择其中一个；文件必须已存在，脚本不会自动创建这些算法。
 
 ```powershell
-& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer iccad2026contest/my_optimizer.py --case-ids 0 49 99 --snapshot
 ```
 
 **功能**：检查语法和本地数据 → 官方接口虚拟样例验证 → 真实样例求解 → 检查异常、模块数量、四列有限数值和正宽高 → 保存布局并调用官方函数重评分，核对合法性、成本和线长/面积差距 → 输出硬约束与软约束诊断。评分逻辑直接使用官方实现；参考标签只参与评测和提取官方允许提供的固定/预放置信息，不向算法传入完整答案。
 
-默认顺序测试 ID `0、49、99`，对应 `21、70、120` 个模块。真实评测复用同一个求解器对象，可以发现跨样例状态问题；虚拟验证完成后会重置随机种子。默认种子为 `20261011`，计算线程为 `2`，算子间线程为 `1`，不并行跑样例、不下载训练集、不需要 GPU。120 模块基线此前单例约需 90 秒，修改后耗时取决于算法。
+省略 `--optimizer` 时使用 `iccad2026contest/my_optimizer.py`，省略用例时测试 ID `0、49、99`，对应 `21、70、120` 个模块。真实评测复用同一个求解器对象；虚拟验证完成后重置随机种子。默认种子 `20261011`，计算线程 `2`，算子间线程 `1`，顺序测试、不下载训练集、不需要 GPU。实际求解与评分从源码副本运行；保留快照时使用归档源码，关闭时使用临时源码。120 模块基线此前单例约需 90 秒，修改后耗时取决于算法。
 
-先做快速检查或需要完整验证时，只调整样例参数：
+常用参数只有下面三组：
+
+| 参数 | 功能 |
+|---|---|
+| `--optimizer iccad2026contest/my_optimizer2.py` | 指定这次测试的算法文件，可换成 1、2、3 等不同文件 |
+| `--case-ids 0 49` / `--all` | 指定不重复的用例 ID，范围 0～99；`--all` 表示全部 100 例，两者互斥 |
+| `--snapshot` / `--no-snapshot` | 保留 / 不保留本次源码、结果及日志快照；**默认保留**，所以可省略 `--snapshot` |
+
+例如，指定一个用例做快速检查；临时试跑时关闭快照：
 
 ```powershell
-# 快速检查：只跑 21 模块样例
-& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --case-ids 0
+# 快速检查并保留快照（默认开启）
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer iccad2026contest/my_optimizer.py --case-ids 0
+
+# 同一个算法和用例，只看终端结果，不留下本次快照
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer iccad2026contest/my_optimizer.py --case-ids 0 --no-snapshot
 
 # 完整公开验证集：顺序跑 100 例，耗时较长
 & '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --all
 ```
 
+下面是需要时再使用的其他参数：
+
 | 可选参数 | 功能 |
 |---|---|
-| `--case-ids 0 49` | 指定一个或多个不重复的 ID，范围 0～99；与 `--all` 互斥 |
-| `--optimizer 路径` | 测试另一份算法文件，默认 `iccad2026contest/my_optimizer.py` |
+| `--version v001_fixed_shapes` | 新建或复用命名算法版本；代码有变化时必须换版本号 |
+| `--from-version v000_baseline` | 直接运行已归档的旧代码，不读取当前工作算法 |
+| `--design 路径 --note 文字` | 新版本的设计文档输入，以及本次运行的备注 |
+| `--include solver` | 额外代码/配置纳入快照，可重复指定；不复制训练数据 |
 | `--data-path 路径` | 指向包含 `LiteTensorDataTest/` 的目录，默认仓库根目录 |
-| `--output-dir reports/manual/exp001` | 指定输出目录；必须不存在或为空，避免覆盖旧结果 |
+| `--output-dir reports/manual/exp001` | 覆盖默认原始结果目录；必须不存在或为空；与 `--no-snapshot` 互斥 |
 | `--seed 20261011 --threads 2` | 固定随机种子和 CPU 线程数，便于算法对比 |
 | `--require-feasible` | 增加“所有测试布局必须合法”的验收要求 |
 
@@ -282,14 +306,24 @@ positions = [
 
 | 路径 | 用途 |
 |---|---|
-| `iccad2026contest/my_optimizer.py` | 待测试算法，脚本导入它并调用 `MyOptimizer.solve()` |
+| `--optimizer` 指定的 `.py` 文件 | 待测试算法，默认 `iccad2026contest/my_optimizer.py`；脚本加载该文件并调用 `MyOptimizer.solve()` |
 | `LiteTensorDataTest/config_21…config_120/litedata_1.pth` | 100 个样例的面积、连线、引脚与约束 |
 | 同目录的 `litelabel_1.pth` | 官方评测参考布局与指标，以及固定/预放置模块信息来源 |
 | `iccad2026contest/iccad2026_evaluate.py` 等官方代码 | 接口验证、数据读取和评分依赖 |
 
 脚本要求这套公开验证数据完整存在，共 200 个 `.pth` 文件；缺少文件时直接报告失败，不触发自动下载。选择单例时实际求解与评分只读取该例的数据。
 
-**输出文件**：默认自动创建 `reports/manual/test_日期_时间/`，终端会显示完整路径。该目录已被 Git 忽略，不会随提交上传。
+**输出文件与命名**：默认保留快照，每次按“算法文件名（不含 `.py`）+ 用例 ID + 时间 + 种子”生成运行名。例如选择 `my_optimizer2.py` 和用例 `0、49`：
+
+```text
+运行名：my_optimizer2__cases_0-49__20261011_171500_123456_seed20261011
+原始结果：reports/experiments/版本号/运行名/
+轻量归档：experiments/versions/版本号/runs/运行名/
+```
+
+命名中的 `0-49` 表示选中的两个 ID `0、49`，不是区间；全部 100 例记为 `cases_all100`。很长的用例列表会在目录名中缩写并附上指纹，完整顺序仍记录在配置和摘要中。时间避免同算法、同用例重复运行时覆盖旧结果；换用另一个算法文件会出现不同文件名前缀。
+
+原始结果目录保存以下六个文件，由 Git 忽略。轻量归档保留设计、配置、摘要、诊断，源码保存在版本目录的 `source/`，并更新 `experiments/INDEX.md`，这些记录可随 GitHub 保存。省略版本号时按代码包哈希生成 `auto_…`，命名版本的进阶用法见 4.5 节。
 
 | 文件 | 内容与用途 |
 |---|---|
@@ -300,11 +334,53 @@ positions = [
 | `rescore.json` | 从已保存坐标重新评分得到的结果，脚本自动核对与原评测一致 |
 | `diagnostics.json` | 逐例完整官方诊断，包括重叠、面积、固定尺寸/预放置、边界、分组与 MIB 违反数；诊断时 runtime 统一为 1，真实耗时看 `result.json` |
 
-开始运行后，即使中途出错也会写 `summary.json` 和 `run.log`；后续文件只有运行到对应阶段才会生成。参数错误或拒绝覆盖旧目录时，命令行解析器返回 `2`，不创建本次报告。
+开启快照时，中途出错也会保留 `summary.json` 和 `run.log`；后续文件只有运行到对应阶段才会生成。参数错误或拒绝覆盖旧目录时，命令行解析器返回 `2`，不创建本次报告。
+
+使用 **`--no-snapshot`** 时仍完成全部验证和评分，只在终端显示结果与异常；本次源码及六个结果文件放在临时目录，正常结束、检测到错误或按 Ctrl+C 中断后均清理，不新增持久版本、运行归档或索引记录，也不删除已有快照。此模式不能搭配 `--output-dir` 或 `--rebuild-index`；强制结束进程或断电可能留下临时目录。
 
 **如何判断结果**：退出码 `0` 表示测试流程通过，`1` 表示语法、依赖、接口、执行、输出或重评分检查失败（主动中断也按失败记录）；使用 `--require-feasible` 时，流程通过但有不合法布局会退出 `2`。PowerShell 中用 `$LASTEXITCODE` 查看。`pipeline_passed=true` 与 `all_feasible=false` 可以同时出现，当前官方基线就是这种情况；先看 `diagnostics.json` 的硬约束违反，再改算法。
 
-比较修改前后结果时使用相同样例顺序、种子、线程、机器和搜索预算，每次保留独立输出目录。当前本地官方评分的 RuntimeFactor 为 1，真实速度应另外比较 `runtime_seconds`。同一种子下，单例与多例连续运行会消耗不同随机数，不保证布局相同。基线专用的 `smoke_test.py` 仍保留用于核对原始模板，但日常部署和修改验证统一使用本节脚本；实际操作另记入 [LOG.md](LOG.md)。
+比较修改前后结果时使用相同样例顺序、种子、线程、机器和搜索预算，并保留快照以供回看。当前本地官方评分的 RuntimeFactor 为 1，真实速度应另外比较 `runtime_seconds`。同一种子下，单例与多例连续运行会消耗不同随机数，不保证布局相同。基线专用的 `smoke_test.py` 仍保留用于核对原始模板，但日常部署和修改验证统一使用本节脚本；实际操作另记入 [LOG.md](LOG.md)。
+
+
+### 4.5 保留算法版本、设计和对应结果
+
+可以用 `--optimizer` 在 `my_optimizer.py`、`my_optimizer1.py` 等文件之间选择。以下示例以默认工作文件 `iccad2026contest/my_optimizer.py` 为例。建议按改进目的命名版本，如 `v000_baseline` → `v001_fixed_shapes` → `v002_preplaced`；同一份算法换样例或种子只产生新的“运行”，不用新增版本号。使用 `--no-snapshot` 时不新建这些持久记录。
+
+```text
+experiments/
+├─ INDEX.md                              所有版本/运行的结果对比入口
+├─ DESIGN_TEMPLATE.md / drafts/           设计模板和可编辑草稿
+└─ versions/v000_baseline/
+   ├─ DESIGN.md / manifest.json           版本设计、代码清单和哈希
+   ├─ source/                            算法及官方运行代码的固定快照
+   └─ runs/算法名__cases_用例__日期_时间_seed种子/
+      ├─ DESIGN.md / config.json          本次设计副本与测试配置/数据指纹
+      └─ README.md / summary.json / diagnostics.json
+
+reports/experiments/v000_baseline/同一运行编号/
+└─ 六个原始输出文件                       完整结果、坐标、重评分和日志
+```
+
+**新设计**：从 `experiments/DESIGN_TEMPLATE.md` 复制一份草稿，填写目标、算法/参数、相对上一版的变化和验证计划。修改工作算法后，用新版本号注册并测试；例如以下命令中的 `v001` 是未来版本示例，不是已完成的改进：
+
+```powershell
+Copy-Item experiments/DESIGN_TEMPLATE.md experiments/drafts/v001_fixed_shapes.md
+# 编辑草稿及 my_optimizer.py 后运行
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --version v001_fixed_shapes --design experiments/drafts/v001_fixed_shapes.md --case-ids 0 --note '验证固定尺寸保护'
+```
+
+**同一设计继续测试**：沿用 `--version v001_fixed_shapes`，不要再次传 `--design`，每次会自动生成新运行目录。工作代码与该版本不一致时，脚本会拒绝复用，要求改用新版本号。
+
+**重跑旧设计**：即使工作文件已修改，也可以直接测试已保存的源码：
+
+```powershell
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --from-version v000_baseline --case-ids 0 --note '重跑归档基线'
+```
+
+先看 [实验索引](experiments/INDEX.md)，再打开对应运行的设计、配置和摘要。脚本根据样例顺序、种子、线程、数据、评分代码、运行器和环境/机器生成“对比组”；同组成功运行适合直接比较，还应确认搜索预算一致。先比较合法率，再看成本与耗时。
+
+设计、源码和轻量结果可以随 GitHub 保存；六个完整原始文件留在本地。每次运行都另存当时的设计说明，之后补充版本级 `DESIGN.md` 不会改变历史记录。新增 `solver/` 或参数文件时用 `--include` 纳入快照；详细规则、恢复旧版本和提交示例见 [实验归档说明](experiments/README.md)。
 
 
 ## 5. 测试结果如何阅读与归档
@@ -327,7 +403,8 @@ positions = [
 - `GUIDE.md`：当前如何部署、如何理解接口、如何测试。
 - `LOG.md`：实际做了什么、执行了什么命令、结果和提交信息。
 - `reports/` 中的摘要：某次实验的条件、测量与结论。
-- `reports/smoke/`、`reports/manual/`：本地原始日志/坐标，不纳入 Git。
+- `experiments/`：版本源码、设计、每次配置/摘要/诊断及对比索引，纳入 Git。
+- `reports/smoke/`、`reports/manual/`、`reports/experiments/`：本地原始日志/坐标，不纳入 Git。
 
 官方 `--visualize --test-id N` 显示参考布局，不能当成算法预测图。要画自己的布局，应读取一键测试保存的 `solutions.json`。运行日志、建议命令和已执行命令要区分，不把计划写成已完成记录。
 
@@ -393,10 +470,10 @@ $env:PYTHONIOENCODING='utf-8'
 在仓库根目录运行一个真实样例的完整测试：
 
 ```powershell
-& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --case-ids 0
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --from-version v000_baseline --case-ids 0
 ```
 
-预期最后出现 `PASS: pipeline`，终端会显示新建报告目录。脚本功能、参数、输入输出文件及结果判断统一见 **4.4 节**；无需分别执行多条检查命令。该命令适用于原始基线，也适用于之后修改过的算法。出现 `feasible=False` 时查看约束诊断。
+预期最后出现 `PASS: pipeline`，终端会显示新建报告目录。脚本功能、参数、输入输出文件及结果判断统一见 **4.4 节**；无需分别执行多条检查命令。该命令测试仓库已保存的原始基线；测试工作算法及新版本见 4.4～4.5 节。出现 `feasible=False` 时查看约束诊断。
 
 至此完成“从 GitHub 下载 → 创建环境 → 确认数据 → 跑通测试”。需要小、中、大三个规模时去掉 `--case-ids 0` 即可。
 
@@ -443,7 +520,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install torch==2.14.1+cpu --index-url https://download.pytorch.org/whl/cpu
 .venv/bin/python -m pip install -r iccad2026contest/requirements.txt
 .venv/bin/python -m pip check
-.venv/bin/python -X utf8 scripts/test_optimizer.py --case-ids 0 --threads 2
+.venv/bin/python -X utf8 scripts/test_optimizer.py --from-version v000_baseline --case-ids 0 --threads 2
 ```
 
 Linux 示例使用官方比赛依赖范围，不假定 Windows 依赖快照已在服务器验证。具体 Python 版本、安装方式、目录和作业调度遵守实验室规定；私有仓库访问需要该服务器上的 GitHub 授权。

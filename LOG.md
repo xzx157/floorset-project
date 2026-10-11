@@ -389,3 +389,72 @@ git rebase origin/project/baseline
 ```
 
 补充本段操作记录后，对本次尚未发布的本地提交执行 `git add LOG.md`、`git diff --cached --check`、`git commit --amend --no-edit`，随后重新运行上面的发布与 SHA/工作区核对代码。远端变更只涉及 guide 一行，脚本和已完成的实测未受影响。
+
+## 2026-10-11：指定算法文件、用例与快照保留开关
+
+### 需求与已有工作区
+
+用户希望用参数选择多个算法文件中的一个、保留已有的用例选择，以及控制是否保留结果快照；默认保留，结果按“算法文件名 + 用例”命名。
+
+开始时执行 `git status --short`，发现工作区已有未提交的版本归档实现：`scripts/experiment_store.py`、归档版 `test_optimizer.py`、`experiments/`、4 个归档回归测试，以及 `.gitignore`、`.gitattributes` 和 guide 修改。这些内容已在本地存在，包括 `v000_baseline` 的两个历史运行；本次保留并接入，不将它们描述为本次重新测得的实验。本次提交将相关归档依赖和说明一并保存，避免发布缺少依赖的测试脚本。
+
+### 本次修改
+
+- `--optimizer` 指定仓库内任意已有算法 `.py` 文件；支持同时维护 `my_optimizer1.py`、`my_optimizer2.py`、`my_optimizer3.py`，每次选择一个，默认文件仍为 `iccad2026contest/my_optimizer.py`。
+- `--case-ids` / `--all` 保持原有选择规则。
+- 新增 `--snapshot` / `--no-snapshot`，默认 `True`。保留时写源码版本、运行配置/摘要/诊断、六个原始结果文件及索引；关闭时在 workarea 内的临时目录测试，退出后清理，不新增持久归档/索引、不修改既有快照。也支持不保留快照地重跑已归档版本。
+- 运行名为 `算法名__cases_用例ID列表__日期_时间_seed种子`。全部用例记为 `all100`，过长列表缩写并附指纹，完整选择仍在配置与摘要中；时间避免重复测试覆盖。
+- `--no-snapshot` 与 `--output-dir`、`--rebuild-index` 冲突时返回参数错误，防止出现“声称不保留但仍写持久结果”的混合行为。
+- guide 4.4 前面直接给出三组主要参数、默认值与示例，并补充输入、目录命名、六个输出文件和关闭保留时的行为。更新 `experiments/README.md`，保留已有版本管理进阶说明和 3 张代码结构图。
+- 没有修改实际 `my_optimizer.py`、官方模板、评测器、数据或算法参数，没有创建三个生产算法副本；验证用副本只在 Git 忽略的测试目录中。
+
+### 操作与实际执行命令
+
+所有命令在 `C:\Users\zixiang\OneDrive\Desktop\final_project\workarea\floorset-project` 执行。用 `Get-Content`、`rg --files`、`git diff --stat`、`git log -1 --oneline` 和文件修改时间检查已有内容；通过 `apply_patch` 修改脚本、guide 和归档 README。
+
+```powershell
+& '.\.venv\Scripts\python.exe' -X utf8 -m unittest discover -s tests -v
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --help
+git diff --check
+& '.\.venv\Scripts\python.exe' -X utf8 reports/manual/snapopts/check.py
+```
+
+`reports/manual/snapopts/check.py` 为本次一次性集成检查驱动，不纳入 Git；它创建两份带中文注释的模板副本 `my_optimizer1.py`、`my_optimizer2.py` 和一份语法故障副本。每个测试通过 `subprocess.run()` 顺序运行，实际命令、退出码与终端输出完整保存在本地 `reports/manual/snapopts/test_commands.json`。归档根目录指定为本地 `reports/manual/snapopts/store`，避免污染既有实验索引。
+
+驱动实际执行以下测试组合，统一附带 `--store-root reports/manual/snapopts/store`：
+
+```powershell
+# 默认保留，显式选择文件 1 和用例 0、1；之后相同参数再运行一次
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --store-root reports/manual/snapopts/store --optimizer reports/manual/snapopts/my_optimizer1.py --case-ids 0 1
+# 显式保留，选择文件 2 和用例 1
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --store-root reports/manual/snapopts/store --optimizer reports/manual/snapopts/my_optimizer2.py --case-ids 1 --snapshot
+# 不保留：流程通过但合法性验收失败，退出 2
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --store-root reports/manual/snapopts/store --optimizer reports/manual/snapopts/my_optimizer2.py --case-ids 0 --no-snapshot --require-feasible
+# 不保留：重跑刚保存的文件 1 版本，版本号由第一条测试的 summary.json 取得
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --store-root reports/manual/snapopts/store --from-version $firstVersion --case-ids 0 --no-snapshot
+# 不保留：语法错误，退出 1
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --store-root reports/manual/snapopts/store --optimizer reports/manual/snapopts/syntax_error.py --case-ids 0 --no-snapshot
+# 冲突参数，退出 2，不创建指定目录
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --store-root reports/manual/snapopts/store --no-snapshot --output-dir reports/manual/snapopts/forbidden_output
+```
+
+上面为便于阅读而写的仓库相对路径；驱动实际传入其解析后的绝对路径，并直接传入 `$firstVersion` 对应的实际字符串；精确 argv 以 `test_commands.json` 为准。
+
+通过 PowerShell `Parser.ParseInput()` 解析 guide 的 12 个 PowerShell 代码块。集成驱动逐项检查报告命名、所选 ID 与实际模块数、六种原始文件、两个算法的不同源码 SHA256、重复运行生成三个独立目录，以及关闭快照前后归档/原始目录的文件集合和逐文件 SHA256 完全不变、临时目录清理完毕、生产基线仍与官方模板逐字节相同。
+
+### 结果与发布
+
+4 个已有归档回归测试通过；本次 7 次集成调用全部按预期返回。默认保留、显式保留和重复运行均成功；用例 `0、1` 分别为 `21、22` 个模块。关闭保留时的正常重跑、合法性验收失败和语法失败均清理临时结果，没有改变历史归档。当前基线仍存在硬约束违反，本次验证的是参数与归档流程，没有声称提高合法率或算法质量。未重复运行 120 模块或全部 100 例。
+
+提交包括与快照功能直接相关的现有归档依赖、历史基线记录和本次改动，不提交 `reports/manual/`、`reports/experiments/` 或故障算法：
+
+```powershell
+git add .gitignore .gitattributes GUIDE.md LOG.md scripts/test_optimizer.py scripts/experiment_store.py tests/test_experiment_store.py experiments
+git diff --cached --check
+git diff --cached --stat
+git commit -m 'Support optimizer selection and optional named result snapshots'
+```
+
+GitHub 同步沿用前述系统代理子进程环境，执行 `git push origin project/baseline` 后用 `git ls-remote origin refs/heads/project/baseline` 核对远端 SHA 等于本地 HEAD，并检查工作区状态；若远端有新增提交，先读取并合入，不强制覆盖。
+
+暂存时，`git diff --cached --check` 首次报告官方源码快照的 CRLF 和原有行尾空白；快照必须保留原始字节，不能清理这些文件来通过检查。因此 `.gitattributes` 对 `experiments/versions/**/source/**` 同时指定 `-text -whitespace`，仅对固定快照保留原有空白，维护中的脚本和文档仍执行空白检查。重新暂存后复查，并通过 `git show :路径` 读取暂存对象、对照 manifest 的 SHA256，确认源码没有被 Git 换行转换；此检查不改变官方源码或快照哈希。

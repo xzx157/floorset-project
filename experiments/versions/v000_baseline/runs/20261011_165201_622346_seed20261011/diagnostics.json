@@ -1,0 +1,27 @@
+[
+  {
+    "test_id": 0,
+    "is_feasible": false,
+    "overlap_violations": 0,
+    "area_violations": 0,
+    "dimension_violations": 1,
+    "hpwl_b2b": 6.433734629188127,
+    "hpwl_p2b": 3.2819411395215066,
+    "hpwl_total": 9.715675768709634,
+    "hpwl_baseline": 4.224009275436401,
+    "hpwl_gap": 1.300107583856066,
+    "bbox_area": 8595.36820273495,
+    "bbox_area_baseline": 6955.0,
+    "area_gap": 0.23585452231990647,
+    "fixed_violations": 0,
+    "preplaced_violations": 1,
+    "boundary_violations": 9,
+    "grouping_violations": 5,
+    "mib_violations": 1,
+    "total_soft_violations": 15,
+    "max_possible_violations": 23,
+    "violations_relative": 0.6521739130434783,
+    "runtime_seconds": 1.0,
+    "cost": 10.0
+  }
+]
