@@ -684,3 +684,64 @@ git ls-remote origin refs/heads/project/baseline
 git rev-parse HEAD
 git status --short
 ```
+
+## 2026-10-11：v001 与 v002 完整公开验证集测试
+
+### 范围、条件与执行
+
+用户要求“来个完整测试”。按照正在比较的 v001/v002，两版分别运行全部 100 个公开验证用例（ID 0～99，模块数 21～120），包括官方接口验证、求解、格式检查、保存布局后的官方重评分和全量诊断；不只是求解或抽样。不涉及官方隐藏测试集或 newhina。
+
+开始时 HEAD 为 `1078413`，工作区干净。读取 AGENTS.md 后，用 PowerShell foreach 按 v001_maxrects、v002_groupflow 的顺序调用以下实际命令，未并行占用多个求解进程。种子 20261011，2 个 CPU 计算线程，1 个算子间线程，默认保存快照，加 --require-feasible 验收全部合法。循环记录每版退出码，即使前一版非零也会继续后一版；本次两版均退出 0。
+
+```powershell
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v001_maxrects/my_optimizer.py --all --threads 2 --seed 20261011 --require-feasible --note 'Full public 100-case validation; sequential two-version comparison'
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v002_groupflow/my_optimizer.py --all --threads 2 --seed 20261011 --require-feasible --note 'Full public 100-case validation; sequential two-version comparison'
+```
+
+### 自动保存的位置
+
+```text
+experiments/versions/v001_maxrects/runs/v001_maxrects__my_optimizer__cases_all100__20261011_183951_619633_seed20261011/
+experiments/versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261011_184206_095828_seed20261011/
+```
+
+每个目录都有 config.json、summary.json、diagnostics.json、result.json、solutions.json、rescore.json、run.log 七个文件。前三个随 Git 保存，后四个继续在同一目录留在本地。配置指纹覆盖全部 200 个数据/标签文件。统一脚本自动更新 INDEX，两版算法代码及历史结果保持原样。
+
+### 完整测量与对比
+
+两版的用例顺序、种子、线程、机器环境、共享官方程序、数据及测试脚本一致，对比组均为 `2b08d20aab6bd98db05c1ba7210d570024e96a7a33bbfe24e43e95fc0ebee70b`。算法各自预算仍为 30/18 次构造；不是相同搜索次数的消融实验。
+
+| 指标 | v001 | v002 |
+|---|---|---|
+| 求解用例数 / 合法数 | 100 / 100 | 100 / 100 |
+| 流程 / 全部合法验收 / 保存后重评分 | 全通过 | 全通过 |
+| 官方加权总成本 | 9.122372861391094 | 3.8227856826897124 |
+| 单例成本普通平均 | 8.120857577 | 2.855587433 |
+| 求解合计秒数 | 115.798049 | 78.670329 |
+| 求解中位单例秒数 | 0.652405 | 0.573073 |
+| 含评测、重评分及诊断的脚本总秒数 | 133.499019 | 94.899044 |
+| 重叠 / 面积 / 固定及预放置尺寸违反总数 | 0 / 0 / 0 | 0 / 0 / 0 |
+| 边界 / 分组 / MIB 违反总数 | 2097 / 1355 / 55 | 932 / 235 / 0 |
+
+v002 官方总成本降低 58.0944%，100 个用例成本全部更低，未出现成本更高或持平的用例。线长在 94 例更短、6 例更长，变差 ID 为 77、80、81、90、91、96。100 例包围盒面积全部变大，逐例 v002/v001 面积比中位数 1.303344391，线长比中位数 0.746342205；这些是比值中位数，不能当成总面积或总线长变化率。
+
+v002 最差五例 ID 与成本为 90/6.499642、96/6.102554、81/5.423211、80/5.365899、79/4.960278。v001 部分合法用例成本被官方截断到 9.999999，并非硬约束非法。总分按官方 exp(n/12) 权重汇总，未改动评分；本地 RuntimeFactor=1，不反映正式比赛跨提交的速度因子。速度仅为本机单次实测，不能据此作稳定性能保证。
+
+### 检查、文档与同步
+
+全量运行后读取两版 config/summary/diagnostics，检查 ID 均完整为 0～99、100 条结果全部 rescore_consistent、全部合法、对比组相等、算法 SHA 与版本文件一致、200 个数据指纹完整、每目录七文件齐全。辅助汇总首次错误地从 runs/ 拼接算法路径，修正为版本目录后核验通过；未影响或重跑真实测试。
+
+更新各版 DESIGN：保留三例历史记录，新增全量条件、结果链接、软约束与面积取舍，消除“尚未测试全量”的陈旧描述。GUIDE 第 5 节、experiments/README 补充全量摘要；未更改算法、官方评分/数据、统一测试脚本、依赖或测试代码，故未重复执行无关单元测试。
+
+提交前检查 Markdown 围栏/本地链接、指南和 DESIGN 的 PowerShell 语法、完整记录数量与指纹、受保护代码/数据无变动以及 git diff --check。实际提交与同步命令如下；网络访问沿用仅传给 Git 子进程的系统代理，不修改全局配置或输出凭据，推送后核对远端 SHA 与本地 HEAD 一致、工作区干净：
+
+```powershell
+git add GUIDE.md LOG.md experiments/INDEX.md experiments/README.md experiments/versions/v001_maxrects experiments/versions/v002_groupflow
+git diff --cached --check
+git diff --cached --stat
+git commit -m 'Record full public validation of MaxRects and GroupFlow'
+git push origin project/baseline
+git ls-remote origin refs/heads/project/baseline
+git rev-parse HEAD
+git status --short
+```
