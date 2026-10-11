@@ -1,3 +1,2 @@
-# Code/config snapshots must retain their exact bytes across Windows/Linux clones.
-# Upstream whitespace is part of that snapshot; do not rewrite archived source.
-/experiments/versions/**/source/** -text -whitespace
+# Preserve the exact optimizer bytes saved for each version.
+/experiments/versions/*/my_optimizer.py -text -whitespace

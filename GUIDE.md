@@ -52,10 +52,9 @@ floorset-project/
 │  ├─ smoke_test.py                 原始基线专用的一致性和集成检查
 │  ├─ test_optimizer.py             一键验证、测试、归档与版本重跑入口
 │  └─ experiment_store.py           版本快照、设计/结果绑定及索引生成
-├─ experiments/                     算法版本、设计说明与轻量结果；随 Git 保存
+├─ experiments/                     每版方案、算法和全部测试结果；大输出留在本地
 │  ├─ INDEX.md / README.md           自动结果索引与版本使用说明
-│  ├─ DESIGN_TEMPLATE.md / drafts/   设计模板和草稿
-│  └─ versions/v000_baseline/        归档基线，含 source/ 与 runs/
+│  └─ versions/v000_baseline/        DESIGN.md、my_optimizer.py 和 runs/ 测试结果
 ├─ tests/test_experiment_store.py    归档功能回归测试
 ├─ docs/
 │  └─ environment-windows-cpu.txt   本次环境的依赖版本快照
@@ -65,7 +64,7 @@ floorset-project/
    ├─ MIGRATION_CHECK_20261011.md    移动目录后的复验与发布记录
    ├─ smoke/                        原始基线测试输出；不纳入 Git
    ├─ manual/                       早期部署复验和工具测试输出；不纳入 Git
-   └─ experiments/                  按版本/运行编号保存原始大输出；不纳入 Git
+   └─ experiments/                  旧版工具测试输出；新结果在各版本 runs/ 中
 ```
 
 建议阅读顺序：本文 → [`my_optimizer.py`](iccad2026contest/my_optimizer.py) 中的 `MyOptimizer` → [`iccad2026contest/README.md`](iccad2026contest/README.md) → [`iccad2026_evaluate.py`](iccad2026contest/iccad2026_evaluate.py) 中的 `ContestEvaluator.evaluate()`。
@@ -266,7 +265,7 @@ positions = [
 
 **功能**：检查语法和本地数据 → 官方接口虚拟样例验证 → 真实样例求解 → 检查异常、模块数量、四列有限数值和正宽高 → 保存布局并调用官方函数重评分，核对合法性、成本和线长/面积差距 → 输出硬约束与软约束诊断。评分逻辑直接使用官方实现；参考标签只参与评测和提取官方允许提供的固定/预放置信息，不向算法传入完整答案。
 
-省略 `--optimizer` 时使用 `iccad2026contest/my_optimizer.py`，省略用例时测试 ID `0、49、99`，对应 `21、70、120` 个模块。真实评测复用同一个求解器对象；虚拟验证完成后重置随机种子。默认种子 `20261011`，计算线程 `2`，算子间线程 `1`，顺序测试、不下载训练集、不需要 GPU。实际求解与评分从源码副本运行；保留快照时使用归档源码，关闭时使用临时源码。120 模块基线此前单例约需 90 秒，修改后耗时取决于算法。
+省略 `--optimizer` 时使用 `iccad2026contest/my_optimizer.py`，省略用例时测试 ID `0、49、99`，对应 `21、70、120` 个模块。真实评测复用同一个求解器对象；虚拟验证完成后重置随机种子。默认种子 `20261011`，计算线程 `2`，算子间线程 `1`，顺序测试、不下载训练集、不需要 GPU。算法从版本内的 my_optimizer.py 运行，官方评分与读取代码共用仓库原文件；关闭快照时算法使用临时副本。120 模块基线此前单例约需 90 秒，修改后耗时取决于算法。
 
 常用参数只有下面三组：
 
@@ -295,8 +294,7 @@ positions = [
 |---|---|
 | `--version v001_fixed_shapes` | 新建或复用命名算法版本；代码有变化时必须换版本号 |
 | `--from-version v000_baseline` | 直接运行已归档的旧代码，不读取当前工作算法 |
-| `--design 路径 --note 文字` | 新版本的设计文档输入，以及本次运行的备注 |
-| `--include solver` | 额外代码/配置纳入快照，可重复指定；不复制训练数据 |
+| `--design 路径 --note 文字` | 可选的新版本说明来源及运行备注；通常直接编辑版本的 DESIGN.md 即可 |
 | `--data-path 路径` | 指向包含 `LiteTensorDataTest/` 的目录，默认仓库根目录 |
 | `--output-dir reports/manual/exp001` | 覆盖默认原始结果目录；必须不存在或为空；与 `--no-snapshot` 互斥 |
 | `--seed 20261011 --threads 2` | 固定随机种子和 CPU 线程数，便于算法对比 |
@@ -317,13 +315,12 @@ positions = [
 
 ```text
 运行名：my_optimizer2__cases_0-49__20261011_171500_123456_seed20261011
-原始结果：reports/experiments/版本号/运行名/
-轻量归档：experiments/versions/版本号/runs/运行名/
+全部结果：experiments/versions/版本号/runs/运行名/
 ```
 
 命名中的 `0-49` 表示选中的两个 ID `0、49`，不是区间；全部 100 例记为 `cases_all100`。很长的用例列表会在目录名中缩写并附上指纹，完整顺序仍记录在配置和摘要中。时间避免同算法、同用例重复运行时覆盖旧结果；换用另一个算法文件会出现不同文件名前缀。
 
-原始结果目录保存以下六个文件，由 Git 忽略。轻量归档保留设计、配置、摘要、诊断，源码保存在版本目录的 `source/`，并更新 `experiments/INDEX.md`，这些记录可随 GitHub 保存。省略版本号时按代码包哈希生成 `auto_…`，命名版本的进阶用法见 4.5 节。
+同一运行目录保存下面六个输出文件及 `config.json`，同时更新 `experiments/INDEX.md`。版本目录只保存一份 `DESIGN.md` 和 `my_optimizer.py`。配置、摘要、诊断可提交 GitHub；完整结果、坐标、重评分和日志在本地保留并被 Git 忽略。省略版本号时按算法文件哈希生成 `auto_…`；命名版本的用法见 4.5 节。
 
 | 文件 | 内容与用途 |
 |---|---|
@@ -343,44 +340,54 @@ positions = [
 比较修改前后结果时使用相同样例顺序、种子、线程、机器和搜索预算，并保留快照以供回看。当前本地官方评分的 RuntimeFactor 为 1，真实速度应另外比较 `runtime_seconds`。同一种子下，单例与多例连续运行会消耗不同随机数，不保证布局相同。基线专用的 `smoke_test.py` 仍保留用于核对原始模板，但日常部署和修改验证统一使用本节脚本；实际操作另记入 [LOG.md](LOG.md)。
 
 
-### 4.5 保留算法版本、设计和对应结果
-
-可以用 `--optimizer` 在 `my_optimizer.py`、`my_optimizer1.py` 等文件之间选择。以下示例以默认工作文件 `iccad2026contest/my_optimizer.py` 为例。建议按改进目的命名版本，如 `v000_baseline` → `v001_fixed_shapes` → `v002_preplaced`；同一份算法换样例或种子只产生新的“运行”，不用新增版本号。使用 `--no-snapshot` 时不新建这些持久记录。
+### 4.5 每个版本只保留方案、算法和测试结果
 
 ```text
 experiments/
-├─ INDEX.md                              所有版本/运行的结果对比入口
-├─ DESIGN_TEMPLATE.md / drafts/           设计模板和可编辑草稿
+├─ README.md / INDEX.md                 使用说明与结果总索引
 └─ versions/v000_baseline/
-   ├─ DESIGN.md / manifest.json           版本设计、代码清单和哈希
-   ├─ source/                            算法及官方运行代码的固定快照
-   └─ runs/算法名__cases_用例__日期_时间_seed种子/
-      ├─ DESIGN.md / config.json          本次设计副本与测试配置/数据指纹
-      └─ README.md / summary.json / diagnostics.json
-
-reports/experiments/v000_baseline/同一运行编号/
-└─ 六个原始输出文件                       完整结果、坐标、重评分和日志
+   ├─ DESIGN.md                        本版唯一的方案说明
+   ├─ my_optimizer.py                  本版唯一的算法文件
+   └─ runs/
+      └─ 算法名__cases_用例__日期_时间_seed种子/
+         ├─ config.json                本次参数、环境、代码与数据指纹
+         ├─ summary.json               首先查看：流程、合法性、成本和耗时
+         ├─ diagnostics.json           各类约束违反数量
+         ├─ result.json                完整官方评测结果
+         ├─ solutions.json             模块坐标 (x,y,w,h)
+         ├─ rescore.json               保存布局后的重评分
+         └─ run.log                    日志和异常
 ```
 
-**新设计**：从 `experiments/DESIGN_TEMPLATE.md` 复制一份草稿，填写目标、算法/参数、相对上一版的变化和验证计划。修改工作算法后，用新版本号注册并测试；例如以下命令中的 `v001` 是未来版本示例，不是已完成的改进：
+官方评测和数据读取代码由所有版本共用仓库中的原文件。版本目录不复制这些代码，也没有 `source/`、`drafts/`、`manifest.json`，每次测试不再重复保存 `DESIGN.md`。算法指纹、公共评测代码指纹等直接记录在运行配置中。
+
+**建立新版本**：下面以尚未创建的 `v001` 为例，将上一版的方案和算法复制过去，然后直接编辑新目录中的两个文件：
 
 ```powershell
-Copy-Item experiments/DESIGN_TEMPLATE.md experiments/drafts/v001_fixed_shapes.md
-# 编辑草稿及 my_optimizer.py 后运行
-& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --version v001_fixed_shapes --design experiments/drafts/v001_fixed_shapes.md --case-ids 0 --note '验证固定尺寸保护'
+New-Item -ItemType Directory -Path experiments/versions/v001 | Out-Null
+Copy-Item experiments/versions/v000_baseline/my_optimizer.py experiments/versions/v001/my_optimizer.py
+Copy-Item experiments/versions/v000_baseline/DESIGN.md experiments/versions/v001/DESIGN.md
 ```
 
-**同一设计继续测试**：沿用 `--version v001_fixed_shapes`，不要再次传 `--design`，每次会自动生成新运行目录。工作代码与该版本不一致时，脚本会拒绝复用，要求改用新版本号。
-
-**重跑旧设计**：即使工作文件已修改，也可以直接测试已保存的源码：
+修改 `experiments/versions/v001/my_optimizer.py` 的算法，在同目录 `DESIGN.md` 写目标、参数、相对上一版的变化及已知问题，再测试：
 
 ```powershell
-& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --from-version v000_baseline --case-ids 0 --note '重跑归档基线'
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v001/my_optimizer.py --version v001 --case-ids 0
 ```
 
-先看 [实验索引](experiments/INDEX.md)，再打开对应运行的设计、配置和摘要。脚本根据样例顺序、种子、线程、数据、评分代码、运行器和环境/机器生成“对比组”；同组成功运行适合直接比较，还应确认搜索预算一致。先比较合法率，再看成本与耗时。
+结果直接出现在 `experiments/versions/v001/runs/运行名/`，不用去另一个目录查找。先打开 [INDEX.md](experiments/INDEX.md)，点击版本看 `DESIGN.md`，点击运行看 `summary.json`。
 
-设计、源码和轻量结果可以随 GitHub 保存；六个完整原始文件留在本地。每次运行都另存当时的设计说明，之后补充版本级 `DESIGN.md` 不会改变历史记录。新增 `solver/` 或参数文件时用 `--include` 纳入快照；详细规则、恢复旧版本和提交示例见 [实验归档说明](experiments/README.md)。
+**同一版本增加测试**：算法保持不变，沿用版本号即可，每次都会新增独立运行目录：
+
+```powershell
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --from-version v001 --case-ids 0 49 99
+```
+
+第一次测试后，代码指纹会写入配置；此后检测到该版本算法改变会拒绝继续测试。继续改算法时建立 `v002`，保留 `v001` 的代码和结果。`DESIGN.md` 可以补充结果分析；每次配置记录当时说明文件的指纹，不再另存说明副本。
+
+也可继续使用 `--optimizer iccad2026contest/my_optimizer1.py --version v001` 注册尚不存在的版本：脚本把所选算法保存为该版本的 `my_optimizer.py`，自动生成待填写的 `DESIGN.md`；文件原名仍写入本次配置和运行名。
+
+代码、方案及配置/摘要/诊断可提交 GitHub；`result.json`、`solutions.json`、`rescore.json`、`run.log` 保存在同一运行目录，但由 Git 忽略。关闭快照时不新增这些持久文件。详细文件用途见 [experiments/README.md](experiments/README.md)。
 
 
 ## 5. 测试结果如何阅读与归档
@@ -403,8 +410,8 @@ Copy-Item experiments/DESIGN_TEMPLATE.md experiments/drafts/v001_fixed_shapes.md
 - `GUIDE.md`：当前如何部署、如何理解接口、如何测试。
 - `LOG.md`：实际做了什么、执行了什么命令、结果和提交信息。
 - `reports/` 中的摘要：某次实验的条件、测量与结论。
-- `experiments/`：版本源码、设计、每次配置/摘要/诊断及对比索引，纳入 Git。
-- `reports/smoke/`、`reports/manual/`、`reports/experiments/`：本地原始日志/坐标，不纳入 Git。
+- `experiments/`：每版 DESIGN.md、my_optimizer.py 和 runs/；配置/摘要/诊断纳入 Git，完整结果与日志留在同一运行目录的本地文件中。
+- `reports/smoke/`、`reports/manual/`：早期原始测试、迁移备份及工具验证记录，不纳入 Git。
 
 官方 `--visualize --test-id N` 显示参考布局，不能当成算法预测图。要画自己的布局，应读取一键测试保存的 `solutions.json`。运行日志、建议命令和已执行命令要区分，不把计划写成已完成记录。
 

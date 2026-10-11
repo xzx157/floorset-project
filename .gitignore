@@ -57,4 +57,8 @@ reports/manual/
 reports/experiments/
 experiments/versions/.snapshot_*/
 experiments/.INDEX.tmp
+# Complete run output stays beside its summary locally; keep Git records small.
+experiments/versions/*/runs/*/result.json
+experiments/versions/*/runs/*/solutions.json
+experiments/versions/*/runs/*/rescore.json
 checkpoints/

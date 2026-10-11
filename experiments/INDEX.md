@@ -1,10 +1,10 @@
 # 实验版本与测试索引
 
-自动生成；每一行是一次测试，不是新的算法版本。代码快照不覆盖；设计说明由每次运行另存。
-仅同一对比组的成功运行适合直接比较；分数越低越好，先检查合法率。失败或缺数据不参与性能比较。
-对比组包含样例顺序、种子、线程、输入文件、官方评分代码、运行器、Python/依赖与机器。
+每个版本只保留 DESIGN.md、my_optimizer.py 和 runs/；每行对应一次测试。
+点击版本查看方案，点击运行查看 summary.json；同一对比组的成功运行可直接比较。
 
 | 版本 / 设计 | 运行 / 结果 | 样例 | 种子 | 线程 | 流程 | 合法数 | 成本总分 | 求解秒数合计 | 对比组 |
 |---|---|---|---|---|---|---|---|---|---|
-| [v000_baseline](versions/v000_baseline/DESIGN.md) | [20261011_165201_622346_seed20261011](versions/v000_baseline/runs/20261011_165201_622346_seed20261011/README.md) | 0 | 20261011 | 2 | 通过 | 0/1 | 10.000000 | 1.390 | 3b343c2303be |
-| [v000_baseline](versions/v000_baseline/DESIGN.md) | [20261011_165218_073161_seed20261011](versions/v000_baseline/runs/20261011_165218_073161_seed20261011/README.md) | 0,49,99 | 20261011 | 2 | 通过 | 0/3 | 10.000000 | 104.151 | ae9340e4bc50 |
+| [v000_baseline](versions/v000_baseline/DESIGN.md) | [20261011_165201_622346_seed20261011](versions/v000_baseline/runs/20261011_165201_622346_seed20261011/summary.json) | 0 | 20261011 | 2 | 通过 | 0/1 | 10.000000 | 1.390 | 3b343c2303be |
+| [v000_baseline](versions/v000_baseline/DESIGN.md) | [20261011_165218_073161_seed20261011](versions/v000_baseline/runs/20261011_165218_073161_seed20261011/summary.json) | 0,49,99 | 20261011 | 2 | 通过 | 0/3 | 10.000000 | 104.151 | ae9340e4bc50 |
+| [v000_baseline](versions/v000_baseline/DESIGN.md) | [my_optimizer__cases_0__20261011_173156_368882_seed20261011](versions/v000_baseline/runs/my_optimizer__cases_0__20261011_173156_368882_seed20261011/summary.json) | 0 | 20261011 | 2 | 通过 | 0/1 | 10.000000 | 1.363 | 090f8bc10c14 |
