@@ -745,3 +745,56 @@ git ls-remote origin refs/heads/project/baseline
 git rev-parse HEAD
 git status --short
 ```
+
+## 2026-10-11：解释评分参考并补齐官方模板全量对照
+
+### 评分依据核查
+
+用户指出官方基线尚未完整测试。此前的全量实验实际只覆盖 v001/v002，未覆盖 v000；因此官方模板的完整实验对照确实缺失。开始时 HEAD 为 `22efe56`，工作区干净。
+
+读取 AGENTS.md、统一脚本和官方评分源码。官方 `_extract_baseline()` 从每例数据标签提取参考布局及存储的线长/面积指标，生成 `baseline_metrics`；这些指标是成本归一化的分母，和 `optimizer_template.py` 的运行成绩没有依赖关系。`compute_cost()` 根据预测线长/面积相对差距、软约束违反率及运行时间因子计算单例成本；硬约束非法时为 10。`compute_total_score()` 按 `exp(n/12)` 汇总。本地评测固定 RuntimeFactor=1。
+
+使用 `.venv` 的 Python 从两版全量 diagnostics.json 独立重建 200 个单例成本及两个加权总分（相对/绝对容差 1e-9），均与官方输出一致，并核对两版每例参考线长/面积相同。指南新增两个 baseline 含义的区别、公式、源代码入口，以及 v002 用例 0 的实际计算：H=0.2799619559、A=0.4097844614、V=0.2173913043，得到成本 2.0773277842。
+
+### 官方模板全量命令
+
+保持官方模板逐字节不变，继续使用同一个一键测试入口，顺序执行全部 100 例，2 个计算线程、1 个算子间线程、种子 20261011；没有缩短模拟退火预算或跳过大用例。实际命令：
+
+```powershell
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v000_baseline/my_optimizer.py --all --threads 2 --seed 20261011 --require-feasible --note 'Complete official-template control; distinguish dataset reference metrics from optimizer baseline'
+```
+
+本次运行目录：
+
+```text
+experiments/versions/v000_baseline/runs/v000_baseline__my_optimizer__cases_all100__20261011_195647_976899_seed20261011/
+```
+
+运行期间只改文档。辅助核查最初在尚未结束的 config.json 中读取 data_files，得到 KeyError：脚本到归档完成时才写入完整数据/共享程序指纹。随后改为先核对已有的用例、种子、线程、测试脚本和算法指纹，全部一致；数据指纹核查留到运行结束。此辅助检查没有影响求解进程或实验结果。
+
+### 全量结果与归档核验
+
+Python 测试脚本的 summary 记录退出码 2，原因是 --require-feasible 未通过；外层 PowerShell 会话返回 1。官方接口验证、100 例求解、输出检查、保存后重评分和诊断全部完成，pipeline_passed=true，没有执行异常。合法数 0/100，每例成本都是 10，总成本 10。全部用例均有 dimension_violations，合计 574 个模块；重叠和自由模块面积违反均为 0。边界/分组/MIB 违反总数为 2253/1426/64。
+
+求解合计 1576.223832369 秒，中位单例 9.602350593 秒，最大单例 94.104947567 秒。脚本总时长 1593.347794 秒，开始 19:56:48、结束 20:23:21（本地时间），约 26.6 分钟。原模板允许旋转固定模块，也未保护预放置坐标；本次保留代码事实，没有修复算法或降低验收标准。
+
+使用内联 Python 读取三版全量 config/summary/diagnostics，核查 ID 完整为 0～99、每条 rescore_consistent=true、每目录七个快照文件齐全。三版对比组均为 `2b08d20aab6bd98db05c1ba7210d570024e96a7a33bbfe24e43e95fc0ebee70b`；200 个数据文件、共享官方程序和两项测试脚本指纹相同，且逐项对照当前文件 SHA。三版参考线长/面积逐例相同，算法 SHA 与实测记录一致，v000 与官方模板逐字节一致。扩展独立复算到全部 300 个单例及三个加权总分，均通过 1e-9 容差检查。
+
+v000 的全量非法罚分不能作为合法布局质量提升百分比的依据。v001→v002 的 58.0944% 成本降低仍是两版合法结果之间的比较。进一步核对源码后，在指南说明 fixed_violations/preplaced_violations 属于额外几何诊断，实际硬约束判定以 overlap_violations、area_violations、dimension_violations 和 is_feasible 为准，不把辅助字段相加当作硬约束总数。
+
+补充 v000 DESIGN 的完整条件、命令、结果链接、成本和合法性原因；GUIDE 与 experiments/README 新增三版完整对照，v002 DESIGN 链接官方模板全量记录。INDEX 由一键脚本自动更新。算法、数据、官方评分、环境、测试入口及历史运行记录均未修改，未重复运行无关单元测试。
+
+### 文档检查与 GitHub 同步
+
+用内联 Python 检查六份改动 Markdown 的围栏和 51 个本地文件链接，均通过；PowerShell Parser 检查文档的 49 个 PowerShell 命令块，语法均通过；检查受保护代码/数据没有差异。用 git check-ignore 核对新的 config/summary/diagnostics 可提交（合计 136469 字节），result/solutions/rescore/run.log 继续仅留本地。git diff --check 通过。提交与同步使用以下命令；Git 网络访问只给子进程使用系统代理，不改全局配置或输出凭据，推送后核对远端提交与本地 HEAD 一致、工作区干净：
+
+```powershell
+git add GUIDE.md LOG.md experiments/INDEX.md experiments/README.md experiments/versions/v000_baseline/DESIGN.md experiments/versions/v002_groupflow/DESIGN.md experiments/versions/v000_baseline/runs/v000_baseline__my_optimizer__cases_all100__20261011_195647_976899_seed20261011/config.json experiments/versions/v000_baseline/runs/v000_baseline__my_optimizer__cases_all100__20261011_195647_976899_seed20261011/summary.json experiments/versions/v000_baseline/runs/v000_baseline__my_optimizer__cases_all100__20261011_195647_976899_seed20261011/diagnostics.json
+git diff --cached --check
+git diff --cached --stat
+git commit -m 'Complete official-template evaluation and clarify score references'
+git push origin project/baseline
+git ls-remote origin refs/heads/project/baseline
+git rev-parse HEAD
+git status --short
+```
