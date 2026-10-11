@@ -274,3 +274,118 @@ assert remote == local
 ```
 
 网络诊断补充使用单独日志提交保存，再连同文档主提交推送；发布结果以本地/远端 SHA 一致及干净工作区为准。上述失败未改变算法、依赖或实验结果。
+
+## 2026-10-11：合并修改算法后的验证与测试
+
+### 需求与仓库改动
+
+按用户要求，把修改算法后的验证和测试合并为一个脚本；guide 仅保留统一使用说明，明确功能和输入输出文件。
+
+- 新增 `scripts/test_optimizer.py`：语法/本地数据检查、官方虚拟样例接口验证、真实样例评测、输出格式检查、保存坐标、官方重评分一致性检查、完整约束诊断与报告。允许算法不同于模板，不沿用基线专用脚本的一致性限制。
+- 默认顺序测试 `0、49、99`，同一对象处理全部真实样例；支持单例、多个 ID、100 例、不同算法/数据路径、自定义报告目录、种子/线程及合法性验收开关。
+- 输出集中到新的 `reports/manual/test_时间/` 或指定空目录；已有非空目录拒绝覆盖。中途失败也保留阶段、原因和日志。缺少公开数据时提前停止，不触发官方 Dataset 的下载逻辑。
+- `GUIDE.md` 的 4.4～4.7 合并为 4.4 一键测试说明，加入参数及输入输出表；同步目录树、调用图、Windows 部署和 newhina 示例。保留原有 3 张 Mermaid 图。
+- `run_baseline.py`、`smoke_test.py`、`my_optimizer.py`、官方模板、评测器、数据和依赖均未修改。没有新增神经网络或安装包。
+
+### 实施与执行命令
+
+工作目录始终为 `C:\Users\zixiang\OneDrive\Desktop\final_project\workarea\floorset-project`。先用 `git status --short`、`Get-Content` 和 `rg -n` 读取脚本、guide、log、数据加载器以及官方验证/评测/重评分函数；使用 `apply_patch` 添加脚本和改文档，用一次性 Python 按标题替换 guide 的旧步骤。临时文档片段 `docs/.test-guide-section.tmp` 用 `Remove-Item -LiteralPath` 删除。
+
+实际完整运行命令：
+
+```powershell
+& '.\.venv\Scripts\python.exe' scripts/test_optimizer.py --case-ids 0 49 --output-dir reports/manual/unified_verify_20261011
+& '.\.venv\Scripts\python.exe' scripts/test_optimizer.py --case-ids 0 49 --output-dir reports/manual/unified_verify_fixed_20261011
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --output-dir reports/manual/unified_default_20261011
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --help
+```
+
+首次运行发现 Windows 上 `os.execv()` 重新进入 UTF-8 模式时，原进程提前退出，导致终端管道失效，报告中记录 `OSError: [Errno 22] Invalid argument`。随后改为同步等待 UTF-8 子进程并透传退出码；修复后的第二条命令正常等待并返回 0。guide 直接使用 `-X utf8`，只启动一个测试进程；用户省略它时，会有一个等待中的启动父进程和一个实际求解子进程，不创建进程池。
+
+通过 `.venv\Scripts\python.exe -X utf8 -` 中的 `Path.write_text()` 在被 Git 忽略的 `reports/manual/unified_fixtures_20261011/` 创建 4 份临时测试算法：官方模板加中文注释的修改版、含 `def broken(:` 的语法错误版、虚拟例正常但真实例返回负宽度的版本、真实例抛出 `RuntimeError('intentional real-case failure')` 的版本。项目中的实际算法文件未改动。
+
+随后在一次性 Python 驱动中用 `subprocess.run()` **顺序**执行以下命令，并断言实际退出码、`summary.json` 的退出码及失败阶段一致。这里刻意省略 `-X utf8`，同时验证启动器会同步等待并保留子进程退出码：
+
+```powershell
+& '.\.venv\Scripts\python.exe' scripts/test_optimizer.py --case-ids 0 --optimizer reports/manual/unified_fixtures_20261011/modified_optimizer.py --output-dir reports/manual/unified_modified_strict_20261011 --require-feasible
+& '.\.venv\Scripts\python.exe' scripts/test_optimizer.py --case-ids 0 --optimizer reports/manual/unified_fixtures_20261011/syntax_error.py --output-dir reports/manual/unified_syntax_error_20261011
+& '.\.venv\Scripts\python.exe' scripts/test_optimizer.py --case-ids 0 --optimizer reports/manual/unified_fixtures_20261011/invalid_positions.py --output-dir reports/manual/unified_invalid_positions_20261011
+& '.\.venv\Scripts\python.exe' scripts/test_optimizer.py --case-ids 0 --optimizer reports/manual/unified_fixtures_20261011/evaluation_error.py --output-dir reports/manual/unified_evaluation_error_20261011
+```
+
+额外通过一次性 Python 顺序运行以下两条，断言旧报告 SHA256 不变，以及缺失数据时没有创建/下载数据目录：
+
+```powershell
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --case-ids 0 --output-dir reports/manual/unified_default_20261011
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --case-ids 0 --data-path reports/manual/unified_fixtures_20261011 --output-dir reports/manual/unified_missing_data_20261011
+```
+
+文档与仓库检查使用 PowerShell `Parser.ParseInput()` 解析 guide 的 10 个 `powershell` 代码块；一次性 Python 使用 `ast.parse()` 检查脚本，检查围栏配对、3 张 Mermaid 图、六种输出文件说明及基线与模板逐字节一致。另执行 `git diff --check`、`git diff -- GUIDE.md`、`git status --short`。原始输出和临时故障算法都留在 `reports/manual/`，不提交。
+
+### 实测结果
+
+默认三例完整运行约 120.94 秒，官方求解耗时如下；全部保存后重评分一致，流程退出 0，`pipeline_passed=true`、`all_feasible=false`：
+
+| test ID | 模块数 | 求解秒数 | 合法 | 成本 | 重叠/面积违反 | 固定尺寸或预放置违反 |
+|---|---|---|---|---|---|---|
+| 0 | 21 | 1.19 | 否 | 10 | 0 / 0 | 1 |
+| 49 | 70 | 7.60 | 否 | 10 | 0 / 0 | 5 |
+| 99 | 120 | 108.76 | 否 | 10 | 0 / 0 | 7 |
+
+本次三个样例连续消耗随机数，后两例布局与此前各自重置种子的基线测试不同，属于预期行为。算法和评分没有改变，仍存在原始基线的硬约束问题。详细记录见本地 `reports/manual/unified_default_20261011/summary.json`、`diagnostics.json` 等六个文件。
+
+| 故障/边界检查 | 实际结果 |
+|---|---|
+| 修改版含中文注释 + `--require-feasible` | 流程通过、布局不合法，正确退出 2；接受不同于模板的 SHA256 |
+| Python 语法错误 | `syntax_and_data` 阶段失败，退出 1，保存 summary 和 log |
+| 真实例负宽度 | `output_format` 阶段失败，退出 1 |
+| 官方评测器捕获真实例异常 | 检测到 `result.json` 的 `error`，退出 1，没有误报成功 |
+| 指定已有非空报告目录 | 参数检查退出 2，原报告 SHA256 不变 |
+| 公开数据不完整 | 数据检查退出 1，没有自动下载 |
+
+完整 100 例和 newhina 环境本次未运行；默认三例及上述错误路径已实测。
+
+### 提交与 GitHub 同步
+
+本次仅提交统一测试脚本、guide 和 log：
+
+```powershell
+git add scripts/test_optimizer.py GUIDE.md LOG.md
+git diff --cached --check
+git diff --cached --stat
+git commit -m 'Add unified optimizer validation and testing script'
+```
+
+发布沿用上一条日志中已验证的系统代理处理，仅通过 Python 的子进程环境传给 Git，不修改全局设置、不输出代理值：
+
+```python
+import os, subprocess, urllib.request
+proxies = urllib.request.getproxies()
+proxy = proxies.get('https') or proxies.get('http')
+env = os.environ.copy()
+if proxy:
+    env.update(HTTPS_PROXY=proxy, HTTP_PROXY=proxy)
+env.update(GIT_TERMINAL_PROMPT='0', GCM_INTERACTIVE='never')
+subprocess.run(['git', 'push', 'origin', 'project/baseline'], env=env, check=True)
+remote = subprocess.check_output(
+    ['git', 'ls-remote', 'origin', 'refs/heads/project/baseline'],
+    env=env, text=True).split()[0]
+local = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+assert remote == local
+assert not subprocess.check_output(['git', 'status', '--porcelain'], text=True).strip()
+print('Published; remote equals local HEAD; working tree clean:', local)
+```
+
+此代码通过 `.venv\Scripts\python.exe -X utf8 -` 执行；发布是否成功以远端/本地 SHA 一致及干净工作区检查为准，不在包含自身内容的日志提交中硬写自身哈希。
+
+首次推送被 `fetch first` 拒绝。读取远端后发现 `edd86a49e837bd110c2706ec847278db7bf0c40c`（`Update GUIDE.md`）删除了 guide 顶部的本机绝对路径一行。先通过同一系统代理环境执行 `git fetch origin project/baseline`，再执行以下命令查看并合并；rebase 无冲突，保留远端删除，不进行强制推送：
+
+```powershell
+git log --oneline --left-right HEAD...origin/project/baseline
+git diff --stat HEAD...origin/project/baseline
+git log -3 --format=fuller origin/project/baseline
+git show --format=short origin/project/baseline -- GUIDE.md
+git rebase origin/project/baseline
+```
+
+补充本段操作记录后，对本次尚未发布的本地提交执行 `git add LOG.md`、`git diff --cached --check`、`git commit --amend --no-edit`，随后重新运行上面的发布与 SHA/工作区核对代码。远端变更只涉及 guide 一行，脚本和已完成的实测未受影响。

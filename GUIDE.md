@@ -49,7 +49,8 @@ floorset-project/
 │  └─ training_example.py           官方训练示例，本次不运行
 ├─ scripts/
 │  ├─ run_baseline.py               新增：固定种子、限制线程后调用官方 CLI
-│  └─ smoke_test.py                 新增：顺序执行基础集成测试并保存日志
+│  ├─ smoke_test.py                 原始基线专用的一致性和集成检查
+│  └─ test_optimizer.py             新增：修改算法后的一键验证、测试和诊断
 ├─ docs/
 │  └─ environment-windows-cpu.txt   本次环境的依赖版本快照
 └─ reports/
@@ -57,7 +58,7 @@ floorset-project/
    ├─ baseline_smoke_20261011.json   本次测试的机器可读记录
    ├─ MIGRATION_CHECK_20261011.md    移动目录后的复验与发布记录
    ├─ smoke/                        原始基线测试输出；不纳入 Git
-   └─ manual/migration/             迁移后单例复验输出；不纳入 Git
+   └─ manual/                       部署复验及一键测试的原始输出；不纳入 Git
 ```
 
 建议阅读顺序：本文 → [`my_optimizer.py`](iccad2026contest/my_optimizer.py) 中的 `MyOptimizer` → [`iccad2026contest/README.md`](iccad2026contest/README.md) → [`iccad2026_evaluate.py`](iccad2026contest/iccad2026_evaluate.py) 中的 `ContestEvaluator.evaluate()`。
@@ -72,8 +73,8 @@ floorset-project/
 
 ```mermaid
 flowchart TD
-    A["命令行启动 scripts/run_baseline.py"] --> B["设置 CPU 线程数和随机种子"]
-    B --> C["执行官方 iccad2026_evaluate.py 的 main()"]
+    A["启动 scripts/test_optimizer.py"] --> B["设置 CPU 线程数和随机种子"]
+    B --> C["调用官方接口验证和评测函数"]
     C --> D["ContestEvaluator.evaluate()"]
     D --> E["litetestLoader.py 导出的验证 Dataset"]
     E --> F["lite_dataset_test.py 读取验证样例"]
@@ -86,11 +87,11 @@ flowchart TD
     F -. "参考布局与指标只供评测使用" .-> K
     K --> L["compute_cost() 计算单例成本"]
     L --> M["compute_total_score() 汇总加权分数"]
-    M --> N["保存结果 JSON 与可选的布局 JSON"]
+    M --> N["保存结果和布局 JSON，重评分并输出诊断"]
     style I fill:#fff0b3,stroke:#b8860b,stroke-width:3px
 ```
 
-`run_baseline.py` 不复制评测逻辑。它先配置随机数和线程，再执行官方入口。`_load_optimizer()` 通过文件路径导入求解器，并创建对象。评测器把每道题交给同一个求解器对象的 `solve()` 方法。黄色节点是未来主要修改的位置。
+`test_optimizer.py` 配置线程与种子，直接调用官方验证、评测和重评分函数，并保存诊断；`run_baseline.py` 保留作为官方 CLI 的底层运行器。`_load_optimizer()` 通过文件路径导入求解器，并创建对象。评测器把每道题交给同一个求解器对象的 `solve()` 方法。黄色节点是未来主要修改的位置。
 
 验证数据的参考答案会用于官方判分，但不会完整传入 `solve()`。输入中的 `target_positions` 仅提供固定尺寸、预放置模块必须遵守的信息，自由模块的对应项是 `-1`。不能把训练标签或验证答案偷偷传给算法。
 
@@ -246,111 +247,65 @@ positions = [
 
 官方 `iccad2026_evaluate.py`、`optimizer_template.py` 和数据保留为对照。不要把搜索用的 `_cost()` 与正式判分的 `compute_cost()` 混淆，也不要改评分公式来提高结果。
 
-### 4.4 修改后先检查语法和接口
+### 4.4 修改后的一键验证与测试
 
-以下命令均在第 6 节部署完成后、从仓库根目录执行。建议第一次修改前先用 4.5～4.7 保存一份原始基线结果，修改后使用新的实验目录做比较。
-
-```powershell
-$env:PYTHONUTF8='1'
-$env:PYTHONIOENCODING='utf-8'
-& '.\.venv\Scripts\python.exe' -m py_compile iccad2026contest/my_optimizer.py
-& '.\.venv\Scripts\python.exe' scripts/run_baseline.py --threads 2 --seed 20261011 -- --validate iccad2026contest/my_optimizer.py
-```
-
-`py_compile` 检查 Python 语法。官方 `--validate` 检查导入、类加载和一个虚拟样例的调用/返回格式；它不等于真实数据合法性测试，更不等于 100 例都通过。第一个 `--` 之前是运行器参数，之后原样传给官方评测器。
-
-**修改后的算法不要运行 `scripts/smoke_test.py` 来判断是否正确。** 它是原始基线部署检查，要求 `my_optimizer.py` 与模板逐字节一致，修改后会按设计停止。保留它作为基线检查，改进算法使用下面的官方评测流程，无需删除一致性保护。
-
-### 4.5 在独立目录运行一个真实样例
-
-下面把所有输出放到 `reports/manual/exp001_case0/`。每次实验换一个目录名，避免覆盖以前的结果。变量在仓库根目录初始化，后面切换到实验目录时仍使用绝对路径。
+修改并保存 `iccad2026contest/my_optimizer.py` 后，在仓库根目录运行统一脚本 [`scripts/test_optimizer.py`](scripts/test_optimizer.py) 即可。它适用于原始基线和修改后的算法，无需分别执行语法检查、评测、保存坐标与重评分。
 
 ```powershell
-$repoRoot = (Get-Location).Path
-$projectPython = Join-Path $repoRoot '.venv\Scripts\python.exe'
-$runnerPath = Join-Path $repoRoot 'scripts\run_baseline.py'
-$optimizerPath = Join-Path $repoRoot 'iccad2026contest\my_optimizer.py'
-$experimentDir = Join-Path $repoRoot 'reports\manual\exp001_case0'
-New-Item -ItemType Directory -Force -Path $experimentDir | Out-Null
-Push-Location -LiteralPath $experimentDir
-try {
-    & $projectPython $runnerPath --threads 2 --seed 20261011 -- --evaluate $optimizerPath --test-id 0 --data-path $repoRoot --save-solutions --output result.json
-} finally {
-    Pop-Location
-}
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py
 ```
 
-- `--data-path` 应指向包含 `LiteTensorDataTest/` 的仓库根目录，不是这个数据子目录本身。
-- `--output result.json` 是评分结果，包含 `test_results` 和 `summary`。
-- `--save-solutions` 保存坐标为 `my_optimizer_solutions.json`。它由官方程序写入当前工作目录，因此这里特意切到实验目录运行。
-- 进程退出码为 0 不够：官方可能捕获算法错误并将它写进 JSON，接下来必须检查 `error` 字段。
+**功能**：检查语法和本地数据 → 官方接口虚拟样例验证 → 真实样例求解 → 检查异常、模块数量、四列有限数值和正宽高 → 保存布局并调用官方函数重评分，核对合法性、成本和线长/面积差距 → 输出硬约束与软约束诊断。评分逻辑直接使用官方实现；参考标签只参与评测和提取官方允许提供的固定/预放置信息，不向算法传入完整答案。
 
-### 4.6 检查结果内容，再保存后重评分
+默认顺序测试 ID `0、49、99`，对应 `21、70、120` 个模块。真实评测复用同一个求解器对象，可以发现跨样例状态问题；虚拟验证完成后会重置随机种子。默认种子为 `20261011`，计算线程为 `2`，算子间线程为 `1`，不并行跑样例、不下载训练集、不需要 GPU。120 模块基线此前单例约需 90 秒，修改后耗时取决于算法。
 
-先读取结果并检查输出格式。此命令沿用 4.5 的 `$experimentDir` 和 `$projectPython`：
+先做快速检查或需要完整验证时，只调整样例参数：
 
 ```powershell
-@'
-import json, math, sys
-from pathlib import Path
-result = json.loads((Path(sys.argv[1]) / "result.json").read_text(encoding="utf-8"))
-assert result["summary"]["num_tests"] == 1
-case = result["test_results"][0]
-assert case["error"] is None, case["error"]
-positions = case["positions"]
-assert len(positions) == case["block_count"]
-assert all(len(p) == 4 and all(math.isfinite(float(v)) for v in p)
-           and p[2] > 0 and p[3] > 0 for p in positions)
-print("输出格式通过；布局合法：", case["is_feasible"], "成本：", case["cost"])
-'@ | & $projectPython - $experimentDir
+# 快速检查：只跑 21 模块样例
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --case-ids 0
+
+# 完整公开验证集：顺序跑 100 例，耗时较长
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --all
 ```
 
-然后重新读取已经保存的坐标评分，不再运行布局搜索：
+| 可选参数 | 功能 |
+|---|---|
+| `--case-ids 0 49` | 指定一个或多个不重复的 ID，范围 0～99；与 `--all` 互斥 |
+| `--optimizer 路径` | 测试另一份算法文件，默认 `iccad2026contest/my_optimizer.py` |
+| `--data-path 路径` | 指向包含 `LiteTensorDataTest/` 的目录，默认仓库根目录 |
+| `--output-dir reports/manual/exp001` | 指定输出目录；必须不存在或为空，避免覆盖旧结果 |
+| `--seed 20261011 --threads 2` | 固定随机种子和 CPU 线程数，便于算法对比 |
+| `--require-feasible` | 增加“所有测试布局必须合法”的验收要求 |
 
-```powershell
-Push-Location -LiteralPath $experimentDir
-try {
-    & $projectPython $runnerPath --threads 2 --seed 20261011 -- --score my_optimizer_solutions.json --data-path $repoRoot --output rescore.json
-} finally {
-    Pop-Location
-}
-```
+**输入文件**：
 
-核对原评测与重评分的合法性、成本：
+| 路径 | 用途 |
+|---|---|
+| `iccad2026contest/my_optimizer.py` | 待测试算法，脚本导入它并调用 `MyOptimizer.solve()` |
+| `LiteTensorDataTest/config_21…config_120/litedata_1.pth` | 100 个样例的面积、连线、引脚与约束 |
+| 同目录的 `litelabel_1.pth` | 官方评测参考布局与指标，以及固定/预放置模块信息来源 |
+| `iccad2026contest/iccad2026_evaluate.py` 等官方代码 | 接口验证、数据读取和评分依赖 |
 
-```powershell
-@'
-import json, math, sys
-from pathlib import Path
-folder = Path(sys.argv[1])
-a = json.loads((folder / "result.json").read_text(encoding="utf-8"))["test_results"][0]
-b = json.loads((folder / "rescore.json").read_text(encoding="utf-8"))["results"][0]
-assert a["is_feasible"] == b["is_feasible"]
-assert math.isclose(a["cost"], b["cost"], rel_tol=1e-9, abs_tol=1e-9)
-print("保存后重评分一致；重叠对数：", b["overlaps"], "面积违反数：", b["area_violations"])
-'@ | & $projectPython - $experimentDir
-```
+脚本要求这套公开验证数据完整存在，共 200 个 `.pth` 文件；缺少文件时直接报告失败，不触发自动下载。选择单例时实际求解与评分只读取该例的数据。
 
-如果结果不合法，先查看重叠和面积违反；二者为 0 仍不合法时，还要检查固定尺寸和预放置位置/尺寸。完整的 `dimension_violations` 可通过官方 `evaluate_solution()` 返回值取得；普通结果/重评分 JSON 没有暴露全部诊断字段，不要凭缺少字段推断没有违反。
+**输出文件**：默认自动创建 `reports/manual/test_日期_时间/`，终端会显示完整路径。该目录已被 Git 忽略，不会随提交上传。
 
-### 4.7 从单例扩展到算法对比
+| 文件 | 内容与用途 |
+|---|---|
+| `summary.json` | 首先看它：`pipeline_passed`、`all_feasible`、退出码、失败阶段/原因、逐例结果、种子、环境版本、算法 SHA256 和实际命令 |
+| `run.log` | 完整终端日志、官方进度与异常堆栈，定位错误时使用 |
+| `result.json` | 官方评测结果：逐例 `error`、合法性、成本、线长/面积差距、真实求解耗时和布局 |
+| `solutions.json` | 可再次交给官方评分器的布局文件：逐例 `test_id`、`block_count`、`positions`；每行坐标为 `(x,y,w,h)` |
+| `rescore.json` | 从已保存坐标重新评分得到的结果，脚本自动核对与原评测一致 |
+| `diagnostics.json` | 逐例完整官方诊断，包括重叠、面积、固定尺寸/预放置、边界、分组与 MIB 违反数；诊断时 runtime 统一为 1，真实耗时看 `result.json` |
 
-单例通过后，将 4.5 的 `--test-id` 分别改为 `49`、`99`，并使用不同实验目录，以覆盖 70 和 120 个模块。再考虑完整 100 例、多随机种子的顺序实验。完整评测去掉 `--test-id`：
+开始运行后，即使中途出错也会写 `summary.json` 和 `run.log`；后续文件只有运行到对应阶段才会生成。参数错误或拒绝覆盖旧目录时，命令行解析器返回 `2`，不创建本次报告。
 
-```powershell
-$fullDir = Join-Path $repoRoot 'reports\manual\exp001_all100'
-New-Item -ItemType Directory -Force -Path $fullDir | Out-Null
-Push-Location -LiteralPath $fullDir
-try {
-    & $projectPython $runnerPath --threads 2 --seed 20261011 -- --evaluate $optimizerPath --data-path $repoRoot --save-solutions --output all100.json
-} finally {
-    Pop-Location
-}
-```
+**如何判断结果**：退出码 `0` 表示测试流程通过，`1` 表示语法、依赖、接口、执行、输出或重评分检查失败（主动中断也按失败记录）；使用 `--require-feasible` 时，流程通过但有不合法布局会退出 `2`。PowerShell 中用 `$LASTEXITCODE` 查看。`pipeline_passed=true` 与 `all_feasible=false` 可以同时出现，当前官方基线就是这种情况；先看 `diagnostics.json` 的硬约束违反，再改算法。
 
-算法对比至少固定：样例集合、种子、CPU 线程数、每例搜索预算和运行机器。记录合法样例数、总分、线长/面积差距、软约束违反和耗时。只有不合法成本都为 10 时，不能根据这个成本判断两个算法的质量相同；应先比较硬约束诊断及合法率。
+比较修改前后结果时使用相同样例顺序、种子、线程、机器和搜索预算，每次保留独立输出目录。当前本地官方评分的 RuntimeFactor 为 1，真实速度应另外比较 `runtime_seconds`。同一种子下，单例与多例连续运行会消耗不同随机数，不保证布局相同。基线专用的 `smoke_test.py` 仍保留用于核对原始模板，但日常部署和修改验证统一使用本节脚本；实际操作另记入 [LOG.md](LOG.md)。
 
-同种子下，单例评测与一次性跑完整数据不保证得到相同布局，因为完整评测会连续消耗随机数。当前本地评分把 RuntimeFactor 设为 1.0，速度还应独立比较。测试输出可以放在 `reports/manual/`，实验摘要放在 `reports/`，实际执行命令与修改原因记录到 [LOG.md](LOG.md)。
 
 ## 5. 测试结果如何阅读与归档
 
@@ -374,7 +329,7 @@ try {
 - `reports/` 中的摘要：某次实验的条件、测量与结论。
 - `reports/smoke/`、`reports/manual/`：本地原始日志/坐标，不纳入 Git。
 
-官方 `--visualize --test-id N` 显示参考布局，不能当成算法预测图。要画自己的布局，应读取保存的 `my_optimizer_solutions.json`。运行日志、建议命令和已执行命令要区分，不把计划写成已完成记录。
+官方 `--visualize --test-id N` 显示参考布局，不能当成算法预测图。要画自己的布局，应读取一键测试保存的 `solutions.json`。运行日志、建议命令和已执行命令要区分，不把计划写成已完成记录。
 
 ## 6. 如何从 GitHub 下载并部署
 
@@ -433,25 +388,17 @@ $env:PYTHONIOENCODING='utf-8'
 
 文件数应为 `200`。CPU 环境显示 CUDA 不可用是正常的。首次部署不需要执行 `training_example.py` 或 `--training`；它们会进入完整训练数据路径，与验证基线是两件事。
 
-### 6.5 先确认部署成功，再开始改算法
+### 6.5 用统一脚本确认部署成功
 
-对**尚未修改的原始基线**，先跑一个真实样例的完整流程：
-
-```powershell
-& '.\.venv\Scripts\python.exe' scripts/smoke_test.py --case-ids 0 --report-dir reports/manual/deployment
-```
-
-预期最后出现 `PASS: pipeline smoke test`，详细输出在 `reports/manual/deployment/`。它会依次检查基线一致性、官方接口、真实样例求解、坐标保存及重评分；出现 `feasible=False` 时应继续看约束诊断，不把它误认成安装失败。
-
-需要覆盖小、中、大三个规模时：
+在仓库根目录运行一个真实样例的完整测试：
 
 ```powershell
-& '.\.venv\Scripts\python.exe' scripts/smoke_test.py
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --case-ids 0
 ```
 
-默认 test ID 为 `0、49、99`。120 模块基线在已有本地测量中约需 90 秒，等待时间受机器影响。脚本顺序启动评测子进程，不并行跑样例；默认种子 `20261011`、计算线程设置为 `2`、算子间线程 `1`。
+预期最后出现 `PASS: pipeline`，终端会显示新建报告目录。脚本功能、参数、输入输出文件及结果判断统一见 **4.4 节**；无需分别执行多条检查命令。该命令适用于原始基线，也适用于之后修改过的算法。出现 `feasible=False` 时查看约束诊断。
 
-至此完成“从 GitHub 下载 → 创建环境 → 确认数据 → 跑通基线”。接下来改算法按第 4 节验证；已经修改过求解器时，也应走第 4 节而不是本节的一致性检查。
+至此完成“从 GitHub 下载 → 创建环境 → 确认数据 → 跑通测试”。需要小、中、大三个规模时去掉 `--case-ids 0` 即可。
 
 ### 6.6 已有仓库如何更新和同步
 
@@ -496,7 +443,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install torch==2.14.1+cpu --index-url https://download.pytorch.org/whl/cpu
 .venv/bin/python -m pip install -r iccad2026contest/requirements.txt
 .venv/bin/python -m pip check
-.venv/bin/python scripts/smoke_test.py --case-ids 0 --threads 2 --report-dir reports/manual/deployment
+.venv/bin/python -X utf8 scripts/test_optimizer.py --case-ids 0 --threads 2
 ```
 
 Linux 示例使用官方比赛依赖范围，不假定 Windows 依赖快照已在服务器验证。具体 Python 版本、安装方式、目录和作业调度遵守实验室规定；私有仓库访问需要该服务器上的 GitHub 授权。
