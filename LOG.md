@@ -620,3 +620,67 @@ git ls-remote origin refs/heads/project/baseline
 git rev-parse HEAD
 git status --short
 ```
+
+## 2026-10-11：新增 v002_groupflow 独立策略并验证自动保存
+
+### 任务与实现范围
+
+用户确认“一键运行是否自动生成并存好结果”，并要求构建与已知实现不同的新策略。当前统一脚本确实默认就地保存到所选版本 runs/，但算法新颖性不能通过有限搜索证明为“与所有已知实现不同”。本次按与已查方法有明确流程差异、独立实现并充分说明既有思想的方式完成，未作世界首创或全面文献排除声明。
+
+开始时仓库在 `99548d5`，工作区干净。先读取 AGENTS.md、v001 算法、统一测试入口和历史索引；通过官方评测源码确认 MIB 采用宽高四位小数去重、分组采用 Shapely 边连接、边界采用布局包围盒及四位方向掩码。没有修改这些规则。
+
+查阅 Young/Chu/Ho 的 *Placement Constraints in Floorplan Design*（TVLSI 2004，DOI 10.1109/TVLSI.2004.830915，作者 PDF https://www.cse.cuhk.edu.hk/~fyyoung/paper/tvlsi04_7.pdf）、Jylänki MaxRects 固定提交及 Lawrence-eth/opc-eda-2026 公开架构。DESIGN 分别列出与树和退火、MaxRects 空矩形列表、序列对/增广约束图、精确面积切分方案的差异与比较边界。
+
+新增 `experiments/versions/v002_groupflow/my_optimizer.py` 和 DESIGN.md。策略为兼容 MIB 形状协调、组内连通小岛、12 次连线重心迭代、加权中位数理想位置、动态优先级、水平扫描线扣除障碍区间、带软约束代理目标的 18 次构造组合。无树、退火或 MaxRects 列表，无训练、GPU、额外依赖、标签读取或用例 ID 参数；不调用旧版作为回退。固定/预放置信息始终保护，构造失败可在锚点区域右侧保守放置分组。
+
+### 实际验证命令
+
+所有真实样例均调用统一测试脚本，工作目录为 workarea/floorset-project：
+
+```powershell
+# 开发验证：显式不留快照，避免未完成版本留下不可覆盖的代码记录
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v002_groupflow/my_optimizer.py --case-ids 0 49 99 --threads 2 --require-feasible --no-snapshot --note 'Development validation of group islands and scanline strategy'
+
+# 工具和新策略几何/接口回归检查
+& '.\.venv\Scripts\python.exe' -X utf8 -m unittest discover -s tests -v
+
+# 代码保持不变，默认保留正式基本测试结果
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v002_groupflow/my_optimizer.py --case-ids 0 49 99 --threads 2 --require-feasible --note 'Group islands, MIB shape coordination and connection-guided scanline placement; final basic validation'
+```
+
+三条命令均退出 0。开发验证 3/3 合法，临时结果已清理。新增 tests/test_groupflow.py 的 4 项检查包括负坐标全预放置保护、组实际连通及兼容 MIB 一致、不兼容 MIB 不覆盖硬面积或固定尺寸、同对象复用确定且输入不变；加原有归档检查共 8 项通过。导入新算法时禁止生成版本内 pyc，保证该版根目录只有两个文件与 runs/。
+
+正式测试自动生成 `experiments/versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_0-49-99__20261011_181409_746284_seed20261011/`，七个结果文件全部在同目录。语法、接口、求解、输出、保存后重评分、诊断通过，3/3 合法，所有硬约束违反均为 0。算法 SHA-256 为 `e1c8a335059285c8625fc5b2002eaa842a531ac56109ae7769418c0fbecb9f44`。
+
+### 结果与边界
+
+两版三用例记录的比较组同为 `ee7f0938e26dcaf8b3f8f8c25c7076539bd3cac05592b6a73a2d2db0b99c1fca`；测试脚本、数据、机器环境、种子、线程及用例顺序相同。v001 为 30 次构造预算，v002 为 18 次；不是同次数的消融实验，也未复跑 v001 以控制即时机器负载。
+
+| ID / 模块数 | v001 成本 | v002 成本 | v002 求解秒数 | 分组违反 v001→v002 | 边界违反 v001→v002 | MIB 违反 v001→v002 |
+|---|---|---|---|---|---|---|
+| 0 / 21 | 4.289362 | 2.077328 | 0.056513 | 4→1 | 7→4 | 1→0 |
+| 49 / 70 | 9.391671 | 2.941875 | 0.507534 | 15→3 | 23→11 | 1→0 |
+| 99 / 120 | 8.502970 | 4.915640 | 3.098054 | 19→6 | 34→21 | 0→0 |
+
+官方加权总成本 8.515450965 → 4.884784215，降低 42.6362%；本次三例求解合计 3.662101 秒，脚本总耗时 6.914569 秒。本地 RuntimeFactor 固定 1，不能据此推断竞赛速度排名。
+
+三个样例线长均下降，包围盒面积却均增加：8371→9805、24651→31156、40625→77377，120 模块面积接近上一版的 1.9 倍。说明组岛与边界优先的软约束收益伴随空白代价；仍有分组和边界违反，不能宣称各指标全面改进。未运行全部 100 例、未在 newhina 测试、未证明文献新颖性或普遍性能。
+
+### 文档、归档与同步
+
+补充本版 DESIGN 的算法解释、Mermaid 流程图、参数、已查方法差异、命令、结果及面积取舍；GUIDE 和 experiments/README 的主要测试示例指向 v002，新版创建示例改为尚不存在的 v003，避免覆盖 v002。索引由统一脚本自动增加本次运行。旧版代码与历史 runs、官方程序、数据、依赖和统一测试工具均不改动。
+
+使用 Python AST 检查语法，校验 Markdown 围栏与本地链接、PowerShell 代码块语法、算法 SHA 与配置一致、成功测试七文件齐全、所有版本根目录只有 DESIGN/my_optimizer/runs、官方与旧版代码未变以及 Git diff --check。版本代码测试后不再修改。
+
+实际提交和同步使用以下命令；Git 网络操作沿用系统代理到子进程，不修改全局配置或输出凭据，最后断言远端分支 SHA 等于本地 HEAD，工作区干净：
+
+```powershell
+git add GUIDE.md LOG.md experiments/INDEX.md experiments/README.md experiments/versions/v002_groupflow tests/test_groupflow.py
+git diff --cached --check
+git diff --cached --stat
+git commit -m 'Add group and connectivity driven scanline optimizer'
+git push origin project/baseline
+git ls-remote origin refs/heads/project/baseline
+git rev-parse HEAD
+git status --short
+```

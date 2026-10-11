@@ -15,7 +15,7 @@
 
 公开验证集随仓库提供：100 个样例，每例 21～120 个模块，共 200 个 `.pth` 文件，展开后约 267 MB。部署 CPU 基线不需要完整训练集，也不需要 GPU。Hugging Face 上约 69 MB 的验证包是压缩大小。
 
-第一次部署按第 6 节操作；准备修改算法时先看第 4 节。新版本 `v001_maxrects` 采用公开的 MaxRects 装箱方法，详见其 [DESIGN.md](experiments/versions/v001_maxrects/DESIGN.md)。基线未完整处理比赛约束，因此“流程通过”和“输出合法布局”需要分别判断。
+第一次部署按第 6 节操作；准备修改算法时先看第 4 节。已保存 `v001_maxrects`（MaxRects）和新策略 [v002_groupflow](experiments/versions/v002_groupflow/DESIGN.md)（分组与连线驱动的扫描线放置）。新策略是独立实现的组合探索，未证明全球首创。基线未完整处理比赛约束，因此“流程通过”和“输出合法布局”需要分别判断。
 
 ## 2. 实际目录与阅读顺序
 
@@ -44,7 +44,8 @@ floorset-project/
 │  ├─ README.md / INDEX.md           版本使用说明 / 结果索引
 │  └─ versions/
 │     ├─ v000_baseline/             官方 B*-tree + 模拟退火
-│     └─ v001_maxrects/             MaxRects 非基线适配
+│     ├─ v001_maxrects/             MaxRects 非基线适配
+│     └─ v002_groupflow/            分组小岛、连线引导与扫描线合法化
 │        ├─ DESIGN.md               本版方案、来源与观察
 │        ├─ my_optimizer.py         本版唯一算法文件
 │        └─ runs/                   本版历次测试结果
@@ -248,7 +249,7 @@ positions = [
 从仓库根目录执行：
 
 ```powershell
-& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v001_maxrects/my_optimizer.py --case-ids 0 49 99 --require-feasible
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v002_groupflow/my_optimizer.py --case-ids 0 49 99 --require-feasible
 ```
 
 **功能**：语法和数据完整性检查 → 官方虚拟样例接口验证 → 真实样例求解 → 核对模块数、四列有限数值及正宽高 → 保存坐标并调用官方函数重新评分 → 核对两次评分一致 → 输出硬约束和软约束诊断 → 保存结果、更新总索引。算法只得到官方允许的 solve 参数；标签由评测器用于判分。
@@ -257,7 +258,7 @@ positions = [
 
 | 参数 | 功能 |
 |---|---|
-| `--optimizer experiments/versions/v001_maxrects/my_optimizer.py` | 必填，手动选择版本内的算法文件；换成 v000_baseline 或未来 v002 即切换方案 |
+| `--optimizer experiments/versions/v002_groupflow/my_optimizer.py` | 必填，手动选择版本内的算法文件；换成 v000_baseline、v001_maxrects 或未来 v003 即切换方案 |
 | `--case-ids 0 49` / `--all` | 选择不重复的用例 ID，范围 0～99；默认 0、49、99，对应 21、70、120 模块；全量与指定 ID 互斥 |
 | `--snapshot` / `--no-snapshot` | 保留 / 不保留本次测试结果快照；默认保留，所以可省略 --snapshot |
 
@@ -265,13 +266,13 @@ positions = [
 
 ```powershell
 # 单个用例，默认将结果写入所选版本的 runs/
-& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v001_maxrects/my_optimizer.py --case-ids 0
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v002_groupflow/my_optimizer.py --case-ids 0
 
 # 同一个算法与用例，只看终端，结束后清理本次临时结果
-& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v001_maxrects/my_optimizer.py --case-ids 0 --no-snapshot
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v002_groupflow/my_optimizer.py --case-ids 0 --no-snapshot
 
 # 需要完整评估时才运行全部 100 例
-& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v001_maxrects/my_optimizer.py --all --require-feasible
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v002_groupflow/my_optimizer.py --all --require-feasible
 ```
 
 其他可选参数：
@@ -296,7 +297,7 @@ positions = [
 
 脚本要求公开验证数据共 200 个 .pth 文件完整存在，不会自动下载完整训练集。当前环境使用 CPU，不需要 GPU。
 
-**输出文件**：默认只有一个位置：`experiments/versions/<所选版本>/runs/<运行名>/`。运行名包含版本、算法、用例、时间和种子，例如 `v001_maxrects__my_optimizer__cases_0-49-99__20261011_174710_474157_seed20261011`。其中 `0-49-99` 表示三个 ID；全量记为 all100。每次运行建立新目录，不覆盖旧结果，也没有另一个原始输出目录。
+**输出文件**：默认只有一个位置：`experiments/versions/<所选版本>/runs/<运行名>/`。运行名包含版本、算法、用例、时间和种子，例如 `v002_groupflow__my_optimizer__cases_0-49-99__20261011_174710_474157_seed20261011`。其中 `0-49-99` 表示三个 ID；全量记为 all100。每次运行建立新目录，不覆盖旧结果，也没有另一个原始输出目录。
 
 | 文件 | 功能 |
 |---|---|
@@ -320,21 +321,21 @@ positions = [
 
 每个版本只维护 `DESIGN.md`、`my_optimizer.py` 和 `runs/`。官方代码共用，不复制 source/；不建立 drafts/、manifest 或比赛目录下的算法副本。
 
-例如从已存在的 v001_maxrects 建立尚不存在的 v002：
+例如从已存在的 v002_groupflow 建立尚不存在的 v003：
 
 ```powershell
-New-Item -ItemType Directory -Path experiments/versions/v002 | Out-Null
-Copy-Item experiments/versions/v001_maxrects/my_optimizer.py experiments/versions/v002/my_optimizer.py
-Copy-Item experiments/versions/v001_maxrects/DESIGN.md experiments/versions/v002/DESIGN.md
+New-Item -ItemType Directory -Path experiments/versions/v003 | Out-Null
+Copy-Item experiments/versions/v002_groupflow/my_optimizer.py experiments/versions/v003/my_optimizer.py
+Copy-Item experiments/versions/v002_groupflow/DESIGN.md experiments/versions/v003/DESIGN.md
 ```
 
 直接修改新目录的 my_optimizer.py，在同目录 DESIGN.md 写清目标、原理、参数、变化、来源和局限，再执行：
 
 ```powershell
-& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v002/my_optimizer.py --case-ids 0 --require-feasible
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/test_optimizer.py --optimizer experiments/versions/v003/my_optimizer.py --case-ids 0 --require-feasible
 ```
 
-结果自动进入 v002/runs/；以后给该版增加测试，仍使用完全相同的 --optimizer 路径，改变 --case-ids 即可。先打开 [INDEX.md](experiments/INDEX.md)，点击版本看方案，点击运行看摘要。
+结果自动进入 v003/runs/；以后给该版增加测试，仍使用完全相同的 --optimizer 路径，改变 --case-ids 即可。先打开 [INDEX.md](experiments/INDEX.md)，点击版本看方案，点击运行看摘要。
 
 第一次保存测试后，算法指纹已记入 config.json。此后修改该版本代码会被拒绝，避免旧结果与新代码混在一起；继续改算法须建立下一版本。DESIGN.md 可以补充测试观察，每次记录它的指纹，不另存说明副本。仓库 [AGENTS.md](AGENTS.md) 也保存了这套后续工作约定。
 

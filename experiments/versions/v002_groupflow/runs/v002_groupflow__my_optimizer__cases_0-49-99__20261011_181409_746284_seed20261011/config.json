@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "run_id": "v002_groupflow__my_optimizer__cases_0-49-99__20261011_181409_746284_seed20261011",
+  "note": "Group islands, MIB shape coordination and connection-guided scanline placement; final basic validation",
+  "optimizer_path": "experiments/versions/v002_groupflow/my_optimizer.py",
+  "save_snapshot": true,
+  "optimizer_filename": "my_optimizer.py",
+  "command": [
+    "C:\\Users\\zixiang\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-X",
+    "utf8",
+    "scripts/test_optimizer.py",
+    "--optimizer",
+    "experiments/versions/v002_groupflow/my_optimizer.py",
+    "--case-ids",
+    "0",
+    "49",
+    "99",
+    "--threads",
+    "2",
+    "--require-feasible",
+    "--note",
+    "Group islands, MIB shape coordination and connection-guided scanline placement; final basic validation"
+  ],
+  "started_at": "2026-10-11T18:14:09.747019+08:00",
+  "case_ids": [
+    0,
+    49,
+    99
+  ],
+  "seed": 20261011,
+  "cpu_threads": 2,
+  "require_feasible": true,
+  "data_path": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project",
+  "raw_output": "experiments\\versions\\v002_groupflow\\runs\\v002_groupflow__my_optimizer__cases_0-49-99__20261011_181409_746284_seed20261011",
+  "git": {
+    "commit": "99548d5dd88c57c924db8c82d71423af4e695168",
+    "branch": "project/baseline",
+    "working_tree_status": "?? experiments/versions/v002_groupflow/\n?? tests/test_groupflow.py"
+  },
+  "runtime_working_directory": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project",
+  "optimizer_sha256": "e1c8a335059285c8625fc5b2002eaa842a531ac56109ae7769418c0fbecb9f44",
+  "runner_files": {
+    "scripts\\test_optimizer.py": "9bf5453abd5101b972c3826f0d14038d73bec8510a0ff25b761b83187d3f1588",
+    "scripts\\experiment_store.py": "8f6adefafbda653a5b4018f6255149ee1907dbeeb81516e49933f749df5817f9"
+  },
+  "version": "v002_groupflow",
+  "design_sha256": "a8d7931e1a16be396a5f3665f90125de08a649264d426a97f3483f27a09d4087",
+  "data_files": {
+    "LiteTensorDataTest/config_21/litedata_1.pth": "f6c509d12242404092a8ce0833232bc2eb7a83dabf6a13e0fda455c4832b0485",
+    "LiteTensorDataTest/config_21/litelabel_1.pth": "85fed99b9eb01fd4634f16a999b9a6d05d621ce1b6ca7fe39ecc7730f4e6432a",
+    "LiteTensorDataTest/config_70/litedata_1.pth": "494ef6459071e5e203136e02350930eef530cd2f186e0c2b2b679eabdc5e77ad",
+    "LiteTensorDataTest/config_70/litelabel_1.pth": "fefc6981ba8cf52baddd7bf00948d62b7e65fbbbc37423ebb3012f93a35391e7",
+    "LiteTensorDataTest/config_120/litedata_1.pth": "3cce63e6a5c242641e404b884faf22ab63edaac2fd17a334af102f3e2a493dfa",
+    "LiteTensorDataTest/config_120/litelabel_1.pth": "afb5afceb7503ca44147b11ac534361111ecbcca6f428cc0ec83b1d86bc26883"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "packages": {
+      "torch": "2.14.1+cpu",
+      "numpy": "2.5.4",
+      "shapely": "2.2.0",
+      "matplotlib": "3.11.2",
+      "tqdm": "4.70.1",
+      "requests": "2.34.2"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+    "host": "WIN-38O124R677J"
+  },
+  "runtime_files": {
+    "iccad2026contest/iccad2026_evaluate.py": "76d8690728697eac9632654bc4b28b8fa21703082ca0490ac6bf6c2166cea797",
+    "cost.py": "b23c0152782f34f1eedb584fbc189018a205a17a5fb3456ab0962fa78835fe0f",
+    "utils.py": "22f2bf03856697b17bea5e1f21fd8f5c1fca917167242fc180d78158b3b7f74f",
+    "visualize.py": "d27095f0a6a91e98937020cc9584c17a6580d8d965e4d382636aedbdb0e909cd",
+    "lite_dataset.py": "03e3fd7ab9bd8bdb50ee98ec33b19906b6717354ebabffeffc45b85136e33497",
+    "lite_dataset_test.py": "9c9ff96ca0ee16d7bbf2f3436f5665be56e5a4faeec4ca3d817c21e72d2ad790",
+    "liteLoader.py": "4afab1da2ec8266a7a75aa657e98996b248d314d3577f13b0d307e160c55653b",
+    "litetestLoader.py": "78158ee5ec84825243aac591a14866d828ff1ebc500d41d7b93d56325d2c6350",
+    "prime_dataset.py": "12c0b8578d265525954c5793d2c0acf01d1bbeefc4d6c1a6ad60111828ab88d2"
+  },
+  "comparison_key": "ee7f0938e26dcaf8b3f8f8c25c7076539bd3cac05592b6a73a2d2db0b99c1fca"
+}
