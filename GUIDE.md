@@ -4,7 +4,6 @@
 
 - 项目仓库：[xzx157/floorset-project](https://github.com/xzx157/floorset-project)，私有仓库。
 - 默认分支：`project/baseline`。
-- 本机项目根目录：`C:\Users\zixiang\OneDrive\Desktop\final_project\workarea\floorset-project`。
 - [LOG.md](LOG.md) 单独记录仓库操作、执行命令、检查与发布结果；本指南只维护当前使用方式。
 - 实验测量与诊断保存在 [reports/](reports/BASELINE_SMOKE_20261011.md)。
 
