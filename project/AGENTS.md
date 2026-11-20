@@ -1,7 +1,7 @@
 # 本仓库的工作约定
 
 - 所有环境、代码及临时工作位于用户指定的 workarea；使用仓库内 `.venv`，不改全局环境。
-- 可评测的求解器放在传统方法或初始布局阶段的 `experiments/versions/<版本>/my_optimizer.py`，每版含 `DESIGN.md` 与 `runs/`。两个学习阶段的独立训练工具分别放在 `project/ml/initial_placement/` 和 `project/ml/layout_refinement/`，各自的权重保存在本地 `checkpoints/`。
+- 可评测的求解器放在传统方法或初始布局阶段的 `experiments/versions/<版本>/my_optimizer.py`，每版含 `DESIGN.md` 与 `runs/`。机器学习的每阶段各自保存输入、网络、输出和本阶段的合法性处理。初始布局代码位于 `project/ml/initial_placement/`，布局改进由 `project/ml/layout_refinement/` 的负责人维护；各自的权重保存在本地 `checkpoints/`。
 - 新版先创建版本目录并写明设计、算法来源和局限。已经留下测试记录的算法代码不可覆盖；改算法须新建下一版本。
 - 所有真实样例统一使用 `project/scripts/test_optimizer.py --optimizer <版本中的 my_optimizer.py> --case-ids ...`。快照默认保留在同版本 runs/。临时验证使用 `--no-snapshot`。
 - 默认顺序测试、2 个 CPU 计算线程；基本测试优先 0、49、99。需要验收合法性时加 `--require-feasible`。区分流程通过、布局合法和质量改进。
@@ -11,4 +11,4 @@
 
 - 自有代码与资料统一放在 project/；仓库根目录为官方源码与公开数据，.venv 和 Git 元数据是运行基础设施。所有命令默认从仓库根目录执行。
 - 所有项目代码及文档改动限于 `project/`。该目录下维护中的每份 README 包含文件介绍，列到具体文件名，说明各文件的职责和本地生成产物。
-- 已归档的算法源码和机器学习权重按指纹保护。历史记录中的路径、命令和指纹按实验当时的值保留。
+- 已归档的算法源码和机器学习权重按指纹保护。拆分后的初始布局源码与官方入口放在同一个版本目录，一并记录指纹。历史记录中的路径、命令和指纹按实验当时的值保留。

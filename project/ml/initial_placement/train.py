@@ -2,7 +2,7 @@
 
 import argparse
 import hashlib
-import importlib.util
+from importlib import import_module
 import json
 from pathlib import Path
 import sys
@@ -16,7 +16,7 @@ from fetch_training_sample import MEMBER, REVISION, SHARD
 STAGE_ROOT = Path(__file__).resolve().parent
 REPO_ROOT = STAGE_ROOT.parents[2]
 VERSIONS = STAGE_ROOT / "experiments/versions"
-sys.path.insert(0, str(REPO_ROOT / "iccad2026contest"))
+sys.path.insert(0, str(REPO_ROOT))
 
 
 def prepare_sample(shard, index, encode):
@@ -38,7 +38,7 @@ def prepare_sample(shard, index, encode):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", default="v000_graph")
+    parser.add_argument("--version", default="v001_graph")
     parser.add_argument("--samples", type=int, default=32)
     parser.add_argument("--epochs", type=int, default=8)
     parser.add_argument("--threads", type=int, default=2)
@@ -50,11 +50,10 @@ def main():
     version = (VERSIONS / args.version).resolve()
     if version.parent != VERSIONS or not (version / "DESIGN.md").is_file():
         parser.error("--version must name a version directory with DESIGN.md")
-    optimizer_file = version / "my_optimizer.py"
-    spec = importlib.util.spec_from_file_location("train_optimizer", optimizer_file)
-    implementation = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(implementation)
-    output = args.output or implementation.CHECKPOINT
+    package = f"project.ml.initial_placement.experiments.versions.{version.name}"
+    graph_inputs = import_module(".input", package).graph_inputs
+    center_model = import_module(".model", package).CenterModel
+    output = args.output or version / "checkpoints/model.pt"
     summary_path = output.with_suffix(".training.json")
     if output.exists() or summary_path.exists():
         parser.error("Output already exists. Use --output for a repeat or create a new version.")
@@ -68,12 +67,12 @@ def main():
     shard = torch.load(SHARD, map_location="cpu", weights_only=True)
     if args.samples > len(shard[0]):
         parser.error(f"The downloaded shard contains {len(shard[0])} layouts")
-    samples = [prepare_sample(shard, i, implementation.graph_inputs)
+    samples = [prepare_sample(shard, i, graph_inputs)
                for i in range(args.samples)]
     if not all(movable.any() for _, _, _, movable in samples):
         raise ValueError("Every training layout must have a movable module")
 
-    model = implementation.CenterModel()
+    model = center_model()
     update = torch.optim.Adam(model.parameters(), lr=0.003)
     epoch_losses = []
     for epoch in range(args.epochs):
@@ -103,7 +102,8 @@ def main():
         "updates": args.epochs * len(samples), "learning_rate": 0.003,
         "epoch_train_mean_smooth_l1": epoch_losses,
         "elapsed_seconds": time.perf_counter() - start,
-        "optimizer_sha256": hashlib.sha256(optimizer_file.read_bytes()).hexdigest(),
+        "source_sha256": {filename: hashlib.sha256((version / filename).read_bytes()).hexdigest()
+                          for filename in ("input.py", "model.py")},
         "checkpoint_sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
     }
     with summary_path.open("x", encoding="utf-8") as report:

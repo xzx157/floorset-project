@@ -1,4 +1,4 @@
-"""One design, one optimizer file and run results per algorithm version."""
+"""Versioned optimizer sources, designs and run results."""
 
 from __future__ import annotations
 
@@ -63,7 +63,10 @@ class ExperimentStore:
         optimizer = folder / "my_optimizer.py"
         if not optimizer.is_file() or not (folder / "DESIGN.md").is_file():
             raise ValueError("A version needs DESIGN.md and my_optimizer.py")
-        digest = sha256(optimizer)
+        source_hashes = {path.name: sha256(path) for path in sorted(folder.glob("*.py"))}
+        digest = source_hashes["my_optimizer.py"]
+        if metadata and metadata.get("source_sha256", source_hashes) != source_hashes:
+            raise ValueError("Archived optimizer source files changed; use a new version or restore from Git")
         expected = {metadata["optimizer_sha256"]} if metadata else set()
         checkpoint = folder / "checkpoints/model.pt"
         expected_checkpoints = set()
@@ -71,6 +74,8 @@ class ExperimentStore:
             expected_checkpoints.add(metadata["checkpoint_sha256"])
         for config_path in (folder / "runs").glob("*/config.json"):
             config = json.loads(config_path.read_text(encoding="utf-8"))
+            if config.get("source_sha256", source_hashes) != source_hashes:
+                raise ValueError("Archived optimizer source files changed; use a new version or restore from Git")
             recorded = config.get("optimizer_sha256")
             # Read historical baseline records without rewriting their measurements.
             summary = config_path.with_name("summary.json")
@@ -85,7 +90,7 @@ class ExperimentStore:
         if expected_checkpoints and (not checkpoint.is_file()
                                      or expected_checkpoints != {sha256(checkpoint)}):
             raise ValueError("Archived checkpoint changed; restore it or use a new version")
-        return digest
+        return source_hashes
 
     def prepare(self, optimizer):
         """Select the existing version in place; never copy or register code."""
@@ -100,8 +105,10 @@ class ExperimentStore:
             raise ValueError(f"Missing Python optimizer: {optimizer}")
         if optimizer.stat().st_size > 10 * 1024 * 1024:
             raise ValueError("Optimizer file exceeds 10 MiB")
-        digest = self.verify(folder)
-        metadata = {"version": folder.name, "optimizer_sha256": digest}
+        source_hashes = self.verify(folder)
+        metadata = {"version": folder.name, "optimizer_sha256": source_hashes["my_optimizer.py"]}
+        if len(source_hashes) > 1:
+            metadata["source_sha256"] = source_hashes
         checkpoint = folder / "checkpoints/model.pt"
         if checkpoint.is_file():
             metadata["checkpoint_sha256"] = sha256(checkpoint)
@@ -112,6 +119,8 @@ class ExperimentStore:
         run.mkdir(parents=True, exist_ok=False)
         config.update(version=metadata["version"], optimizer_sha256=metadata["optimizer_sha256"],
                       design_sha256=sha256(folder / "DESIGN.md"))
+        if "source_sha256" in metadata:
+            config["source_sha256"] = metadata["source_sha256"]
         save_json(run / "config.json", config)
         return run
 

@@ -69,7 +69,7 @@ solve(block_count, area_targets, b2b_connectivity, p2b_connectivity,
 |---|---|
 | `summary.json` | 先看流程状态、可行数、成本和用时 |
 | `diagnostics.json` | 逐例检查线长、面积及各类约束 |
-| `config.json` | 运行条件、数据与算法指纹，机器学习版另记录权重指纹 |
+| `config.json` | 运行条件、数据与算法指纹，机器学习版另记录权重指纹，多文件版本记录各 Python 源码指纹 |
 | `solutions.json`、`result.json`、`rescore.json`、`run.log` | 实际坐标、完整评测、保存后重评分和日志，保存在本地 |
 
 硬约束失败的单例成本为 10。可行成本结合相对参考线长与面积差距、软约束违反率，总代价按 `exp(n/12)` 加权。本地运行时间因子固定为 1，实测用时另行报告。评分的参考线长与面积来自数据标签。当前传统对照使用 GroupFlow。比较结果前，核对用例、评测器、预算和索引中的对比组。

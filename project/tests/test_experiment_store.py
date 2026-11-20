@@ -43,6 +43,20 @@ class ExperimentStoreTests(unittest.TestCase):
         (newer / "DESIGN.md").write_text("# New design", encoding="utf-8")
         self.assertEqual(self.store.prepare(newer / "my_optimizer.py")[1]["version"], "v002")
 
+    def test_refuses_component_changes_after_a_recorded_run(self):
+        component = self.folder / "model.py"
+        component.write_text("# initial model\n", encoding="utf-8")
+        folder, metadata = self.store.prepare(self.optimizer)
+        run = self.store.start_run(folder, metadata, {"run_id": "first"})
+        config = json.loads((run / "config.json").read_text(encoding="utf-8"))
+        self.assertEqual(config["source_sha256"]["model.py"], sha256(component))
+        component.write_text("# changed model\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Archived optimizer source files changed"):
+            self.store.prepare(self.optimizer)
+        component.unlink()
+        with self.assertRaisesRegex(ValueError, "Archived optimizer source files changed"):
+            self.store.prepare(self.optimizer)
+
     def test_rejects_paths_outside_the_single_version_convention(self):
         for path in (self.root / "iccad2026contest/my_optimizer.py",
                      self.root.parent / "outside.py", self.folder / "alternative.py",

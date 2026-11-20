@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "run_id": "v001_graph__my_optimizer__cases_0-49-99__20261121_001557_673554_seed20261011",
+  "note": "Stage 1 source split; CPU training and placement verification",
+  "optimizer_path": "project/ml/initial_placement/experiments/versions/v001_graph/my_optimizer.py",
+  "save_snapshot": true,
+  "optimizer_filename": "my_optimizer.py",
+  "command": [
+    "C:\\Users\\zixiang\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "project/scripts/test_optimizer.py",
+    "--optimizer",
+    "project/ml/initial_placement/experiments/versions/v001_graph/my_optimizer.py",
+    "--case-ids",
+    "0",
+    "49",
+    "99",
+    "--threads",
+    "2",
+    "--require-feasible",
+    "--note",
+    "Stage 1 source split; CPU training and placement verification"
+  ],
+  "started_at": "2026-11-21T00:15:57.675551+08:00",
+  "case_ids": [
+    0,
+    49,
+    99
+  ],
+  "seed": 20261011,
+  "cpu_threads": 2,
+  "require_feasible": true,
+  "data_path": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project",
+  "raw_output": "project\\ml\\initial_placement\\experiments\\versions\\v001_graph\\runs\\v001_graph__my_optimizer__cases_0-49-99__20261121_001557_673554_seed20261011",
+  "git": {
+    "commit": "442fd8f79397499cf8889b76e9cc525aca6be546",
+    "branch": "main",
+    "working_tree_status": "M project/.gitattributes\n M project/ml/initial_placement/train.py\n M project/scripts/experiment_store.py\n M project/tests/test_experiment_store.py\n?? project/ml/initial_placement/experiments/versions/v001_graph/"
+  },
+  "runtime_working_directory": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project",
+  "optimizer_sha256": "d120f60368b65ebff7ee91fabe6247634574b599db7d55fdaf5be282f115e879",
+  "runner_files": {
+    "project\\scripts\\test_optimizer.py": "dd0a47067c199ad993c1fad1723bb6e6b76c9b4ee9a8f599094212ab423db896",
+    "project\\scripts\\experiment_store.py": "5aff5f98ca73ec824bedc56338f49aa4ba2b7095186b5e7bc7c2d54e44609d86"
+  },
+  "checkpoint_sha256": "41e990bb847d6a4d207749f69dae7b7a1e10929093db985e270c896fff02b783",
+  "version": "v001_graph",
+  "design_sha256": "cefe129542fe4278a0cefce9e847996d1f76f848a47877f1d17c45ac2867c146",
+  "source_sha256": {
+    "input.py": "89f5aeec12b8a32e076865d1220b963fe0237bcb41ab81e0debb7cd50a0ddca8",
+    "legalize.py": "734fe745fe9d829785b59c6acff9d29c2b417f26ab39cbc97a277b2ed7a7bcd4",
+    "model.py": "2c8e153984080413209de7f85016a3eabe6a3f1307ff2fefecd54eb4a957e2e5",
+    "my_optimizer.py": "d120f60368b65ebff7ee91fabe6247634574b599db7d55fdaf5be282f115e879",
+    "output.py": "3a15ec0693887e5afc68aaba9206fa09e0d80f880753cc4f75271b66f8539e7c"
+  },
+  "data_files": {
+    "LiteTensorDataTest/config_21/litedata_1.pth": "f6c509d12242404092a8ce0833232bc2eb7a83dabf6a13e0fda455c4832b0485",
+    "LiteTensorDataTest/config_21/litelabel_1.pth": "85fed99b9eb01fd4634f16a999b9a6d05d621ce1b6ca7fe39ecc7730f4e6432a",
+    "LiteTensorDataTest/config_70/litedata_1.pth": "494ef6459071e5e203136e02350930eef530cd2f186e0c2b2b679eabdc5e77ad",
+    "LiteTensorDataTest/config_70/litelabel_1.pth": "fefc6981ba8cf52baddd7bf00948d62b7e65fbbbc37423ebb3012f93a35391e7",
+    "LiteTensorDataTest/config_120/litedata_1.pth": "3cce63e6a5c242641e404b884faf22ab63edaac2fd17a334af102f3e2a493dfa",
+    "LiteTensorDataTest/config_120/litelabel_1.pth": "afb5afceb7503ca44147b11ac534361111ecbcca6f428cc0ec83b1d86bc26883"
+  },
+  "environment": {
+    "python": "3.12.10",
+    "packages": {
+      "torch": "2.14.1+cpu",
+      "numpy": "2.5.4",
+      "shapely": "2.2.0",
+      "matplotlib": "3.11.2",
+      "tqdm": "4.70.1",
+      "requests": "2.34.2"
+    },
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "cpu": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+    "host": "WIN-38O124R677J"
+  },
+  "runtime_files": {
+    "iccad2026contest/iccad2026_evaluate.py": "76d8690728697eac9632654bc4b28b8fa21703082ca0490ac6bf6c2166cea797",
+    "cost.py": "b23c0152782f34f1eedb584fbc189018a205a17a5fb3456ab0962fa78835fe0f",
+    "utils.py": "22f2bf03856697b17bea5e1f21fd8f5c1fca917167242fc180d78158b3b7f74f",
+    "visualize.py": "d27095f0a6a91e98937020cc9584c17a6580d8d965e4d382636aedbdb0e909cd",
+    "lite_dataset.py": "03e3fd7ab9bd8bdb50ee98ec33b19906b6717354ebabffeffc45b85136e33497",
+    "lite_dataset_test.py": "9c9ff96ca0ee16d7bbf2f3436f5665be56e5a4faeec4ca3d817c21e72d2ad790",
+    "liteLoader.py": "4afab1da2ec8266a7a75aa657e98996b248d314d3577f13b0d307e160c55653b",
+    "litetestLoader.py": "78158ee5ec84825243aac591a14866d828ff1ebc500d41d7b93d56325d2c6350",
+    "prime_dataset.py": "12c0b8578d265525954c5793d2c0acf01d1bbeefc4d6c1a6ad60111828ab88d2"
+  },
+  "comparison_key": "e6a979c5c5408a7b258af57c2f2ef5cfa3852afd5b5f0d93389d955bdfd904f5"
+}
