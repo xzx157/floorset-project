@@ -23,14 +23,17 @@ $python = '.\.venv\Scripts\python.exe'
 
 重复训练时可加 `--output project/ml/initial_placement/checkpoints/repeat.pt` 另存权重。要评测修改后的算法或权重，在本阶段的 `experiments/versions/` 新建版本，使用 `train.py --version <版本目录名>` 训练，再把评测路径指向新版本。训练分片、权重和完整评测输出保存在本地。
 
-## 实现
+## 文件介绍
 
 | 文件 | 职责 |
 |---|---|
 | [fetch_training_sample.py](fetch_training_sample.py) | 流式读取 Intel 发布的 Lite v2 压缩包，在取得指定成员后关闭连接 |
 | [train.py](train.py) | 读取原始七字段分片，准备允许公开的几何条件和监督目标，训练并保存权重 |
 | [my_optimizer.py](experiments/versions/v000_graph/my_optimizer.py) | 训练与推理共用编码和网络，提供几何放置和官方 `MyOptimizer.solve()` |
+| [DESIGN.md](experiments/versions/v000_graph/DESIGN.md) | 记录基线的设计目标、算法与局限 |
 | [实验索引](experiments/INDEX.md) | 打开评测摘要。同目录的 `solutions.json` 是实际输出，`rescore.json` 是官方重评分 |
+
+## 实现
 
 1. 训练脚本读取 `floorset_lite/worker_26/layouts_5488.th`，数据版本固定为 `7dc7c1b`，分片字节用 SHA-256 校验。该分片有 112 个完整布局，每例 73 模块。默认使用索引 0 至 31。训练使用官方 `fp_sol` 的 `(w,h,x,y)` 提取中心，只把固定模块尺寸和预放置模块几何开放给模型。
 2. `graph_inputs()` 提取归一化面积、已知几何、约束标志、边界位和连线特征。模块间连线权重用于两层邻居聚合，引脚连线压缩为加权引脚中心。中心坐标除以总目标面积的平方根。Grouping 和 MIB 组关系留待下一版。

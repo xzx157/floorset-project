@@ -10,6 +10,16 @@
 
 v000 每例触发固定尺寸或预放置硬约束罚分。v002 相对 v001 的成本下降约 58.1%，三个软约束累计违反数都减少，全部用例的外接框面积增大。各版本采用自己的搜索预算。逐次评测见[传统实验索引](experiments/INDEX.md)，早期报告存放于 [reports/](reports/)。
 
+## 文件介绍
+
+| 文件 | 用途 |
+|---|---|
+| [experiments/README.md](experiments/README.md) | 各实验版本与归档文件的导航 |
+| [v000 的 my_optimizer.py](experiments/versions/v000_baseline/my_optimizer.py) | 官方 B*-tree 和模拟退火模板的实验副本 |
+| [v001 的 my_optimizer.py](experiments/versions/v001_maxrects/my_optimizer.py) | MaxRects 空位搜索及固定块处理 |
+| [v002 的 my_optimizer.py](experiments/versions/v002_groupflow/my_optimizer.py) | GroupFlow 分组、连线引导和扫描线放置 |
+| [reports/BASELINE_SMOKE_20261011.md](reports/BASELINE_SMOKE_20261011.md) | 早期官方模板的基本评测记录 |
+
 ## 运行 GroupFlow
 
 从仓库根目录运行，评测用例 0、49、99：
