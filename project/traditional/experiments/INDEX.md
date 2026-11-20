@@ -5,4 +5,4 @@
 
 | 版本 / 设计 | 运行 / 结果 | 样例 | 种子 | 线程 | 流程 | 合法数 | 成本总分 | 求解秒数合计 | 对比组 |
 |---|---|---|---|---|---|---|---|---|---|
-| [v002_groupflow](versions/v002_groupflow/DESIGN.md) | [v002_groupflow__my_optimizer__cases_all100__20261011_184206_095828_seed20261011](versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261011_184206_095828_seed20261011/summary.json) | 全部100例 | 20261011 | 2 | 通过 | 100/100 | 3.822786 | 78.670 | 2b08d20aab6b |
+| [v002_groupflow](versions/v002_groupflow/DESIGN.md) | [v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011](versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/summary.json) | 全部100例 | 20261011 | 2 | 通过 | 100/100 | 3.810435 | 117.252 | 485a7aeeeac9 |

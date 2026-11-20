@@ -44,15 +44,15 @@ flowchart TD
 
 ## 完整公开验证
 
-使用 Windows CPU、2 个计算线程和随机种子 20261011。100 个布局均通过官方硬约束检查，保存后的重评分结果一致。实际运行条件和逐例数据见 [config.json](runs/v002_groupflow__my_optimizer__cases_all100__20261011_184206_095828_seed20261011/config.json)、[summary.json](runs/v002_groupflow__my_optimizer__cases_all100__20261011_184206_095828_seed20261011/summary.json) 和 [diagnostics.json](runs/v002_groupflow__my_optimizer__cases_all100__20261011_184206_095828_seed20261011/diagnostics.json)。
+使用 Linux CPU、2 个计算线程和随机种子 20261011。100 个布局均通过官方硬约束检查，保存后的重评分结果一致。实际运行条件和逐例数据见 [config.json](runs/v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/config.json)、[summary.json](runs/v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/summary.json) 和 [diagnostics.json](runs/v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/diagnostics.json)。
 
 | 指标 | 结果 |
 |---|---:|
 | 可行用例数 | 100/100 |
-| 加权成本 | 3.822786 |
-| 求解合计用时 | 78.670 秒 |
-| 边界违反 | 932 |
-| 分组违反 | 235 |
+| 加权成本 | 3.810435 |
+| 求解合计用时 | 117.252 秒 |
+| 边界违反 | 930 |
+| 分组违反 | 237 |
 | MIB 违反 | 0 |
 
 从仓库根目录运行整个公开验证集。

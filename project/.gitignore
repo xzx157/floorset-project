@@ -15,3 +15,4 @@ PrimeTensorData/
 /**/experiments/versions/*/runs/*/solutions.json
 /**/experiments/versions/*/runs/*/rescore.json
 checkpoints/
+/**/experiments/benchmarks/

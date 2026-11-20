@@ -1,0 +1,10 @@
+# Install inside the course environment. PyTorch uses the CUDA 12.1 wheel index.
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.1.0+cu121
+numpy==1.21.5
+scipy==1.8.0
+matplotlib==3.5.1
+requests==2.25.1
+tqdm==4.70.1
+shapely==2.1.2
+osqp==1.1.3

@@ -2,7 +2,7 @@
 
 当前使用 GroupFlow（`v002_groupflow`）作为机器学习路线的传统对照。它把有分组约束的模块组成小岛，用模块连线和固定引脚估计摆放位置，再通过扫描线寻找合法的空位。
 
-完整公开验证覆盖 100 个用例，100 个布局全部可行，加权成本为 3.822786。运行条件和逐例指标见[实验索引](experiments/INDEX.md)。
+完整公开验证覆盖 100 个用例，100 个布局全部可行，加权成本为 3.810435。运行条件和逐例指标见[实验索引](experiments/INDEX.md)。
 
 ## 文件介绍
 
@@ -12,9 +12,9 @@
 | [experiments/INDEX.md](experiments/INDEX.md) | 查看 GroupFlow 的评测索引 |
 | [my_optimizer.py](experiments/versions/v002_groupflow/my_optimizer.py) | GroupFlow 的官方接口入口及布局算法 |
 | [DESIGN.md](experiments/versions/v002_groupflow/DESIGN.md) | 解释模块分组、候选位置搜索、硬约束处理和结果 |
-| [config.json](experiments/versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261011_184206_095828_seed20261011/config.json) | 记录完整评测的参数、数据和代码指纹 |
-| [summary.json](experiments/versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261011_184206_095828_seed20261011/summary.json) | 记录逐例可行性、成本和耗时 |
-| [diagnostics.json](experiments/versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261011_184206_095828_seed20261011/diagnostics.json) | 记录逐例线长、面积和约束违反情况 |
+| [config.json](experiments/versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/config.json) | 记录完整评测的参数、数据和代码指纹 |
+| [summary.json](experiments/versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/summary.json) | 记录逐例可行性、成本和耗时 |
+| [diagnostics.json](experiments/versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/diagnostics.json) | 记录逐例线长、面积和约束违反情况 |
 
 ## 运行 GroupFlow
 

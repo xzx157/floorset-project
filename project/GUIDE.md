@@ -4,6 +4,10 @@
 
 ## CPU 环境
 
+A100 Transformer 的独立环境和服务器复现命令见
+[Transformer 训练与验证](docs/TRANSFORMER_TRAINING.md)，依赖清单为
+[environment-a100.txt](docs/environment-a100.txt)。完整 Transformer 已在 Linux A100 环境验收。Windows 的原有 CPU 清单用于传统对照；运行 Transformer 及其测试还需要额外安装 `osqp==1.1.3`，并取得匹配权重。
+
 已验证的 Windows CPU 环境为 Python 3.12 和 PyTorch 2.14.1。初次部署时创建虚拟环境并检查依赖：
 
 ```powershell
@@ -54,6 +58,7 @@ solve(block_count, area_targets, b2b_connectivity, p2b_connectivity,
 | `--all` | 运行 100 个公开用例，与 `--case-ids` 互斥 |
 | `--require-feasible` | 要求所有布局通过硬约束检查 |
 | `--no-snapshot` | 只用于临时验证，退出后清理本次输出 |
+| `--no-snapshot --export-dir <project 内的新目录>` | 调参时保留完整输出，实验版本保持可编辑 |
 | `--threads 2 --seed 20261011` | 默认的评测线程与随机种子 |
 | `--data-path <目录>` | 数据根目录，默认是仓库根目录 |
 | `--note <说明>` | 保存运行备注 |

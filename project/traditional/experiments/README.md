@@ -9,9 +9,9 @@
 | [INDEX.md](INDEX.md) | 列出用例数、可行率、成本、用时和摘要入口 |
 | [versions/v002_groupflow/DESIGN.md](versions/v002_groupflow/DESIGN.md) | 说明摆放规则、约束处理和已知局限 |
 | [versions/v002_groupflow/my_optimizer.py](versions/v002_groupflow/my_optimizer.py) | GroupFlow 的可执行求解器 |
-| [config.json](versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261011_184206_095828_seed20261011/config.json) | 运行参数、数据及代码指纹 |
-| [summary.json](versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261011_184206_095828_seed20261011/summary.json) | 流程状态及逐例可行性、成本和耗时 |
-| [diagnostics.json](versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261011_184206_095828_seed20261011/diagnostics.json) | 逐例的线长、面积和约束违反诊断 |
+| [config.json](versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/config.json) | 运行参数、数据及代码指纹 |
+| [summary.json](versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/summary.json) | 流程状态及逐例可行性、成本和耗时 |
+| [diagnostics.json](versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/diagnostics.json) | 逐例的线长、面积和约束违反诊断 |
 
 各次归档的完整输出保存在同一版本的本地 `runs/<运行名>/`。
 

@@ -1,44 +1,35 @@
 # 两阶段学习求解器
 
-第一阶段 `initial_placement/` 从官方约束生成合法初始布局。第二阶段 `layout_refinement/` 从初始放置出发改进布局，在自己的目录内负责改进网络和合法性处理。
+第一阶段从官方约束生成合法初始布局，当前为 `v003_transformer`。第二阶段从初始布局出发改进结果，其网络和合法性处理由第二阶段负责人维护；当前正式验证仅运行第一阶段。
 
-```text
-initial_placement/  官方约束 → 输入编码 → 中心预测 → 解码与合法化 → 初始放置
-                                                                       ↓
-layout_refinement/  原约束 + 初始放置 → 改进网络与合法性处理 → 改进后的放置
-```
+第一阶段有 54,829,419 个参数，在单张 A100 80GB 上用 56,000 个原始布局训练。完整 100 例官方公开验证加权成本 **1.853016**，100/100 可行，保存坐标后重评分一致。[第一阶段设计与结果](initial_placement/README.md)
 
-| 阶段 | 训练输入和目标 | 实现状态 |
-|---|---|---|
-| [初始布局](initial_placement/README.md) | 原始 FloorSet-Lite 样例，以参考模块中心为监督目标 | CPU 基线已训练，公开验证用例 0、49、99 均可行 |
-| [布局改进](layout_refinement/README.md) | 训练方案由第二阶段负责人维护 | 当前评测只运行第一阶段 |
-
-第一阶段通过 `MyOptimizer.solve(...)` 接收官方求解参数，返回按原模块编号排列的 `list[tuple[float, float, float, float]]`，每个元组是 `(x, y, w, h)`。接入第二阶段时，调用方可将原约束和这份初始放置一同交给第二阶段。当前官方评测直接使用第一阶段返回的布局。
+`MyOptimizer.solve(...)` 返回原模块顺序的 `list[tuple[float,float,float,float]]`，每项为 `(x,y,w,h)`。第二阶段可以接收原约束及这份矩形列表。
 
 ## 文件介绍
 
-### 初始布局
-
 | 文件 | 用途 |
 |---|---|
-| [initial_placement/README.md](initial_placement/README.md) | CPU 训练与官方评测操作说明，列出本地权重和训练数据 |
-| [initial_placement/fetch_training_sample.py](initial_placement/fetch_training_sample.py) | 获取并校验官方原始分片 |
-| [initial_placement/train.py](initial_placement/train.py) | 以参考模块中心为目标训练图网络 |
-| [experiments/INDEX.md](initial_placement/experiments/INDEX.md) | 初始布局的评测索引 |
-| [v001_graph/DESIGN.md](initial_placement/experiments/versions/v001_graph/DESIGN.md) | 输入编码、中心预测和合法化说明 |
-| [v001_graph/input.py](initial_placement/experiments/versions/v001_graph/input.py) | 读取官方约束并编码图输入 |
-| [v001_graph/model.py](initial_placement/experiments/versions/v001_graph/model.py) | 图神经网络预测归一化模块中心 |
-| [v001_graph/output.py](initial_placement/experiments/versions/v001_graph/output.py) | 还原中心坐标，调用合法化并返回布局 |
-| [v001_graph/legalize.py](initial_placement/experiments/versions/v001_graph/legalize.py) | 扫描空位，处理固定尺寸、预放置和重叠 |
-| [v001_graph/my_optimizer.py](initial_placement/experiments/versions/v001_graph/my_optimizer.py) | 官方 `solve()` 入口，串联第一阶段 |
-| [config.json](initial_placement/experiments/versions/v001_graph/runs/v001_graph__my_optimizer__cases_0-49-99__20261121_001557_673554_seed20261011/config.json) | 三用例评测参数及代码、权重指纹 |
-| [summary.json](initial_placement/experiments/versions/v001_graph/runs/v001_graph__my_optimizer__cases_0-49-99__20261121_001557_673554_seed20261011/summary.json) | 三例的可行性、成本和耗时 |
-| [diagnostics.json](initial_placement/experiments/versions/v001_graph/runs/v001_graph__my_optimizer__cases_0-49-99__20261121_001557_673554_seed20261011/diagnostics.json) | 三例的线长、面积及约束违反情况 |
+| [README.md](README.md) | 两阶段职责和入口 |
+| [initial_placement/README.md](initial_placement/README.md) | 第一阶段具体文件、产物与修改位置 |
+| [fetch_transformer_data.py](initial_placement/fetch_transformer_data.py) | 获取原始数据及哈希 |
+| [transformer_dataset.py](initial_placement/transformer_dataset.py) | 数据划分和监督目标 |
+| [train_transformer.py](initial_placement/train_transformer.py) | 单 GPU 训练与恢复 |
+| [experiments/INDEX.md](initial_placement/experiments/INDEX.md) | 第一阶段正式验证记录 |
+| [v003_transformer/DESIGN.md](initial_placement/experiments/versions/v003_transformer/DESIGN.md) | 模型和合法化设计 |
+| [v003_transformer/TRAINING.json](initial_placement/experiments/versions/v003_transformer/TRAINING.json) | 训练来源、权重指纹和验收结果 |
+| [v003_transformer/input.py](initial_placement/experiments/versions/v003_transformer/input.py) | Token 和约束关系 |
+| [v003_transformer/model.py](initial_placement/experiments/versions/v003_transformer/model.py) | Transformer 与预测头 |
+| [v003_transformer/output.py](initial_placement/experiments/versions/v003_transformer/output.py) | 面积与共享形状解码 |
+| [v003_transformer/loss.py](initial_placement/experiments/versions/v003_transformer/loss.py) | 监督、几何和位移损失 |
+| [v003_transformer/flexible.py](initial_placement/experiments/versions/v003_transformer/flexible.py) | 可变形约束投影 |
+| [v003_transformer/legalize.py](initial_placement/experiments/versions/v003_transformer/legalize.py) | 合法化与最终检查 |
+| [v003_transformer/contact_repair.py](initial_placement/experiments/versions/v003_transformer/contact_repair.py) | 分组接触修复 |
+| [v003_transformer/my_optimizer.py](initial_placement/experiments/versions/v003_transformer/my_optimizer.py) | 官方求解入口 |
+| [layout_refinement/README.md](layout_refinement/README.md) | 第二阶段数据契约与接口 |
+| [layout_refinement/model.py](layout_refinement/model.py) | 候选收益预测模型 |
+| [layout_refinement/train.py](layout_refinement/train.py) | 第二阶段独立训练入口 |
 
-### 布局改进
+正式运行的 `config.json`、`summary.json`、`diagnostics.json` 由[实验索引](initial_placement/experiments/INDEX.md)进入，分别记录指纹、得分和约束诊断。服务器上的 `model.pt`、`model.training.json` 保存权重及完整训练记录；`solutions.json`、`result.json`、`rescore.json`、`run.log` 保存坐标与验证产物。具体路径见第一阶段 README。
 
-| 文件 | 用途 |
-|---|---|
-| [layout_refinement/README.md](layout_refinement/README.md) | 候选数据契约、训练命令和权重说明 |
-| [layout_refinement/model.py](layout_refinement/model.py) | 候选特征顺序和收益预测网络 |
-| [layout_refinement/train.py](layout_refinement/train.py) | 校验候选数据并训练第二阶段权重 |
+数据、环境和复现见 [Transformer 训练与验证](../docs/TRANSFORMER_TRAINING.md)。公开验证集参与调参，尚无独立隐藏测试结论。

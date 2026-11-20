@@ -19,6 +19,7 @@ from pathlib import Path
 import platform
 import random
 import re
+import shutil
 import sys
 import tempfile
 import time
@@ -73,6 +74,8 @@ def main():
                         help="Keep results/logs in this version's runs/ (default); --no-snapshot keeps terminal output only")
     parser.add_argument("--note", default="", help="Description of this test run")
     parser.add_argument("--rebuild-index", action="store_true", help="Rebuild both experiment indexes")
+    parser.add_argument("--export-dir", type=Path,
+                        help="Copy a --no-snapshot run into a new directory inside project/")
     parser.add_argument("--data-path", type=Path, default=ROOT,
                         help="Directory containing LiteTensorDataTest/")
     cases = parser.add_mutually_exclusive_group()
@@ -90,11 +93,19 @@ def main():
         return 0
     if args.optimizer is None:
         parser.error("Testing requires --optimizer (see --help for version paths)")
+    if args.export_dir:
+        args.export_dir = args.export_dir.resolve()
+        if args.snapshot or not args.export_dir.is_relative_to(PROJECT_ROOT) or args.export_dir.exists():
+            parser.error("--export-dir requires --no-snapshot and a new directory inside project/")
     if args.snapshot:
         return run(args, parser)
     # Only results are temporary; the selected version's source is used in place.
     with tempfile.TemporaryDirectory(prefix=".tmp-evaluate-", dir=PROJECT_ROOT) as temporary:
         exit_code = run(args, parser, Path(temporary))
+        if args.export_dir:
+            args.export_dir.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copytree(Path(temporary) / "results", args.export_dir)
+            print(f"Benchmark output exported to {args.export_dir}")
     print(f"Snapshots disabled: temporary results/logs removed; exit={exit_code}")
     return exit_code
 

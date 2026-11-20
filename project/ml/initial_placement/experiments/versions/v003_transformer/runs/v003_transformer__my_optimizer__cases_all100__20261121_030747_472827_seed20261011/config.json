@@ -1,27 +1,26 @@
 {
   "schema_version": 3,
-  "run_id": "v002_groupflow__my_optimizer__cases_all100__20261011_184206_095828_seed20261011",
-  "note": "Full public 100-case validation; sequential two-version comparison",
-  "optimizer_path": "experiments/versions/v002_groupflow/my_optimizer.py",
+  "run_id": "v003_transformer__my_optimizer__cases_all100__20261121_030747_472827_seed20261011",
+  "note": "Final constraint Transformer; epoch9, 56000 original training layouts; one A10080GB; goal weighted official validation cost below2",
+  "optimizer_path": "project/ml/initial_placement/experiments/versions/v003_transformer/my_optimizer.py",
   "save_snapshot": true,
   "optimizer_filename": "my_optimizer.py",
   "command": [
-    "C:\\Users\\zixiang\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "/home/zixiang/芯片设计自动化/.venv/bin/python",
+    "-B",
     "-X",
     "utf8",
-    "scripts/test_optimizer.py",
+    "project/scripts/test_optimizer.py",
     "--optimizer",
-    "experiments/versions/v002_groupflow/my_optimizer.py",
+    "project/ml/initial_placement/experiments/versions/v003_transformer/my_optimizer.py",
     "--all",
     "--threads",
     "2",
-    "--seed",
-    "20261011",
     "--require-feasible",
     "--note",
-    "Full public 100-case validation; sequential two-version comparison"
+    "Final constraint Transformer; epoch9, 56000 original training layouts; one A10080GB; goal weighted official validation cost below2"
   ],
-  "started_at": "2026-10-11T18:42:06.097834+08:00",
+  "started_at": "2026-11-21T03:07:47.473073+08:00",
   "case_ids": [
     0,
     1,
@@ -127,21 +126,32 @@
   "seed": 20261011,
   "cpu_threads": 2,
   "require_feasible": true,
-  "data_path": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project",
-  "raw_output": "experiments\\versions\\v002_groupflow\\runs\\v002_groupflow__my_optimizer__cases_all100__20261011_184206_095828_seed20261011",
+  "data_path": "/home/zixiang/芯片设计自动化/floorset-project",
+  "raw_output": "project/ml/initial_placement/experiments/versions/v003_transformer/runs/v003_transformer__my_optimizer__cases_all100__20261121_030747_472827_seed20261011",
   "git": {
-    "commit": "1078413afa76ef84c2b8fb63b80061ddd4ea99c1",
-    "branch": "project/baseline",
-    "working_tree_status": "M experiments/INDEX.md\n?? experiments/versions/v001_maxrects/runs/v001_maxrects__my_optimizer__cases_all100__20261011_183951_619633_seed20261011/"
+    "commit": null,
+    "branch": null,
+    "working_tree_status": null
   },
-  "runtime_working_directory": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project",
-  "optimizer_sha256": "e1c8a335059285c8625fc5b2002eaa842a531ac56109ae7769418c0fbecb9f44",
+  "runtime_working_directory": "/home/zixiang/芯片设计自动化/floorset-project",
+  "optimizer_sha256": "33f6a8f97edba9228dbfb988cbfcf8752c10be1313d39134f2f7b52b46a15e38",
   "runner_files": {
-    "scripts\\test_optimizer.py": "9bf5453abd5101b972c3826f0d14038d73bec8510a0ff25b761b83187d3f1588",
-    "scripts\\experiment_store.py": "8f6adefafbda653a5b4018f6255149ee1907dbeeb81516e49933f749df5817f9"
+    "project/scripts/test_optimizer.py": "1cccb83cc534c349d365459cc14a8a6dff881e06f6403ea542f6c41c154a546c",
+    "project/scripts/experiment_store.py": "5aff5f98ca73ec824bedc56338f49aa4ba2b7095186b5e7bc7c2d54e44609d86"
   },
-  "version": "v002_groupflow",
-  "design_sha256": "71ab9b7a6b7d69a5d885e3b885cd382c074b56db19461908af8410d748e336a9",
+  "checkpoint_sha256": "2f45adfa1930f0d8cdc8f3bbe5114c1c6301fd22bb3d19452ffed182f5814675",
+  "version": "v003_transformer",
+  "design_sha256": "59ddb9a6e94baf75d184e64f6075f673051ae4a14a45eb09899b17fae1a3a840",
+  "source_sha256": {
+    "contact_repair.py": "be46b18ee89e572e2b997061895939421b6ff0212a4f7acb27daf45c5bb7d4e0",
+    "flexible.py": "e4f7f494135597c8663cab9fdea5ac564c4150573f5d27230107173e36f95095",
+    "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+    "legalize.py": "f5475aa50d056fb113aa749bc999987403baf997f73c1d5f6a22156cb09c4af4",
+    "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+    "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+    "my_optimizer.py": "33f6a8f97edba9228dbfb988cbfcf8752c10be1313d39134f2f7b52b46a15e38",
+    "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95"
+  },
   "data_files": {
     "LiteTensorDataTest/config_21/litedata_1.pth": "f6c509d12242404092a8ce0833232bc2eb7a83dabf6a13e0fda455c4832b0485",
     "LiteTensorDataTest/config_21/litelabel_1.pth": "85fed99b9eb01fd4634f16a999b9a6d05d621ce1b6ca7fe39ecc7730f4e6432a",
@@ -345,19 +355,19 @@
     "LiteTensorDataTest/config_120/litelabel_1.pth": "afb5afceb7503ca44147b11ac534361111ecbcca6f428cc0ec83b1d86bc26883"
   },
   "environment": {
-    "python": "3.12.10",
+    "python": "3.10.12",
     "packages": {
-      "torch": "2.14.1+cpu",
-      "numpy": "2.5.4",
-      "shapely": "2.2.0",
-      "matplotlib": "3.11.2",
+      "torch": "2.1.0",
+      "numpy": "1.21.5",
+      "shapely": "2.1.2",
+      "matplotlib": "3.5.1",
       "tqdm": "4.70.1",
-      "requests": "2.34.2"
+      "requests": "2.25.1"
     },
-    "platform": "Windows-11-10.0.26200-SP0",
-    "machine": "AMD64",
-    "cpu": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
-    "host": "WIN-38O124R677J"
+    "platform": "Linux-5.15.0-190-generic-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "cpu": "x86_64",
+    "host": "hina"
   },
   "runtime_files": {
     "iccad2026contest/iccad2026_evaluate.py": "76d8690728697eac9632654bc4b28b8fa21703082ca0490ac6bf6c2166cea797",
@@ -370,5 +380,5 @@
     "litetestLoader.py": "78158ee5ec84825243aac591a14866d828ff1ebc500d41d7b93d56325d2c6350",
     "prime_dataset.py": "12c0b8578d265525954c5793d2c0acf01d1bbeefc4d6c1a6ad60111828ab88d2"
   },
-  "comparison_key": "2b08d20aab6bd98db05c1ba7210d570024e96a7a33bbfe24e43e95fc0ebee70b"
+  "comparison_key": "485a7aeeeac9b933a6615fe96ee7a54200e88e8c406c837703c1b268816c3a47"
 }

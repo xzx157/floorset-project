@@ -1,73 +1,64 @@
-# 初始布局网络
+# 第一阶段布局生成
 
-`v001_graph` 是第一阶段的 CPU 基线。输入为官方求解接口提供的目标面积、连线、引脚、约束标志和已知几何。输出为通过合法化的 `(x, y, w, h)` 矩形列表，按原模块编号排列。公开用例 0、49、99 分别包含 21、70、120 个模块，三例均可行，保存坐标后重评分一致。本地加权成本为 6.5742。[评测记录](experiments/INDEX.md)
+当前版本为 `v003_transformer`：官方约束 → Transformer → 形状解码 → 合法化 → 按原编号排列的 `(x,y,w,h)`。
 
-## 在 CPU 上复现
-
-从仓库根目录运行，环境见 [CPU 环境](../../GUIDE.md#cpu-环境)。首次运行先获取分片并训练：
-
-```powershell
-$python = '.\.venv\Scripts\python.exe'
-& $python -B -X utf8 project/ml/initial_placement/fetch_training_sample.py
-& $python -B -X utf8 project/ml/initial_placement/train.py
-```
-
-有权重后，直接评测三例：
-
-```powershell
-$python = '.\.venv\Scripts\python.exe'
-& $python -B -X utf8 project/scripts/test_optimizer.py --optimizer project/ml/initial_placement/experiments/versions/v001_graph/my_optimizer.py --case-ids 0 49 99 --threads 2 --require-feasible
-```
-
-训练在版本目录的 `checkpoints/` 下生成 `model.pt` 和 `model.training.json`。默认评测加载该权重，在同一版本的 `runs/` 下归档结果。打开评测摘要后，可在本地同目录查看 `solutions.json` 中的实际坐标。
-
-重复训练时可加 `--output project/ml/initial_placement/checkpoints/repeat.pt` 另存权重。要评测修改后的算法或权重，在本阶段的 `experiments/versions/` 新建版本，使用 `train.py --version <版本目录名>` 训练，再把评测路径指向新版本。训练分片、权重和完整评测输出保存在本地。
+模型有 **54,829,419** 个参数，在单张 A100 80GB 上用 **56,000** 个原始布局训练。完整官方公开验证共 100 例，覆盖 21～120 模块；A100 推理加权成本 **1.853016**，100/100 可行，保存坐标后重评分一致。公开验证参与调参与检查点选择，尚无隐藏测试结论。[评测索引](experiments/INDEX.md)
 
 ## 文件介绍
 
-| 文件 | 职责 |
-|---|---|
-| [fetch_training_sample.py](fetch_training_sample.py) | 流式读取 Intel 发布的 Lite v2 压缩包，在取得指定成员后关闭连接 |
-| [train.py](train.py) | 读取原始七字段分片，准备允许公开的几何条件和监督目标，训练并保存权重 |
-| [input.py](experiments/versions/v001_graph/input.py) | 检查必需的几何条件，将面积、连线、引脚及约束编码成模型张量 |
-| [model.py](experiments/versions/v001_graph/model.py) | 定义 `CenterModel`，逐模块预测归一化中心 |
-| [output.py](experiments/versions/v001_graph/output.py) | 恢复中心坐标尺度，调用合法化并返回矩形 |
-| [legalize.py](experiments/versions/v001_graph/legalize.py) | 保留预放置，处理固定尺寸和面积，在扫描线空位中落块 |
-| [my_optimizer.py](experiments/versions/v001_graph/my_optimizer.py) | 加载权重并把输入、模型和输出串成官方 `MyOptimizer.solve()` |
-| [DESIGN.md](experiments/versions/v001_graph/DESIGN.md) | 记录基线的设计目标、算法与局限 |
-| [experiments/INDEX.md](experiments/INDEX.md) | 按版本查看评测摘要 |
-| [config.json](experiments/versions/v001_graph/runs/v001_graph__my_optimizer__cases_0-49-99__20261121_001557_673554_seed20261011/config.json) | 三例评测的参数和数据、代码、权重指纹 |
-| [summary.json](experiments/versions/v001_graph/runs/v001_graph__my_optimizer__cases_0-49-99__20261121_001557_673554_seed20261011/summary.json) | 三例的可行性、成本和耗时 |
-| [diagnostics.json](experiments/versions/v001_graph/runs/v001_graph__my_optimizer__cases_0-49-99__20261121_001557_673554_seed20261011/diagnostics.json) | 三例的线长、面积及约束违反情况 |
-
-训练数据、权重和评测的完整输出生成于本地。
+版本源码统一位于 `experiments/versions/v003_transformer/`。
 
 | 文件 | 职责 |
 |---|---|
-| `data/worker_26/layouts_5488.th` | FloorSet-Lite 原始训练分片 |
-| `experiments/versions/v001_graph/checkpoints/model.pt` | 当前图网络的权重 |
-| `experiments/versions/v001_graph/checkpoints/model.training.json` | 分片和权重指纹、训练配置及每轮损失 |
-| `runs/<运行名>/solutions.json` | 按官方格式保存的矩形坐标 |
-| `runs/<运行名>/result.json` | 官方评测器的完整结果 |
-| `runs/<运行名>/rescore.json` | 从保存的坐标重新计算的官方分数 |
-| `runs/<运行名>/run.log` | 求解与评测的终端日志 |
+| [README.md](README.md) | 本阶段入口、文件职责和修改位置 |
+| [fetch_transformer_data.py](fetch_transformer_data.py) | 下载多规模原始分片，固定版本并保存 SHA-256 |
+| [transformer_dataset.py](transformer_dataset.py) | 校验分片、分片级划分及构造监督样本 |
+| [train_transformer.py](train_transformer.py) | 单 GPU BF16 训练、内部验证、早停与恢复 |
+| [experiments/INDEX.md](experiments/INDEX.md) | 正式验证记录 |
+| [DESIGN.md](experiments/versions/v003_transformer/DESIGN.md) | 当前架构和合法化原理 |
+| [TRAINING.json](experiments/versions/v003_transformer/TRAINING.json) | 参数量、数据划分、训练来源、权重哈希和最终结果 |
+| [input.py](experiments/versions/v003_transformer/input.py) | 模块、引脚和约束组 token、关系偏置、MIB 共享形状条件 |
+| [model.py](experiments/versions/v003_transformer/model.py) | 12 层编码器、4 层解码器及中心、形状、方向、接触预测头 |
+| [output.py](experiments/versions/v003_transformer/output.py) | 根据面积及宽高比恢复矩形，共享同形尺寸、恢复固定几何 |
+| [loss.py](experiments/versions/v003_transformer/loss.py) | 监督与几何课程损失、四步可微分离松弛 |
+| [flexible.py](experiments/versions/v003_transformer/flexible.py) | 边界角色方向和共享对数宽高比的逐次投影 |
+| [legalize.py](experiments/versions/v003_transformer/legalize.py) | 可行种子、稀疏投影、候选比较、精度处理和最终检查 |
+| [contact_repair.py](experiments/versions/v003_transformer/contact_repair.py) | 平移连通分量修复分组接触，保留尺寸与预放置 |
+| [my_optimizer.py](experiments/versions/v003_transformer/my_optimizer.py) | 加载权重并提供官方 `MyOptimizer.solve()` |
 
-## 实现
+正式运行目录为 `experiments/versions/v003_transformer/runs/v003_transformer__my_optimizer__cases_all100__20261121_030747_472827_seed20261011/`。
 
-1. 训练脚本读取本地 `data/worker_26/layouts_5488.th`，数据版本固定为 `7dc7c1b`，分片字节用 SHA-256 校验。该分片有 112 个完整布局，每例 73 模块。默认使用索引 0 至 31。训练使用官方 `fp_sol` 的 `(w,h,x,y)` 提取中心，只把固定模块尺寸和预放置模块几何开放给模型。
-2. `input.py` 的 `graph_inputs()` 提取归一化面积、已知几何、约束标志、边界位和连线特征。模块间连线权重用于两层邻居聚合，引脚连线压缩为加权引脚中心。中心坐标除以总目标面积的平方根。Grouping 和 MIB 组关系留待下一版。
-3. `model.py` 的 `CenterModel` 有两层消息传递，每块输出二维中心。Adam 用可移动模块的 Smooth L1 中心误差更新参数。基线以 2 个 CPU 线程训练 8 轮，共 256 次更新，训练损失由 0.049258 降至 0.002008。
-4. `my_optimizer.py` 的 `solve()` 接收官方约束并调用模型。`output.py` 将预测中心乘回坐标尺度，再让 `legalize.py` 按面积从大到小为每块扫描空位。固定模块沿用给定宽高，预放置块保留原矩形，自由模块取等面积正方形。第一阶段返回按原模块编号排列的 `(x, y, w, h)`。
-
-原始训练分片来自 [IntelLabs/FloorSet 数据仓库](https://huggingface.co/datasets/IntelLabs/FloorSet/tree/7dc7c1bec07bcae583a274f5ed95e5be399cb8db)。
-
-## 扩展方向
-
-| 研究问题 | 从哪里改 |
+| 文件 | 职责 |
 |---|---|
-| 能否跨更多规模泛化 | `train.py` 的数据读取与划分。增加多规模训练分片，另留评估样本 |
-| 约束关系是否带来收益 | `input.py` 和 `model.py`。分别引入 Grouping、MIB 组内消息 |
-| 如何学习可变形模块 | 在 `model.py` 增加宽高比预测头，在 `output.py` 解码，并在 `legalize.py` 处理共同尺寸 |
-| 如何改善合法化后的布局质量 | 修改 `legalize.py` 的放置策略，记录预测中心与实际落位的偏差 |
+| [config.json](experiments/versions/v003_transformer/runs/v003_transformer__my_optimizer__cases_all100__20261121_030747_472827_seed20261011/config.json) | 数据、代码与权重指纹、命令和环境 |
+| [summary.json](experiments/versions/v003_transformer/runs/v003_transformer__my_optimizer__cases_all100__20261121_030747_472827_seed20261011/summary.json) | 100 例成本、可行性、耗时和重评分一致性 |
+| [diagnostics.json](experiments/versions/v003_transformer/runs/v003_transformer__my_optimizer__cases_all100__20261121_030747_472827_seed20261011/diagnostics.json) | 逐例线长、面积和约束违反 |
 
-初始布局将作为[布局改进阶段](../layout_refinement/README.md)的输入。
+以下大文件保存在服务器课程目录，不提交 Git。相对路径以本阶段为起点。
+
+| 文件 | 职责 |
+|---|---|
+| `data/transformer/manifest.json` | 600 个原始分片的来源、规模和哈希 |
+| `data/transformer/worker_*/layouts_*.th` | 原始七字段分片 |
+| `experiments/versions/v003_transformer/checkpoints/model.pt` | 最终第 9 轮配置和权重 |
+| 同目录 `model.training.json` | 完整训练记录与部署来源 |
+| `runs/<运行名>/solutions.json` | 最终原始规模矩形坐标 |
+| `runs/<运行名>/result.json` | 完整官方结果 |
+| `runs/<运行名>/rescore.json` | 保存坐标后的官方重评分 |
+| `runs/<运行名>/run.log` | 求解与验证日志 |
+
+第 10 轮恢复状态及训练时真实源码另存课程目录 `artifacts/training-resume/`。训练与 A100 复现见 [训练指南](../../docs/TRANSFORMER_TRAINING.md)。
+
+## 实现与后续修改
+
+模型只读取官方允许的几何：固定模块宽高、预放置模块全部坐标；自由模块参考坐标仅作为训练标签。五列约束同时进入特征与关系结构，兼容 MIB 组共享实际宽高。网络预测中心、宽高比、分离方向及接触得分。合法化采用边界角色拓扑、可变形投影及分组接触修复，优先满足面积、不重叠和不可变几何。
+
+| 后续目标 | 修改位置 |
+|---|---|
+| 改进关系建模与预测 | 新版本 `input.py`、`model.py` |
+| 减少合法化移动 | 新版本 `loss.py` 的位移与接触目标 |
+| 改善面积、边界与分组 | 新版本 `flexible.py`、`legalize.py`、`contact_repair.py` |
+| 增加数据 | `fetch_transformer_data.py`、`transformer_dataset.py` |
+| 接入第二阶段 | 向 [布局改进阶段](../layout_refinement/README.md)传递原约束与输出矩形 |
+
+正式源码与权重受指纹保护。继续实验应复制当前 Python 文件与 DESIGN 到新版本，使用 `train_transformer.py --version <新版本>`；不复制旧的 `runs/`、`checkpoints/`。第二阶段由其负责人维护。
