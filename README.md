@@ -1,3 +1,40 @@
+# FloorSet 芯片布局规划
+
+本项目基于 ICCAD 2026 FloorSet Problem C，研究利用学习模型生成和改进带约束的矩形模块布局。初始布局阶段的 CPU 基线已通过三个不同规模的公开用例。布局改进阶段已有模型和训练入口，候选数据生成与多轮求解仍在开发中。
+
+## 文件结构
+
+```text
+floorset-project/
+├── iccad2026contest/                官方比赛说明、模板和评测器
+├── LiteTensorDataTest/               官方公开验证数据
+└── project/                         项目实现及复现文档
+    ├── README.md                     项目设计与实现状态
+    ├── GUIDE.md                      环境安装、官方输入输出及评测方法
+    ├── ml/                           两阶段学习求解器
+    │   ├── initial_placement/        初始布局网络
+    │   │   ├── fetch_training_sample.py  获取官方训练分片
+    │   │   ├── train.py              训练初始位置预测模型
+    │   │   └── experiments/          求解器版本、设计与评测记录
+    │   │       └── versions/v000_graph/my_optimizer.py
+    │   │                             图网络、合法化和 solve() 入口
+    │   └── layout_refinement/        布局改进网络
+    │       ├── model.py              预测候选动作的收益
+    │       └── train.py              从已标注的候选动作训练
+    ├── traditional/                 MaxRects、GroupFlow 等算法对照
+    ├── scripts/                     通用评测和实验归档工具
+    │   └── test_optimizer.py         调用官方评测器运行所选求解器
+    └── tests/                       项目回归测试
+```
+
+- [环境与评测复现指南](project/GUIDE.md)说明如何搭建 CPU 环境、运行公开样例和读取结果。
+- [初始布局网络](project/ml/initial_placement/README.md)和[布局改进网络](project/ml/layout_refinement/README.md)各自提供数据说明与训练命令。
+- [项目说明](project/README.md)和[传统方法](project/traditional/README.md)分别介绍研究设计与对照实验。
+
+---
+
+## FloorSet 官方资料
+
 ### FloorSet - a VLSI Floorplanning Dataset with Design Constraints of Real-World SoCs
 
 ## ICCAD 2026 Contest
