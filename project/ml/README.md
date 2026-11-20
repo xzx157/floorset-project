@@ -19,10 +19,24 @@
 
 ## 文件介绍
 
+### 初始布局
+
 | 文件 | 用途 |
 |---|---|
-| [initial_placement/fetch_training_sample.py](initial_placement/fetch_training_sample.py) | 从官方训练包获取一个原始分片 |
-| [initial_placement/train.py](initial_placement/train.py) | 从参考布局学习模块中心，训练并保存第一阶段权重 |
-| [初始布局 my_optimizer.py](initial_placement/experiments/versions/v000_graph/my_optimizer.py) | 输入编码、图网络、扫描线放置和官方 `solve()` 入口 |
-| [layout_refinement/model.py](layout_refinement/model.py) | 定义动作特征与收益预测网络 |
-| [layout_refinement/train.py](layout_refinement/train.py) | 读取已标注的候选动作，独立训练并保存第二阶段权重 |
+| [initial_placement/README.md](initial_placement/README.md) | CPU 训练与官方评测操作说明，列出本地权重和训练数据 |
+| [initial_placement/fetch_training_sample.py](initial_placement/fetch_training_sample.py) | 获取并校验官方原始分片 |
+| [initial_placement/train.py](initial_placement/train.py) | 以参考模块中心为目标训练图网络 |
+| [experiments/INDEX.md](initial_placement/experiments/INDEX.md) | 初始布局的评测索引 |
+| [v000_graph/DESIGN.md](initial_placement/experiments/versions/v000_graph/DESIGN.md) | 输入编码、中心预测和合法化说明 |
+| [v000_graph/my_optimizer.py](initial_placement/experiments/versions/v000_graph/my_optimizer.py) | 输入编码、图网络、扫描线合法化和官方 `solve()` 入口 |
+| [config.json](initial_placement/experiments/versions/v000_graph/runs/v000_graph__my_optimizer__cases_0-49-99__20261120_192937_423172_seed20261011/config.json) | 三用例评测参数及代码、权重指纹 |
+| [summary.json](initial_placement/experiments/versions/v000_graph/runs/v000_graph__my_optimizer__cases_0-49-99__20261120_192937_423172_seed20261011/summary.json) | 三例的可行性、成本和耗时 |
+| [diagnostics.json](initial_placement/experiments/versions/v000_graph/runs/v000_graph__my_optimizer__cases_0-49-99__20261120_192937_423172_seed20261011/diagnostics.json) | 三例的线长、面积及约束违反情况 |
+
+### 布局改进
+
+| 文件 | 用途 |
+|---|---|
+| [layout_refinement/README.md](layout_refinement/README.md) | 候选数据契约、训练命令和权重说明 |
+| [layout_refinement/model.py](layout_refinement/model.py) | 候选特征顺序和收益预测网络 |
+| [layout_refinement/train.py](layout_refinement/train.py) | 校验候选数据并训练第二阶段权重 |

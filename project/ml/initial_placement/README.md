@@ -31,11 +31,26 @@ $python = '.\.venv\Scripts\python.exe'
 | [train.py](train.py) | 读取原始七字段分片，准备允许公开的几何条件和监督目标，训练并保存权重 |
 | [my_optimizer.py](experiments/versions/v000_graph/my_optimizer.py) | 训练与推理共用编码和网络，提供几何放置和官方 `MyOptimizer.solve()` |
 | [DESIGN.md](experiments/versions/v000_graph/DESIGN.md) | 记录基线的设计目标、算法与局限 |
-| [实验索引](experiments/INDEX.md) | 打开评测摘要。同目录的 `solutions.json` 是实际输出，`rescore.json` 是官方重评分 |
+| [experiments/INDEX.md](experiments/INDEX.md) | 按版本查看评测摘要 |
+| [config.json](experiments/versions/v000_graph/runs/v000_graph__my_optimizer__cases_0-49-99__20261120_192937_423172_seed20261011/config.json) | 三例评测的参数和数据、代码、权重指纹 |
+| [summary.json](experiments/versions/v000_graph/runs/v000_graph__my_optimizer__cases_0-49-99__20261120_192937_423172_seed20261011/summary.json) | 三例的可行性、成本和耗时 |
+| [diagnostics.json](experiments/versions/v000_graph/runs/v000_graph__my_optimizer__cases_0-49-99__20261120_192937_423172_seed20261011/diagnostics.json) | 三例的线长、面积及约束违反情况 |
+
+训练数据、权重和评测的完整输出生成于本地。
+
+| 文件 | 职责 |
+|---|---|
+| `data/worker_26/layouts_5488.th` | FloorSet-Lite 原始训练分片 |
+| `experiments/versions/v000_graph/checkpoints/model.pt` | 当前图网络的权重 |
+| `experiments/versions/v000_graph/checkpoints/model.training.json` | 分片和权重指纹、训练配置及每轮损失 |
+| `runs/<运行名>/solutions.json` | 按官方格式保存的矩形坐标 |
+| `runs/<运行名>/result.json` | 官方评测器的完整结果 |
+| `runs/<运行名>/rescore.json` | 从保存的坐标重新计算的官方分数 |
+| `runs/<运行名>/run.log` | 求解与评测的终端日志 |
 
 ## 实现
 
-1. 训练脚本读取 `floorset_lite/worker_26/layouts_5488.th`，数据版本固定为 `7dc7c1b`，分片字节用 SHA-256 校验。该分片有 112 个完整布局，每例 73 模块。默认使用索引 0 至 31。训练使用官方 `fp_sol` 的 `(w,h,x,y)` 提取中心，只把固定模块尺寸和预放置模块几何开放给模型。
+1. 训练脚本读取本地 `data/worker_26/layouts_5488.th`，数据版本固定为 `7dc7c1b`，分片字节用 SHA-256 校验。该分片有 112 个完整布局，每例 73 模块。默认使用索引 0 至 31。训练使用官方 `fp_sol` 的 `(w,h,x,y)` 提取中心，只把固定模块尺寸和预放置模块几何开放给模型。
 2. `graph_inputs()` 提取归一化面积、已知几何、约束标志、边界位和连线特征。模块间连线权重用于两层邻居聚合，引脚连线压缩为加权引脚中心。中心坐标除以总目标面积的平方根。Grouping 和 MIB 组关系留待下一版。
 3. `CenterModel` 有两层消息传递，每块输出二维中心。Adam 用可移动模块的 Smooth L1 中心误差更新参数。基线以 2 个 CPU 线程训练 8 轮，共 256 次更新，训练损失由 0.049258 降至 0.002008。
 4. `MyOptimizer.__init__()` 加载 `checkpoints/model.pt`。每次 `solve()` 用官方输入预测中心，先放预放置块，按面积从大到小为其余模块寻找预测位置附近的空闲区间。固定模块沿用给定宽高，自由模块取等面积正方形，最终按原模块编号输出 `(x,y,w,h)`。

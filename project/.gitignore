@@ -6,9 +6,6 @@ PrimeTensorData/
 *.tar.gz
 *.tgz
 *_solutions.json
-/traditional/reports/smoke/
-/traditional/reports/manual/
-/traditional/reports/experiments/
 /.tmp-*/
 /ml/*/data/
 /**/experiments/versions/.snapshot_*/
