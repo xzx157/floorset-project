@@ -43,22 +43,3 @@ contest_venv/
 # OS
 .DS_Store
 Thumbs.db
-
-# Local project additions (the upstream validation files remain tracked)
-.venv/
-floorset_lite/
-LiteTensorData/
-PrimeTensorData/
-*.tar.gz
-*.tgz
-*_solutions.json
-reports/smoke/
-reports/manual/
-reports/experiments/
-experiments/versions/.snapshot_*/
-experiments/.INDEX.tmp
-# Complete run output stays beside its summary locally; keep Git records small.
-experiments/versions/*/runs/*/result.json
-experiments/versions/*/runs/*/solutions.json
-experiments/versions/*/runs/*/rescore.json
-checkpoints/

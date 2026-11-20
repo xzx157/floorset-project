@@ -1,0 +1,20 @@
+# Project-owned generated files and local experiment output
+.venv/
+floorset_lite/
+LiteTensorData/
+PrimeTensorData/
+*.tar.gz
+*.tgz
+*_solutions.json
+/traditional/reports/smoke/
+/traditional/reports/manual/
+/traditional/reports/experiments/
+/.tmp-*/
+/ml/*/data/
+/**/experiments/versions/.snapshot_*/
+/**/experiments/.INDEX.tmp
+# Complete run output stays beside its summary locally; keep Git records small.
+/**/experiments/versions/*/runs/*/result.json
+/**/experiments/versions/*/runs/*/solutions.json
+/**/experiments/versions/*/runs/*/rescore.json
+checkpoints/

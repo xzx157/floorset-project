@@ -1,2 +1,0 @@
-# Preserve the exact optimizer bytes saved for each version.
-/experiments/versions/*/my_optimizer.py -text -whitespace

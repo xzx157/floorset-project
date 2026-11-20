@@ -1,0 +1,3 @@
+# Preserve the exact optimizer bytes saved for each version.
+/traditional/experiments/versions/*/my_optimizer.py -text -whitespace
+/ml/initial_placement/experiments/versions/*/my_optimizer.py -text -whitespace
