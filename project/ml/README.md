@@ -2,6 +2,8 @@
 
 第一阶段独立完成官方约束到合法布局，当前推荐 **v020_refined_reference**；第二阶段由其负责人维护，当前未接入正式求解。
 
+两人协作以[初始布局与 RL 搜索交接协议 v1](../docs/RL_HANDOFF.md)为准，约定允许输入、合法矩形、可选拓扑、几何优化后的奖励、预算与失败回退。
+
 单A100公开100例全部硬合法、非负且重评分一致。**Alpha官方历史逐例时间参考0.739267，本地R=1分1.042542，完整solve95.56秒**；参考分不是榜单，0.7尚未达到。[完整结果](initial_placement/experiments/versions/v020_refined_reference/RESULTS.md)
 
 原Transformer第10轮权重不变。高精度QP、共享形状搜索和仅训练集拟合的参考代理改善质量，代理取舍存在估计风险。公开长期选择偏差保留，第二阶段保持原样。
@@ -11,6 +13,7 @@
 | 文件 | 内容 |
 |---|---|
 | [README.md](README.md) | 两阶段职责与当前指标 |
+| [RL_HANDOFF.md](../docs/RL_HANDOFF.md) | 第一阶段与 RL 搜索的共享接口及验收要求 |
 | [initial_placement/README.md](initial_placement/README.md) | 第一阶段每个源码、报告与服务器文件 |
 | [fetch_transformer_data.py](initial_placement/fetch_transformer_data.py) | 原始数据来源和下载哈希 |
 | [transformer_dataset.py](initial_placement/transformer_dataset.py) | 审计绑定和干净划分 |

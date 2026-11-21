@@ -22,6 +22,8 @@
 
 先读[第一阶段实现和修改方向](ml/initial_placement/README.md)，复现见[训练指南](docs/TRANSFORMER_TRAINING.md)与[评测指南](GUIDE.md)。服务器材料统一位于当前账户`$HOME/芯片设计自动化/`，只占用一张A100。
 
+两阶段协作接口见[初始布局与 RL 搜索交接协议 v1](docs/RL_HANDOFF.md)；RL 开发分支为 `research/rl-search`。
+
 ## 文件介绍
 
 以下列出每个Git文件。当前入口为v020；其他版本为可追溯历史、对照或失败原型。
@@ -34,6 +36,7 @@ project/
 │   │   └── alpha_median_runtimes.csv  具名实验或官方参考的逐例表
 │   ├── DATA_PROTOCOL.md  该主题的协议、来源、实施及复现说明
 │   ├── QUALITY_RESEARCH.md  该主题的协议、来源、实施及复现说明
+│   ├── RL_HANDOFF.md  该主题的协议、来源、实施及复现说明
 │   ├── TIMING_AND_SCORING.md  该主题的协议、来源、实施及复现说明
 │   ├── TRANSFORMER_TRAINING.md  该主题的协议、来源、实施及复现说明
 │   ├── environment-a100.txt  对应运行环境的固定依赖

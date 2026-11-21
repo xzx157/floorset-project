@@ -2,6 +2,7 @@
 
 - 本地改动限于本仓库 `project/`；服务器工作统一位于当前账户 `$HOME/芯片设计自动化/`，使用该课程目录的 `.venv`，不改全局环境。训练与推理仅占用一张经分配的 A100。
 - 可评测的求解器放在传统方法或初始布局阶段的 `experiments/versions/<版本>/my_optimizer.py`，每版含 `DESIGN.md` 与 `runs/`。机器学习的每阶段各自保存输入、网络、输出和本阶段的合法性处理。初始布局代码位于 `project/ml/initial_placement/`，布局改进由 `project/ml/layout_refinement/` 的负责人维护；各自的权重保存在本地 `checkpoints/`。
+- 两阶段共享接口遵循 [RL_HANDOFF.md](docs/RL_HANDOFF.md)。第一阶段交付合法初值，RL 阶段负责搜索、内层几何优化及回退；字段或语义改变先同步协议，破坏兼容时提升协议版本。
 - 新版先创建版本目录并写明设计、算法来源和局限。已经留下测试记录的算法代码不可覆盖；改算法须新建下一版本。
 - 所有真实样例统一使用 `project/scripts/test_optimizer.py --optimizer <版本中的 my_optimizer.py> --case-ids ...`。快照默认保留在同版本 runs/。临时验证使用 `--no-snapshot`。
 - 默认顺序测试、2 个 CPU 计算线程；基本测试优先 0、49、99。需要验收合法性时加 `--require-feasible`。区分流程通过、布局合法和质量改进。
