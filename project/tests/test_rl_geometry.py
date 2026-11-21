@@ -11,10 +11,13 @@ import numpy as np
 from shapely.geometry import box
 from shapely.ops import unary_union
 
-from project.ml.layout_refinement.geometry import (
-    GeometryConfig, InputObjective, ProblemInput, SeparationTopology,
-    check_layout, evaluate_soft_constraints, extract_topology,
-    optimize_geometry, validate_topology,
+# Keep the archived v001 regressions bound to their original implementation.
+from project.ml.layout_refinement.experiments.versions.v001_lp_geometry.contracts import GeometryConfig, ProblemInput
+from project.ml.layout_refinement.experiments.versions.v001_lp_geometry.checks import check_layout, evaluate_soft_constraints
+from project.ml.layout_refinement.experiments.versions.v001_lp_geometry.geometry import optimize_geometry
+from project.ml.layout_refinement.experiments.versions.v001_lp_geometry.objective import InputObjective
+from project.ml.layout_refinement.experiments.versions.v001_lp_geometry.topology import (
+    SeparationTopology, extract_topology, validate_topology,
 )
 
 backend = importlib.import_module(optimize_geometry.__module__)

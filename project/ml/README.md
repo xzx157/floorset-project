@@ -2,18 +2,18 @@
 
 第一阶段独立完成官方约束到合法布局，当前推荐 **v020_refined_reference**；第二阶段由其负责人维护，当前未接入正式求解。
 
-两人协作以[初始布局与 RL 搜索交接协议 v1](../docs/RL_HANDOFF.md)为准，约定允许输入、合法矩形、可选拓扑、几何优化后的奖励、预算与失败回退。
+两人协作以[交接协议 v2](../docs/RL_HANDOFF_V2.md)为准，第一阶段交付合法矩形，RL 上游解码确定 rooms 和模块尺寸，再用位置 LP 优化 room 内偏移并计算奖励。
 
 单A100公开100例全部硬合法、非负且重评分一致。**Alpha官方历史逐例时间参考0.739267，本地R=1分1.042542，完整solve95.56秒**；参考分不是榜单，0.7尚未达到。[完整结果](initial_placement/experiments/versions/v020_refined_reference/RESULTS.md)
 
-原Transformer第10轮权重不变。高精度QP、共享形状搜索和仅训练集拟合的参考代理改善质量，代理取舍存在估计风险。公开长期选择偏差保留。第二阶段新增独立的[固定拓扑几何后端](layout_refinement/README.md#几何优化调用)，尚未接入这些正式结果。
+原Transformer第10轮权重不变。高精度QP、共享形状搜索和仅训练集拟合的参考代理改善质量，代理取舍存在估计风险。公开长期选择偏差保留。第二阶段提供独立的[固定 room 位置 LP](layout_refinement/README.md#几何优化调用)，尚未接入这些正式结果。
 
 ## 文件介绍
 
 | 文件 | 内容 |
 |---|---|
 | [README.md](README.md) | 两阶段职责与当前指标 |
-| [RL_HANDOFF.md](../docs/RL_HANDOFF.md) | 第一阶段与 RL 搜索的共享接口及验收要求 |
+| [RL_HANDOFF_V2.md](../docs/RL_HANDOFF_V2.md) | 第一阶段与 RL 搜索的固定 room 接口及验收要求 |
 | [initial_placement/README.md](initial_placement/README.md) | 第一阶段每个源码、报告与服务器文件 |
 | [fetch_transformer_data.py](initial_placement/fetch_transformer_data.py) | 原始数据来源和下载哈希 |
 | [transformer_dataset.py](initial_placement/transformer_dataset.py) | 审计绑定和干净划分 |
@@ -40,7 +40,7 @@
 | [RESULTS.md](initial_placement/experiments/versions/v020_refined_reference/RESULTS.md) | 正式公式各项和所有局限 |
 | [experiments/INDEX.md](initial_placement/experiments/INDEX.md) | 所有正式运行 |
 | [layout_refinement/README.md](layout_refinement/README.md) | 第二阶段接口与每文件职责 |
-| [layout_refinement/geometry.py](layout_refinement/geometry.py) | 供外层 RL 调用的传统几何优化与硬软检查 |
+| [layout_refinement/geometry.py](layout_refinement/geometry.py) | 给定 room/尺寸后的 block 偏移 LP 与硬软检查 |
 | [layout_refinement/model.py](layout_refinement/model.py) | 第二阶段候选收益网络，保持原样 |
 | [layout_refinement/train.py](layout_refinement/train.py) | 第二阶段独立训练入口，保持原样 |
 

@@ -18,11 +18,11 @@
 
 沿用原第10轮神经权重，无新增神经梯度。两个参考代理仅3000训练例拟合，1024内部例只验证；原训练56,000例，审计后的干净内部验证10,752例。公开不进入拟合，跨版本公开比较仍有长期选择偏差。代理取舍有估计风险，实测无退化不代表普遍保证或全局最优。[数据协议](docs/DATA_PROTOCOL.md)
 
-本次也保留v012公开回退0.767043及所有内部失败/未采用方案。[研究与选择依据](docs/QUALITY_RESEARCH.md)；v008及其他已归档源码、权重未覆盖。第二阶段新增独立的[固定拓扑几何后端](ml/layout_refinement/README.md#几何优化调用)，尚未接入正式求解。
+本次也保留v012公开回退0.767043及所有内部失败/未采用方案。[研究与选择依据](docs/QUALITY_RESEARCH.md)；v008及其他已归档源码、权重未覆盖。第二阶段提供独立的[固定 room 位置 LP](ml/layout_refinement/README.md#几何优化调用)，尚未接入正式求解。
 
 先读[第一阶段实现和修改方向](ml/initial_placement/README.md)，复现见[训练指南](docs/TRANSFORMER_TRAINING.md)与[评测指南](GUIDE.md)。服务器材料统一位于当前账户`$HOME/芯片设计自动化/`，只占用一张A100。
 
-两阶段协作接口见[初始布局与 RL 搜索交接协议 v1](docs/RL_HANDOFF.md)；RL 开发分支为 `research/rl-search`。
+两阶段协作接口见[交接协议 v2：固定 room 位置 LP](docs/RL_HANDOFF_V2.md)；RL 开发分支为 `research/rl-search`。
 
 ## 文件介绍
 
@@ -37,6 +37,7 @@ project/
 │   ├── DATA_PROTOCOL.md  该主题的协议、来源、实施及复现说明
 │   ├── QUALITY_RESEARCH.md  该主题的协议、来源、实施及复现说明
 │   ├── RL_HANDOFF.md  该主题的协议、来源、实施及复现说明
+│   ├── RL_HANDOFF_V2.md  该主题的协议、来源、实施及复现说明
 │   ├── TIMING_AND_SCORING.md  该主题的协议、来源、实施及复现说明
 │   ├── TRANSFORMER_TRAINING.md  该主题的协议、来源、实施及复现说明
 │   ├── environment-a100.txt  对应运行环境的固定依赖
@@ -533,15 +534,22 @@ project/
 │   ├── layout_refinement/
 │   │   ├── experiments/
 │   │   │   └── versions/
-│   │   │       └── v001_lp_geometry/
+│   │   │       ├── v001_lp_geometry/
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── VALIDATION.json  合成验证结果、环境和源码指纹
+│   │   │       │   ├── checks.py  实际矩形硬检查和三类软约束违反统计
+│   │   │       │   ├── contracts.py  阶段输入适配、掩码、配置和结果类型
+│   │   │       │   ├── geometry.py  几何优化、输出与实际硬约束检查
+│   │   │       │   ├── objective.py  固定输入尺度的搜索代理目标
+│   │   │       │   ├── topology.py  分离DAG的提取、验证或传递边约简
+│   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
+│   │   │       └── v002_fixed_rooms/
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │           ├── VALIDATION.json  具名实验、审计或性能证据与指纹
+│   │   │           ├── VALIDATION.json  合成验证结果、环境和源码指纹
 │   │   │           ├── checks.py  实际矩形硬检查和三类软约束违反统计
-│   │   │           ├── contracts.py  阶段输入适配、掩码、配置和结果类型
 │   │   │           ├── geometry.py  几何优化、输出与实际硬约束检查
-│   │   │           ├── objective.py  固定输入尺度的搜索代理目标
-│   │   │           ├── topology.py  分离DAG的提取、验证或传递边约简
-│   │   │           └── validate.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── rooms.py  固定room分区、给定尺寸和block映射校验
+│   │   │           └── validate.py  合成验证、运行指标和源码指纹记录
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -566,6 +574,7 @@ project/
 │   ├── test_data_split.py  对应算法与接口的自动检查
 │   ├── test_experiment_store.py  对应算法与接口的自动检查
 │   ├── test_fast_kernels.py  对应算法与接口的自动检查
+│   ├── test_fixed_rooms.py  对应算法与接口的自动检查
 │   ├── test_groupflow.py  对应算法与接口的自动检查
 │   ├── test_guarded_polish.py  对应算法与接口的自动检查
 │   ├── test_physics.py  对应算法与接口的自动检查

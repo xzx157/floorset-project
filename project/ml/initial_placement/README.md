@@ -2,7 +2,7 @@
 
 当前推荐 **v020_refined_reference**：官方约束 → Transformer → 连续/面积锥候选 → 高精度QP → 共享形状与位置联合精修 → 原编号(x,y,w,h)。第二阶段尚未接入正式求解。
 
-向第二阶段交接时遵循[交接协议 v1](../../docs/RL_HANDOFF.md)：现有 `solve` 的合法矩形可由适配器直接包装，拓扑为可选字段，并记录来源版本和权重指纹。
+向第二阶段交接时遵循[交接协议 v2](../../docs/RL_HANDOFF_V2.md)：现有 `solve` 的合法矩形仍由适配器包装，并记录来源版本和权重指纹；固定 room 和 block 映射由 RL 阶段在拓扑/尺寸确定后解码，第一阶段接口不变。
 
 公开100例全部硬合法、非负且坐标重评分一致。**Alpha官方历史逐例时间参考0.739267，本地R=1分1.042542，完整solve95.56秒**；参考估分不是榜单。相对v008有98例改善、2例持平；0.7尚未达到。[完整公式项、计时和审计](experiments/versions/v020_refined_reference/RESULTS.md)
 
@@ -13,7 +13,7 @@
 | 文件 | 职责 |
 |---|---|
 | [README.md](README.md) | 当前接口、源码、产物及修改位置 |
-| [RL_HANDOFF.md](../../docs/RL_HANDOFF.md) | 合法初值、可选拓扑及 RL 搜索输入输出的共同约定 |
+| [RL_HANDOFF_V2.md](../../docs/RL_HANDOFF_V2.md) | 合法初值、固定 room 位置 LP 及 RL 输入输出共同约定 |
 | [fetch_transformer_data.py](fetch_transformer_data.py) | 固定原始分片下载、来源和SHA |
 | [transformer_dataset.py](transformer_dataset.py) | 审计绑定、干净划分及按位保留允许几何 |
 | [train_transformer.py](train_transformer.py) | 单GPU训练、内部验证和恢复 |

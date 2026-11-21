@@ -1,0 +1,257 @@
+{
+  "schema_version": 2,
+  "scope": "Synthetic fixed rooms only; no official samples or model weights",
+  "timestamp_utc": "2026-11-21T19:55:29.675220+00:00",
+  "passed": true,
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "dependencies": {
+    "numpy": "1.23.5",
+    "scipy": "1.11.4",
+    "shapely": "2.1.2"
+  },
+  "unit_tests": {
+    "run": 53,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "seed": 20261122,
+  "per_case_budget_seconds": 5.0,
+  "config": {
+    "gap_weight": 2.0,
+    "movement_weight": 1e-07,
+    "contact_fraction": 0.001
+  },
+  "source_sha256": {
+    "project/ml/layout_refinement/experiments/versions/v002_fixed_rooms/checks.py": "226d472408af7f60c42898fae1a38b97fc339690011750a9200a0075d8282bde",
+    "project/ml/layout_refinement/experiments/versions/v002_fixed_rooms/geometry.py": "52274ad514046372534c70f76cd914c9b36b5c0055cd46cbbd1bbace811fac96",
+    "project/ml/layout_refinement/experiments/versions/v002_fixed_rooms/rooms.py": "a3c97cfb39ce1f78fbb94d2f92c1e3ffeb736861247bfc7e7f9127b3433ce564",
+    "project/ml/layout_refinement/experiments/versions/v002_fixed_rooms/validate.py": "c137ee0de515031e6d3249eee8eb7dff19a39a03bb58d3a6f7da2c08689706f9",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/checks.py": "cdd54a3fc6e0bab8c2b7e8c6b0c0118894730c97c1492f4785def6ea93a9e645",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/contracts.py": "f0528585f74f302dac328314c52399349f33ce6e05380316677be59dfa28a2c5",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/geometry.py": "31b2b566a91390243eabcb929c124d34147559bccf7fa015ee6d8525322ccf69",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/objective.py": "fe3c1951646c6fea6f44e073570d4194e8224e03312da0c232f9d738e4297f92",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/topology.py": "7b28e470ff2ad1fe2c01f6d36b31758da129f5645d4f1520dbc80d93cd4fca38",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/validate.py": "29419e39461d99af98d8d1f5d9d3d91c5935e5555bc75d07a779afb187b86f44",
+    "project/ml/layout_refinement/geometry.py": "320aa9088af8086a018b81f908179e23ca46d6f98a810cba235a18a9bf6b8ee4",
+    "project/ml/layout_refinement/requirements-geometry.txt": "e2874e44ba0e5facad7edc12dcb567d5838dcf400723ca5867ad54b12a6ce26d",
+    "project/tests/test_rl_geometry.py": "3ef8308c727a2d4aaf5b8ccc10954824dd60a4aa22de2bdb2cbaf48b958373c8",
+    "project/tests/test_fixed_rooms.py": "aa316051aef6af55d46c27ca81e6be0978b82d095899fd3f1fc2efb12d60aec8"
+  },
+  "synthetic_cases": [
+    {
+      "name": "synthetic_fixed_rooms_21",
+      "blocks": 21,
+      "rooms": 25,
+      "status": "ok",
+      "hard_legal": true,
+      "rooms_unchanged": true,
+      "sizes_unchanged": true,
+      "nonworsening_proxy": true,
+      "cost_before": 48.975157862222716,
+      "cost_after": 11.591693255637944,
+      "soft_before": {
+        "boundary_violations": 0,
+        "grouping_violations": 10,
+        "mib_violations": 0,
+        "total_soft_violations": 10,
+        "max_possible_violations": 10,
+        "violations_relative": 1.0
+      },
+      "soft_after": {
+        "boundary_violations": 0,
+        "grouping_violations": 3,
+        "mib_violations": 0,
+        "total_soft_violations": 3,
+        "max_possible_violations": 10,
+        "violations_relative": 0.3
+      },
+      "elapsed_seconds": 0.005815699987579137,
+      "diagnostics": {
+        "lp_calls": 1,
+        "solver": "scipy/highs-ds",
+        "threads": 2,
+        "rejected_candidates": 0,
+        "seed": 20261122,
+        "rooms_sha256": "63635edd142b0f0df329dc07947e7a27f38785b7b89303670f2457ed0525c9c2",
+        "fixed_frame": [
+          4.0,
+          8.0,
+          15.0,
+          15.0
+        ],
+        "fixed_frame_area": 225.0,
+        "encoding": "fixed_rooms/v1",
+        "final_metrics": {
+          "wire": 1824.3862380858895,
+          "bbox_area": 162.5,
+          "boundary_violations": 0,
+          "grouping_violations": 3,
+          "mib_violations": 0,
+          "total_soft_violations": 3,
+          "max_possible_violations": 10,
+          "violations_relative": 0.3
+        },
+        "group_contact_edges": 8,
+        "position_variables": 42,
+        "room_variables": 0,
+        "frame_variables": 0,
+        "size_variables": 0,
+        "lp_variables": 358,
+        "lp_objective_terms": [
+          "wire",
+          "boundary_gap",
+          "group_gap",
+          "movement"
+        ],
+        "last_solver_status": 0,
+        "reason": "best_checked_room_candidate",
+        "budget_seconds": 5.0,
+        "budget_overrun_seconds": 0.0
+      }
+    },
+    {
+      "name": "synthetic_fixed_rooms_70",
+      "blocks": 70,
+      "rooms": 72,
+      "status": "ok",
+      "hard_legal": true,
+      "rooms_unchanged": true,
+      "sizes_unchanged": true,
+      "nonworsening_proxy": true,
+      "cost_before": 45.96603816777547,
+      "cost_after": 8.577541749137774,
+      "soft_before": {
+        "boundary_violations": 0,
+        "grouping_violations": 35,
+        "mib_violations": 0,
+        "total_soft_violations": 35,
+        "max_possible_violations": 35,
+        "violations_relative": 1.0
+      },
+      "soft_after": {
+        "boundary_violations": 0,
+        "grouping_violations": 6,
+        "mib_violations": 0,
+        "total_soft_violations": 6,
+        "max_possible_violations": 35,
+        "violations_relative": 0.17142857142857143
+      },
+      "elapsed_seconds": 0.015165099990554154,
+      "diagnostics": {
+        "lp_calls": 1,
+        "solver": "scipy/highs-ds",
+        "threads": 2,
+        "rejected_candidates": 0,
+        "seed": 20261122,
+        "rooms_sha256": "becc754aa852ecb9c87c4709a10eb91e100c2bd9c664812f994ca224abd7f318",
+        "fixed_frame": [
+          4.0,
+          8.0,
+          27.0,
+          24.0
+        ],
+        "fixed_frame_area": 648.0,
+        "encoding": "fixed_rooms/v1",
+        "final_metrics": {
+          "wire": 9163.684209263714,
+          "bbox_area": 539.0,
+          "boundary_violations": 0,
+          "grouping_violations": 6,
+          "mib_violations": 0,
+          "total_soft_violations": 6,
+          "max_possible_violations": 35,
+          "violations_relative": 0.17142857142857143
+        },
+        "group_contact_edges": 31,
+        "position_variables": 140,
+        "room_variables": 0,
+        "frame_variables": 0,
+        "size_variables": 0,
+        "lp_variables": 1205,
+        "lp_objective_terms": [
+          "wire",
+          "boundary_gap",
+          "group_gap",
+          "movement"
+        ],
+        "last_solver_status": 0,
+        "reason": "best_checked_room_candidate",
+        "budget_seconds": 5.0,
+        "budget_overrun_seconds": 0.0
+      }
+    },
+    {
+      "name": "synthetic_fixed_rooms_120",
+      "blocks": 120,
+      "rooms": 121,
+      "status": "ok",
+      "hard_legal": true,
+      "rooms_unchanged": true,
+      "sizes_unchanged": true,
+      "nonworsening_proxy": true,
+      "cost_before": 46.236174289971785,
+      "cost_after": 7.768801418099544,
+      "soft_before": {
+        "boundary_violations": 0,
+        "grouping_violations": 60,
+        "mib_violations": 0,
+        "total_soft_violations": 60,
+        "max_possible_violations": 60,
+        "violations_relative": 1.0
+      },
+      "soft_after": {
+        "boundary_violations": 0,
+        "grouping_violations": 7,
+        "mib_violations": 0,
+        "total_soft_violations": 7,
+        "max_possible_violations": 60,
+        "violations_relative": 0.11666666666666667
+      },
+      "elapsed_seconds": 0.024010499997530133,
+      "diagnostics": {
+        "lp_calls": 1,
+        "solver": "scipy/highs-ds",
+        "threads": 2,
+        "rejected_candidates": 0,
+        "seed": 20261122,
+        "rooms_sha256": "01506b16a5fe2986f05877c0fbbb1e57b84b47d2cd634b981f3dc25e4b732732",
+        "fixed_frame": [
+          4.0,
+          8.0,
+          33.0,
+          33.0
+        ],
+        "fixed_frame_area": 1089.0,
+        "encoding": "fixed_rooms/v1",
+        "final_metrics": {
+          "wire": 20199.50540100388,
+          "bbox_area": 945.5,
+          "boundary_violations": 0,
+          "grouping_violations": 7,
+          "mib_violations": 0,
+          "total_soft_violations": 7,
+          "max_possible_violations": 60,
+          "violations_relative": 0.11666666666666667
+        },
+        "group_contact_edges": 55,
+        "position_variables": 240,
+        "room_variables": 0,
+        "frame_variables": 0,
+        "size_variables": 0,
+        "lp_variables": 2073,
+        "lp_objective_terms": [
+          "wire",
+          "boundary_gap",
+          "group_gap",
+          "movement"
+        ],
+        "last_solver_status": 0,
+        "reason": "best_checked_room_candidate",
+        "budget_seconds": 5.0,
+        "budget_overrun_seconds": 0.0
+      }
+    }
+  ]
+}
