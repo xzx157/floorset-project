@@ -1,0 +1,690 @@
+{
+  "scope": "Internal development/checks only; explicit task variants are not official public scores",
+  "trials": [
+    {
+      "name": "v007-proxy-dev48",
+      "report_sha256": "0aeab5a9f3548fafb79f5cee322b7a76ccde37632c438309f1c626593cd0ff79",
+      "arguments": {
+        "versions": [
+          "v007_budget_proxy"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 40,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v007-proxy-dev48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v007_budget_proxy": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.0499090525225214,
+          "solve_seconds": 28.382857169024646
+        }
+      },
+      "fingerprints": {
+        "v007_budget_proxy": {
+          "source_sha256": {
+            "conic.py": "f387e41ceddd4af50e18efd664137db633633b044e7e92ec2246d1684e108ac3",
+            "contact_repair.py": "9fa5faa4bf70338038f4d4a4099b10a71435de2ca535097d0b20a6448be2f44f",
+            "continuous.py": "97909193c2163f6f6fe8a390e5eb6ea479f3c73f05a03d97f46c224b164b718e",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "073052485633bc3ca4206b2e3769919db86d29bf8050fd308913e1b2b1419958",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "2a6a253960f278882e64b24dc1a8414d4a5dac7f7067513fabd6518842e88237",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "a7cb629d8e8c352f7b0f16321f2391f4ebada2f512361fcc5b1fa932e6b772e7",
+            "proxy.py": "a0af72bd96204279fe4ef1e844328721a7201c67ce59c5793dfbf315653cb174",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v007-speculative-dev48",
+      "report_sha256": "8c71cb9675b1a006f8f849e4aa8051eea8bc1898dc91404a0c1f1fdeb93cd7a0",
+      "arguments": {
+        "versions": [
+          "v007_budget_proxy"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 40,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v007-speculative-dev48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v007_budget_proxy": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.1466389545494777,
+          "solve_seconds": 35.211230551823974
+        }
+      },
+      "fingerprints": {
+        "v007_budget_proxy": {
+          "source_sha256": {
+            "conic.py": "f387e41ceddd4af50e18efd664137db633633b044e7e92ec2246d1684e108ac3",
+            "contact_repair.py": "9fa5faa4bf70338038f4d4a4099b10a71435de2ca535097d0b20a6448be2f44f",
+            "continuous.py": "97909193c2163f6f6fe8a390e5eb6ea479f3c73f05a03d97f46c224b164b718e",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "c4bfd02db7b06e5a9ab3b001c9579f30408abd8dcf95feec080a6da8a2242408",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "50ee68a02fa6b2ef595714414caf679410f2085f1c6932e89d974ec9e1d47af9",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "a7cb629d8e8c352f7b0f16321f2391f4ebada2f512361fcc5b1fa932e6b772e7",
+            "proxy.py": "a0af72bd96204279fe4ef1e844328721a7201c67ce59c5793dfbf315653cb174",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v007-rescue-dev48",
+      "report_sha256": "07eff83c0e3ab264a8a91441a484fb706484035e243b0c0c58f1ff1b7bc1fad1",
+      "arguments": {
+        "versions": [
+          "v007_budget_proxy"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 40,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v007-rescue-dev48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v007_budget_proxy": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.0201309474105422,
+          "solve_seconds": 35.49605564400554
+        }
+      },
+      "fingerprints": {
+        "v007_budget_proxy": {
+          "source_sha256": {
+            "conic.py": "f8dcff1190bd60520e1a2a6a266a94aaf39b0ea7f51368caaa90d2d5f8bf090c",
+            "contact_repair.py": "9fa5faa4bf70338038f4d4a4099b10a71435de2ca535097d0b20a6448be2f44f",
+            "continuous.py": "97909193c2163f6f6fe8a390e5eb6ea479f3c73f05a03d97f46c224b164b718e",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "2b33a2ce3d33a920da26ae610bd65829f68790ff1e3cf068c494aae53d1b27c5",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "50ee68a02fa6b2ef595714414caf679410f2085f1c6932e89d974ec9e1d47af9",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "a7cb629d8e8c352f7b0f16321f2391f4ebada2f512361fcc5b1fa932e6b772e7",
+            "proxy.py": "a0af72bd96204279fe4ef1e844328721a7201c67ce59c5793dfbf315653cb174",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v007-selective-dev48",
+      "report_sha256": "15eb6481e4eed7e8071457cc27fc3de798369bb8288841f492b9ee961553a39a",
+      "arguments": {
+        "versions": [
+          "v007_budget_proxy"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 40,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v007-selective-dev48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v007_budget_proxy": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.0165258488572393,
+          "solve_seconds": 30.576566389761865
+        }
+      },
+      "fingerprints": {
+        "v007_budget_proxy": {
+          "source_sha256": {
+            "conic.py": "f8dcff1190bd60520e1a2a6a266a94aaf39b0ea7f51368caaa90d2d5f8bf090c",
+            "contact_repair.py": "9fa5faa4bf70338038f4d4a4099b10a71435de2ca535097d0b20a6448be2f44f",
+            "continuous.py": "97909193c2163f6f6fe8a390e5eb6ea479f3c73f05a03d97f46c224b164b718e",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "582885662722e88d2d9549cf139c846be8c00033d80812b4f5bdbb3461fdbe18",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "50ee68a02fa6b2ef595714414caf679410f2085f1c6932e89d974ec9e1d47af9",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "a7cb629d8e8c352f7b0f16321f2391f4ebada2f512361fcc5b1fa932e6b772e7",
+            "proxy.py": "a0af72bd96204279fe4ef1e844328721a7201c67ce59c5793dfbf315653cb174",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v007-final-original48",
+      "report_sha256": "dafc2331b23d225b34a0d6f53442cec0b24dff2804d73fc3f98eea2d8a2497a9",
+      "arguments": {
+        "versions": [
+          "v005_neural_physics",
+          "v007_budget_proxy"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 88,
+        "compatible_mib": false,
+        "mib_policy": "original",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v007-final-original48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v005_neural_physics": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.2824295342193044,
+          "solve_seconds": 46.93075219821185
+        },
+        "v007_budget_proxy": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.2829602021496092,
+          "solve_seconds": 37.39586531184614
+        }
+      },
+      "fingerprints": {
+        "v005_neural_physics": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        },
+        "v007_budget_proxy": {
+          "source_sha256": {
+            "conic.py": "f8dcff1190bd60520e1a2a6a266a94aaf39b0ea7f51368caaa90d2d5f8bf090c",
+            "contact_repair.py": "9fa5faa4bf70338038f4d4a4099b10a71435de2ca535097d0b20a6448be2f44f",
+            "continuous.py": "97909193c2163f6f6fe8a390e5eb6ea479f3c73f05a03d97f46c224b164b718e",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "4d1a21d57d2cbae31b0adbdf57e1ea35cf79fa4122efd393c018c12bc0a1c712",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "50ee68a02fa6b2ef595714414caf679410f2085f1c6932e89d974ec9e1d47af9",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "a7cb629d8e8c352f7b0f16321f2391f4ebada2f512361fcc5b1fa932e6b772e7",
+            "proxy.py": "a0af72bd96204279fe4ef1e844328721a7201c67ce59c5793dfbf315653cb174",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v007-final-compatible48",
+      "report_sha256": "2cdc8b526981434adf1636285e9b594effd4b71c3313d911e7b66e6feed01b9c",
+      "arguments": {
+        "versions": [
+          "v005_neural_physics",
+          "v007_budget_proxy"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 88,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v007-final-compatible48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v005_neural_physics": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.1245897681035226,
+          "solve_seconds": 41.52161714527756
+        },
+        "v007_budget_proxy": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.0719677971749746,
+          "solve_seconds": 38.20768460910767
+        }
+      },
+      "fingerprints": {
+        "v005_neural_physics": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        },
+        "v007_budget_proxy": {
+          "source_sha256": {
+            "conic.py": "f8dcff1190bd60520e1a2a6a266a94aaf39b0ea7f51368caaa90d2d5f8bf090c",
+            "contact_repair.py": "9fa5faa4bf70338038f4d4a4099b10a71435de2ca535097d0b20a6448be2f44f",
+            "continuous.py": "97909193c2163f6f6fe8a390e5eb6ea479f3c73f05a03d97f46c224b164b718e",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "4d1a21d57d2cbae31b0adbdf57e1ea35cf79fa4122efd393c018c12bc0a1c712",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "50ee68a02fa6b2ef595714414caf679410f2085f1c6932e89d974ec9e1d47af9",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "a7cb629d8e8c352f7b0f16321f2391f4ebada2f512361fcc5b1fa932e6b772e7",
+            "proxy.py": "a0af72bd96204279fe4ef1e844328721a7201c67ce59c5793dfbf315653cb174",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v007-stack-final-original48",
+      "report_sha256": "3f02fd644b450619bbadf38aada339f25ff4174ac3ec99bae33c0863d6508f57",
+      "arguments": {
+        "versions": [
+          "v005_neural_physics",
+          "v007_budget_proxy"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 88,
+        "compatible_mib": false,
+        "mib_policy": "original",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v007-stack-final-original48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v005_neural_physics": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.2824295342193044,
+          "solve_seconds": 47.244486200623214
+        },
+        "v007_budget_proxy": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.2829602021496092,
+          "solve_seconds": 33.698538958095014
+        }
+      },
+      "fingerprints": {
+        "v005_neural_physics": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        },
+        "v007_budget_proxy": {
+          "source_sha256": {
+            "conic.py": "f8dcff1190bd60520e1a2a6a266a94aaf39b0ea7f51368caaa90d2d5f8bf090c",
+            "contact_repair.py": "9fa5faa4bf70338038f4d4a4099b10a71435de2ca535097d0b20a6448be2f44f",
+            "continuous.py": "97909193c2163f6f6fe8a390e5eb6ea479f3c73f05a03d97f46c224b164b718e",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "74de7ce6c6195f4bef5ffbd025f6d4e4b3a9950c06185dc9f6a200a13a513cf1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "50ee68a02fa6b2ef595714414caf679410f2085f1c6932e89d974ec9e1d47af9",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "a7cb629d8e8c352f7b0f16321f2391f4ebada2f512361fcc5b1fa932e6b772e7",
+            "proxy.py": "a0af72bd96204279fe4ef1e844328721a7201c67ce59c5793dfbf315653cb174",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v007-stack-final-compatible48",
+      "report_sha256": "ea55e207ee6b5c5a89f4ea1da54a9410c0a29a40e434802d642bb2a45c5f546d",
+      "arguments": {
+        "versions": [
+          "v005_neural_physics",
+          "v007_budget_proxy"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 88,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v007-stack-final-compatible48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v005_neural_physics": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.1245897681035226,
+          "solve_seconds": 43.60156284738332
+        },
+        "v007_budget_proxy": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.0727657051142505,
+          "solve_seconds": 33.96437033545226
+        }
+      },
+      "fingerprints": {
+        "v005_neural_physics": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        },
+        "v007_budget_proxy": {
+          "source_sha256": {
+            "conic.py": "f8dcff1190bd60520e1a2a6a266a94aaf39b0ea7f51368caaa90d2d5f8bf090c",
+            "contact_repair.py": "9fa5faa4bf70338038f4d4a4099b10a71435de2ca535097d0b20a6448be2f44f",
+            "continuous.py": "97909193c2163f6f6fe8a390e5eb6ea479f3c73f05a03d97f46c224b164b718e",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "74de7ce6c6195f4bef5ffbd025f6d4e4b3a9950c06185dc9f6a200a13a513cf1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "50ee68a02fa6b2ef595714414caf679410f2085f1c6932e89d974ec9e1d47af9",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "a7cb629d8e8c352f7b0f16321f2391f4ebada2f512361fcc5b1fa932e6b772e7",
+            "proxy.py": "a0af72bd96204279fe4ef1e844328721a7201c67ce59c5793dfbf315653cb174",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v007-mib-stress12",
+      "report_sha256": "5ab98db77a5a2a4e4d90f68440300071be32dc3eda8b86437fc13931537a4970",
+      "arguments": {
+        "versions": [
+          "v005_neural_physics",
+          "v007_budget_proxy"
+        ],
+        "scales": [
+          60,
+          90,
+          120
+        ],
+        "per_scale": 4,
+        "offset": 96,
+        "compatible_mib": false,
+        "mib_policy": "area-cohorts",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v007-mib-stress12/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v005_neural_physics": {
+          "cases": 12,
+          "feasible": 12,
+          "weighted_cost": 1.2347395499951355,
+          "solve_seconds": 17.69016475044191
+        },
+        "v007_budget_proxy": {
+          "cases": 12,
+          "feasible": 12,
+          "weighted_cost": 1.1011975669132161,
+          "solve_seconds": 14.599232072941959
+        }
+      },
+      "fingerprints": {
+        "v005_neural_physics": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        },
+        "v007_budget_proxy": {
+          "source_sha256": {
+            "conic.py": "f8dcff1190bd60520e1a2a6a266a94aaf39b0ea7f51368caaa90d2d5f8bf090c",
+            "contact_repair.py": "9fa5faa4bf70338038f4d4a4099b10a71435de2ca535097d0b20a6448be2f44f",
+            "continuous.py": "97909193c2163f6f6fe8a390e5eb6ea479f3c73f05a03d97f46c224b164b718e",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "74de7ce6c6195f4bef5ffbd025f6d4e4b3a9950c06185dc9f6a200a13a513cf1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "50ee68a02fa6b2ef595714414caf679410f2085f1c6932e89d974ec9e1d47af9",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "a7cb629d8e8c352f7b0f16321f2391f4ebada2f512361fcc5b1fa932e6b772e7",
+            "proxy.py": "a0af72bd96204279fe4ef1e844328721a7201c67ce59c5793dfbf315653cb174",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    }
+  ],
+  "proxy_fit": {
+    "features": [
+      "log_nn_wire",
+      "log_n",
+      "pin_weight_fraction",
+      "edge_density",
+      "b_weight_cv",
+      "p_weight_cv",
+      "area_cv",
+      "largest_area_fraction",
+      "log_nn_bbox_area",
+      "log_nn_aspect",
+      "nn_b_distance",
+      "nn_p_distance",
+      "pin_span_x",
+      "pin_span_y",
+      "rigid_fraction",
+      "preplaced_fraction"
+    ],
+    "mean": [
+      -1.2057515373989156,
+      4.154767715205275,
+      0.17257562693278175,
+      0.16055553731501693,
+      1.0949557034507504,
+      0.0,
+      0.6161463267966626,
+      0.04370030663398705,
+      0.046691383174153805,
+      -0.5975007217502377,
+      0.31703253247684,
+      0.17860936728305843,
+      0.8344372627978822,
+      1.5195346193646544,
+      0.13483663344746832,
+      0.039354325764309396
+    ],
+    "scale": [
+      0.08050616867811594,
+      0.47431360790232097,
+      0.14611557587762897,
+      0.13594785026821465,
+      0.36260957549622386,
+      0.01,
+      0.06547236573898871,
+      0.022473488693041038,
+      0.012035926398605066,
+      0.30853780010361304,
+      0.02332006367450338,
+      0.06523437765225037,
+      0.15072289497321392,
+      0.2521903261583888,
+      0.03615912088366507,
+      0.018576068431876733
+    ],
+    "intercept": -1.2025116431100011,
+    "coefficients": [
+      0.07303340992437754,
+      -0.004263735341873141,
+      -0.0022817590039555893,
+      -0.0015419999766680382,
+      -0.007519002703473415,
+      0.0,
+      -0.002416853727420001,
+      0.0062331418623865825,
+      0.001181767161308706,
+      0.0009216328613883538,
+      0.0009726953182558868,
+      -0.005059203312290511,
+      0.006004931611402548,
+      0.007089438713175216,
+      4.230009332707842e-05,
+      1.7833287999697931e-06
+    ],
+    "ridge": 0.01,
+    "evaluation": {
+      "training": {
+        "layouts": 3000,
+        "log_rmse": 0.023434924949571098,
+        "constant_log_rmse": 0.08530719976568817,
+        "mean_absolute_relative_error": 0.014556548494078237,
+        "source_selection_sha256": "5f595e730ab5d2c16b6b32e79e9ef8dd2cae03cd558d46e65063afc2cdc6daca"
+      },
+      "validation": {
+        "layouts": 1024,
+        "log_rmse": 0.02140385768476065,
+        "constant_log_rmse": 0.0902923213816124,
+        "mean_absolute_relative_error": 0.01402056748669293,
+        "source_selection_sha256": "68e249c834380ecceb675f1426022b17bab6cb89c05da041f782553a5236fb98"
+      }
+    },
+    "training_selection": "Each training shard layouts0/16/32/48/64/80; 3000 training examples; fixed Transformer only",
+    "validation_selection": "1024 deterministic clean internal examples, never in the regression fit",
+    "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+    "dataset_manifest_sha256": "41cc7e88c1c433067dfa5a22179f3ef19915479aa40f9f2d6b77ce96c4bd1c62"
+  },
+  "fit_tool_sha256": "d00103e42b1e1a1f3cd3d5d76fb7503a914cbfbbdf095f9c94422c5e5a6e66da",
+  "selection": "Retain learned proxy, estimated fill reference, selective two-worker search, adaptive rescue and fast safety stack. Reject unconditional speculative three-way search and uniformly short per-conic limits.",
+  "checks": "48 original +48 compatible-partition tasks at offset88..95; prior versions of the safety candidate also checked these inputs, so not a blind test. Additional12 area-cohort stress tasks at offsets96..99. No validation sample used to fit ridge weights.",
+  "public_history": "v006 frozen public reference0.812247 regressed from v0050.779486 and was not promoted. Cross-version public comparison has selection bias; no hidden-test conclusion."
+}

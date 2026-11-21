@@ -1,0 +1,82 @@
+{
+  "status": "frozen_before_public100_acceptance",
+  "frozen_at_utc": "2026-11-21T07:49:42.675780+00:00",
+  "parameters": 54829419,
+  "checkpoint_epoch": 10,
+  "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+  "source_sha256": {
+    "conic.py": "f8dcff1190bd60520e1a2a6a266a94aaf39b0ea7f51368caaa90d2d5f8bf090c",
+    "contact_repair.py": "9fa5faa4bf70338038f4d4a4099b10a71435de2ca535097d0b20a6448be2f44f",
+    "continuous.py": "97909193c2163f6f6fe8a390e5eb6ea479f3c73f05a03d97f46c224b164b718e",
+    "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+    "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+    "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+    "legalize.py": "74de7ce6c6195f4bef5ffbd025f6d4e4b3a9950c06185dc9f6a200a13a513cf1",
+    "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+    "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+    "my_optimizer.py": "50ee68a02fa6b2ef595714414caf679410f2085f1c6932e89d974ec9e1d47af9",
+    "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+    "polish.py": "a7cb629d8e8c352f7b0f16321f2391f4ebada2f512361fcc5b1fa932e6b772e7",
+    "proxy.py": "a0af72bd96204279fe4ef1e844328721a7201c67ce59c5793dfbf315653cb174",
+    "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+  },
+  "calibration_sha256": "2563bb1c57e3ae624b90b2095f76af47bb611becc36d2c8bb2e5fa5af5d304a6",
+  "dataset_manifest_sha256": "41cc7e88c1c433067dfa5a22179f3ef19915479aa40f9f2d6b77ce96c4bd1c62",
+  "training_layouts": 56000,
+  "clean_internal_validation_layouts": 10752,
+  "new_neural_gradient_training": false,
+  "proxy_training_layouts": 3000,
+  "proxy_validation_layouts": 1024,
+  "tests_passed": 46,
+  "maximum_parallel_searches": 2,
+  "default_irls_rounds": 3,
+  "refinement_rounds": 2,
+  "base_solve_budget": "0.15+0.019*N seconds including encode/network",
+  "rescue_extra_budget": "min(1.5,0.2+0.01*N), only if proxy quality exceeds floor*1.25",
+  "final_internal_checks": {
+    "v007-stack-final-original48": {
+      "v005_neural_physics": {
+        "cases": 48,
+        "feasible": 48,
+        "weighted_cost": 1.2824295342193044,
+        "solve_seconds": 47.244486200623214
+      },
+      "v007_budget_proxy": {
+        "cases": 48,
+        "feasible": 48,
+        "weighted_cost": 1.2829602021496092,
+        "solve_seconds": 33.698538958095014
+      }
+    },
+    "v007-stack-final-compatible48": {
+      "v005_neural_physics": {
+        "cases": 48,
+        "feasible": 48,
+        "weighted_cost": 1.1245897681035226,
+        "solve_seconds": 43.60156284738332
+      },
+      "v007_budget_proxy": {
+        "cases": 48,
+        "feasible": 48,
+        "weighted_cost": 1.0727657051142505,
+        "solve_seconds": 33.96437033545226
+      }
+    },
+    "v007-mib-stress12": {
+      "v005_neural_physics": {
+        "cases": 12,
+        "feasible": 12,
+        "weighted_cost": 1.2347395499951355,
+        "solve_seconds": 17.69016475044191
+      },
+      "v007_budget_proxy": {
+        "cases": 12,
+        "feasible": 12,
+        "weighted_cost": 1.1011975669132161,
+        "solve_seconds": 14.599232072941959
+      }
+    }
+  },
+  "internal_evidence_sha256": "49e66fcaec447f0f7ef4e498fa107b90b9b337150cab97866aaa9c92ab0ee2cb",
+  "public_protocol": "One frozen full public100 acceptance; no public gradients or proxy fitting; preserve result whether it improves. Score using unchanged official code and alpha historical medians separately from leaderboard."
+}

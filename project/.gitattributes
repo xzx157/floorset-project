@@ -3,3 +3,8 @@
 /ml/initial_placement/experiments/versions/*/*.py -text -whitespace
 /ml/initial_placement/experiments/versions/*/PROXY_CALIBRATION.json -text
 /docs/official/alpha_median_runtimes.csv -text -whitespace
+# Preserve new experiment evidence and archived scoring bytes on Windows too.
+/ml/initial_placement/experiments/versions/v00[6-9]_*/**/*.json -text -whitespace
+/ml/initial_placement/experiments/versions/v00[6-9]_*/**/*.csv -text -whitespace
+/ml/initial_placement/experiments/versions/v00[6-9]_*/DESIGN.md -text -whitespace
+/scripts/fit_reference_proxy.py -text -whitespace

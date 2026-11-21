@@ -1,0 +1,21 @@
+{
+  "scope": "Synthetic CPU operator microbenchmark, not a solve-time or score speedup",
+  "rows": 4000,
+  "columns": 480,
+  "nonzeros": 15944,
+  "repeats": 30,
+  "compilation_excluded": true,
+  "max_absolute_hessian_error": 0.0,
+  "max_absolute_linear_error": 4.440892098500626e-16,
+  "times": {
+    "sparse_algebra": {
+      "median_seconds": 0.001712130382657051,
+      "minimum_seconds": 0.0016858698800206184
+    },
+    "compiled_accumulation": {
+      "median_seconds": 0.00033090170472860336,
+      "minimum_seconds": 0.0003302916884422302
+    }
+  },
+  "median_speedup": 5.1741358783911195
+}

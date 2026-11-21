@@ -63,9 +63,11 @@ def main():
                     shard = internal.shards[shard_id]
                     block = shard[0][layout]
                     valid = block[:, 0] > 0
+                    flags=block[valid,1:]
+                    target=shard[5][layout][valid][:,[2,3,0,1]].float()
+                    known=allowed_geometry(target,flags)
                     return (len(sample['areas']), block[valid, 0], shard[1][layout],
-                            shard[2][layout], shard[3][layout], block[valid, 1:],
-                            sample['known']*sample['scale'])
+                            shard[2][layout], shard[3][layout], flags,known)
             raise ValueError('No internal held-out layout at requested block count')
         sample = evaluator.dataset[case]
         areas, b2b, p2b, pins, flags = sample['input']
@@ -80,7 +82,7 @@ def main():
         return (n, areas, b2b, p2b, pins, flags, known)
 
     if args.internal_holdout:
-        from project.ml.initial_placement.transformer_dataset import LayoutDataset
+        from project.ml.initial_placement.transformer_dataset import LayoutDataset,allowed_geometry
         internal = LayoutDataset(ROOT/'project/ml/initial_placement/data/transformer', 'validation')
     else:
         evaluator = ContestEvaluator(str(ROOT), verbose=False)
@@ -116,14 +118,20 @@ def main():
         setattr(owner, name, timed)
 
     geometry = sys.modules[module.legalize.__module__]
+    conic_module=sys.modules[geometry.repair.__module__] if hasattr(geometry,'repair') else None
     for name in ['encode', 'collate', 'decode', 'legalize']:
         wrap(module, name, name, cuda=name == 'decode')
     wrap(optimizer.model, 'forward', 'network', cuda=True)
-    for name in ['greedy', 'project', 'flexible_projection', 'input_quality', 'repair_group_contacts']:
+    if hasattr(module,'polish'):
+        wrap(module,'polish','guarded_polish')
+    for name in ['greedy', 'project', 'flexible_projection', 'input_quality', 'repair_group_contacts',
+                 'optimize','repair','boundary_polish','group_tree']:
         if hasattr(geometry, name):
             wrap(geometry, name, 'legalize.'+name)
     if hasattr(geometry, 'compact'):
         wrap(geometry, 'compact', 'legalize.compact')
+    if conic_module is not None and hasattr(conic_module,'accumulate_wire'):
+        wrap(conic_module,'accumulate_wire','repair.wire_quadratic')
     profiles = []
     try:
         for case in args.case_ids:

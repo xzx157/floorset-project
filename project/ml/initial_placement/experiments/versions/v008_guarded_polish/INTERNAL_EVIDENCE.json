@@ -1,0 +1,1312 @@
+{
+  "scope": "Internal only. Quality bounds checked against unchanged official local R=1 costs. Explicit task variants are not official public validation.",
+  "trials": [
+    {
+      "name": "v008-guard-dev48",
+      "report_sha256": "01ebcdc5036d01af4e2dac26e86062fe7b0d457303a94346112553cf6991b36b",
+      "arguments": {
+        "versions": [
+          "v005_neural_physics",
+          "v008_guarded_polish"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 40,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v008-guard-dev48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v005_neural_physics": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.102758361206602,
+          "solve_seconds": 31.19965595100075
+        },
+        "v008_guarded_polish": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.072345654871647,
+          "solve_seconds": 27.56561172287911
+        }
+      },
+      "fingerprints": {
+        "v005_neural_physics": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        },
+        "v008_guarded_polish": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "197bd80b157e7fd7fc172311df1c93a5fdb50824a9dbfe4737b62b854e4f618f",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "9e5083a822ded5892e8df3c6807cf9385dab309fb69c8d3aa7862b8433027683",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "8a69ce47e7ac4bb2106221d5ae564ecd38b32a3542c3075e93aa8f80b894b52b",
+            "scanline.py": "e82a4694050ac2aee471d330d7d1b0609ceeb978ce3e81c804f561489ff678c5",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      },
+      "regressions": 0,
+      "case_comparison": [
+        {
+          "blocks": 30,
+          "sample": 40,
+          "old_cost": 1.0438744368719677,
+          "new_cost": 1.0420103646339374
+        },
+        {
+          "blocks": 30,
+          "sample": 41,
+          "old_cost": 1.0405500029758996,
+          "new_cost": 1.0405500029758996
+        },
+        {
+          "blocks": 30,
+          "sample": 42,
+          "old_cost": 1.0840521479250662,
+          "new_cost": 1.0814018854795178
+        },
+        {
+          "blocks": 30,
+          "sample": 43,
+          "old_cost": 1.0037974818200368,
+          "new_cost": 1.0037974818200368
+        },
+        {
+          "blocks": 30,
+          "sample": 44,
+          "old_cost": 1.0007794918173536,
+          "new_cost": 1.0007794918173536
+        },
+        {
+          "blocks": 30,
+          "sample": 45,
+          "old_cost": 1.3049829221862552,
+          "new_cost": 1.2083769680589354
+        },
+        {
+          "blocks": 30,
+          "sample": 46,
+          "old_cost": 1.2129848967297192,
+          "new_cost": 1.2129848967297192
+        },
+        {
+          "blocks": 30,
+          "sample": 47,
+          "old_cost": 1.0184376852995713,
+          "new_cost": 1.0184376850448278
+        },
+        {
+          "blocks": 50,
+          "sample": 40,
+          "old_cost": 1.001441929067063,
+          "new_cost": 1.0014390445198484
+        },
+        {
+          "blocks": 50,
+          "sample": 41,
+          "old_cost": 1.0034093901453593,
+          "new_cost": 1.0033277665462748
+        },
+        {
+          "blocks": 50,
+          "sample": 42,
+          "old_cost": 1.1353432128483012,
+          "new_cost": 1.073870599561863
+        },
+        {
+          "blocks": 50,
+          "sample": 43,
+          "old_cost": 1.0049074504993585,
+          "new_cost": 1.0049074504993585
+        },
+        {
+          "blocks": 50,
+          "sample": 44,
+          "old_cost": 1.0029329754700318,
+          "new_cost": 1.0029329754700318
+        },
+        {
+          "blocks": 50,
+          "sample": 45,
+          "old_cost": 1.0102522786524974,
+          "new_cost": 1.0102522786524974
+        },
+        {
+          "blocks": 50,
+          "sample": 46,
+          "old_cost": 1.0,
+          "new_cost": 1.0
+        },
+        {
+          "blocks": 50,
+          "sample": 47,
+          "old_cost": 1.0,
+          "new_cost": 1.0
+        },
+        {
+          "blocks": 70,
+          "sample": 40,
+          "old_cost": 1.0193139971688143,
+          "new_cost": 1.0192574098741076
+        },
+        {
+          "blocks": 70,
+          "sample": 41,
+          "old_cost": 1.155733658513332,
+          "new_cost": 1.1063301620906913
+        },
+        {
+          "blocks": 70,
+          "sample": 42,
+          "old_cost": 1.0610338418897627,
+          "new_cost": 1.0605026003774933
+        },
+        {
+          "blocks": 70,
+          "sample": 43,
+          "old_cost": 1.2053514275887405,
+          "new_cost": 1.0932861141568888
+        },
+        {
+          "blocks": 70,
+          "sample": 44,
+          "old_cost": 1.0352037670971643,
+          "new_cost": 1.0346843458707629
+        },
+        {
+          "blocks": 70,
+          "sample": 45,
+          "old_cost": 1.0141622438897508,
+          "new_cost": 1.0141622438897508
+        },
+        {
+          "blocks": 70,
+          "sample": 46,
+          "old_cost": 1.0877484419530958,
+          "new_cost": 1.0876989525467025
+        },
+        {
+          "blocks": 70,
+          "sample": 47,
+          "old_cost": 1.0547911963646526,
+          "new_cost": 1.0547911963646526
+        },
+        {
+          "blocks": 90,
+          "sample": 40,
+          "old_cost": 1.0144751693224214,
+          "new_cost": 1.0144751693224214
+        },
+        {
+          "blocks": 90,
+          "sample": 41,
+          "old_cost": 1.0140063697584003,
+          "new_cost": 1.0139450856195527
+        },
+        {
+          "blocks": 90,
+          "sample": 42,
+          "old_cost": 1.1047934705344327,
+          "new_cost": 1.102054760107451
+        },
+        {
+          "blocks": 90,
+          "sample": 43,
+          "old_cost": 1.0233236763402271,
+          "new_cost": 1.0233236763402271
+        },
+        {
+          "blocks": 90,
+          "sample": 44,
+          "old_cost": 1.0098561108357231,
+          "new_cost": 1.0098561108357231
+        },
+        {
+          "blocks": 90,
+          "sample": 45,
+          "old_cost": 1.089670110686698,
+          "new_cost": 1.089670110686698
+        },
+        {
+          "blocks": 90,
+          "sample": 46,
+          "old_cost": 1.0550246919066135,
+          "new_cost": 1.0550246919066135
+        },
+        {
+          "blocks": 90,
+          "sample": 47,
+          "old_cost": 1.0490240172473848,
+          "new_cost": 1.0490240172473848
+        },
+        {
+          "blocks": 110,
+          "sample": 40,
+          "old_cost": 1.0042857811595223,
+          "new_cost": 1.0042030259235708
+        },
+        {
+          "blocks": 110,
+          "sample": 41,
+          "old_cost": 1.0269091365335652,
+          "new_cost": 1.0264221570399168
+        },
+        {
+          "blocks": 110,
+          "sample": 42,
+          "old_cost": 1.0273417821921693,
+          "new_cost": 1.0273049503105571
+        },
+        {
+          "blocks": 110,
+          "sample": 43,
+          "old_cost": 2.7433392576422495,
+          "new_cost": 1.8914887904094408
+        },
+        {
+          "blocks": 110,
+          "sample": 44,
+          "old_cost": 1.0202529833466125,
+          "new_cost": 1.0202529833466125
+        },
+        {
+          "blocks": 110,
+          "sample": 45,
+          "old_cost": 1.0082900925905445,
+          "new_cost": 1.0082900925905445
+        },
+        {
+          "blocks": 110,
+          "sample": 46,
+          "old_cost": 1.0423385613475384,
+          "new_cost": 1.0423385613475384
+        },
+        {
+          "blocks": 110,
+          "sample": 47,
+          "old_cost": 1.022570501639296,
+          "new_cost": 1.0225565038164242
+        },
+        {
+          "blocks": 120,
+          "sample": 40,
+          "old_cost": 1.2918668314477366,
+          "new_cost": 1.2918668314477366
+        },
+        {
+          "blocks": 120,
+          "sample": 41,
+          "old_cost": 1.028495283841961,
+          "new_cost": 1.028495283841961
+        },
+        {
+          "blocks": 120,
+          "sample": 42,
+          "old_cost": 1.0154991731610088,
+          "new_cost": 1.0154991731610088
+        },
+        {
+          "blocks": 120,
+          "sample": 43,
+          "old_cost": 1.007106014180511,
+          "new_cost": 1.007106014180511
+        },
+        {
+          "blocks": 120,
+          "sample": 44,
+          "old_cost": 1.0395864881160208,
+          "new_cost": 1.0394607401259344
+        },
+        {
+          "blocks": 120,
+          "sample": 45,
+          "old_cost": 1.0099444677064384,
+          "new_cost": 1.0099444677064384
+        },
+        {
+          "blocks": 120,
+          "sample": 46,
+          "old_cost": 1.0048174003227246,
+          "new_cost": 1.0047822099732682
+        },
+        {
+          "blocks": 120,
+          "sample": 47,
+          "old_cost": 1.001160385373172,
+          "new_cost": 1.001160385373172
+        }
+      ]
+    },
+    {
+      "name": "v008-multi-objective-dev48",
+      "report_sha256": "8b007d7258a590da8389b52f644e4ded28a0812a7dc803c6cb0b8aaaccaee021",
+      "arguments": {
+        "versions": [
+          "v008_guarded_polish"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 40,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v008-multi-objective-dev48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v008_guarded_polish": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.07234530576733,
+          "solve_seconds": 26.028964635916054
+        }
+      },
+      "fingerprints": {
+        "v008_guarded_polish": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "197bd80b157e7fd7fc172311df1c93a5fdb50824a9dbfe4737b62b854e4f618f",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "9e5083a822ded5892e8df3c6807cf9385dab309fb69c8d3aa7862b8433027683",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "9da29a62ecf62bc45aa6354fa99970c198f65a7e3f95086796076ae08213b0cb",
+            "scanline.py": "e82a4694050ac2aee471d330d7d1b0609ceeb978ce3e81c804f561489ff678c5",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      },
+      "regressions": null,
+      "case_comparison": []
+    },
+    {
+      "name": "v008-final-original48",
+      "report_sha256": "66f5febf56239f8a28bfbbba5150e1127d1981b59e265467002997e4115d41e9",
+      "arguments": {
+        "versions": [
+          "v005_neural_physics",
+          "v008_guarded_polish"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 100,
+        "compatible_mib": false,
+        "mib_policy": "original",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v008-final-original48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v005_neural_physics": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.3754303202168143,
+          "solve_seconds": 47.715182438492775
+        },
+        "v008_guarded_polish": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.3221458425657535,
+          "solve_seconds": 37.875488225370646
+        }
+      },
+      "fingerprints": {
+        "v005_neural_physics": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        },
+        "v008_guarded_polish": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "197bd80b157e7fd7fc172311df1c93a5fdb50824a9dbfe4737b62b854e4f618f",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "9e5083a822ded5892e8df3c6807cf9385dab309fb69c8d3aa7862b8433027683",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "9da29a62ecf62bc45aa6354fa99970c198f65a7e3f95086796076ae08213b0cb",
+            "scanline.py": "e82a4694050ac2aee471d330d7d1b0609ceeb978ce3e81c804f561489ff678c5",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      },
+      "regressions": 0,
+      "case_comparison": [
+        {
+          "blocks": 30,
+          "sample": 100,
+          "old_cost": 1.4117464941153497,
+          "new_cost": 1.4117464941153497
+        },
+        {
+          "blocks": 30,
+          "sample": 101,
+          "old_cost": 1.5708437623186182,
+          "new_cost": 1.472699003635681
+        },
+        {
+          "blocks": 30,
+          "sample": 102,
+          "old_cost": 1.3493369062487186,
+          "new_cost": 1.3493369039501046
+        },
+        {
+          "blocks": 30,
+          "sample": 103,
+          "old_cost": 1.4364372361101911,
+          "new_cost": 1.4364372345812089
+        },
+        {
+          "blocks": 30,
+          "sample": 104,
+          "old_cost": 1.4653617042657725,
+          "new_cost": 1.4653586580653628
+        },
+        {
+          "blocks": 30,
+          "sample": 105,
+          "old_cost": 1.3033312038173415,
+          "new_cost": 1.3033312038173415
+        },
+        {
+          "blocks": 30,
+          "sample": 106,
+          "old_cost": 2.2562364431703,
+          "new_cost": 2.2562364431703
+        },
+        {
+          "blocks": 30,
+          "sample": 107,
+          "old_cost": 1.5156018727846197,
+          "new_cost": 1.504207230926269
+        },
+        {
+          "blocks": 50,
+          "sample": 100,
+          "old_cost": 1.1758210451640423,
+          "new_cost": 1.1758210451640423
+        },
+        {
+          "blocks": 50,
+          "sample": 101,
+          "old_cost": 1.2830061233670478,
+          "new_cost": 1.283001870451781
+        },
+        {
+          "blocks": 50,
+          "sample": 102,
+          "old_cost": 1.2243491652577703,
+          "new_cost": 1.2224448922599331
+        },
+        {
+          "blocks": 50,
+          "sample": 103,
+          "old_cost": 1.3585391394810085,
+          "new_cost": 1.3585391394810085
+        },
+        {
+          "blocks": 50,
+          "sample": 104,
+          "old_cost": 1.2697804054764217,
+          "new_cost": 1.2697804054764217
+        },
+        {
+          "blocks": 50,
+          "sample": 105,
+          "old_cost": 1.2551721409393686,
+          "new_cost": 1.2551721409393686
+        },
+        {
+          "blocks": 50,
+          "sample": 106,
+          "old_cost": 1.2777073378925445,
+          "new_cost": 1.2777073378925445
+        },
+        {
+          "blocks": 50,
+          "sample": 107,
+          "old_cost": 1.2840254166877414,
+          "new_cost": 1.2840254166877414
+        },
+        {
+          "blocks": 70,
+          "sample": 100,
+          "old_cost": 1.2264296314294076,
+          "new_cost": 1.1150416054480654
+        },
+        {
+          "blocks": 70,
+          "sample": 101,
+          "old_cost": 1.213572608384622,
+          "new_cost": 1.1639748288735683
+        },
+        {
+          "blocks": 70,
+          "sample": 102,
+          "old_cost": 1.155053477002517,
+          "new_cost": 1.1548070092239622
+        },
+        {
+          "blocks": 70,
+          "sample": 103,
+          "old_cost": 1.0965521600595527,
+          "new_cost": 1.096478118470785
+        },
+        {
+          "blocks": 70,
+          "sample": 104,
+          "old_cost": 1.114474517945212,
+          "new_cost": 1.1143527963114692
+        },
+        {
+          "blocks": 70,
+          "sample": 105,
+          "old_cost": 1.1064996200478887,
+          "new_cost": 1.1053187466103875
+        },
+        {
+          "blocks": 70,
+          "sample": 106,
+          "old_cost": 1.1721541198776837,
+          "new_cost": 1.1721541198776837
+        },
+        {
+          "blocks": 70,
+          "sample": 107,
+          "old_cost": 1.078087465083286,
+          "new_cost": 1.0772377734343892
+        },
+        {
+          "blocks": 90,
+          "sample": 100,
+          "old_cost": 1.1470902590613563,
+          "new_cost": 1.1470902590613563
+        },
+        {
+          "blocks": 90,
+          "sample": 101,
+          "old_cost": 1.1352894819073107,
+          "new_cost": 1.134284558250252
+        },
+        {
+          "blocks": 90,
+          "sample": 102,
+          "old_cost": 1.1422676172410713,
+          "new_cost": 1.1422676172410713
+        },
+        {
+          "blocks": 90,
+          "sample": 103,
+          "old_cost": 1.1343910326517546,
+          "new_cost": 1.1342300523055917
+        },
+        {
+          "blocks": 90,
+          "sample": 104,
+          "old_cost": 1.130120743533023,
+          "new_cost": 1.1300768137981045
+        },
+        {
+          "blocks": 90,
+          "sample": 105,
+          "old_cost": 1.123642297268205,
+          "new_cost": 1.123642297268205
+        },
+        {
+          "blocks": 90,
+          "sample": 106,
+          "old_cost": 1.1283549464155131,
+          "new_cost": 1.1283549464155131
+        },
+        {
+          "blocks": 90,
+          "sample": 107,
+          "old_cost": 1.126735447484798,
+          "new_cost": 1.1266675338024963
+        },
+        {
+          "blocks": 110,
+          "sample": 100,
+          "old_cost": 1.0708698286165488,
+          "new_cost": 1.070790541733466
+        },
+        {
+          "blocks": 110,
+          "sample": 101,
+          "old_cost": 3.2480227768671432,
+          "new_cost": 3.2480227768671432
+        },
+        {
+          "blocks": 110,
+          "sample": 102,
+          "old_cost": 1.0626549398167553,
+          "new_cost": 1.06256644703207
+        },
+        {
+          "blocks": 110,
+          "sample": 103,
+          "old_cost": 1.2882746007587034,
+          "new_cost": 1.1407538436012505
+        },
+        {
+          "blocks": 110,
+          "sample": 104,
+          "old_cost": 1.0685884275114332,
+          "new_cost": 1.0684576743518412
+        },
+        {
+          "blocks": 110,
+          "sample": 105,
+          "old_cost": 1.0819553859102233,
+          "new_cost": 1.0819553859102233
+        },
+        {
+          "blocks": 110,
+          "sample": 106,
+          "old_cost": 3.5885662570204335,
+          "new_cost": 3.5885662570204335
+        },
+        {
+          "blocks": 110,
+          "sample": 107,
+          "old_cost": 1.2008535122424908,
+          "new_cost": 1.2008535122424908
+        },
+        {
+          "blocks": 120,
+          "sample": 100,
+          "old_cost": 1.1342764239858611,
+          "new_cost": 1.1342764239858611
+        },
+        {
+          "blocks": 120,
+          "sample": 101,
+          "old_cost": 1.1593310886889323,
+          "new_cost": 1.1593310886889323
+        },
+        {
+          "blocks": 120,
+          "sample": 102,
+          "old_cost": 1.2919642628023227,
+          "new_cost": 1.2919642628023227
+        },
+        {
+          "blocks": 120,
+          "sample": 103,
+          "old_cost": 1.511370837856967,
+          "new_cost": 1.1771264488772566
+        },
+        {
+          "blocks": 120,
+          "sample": 104,
+          "old_cost": 1.1393934101849124,
+          "new_cost": 1.139312754549048
+        },
+        {
+          "blocks": 120,
+          "sample": 105,
+          "old_cost": 1.488321434281252,
+          "new_cost": 1.2349754471748509
+        },
+        {
+          "blocks": 120,
+          "sample": 106,
+          "old_cost": 1.1929253361932957,
+          "new_cost": 1.1929253361932957
+        },
+        {
+          "blocks": 120,
+          "sample": 107,
+          "old_cost": 1.142404421951293,
+          "new_cost": 1.142404421951293
+        }
+      ]
+    },
+    {
+      "name": "v008-final-compatible48",
+      "report_sha256": "53343516ca59dac1653514862d0bf5a6ac6fd8479eca8d8c1ba25ff036563b7e",
+      "arguments": {
+        "versions": [
+          "v005_neural_physics",
+          "v008_guarded_polish"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 100,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v008-final-compatible48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v005_neural_physics": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.1657136177072471,
+          "solve_seconds": 42.247455078177154
+        },
+        "v008_guarded_polish": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.139823296596247,
+          "solve_seconds": 33.45772456470877
+        }
+      },
+      "fingerprints": {
+        "v005_neural_physics": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        },
+        "v008_guarded_polish": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "197bd80b157e7fd7fc172311df1c93a5fdb50824a9dbfe4737b62b854e4f618f",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "9e5083a822ded5892e8df3c6807cf9385dab309fb69c8d3aa7862b8433027683",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "9da29a62ecf62bc45aa6354fa99970c198f65a7e3f95086796076ae08213b0cb",
+            "scanline.py": "e82a4694050ac2aee471d330d7d1b0609ceeb978ce3e81c804f561489ff678c5",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      },
+      "regressions": 0,
+      "case_comparison": [
+        {
+          "blocks": 30,
+          "sample": 100,
+          "old_cost": 1.0074963481063623,
+          "new_cost": 1.0074963481063623
+        },
+        {
+          "blocks": 30,
+          "sample": 101,
+          "old_cost": 1.1799488655797583,
+          "new_cost": 1.179948278290621
+        },
+        {
+          "blocks": 30,
+          "sample": 102,
+          "old_cost": 1.0422310989257164,
+          "new_cost": 1.0422310980440825
+        },
+        {
+          "blocks": 30,
+          "sample": 103,
+          "old_cost": 1.0071509053481449,
+          "new_cost": 1.0071509053481449
+        },
+        {
+          "blocks": 30,
+          "sample": 104,
+          "old_cost": 1.0449387002563038,
+          "new_cost": 1.0449387002563038
+        },
+        {
+          "blocks": 30,
+          "sample": 105,
+          "old_cost": 1.0190778893104029,
+          "new_cost": 1.0190778893104029
+        },
+        {
+          "blocks": 30,
+          "sample": 106,
+          "old_cost": 1.6590488877489156,
+          "new_cost": 1.6329568982593905
+        },
+        {
+          "blocks": 30,
+          "sample": 107,
+          "old_cost": 1.088170243322999,
+          "new_cost": 1.0862233672671686
+        },
+        {
+          "blocks": 50,
+          "sample": 100,
+          "old_cost": 1.0106419200786931,
+          "new_cost": 1.0106262064711518
+        },
+        {
+          "blocks": 50,
+          "sample": 101,
+          "old_cost": 1.0059965280346908,
+          "new_cost": 1.005968595799293
+        },
+        {
+          "blocks": 50,
+          "sample": 102,
+          "old_cost": 1.0110780592553887,
+          "new_cost": 1.0095416207824477
+        },
+        {
+          "blocks": 50,
+          "sample": 103,
+          "old_cost": 1.07232771855742,
+          "new_cost": 1.07232771855742
+        },
+        {
+          "blocks": 50,
+          "sample": 104,
+          "old_cost": 1.0055547331747063,
+          "new_cost": 1.0055368018344062
+        },
+        {
+          "blocks": 50,
+          "sample": 105,
+          "old_cost": 1.0,
+          "new_cost": 1.0
+        },
+        {
+          "blocks": 50,
+          "sample": 106,
+          "old_cost": 1.0,
+          "new_cost": 1.0
+        },
+        {
+          "blocks": 50,
+          "sample": 107,
+          "old_cost": 1.0,
+          "new_cost": 1.0
+        },
+        {
+          "blocks": 70,
+          "sample": 100,
+          "old_cost": 1.0172029219263243,
+          "new_cost": 1.017175933814315
+        },
+        {
+          "blocks": 70,
+          "sample": 101,
+          "old_cost": 1.0183698127193166,
+          "new_cost": 1.0183651173218458
+        },
+        {
+          "blocks": 70,
+          "sample": 102,
+          "old_cost": 1.056735829457804,
+          "new_cost": 1.0564855399087631
+        },
+        {
+          "blocks": 70,
+          "sample": 103,
+          "old_cost": 1.2449787455177317,
+          "new_cost": 1.2449787455177317
+        },
+        {
+          "blocks": 70,
+          "sample": 104,
+          "old_cost": 1.0373610846839691,
+          "new_cost": 1.0373610819524308
+        },
+        {
+          "blocks": 70,
+          "sample": 105,
+          "old_cost": 1.0111505120296305,
+          "new_cost": 1.0111505120296305
+        },
+        {
+          "blocks": 70,
+          "sample": 106,
+          "old_cost": 1.0238401667546417,
+          "new_cost": 1.0238401657443936
+        },
+        {
+          "blocks": 70,
+          "sample": 107,
+          "old_cost": 1.025471598067689,
+          "new_cost": 1.0245958639183446
+        },
+        {
+          "blocks": 90,
+          "sample": 100,
+          "old_cost": 1.0259491353397485,
+          "new_cost": 1.0259491353397485
+        },
+        {
+          "blocks": 90,
+          "sample": 101,
+          "old_cost": 1.038311590699058,
+          "new_cost": 1.038311590699058
+        },
+        {
+          "blocks": 90,
+          "sample": 102,
+          "old_cost": 1.0307614590025562,
+          "new_cost": 1.0307614590025562
+        },
+        {
+          "blocks": 90,
+          "sample": 103,
+          "old_cost": 1.023146456175702,
+          "new_cost": 1.0230708183358115
+        },
+        {
+          "blocks": 90,
+          "sample": 104,
+          "old_cost": 1.1642567572812086,
+          "new_cost": 1.0533127149488213
+        },
+        {
+          "blocks": 90,
+          "sample": 105,
+          "old_cost": 1.1105279130051537,
+          "new_cost": 1.1104928087836223
+        },
+        {
+          "blocks": 90,
+          "sample": 106,
+          "old_cost": 1.0,
+          "new_cost": 1.0
+        },
+        {
+          "blocks": 90,
+          "sample": 107,
+          "old_cost": 1.0431245462245182,
+          "new_cost": 1.0430073223683503
+        },
+        {
+          "blocks": 110,
+          "sample": 100,
+          "old_cost": 1.0090998565460205,
+          "new_cost": 1.0090998565460205
+        },
+        {
+          "blocks": 110,
+          "sample": 101,
+          "old_cost": 1.0104830941539513,
+          "new_cost": 1.010481038996736
+        },
+        {
+          "blocks": 110,
+          "sample": 102,
+          "old_cost": 1.3343698721526278,
+          "new_cost": 1.3343698721526278
+        },
+        {
+          "blocks": 110,
+          "sample": 103,
+          "old_cost": 1.3087074383473114,
+          "new_cost": 1.0848428012925793
+        },
+        {
+          "blocks": 110,
+          "sample": 104,
+          "old_cost": 1.0169979726674256,
+          "new_cost": 1.0168870232420175
+        },
+        {
+          "blocks": 110,
+          "sample": 105,
+          "old_cost": 1.0,
+          "new_cost": 1.0
+        },
+        {
+          "blocks": 110,
+          "sample": 106,
+          "old_cost": 3.469663311276828,
+          "new_cost": 3.469663311276828
+        },
+        {
+          "blocks": 110,
+          "sample": 107,
+          "old_cost": 1.1424749934939027,
+          "new_cost": 1.1424749934939027
+        },
+        {
+          "blocks": 120,
+          "sample": 100,
+          "old_cost": 1.006446566099903,
+          "new_cost": 1.006446566099903
+        },
+        {
+          "blocks": 120,
+          "sample": 101,
+          "old_cost": 1.0,
+          "new_cost": 1.0
+        },
+        {
+          "blocks": 120,
+          "sample": 102,
+          "old_cost": 1.0139989964824745,
+          "new_cost": 1.0139989964824745
+        },
+        {
+          "blocks": 120,
+          "sample": 103,
+          "old_cost": 1.2422253517392527,
+          "new_cost": 1.0307983301631893
+        },
+        {
+          "blocks": 120,
+          "sample": 104,
+          "old_cost": 1.0008848393352088,
+          "new_cost": 1.0008848393352088
+        },
+        {
+          "blocks": 120,
+          "sample": 105,
+          "old_cost": 1.2520102566011437,
+          "new_cost": 1.2520102566011437
+        },
+        {
+          "blocks": 120,
+          "sample": 106,
+          "old_cost": 1.0363060063723684,
+          "new_cost": 1.0363060063723684
+        },
+        {
+          "blocks": 120,
+          "sample": 107,
+          "old_cost": 1.0099382584679348,
+          "new_cost": 1.0097976593767024
+        }
+      ]
+    },
+    {
+      "name": "v008-mib-stress12",
+      "report_sha256": "895ab5dc355b49318d075f569d8dd897edebf8a626cec9095ccf6493d8835fc0",
+      "arguments": {
+        "versions": [
+          "v005_neural_physics",
+          "v008_guarded_polish"
+        ],
+        "scales": [
+          60,
+          90,
+          120
+        ],
+        "per_scale": 4,
+        "offset": 100,
+        "compatible_mib": false,
+        "mib_policy": "area-cohorts",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v008-mib-stress12/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v005_neural_physics": {
+          "cases": 12,
+          "feasible": 12,
+          "weighted_cost": 1.2801623674666993,
+          "solve_seconds": 15.164530865848064
+        },
+        "v008_guarded_polish": {
+          "cases": 12,
+          "feasible": 12,
+          "weighted_cost": 1.280157613167539,
+          "solve_seconds": 12.822568300180137
+        }
+      },
+      "fingerprints": {
+        "v005_neural_physics": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        },
+        "v008_guarded_polish": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "197bd80b157e7fd7fc172311df1c93a5fdb50824a9dbfe4737b62b854e4f618f",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "9e5083a822ded5892e8df3c6807cf9385dab309fb69c8d3aa7862b8433027683",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "9da29a62ecf62bc45aa6354fa99970c198f65a7e3f95086796076ae08213b0cb",
+            "scanline.py": "e82a4694050ac2aee471d330d7d1b0609ceeb978ce3e81c804f561489ff678c5",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      },
+      "regressions": 0,
+      "case_comparison": [
+        {
+          "blocks": 60,
+          "sample": 100,
+          "old_cost": 1.0349542158259157,
+          "new_cost": 1.034948471306365
+        },
+        {
+          "blocks": 60,
+          "sample": 101,
+          "old_cost": 1.0491633644233858,
+          "new_cost": 1.0488366427116642
+        },
+        {
+          "blocks": 60,
+          "sample": 102,
+          "old_cost": 1.0724332899232334,
+          "new_cost": 1.0724332899232334
+        },
+        {
+          "blocks": 60,
+          "sample": 103,
+          "old_cost": 1.4891984662840723,
+          "new_cost": 1.4891984662840723
+        },
+        {
+          "blocks": 90,
+          "sample": 100,
+          "old_cost": 1.033376810009735,
+          "new_cost": 1.0331518453934272
+        },
+        {
+          "blocks": 90,
+          "sample": 101,
+          "old_cost": 1.0915442791808383,
+          "new_cost": 1.0915442791808383
+        },
+        {
+          "blocks": 90,
+          "sample": 102,
+          "old_cost": 1.0734853878856125,
+          "new_cost": 1.0734853878856125
+        },
+        {
+          "blocks": 90,
+          "sample": 103,
+          "old_cost": 2.3058403599392814,
+          "new_cost": 2.3058403599392814
+        },
+        {
+          "blocks": 120,
+          "sample": 100,
+          "old_cost": 1.5478897049268387,
+          "new_cost": 1.5478897049268387
+        },
+        {
+          "blocks": 120,
+          "sample": 101,
+          "old_cost": 1.1066976448723103,
+          "new_cost": 1.1066976448723103
+        },
+        {
+          "blocks": 120,
+          "sample": 102,
+          "old_cost": 1.0830776338139982,
+          "new_cost": 1.0830776338139982
+        },
+        {
+          "blocks": 120,
+          "sample": 103,
+          "old_cost": 1.3546967488278974,
+          "new_cost": 1.3546967488278974
+        }
+      ]
+    }
+  ],
+  "tests_passed": 50,
+  "scanner_equivalence": "Bitwise comparison on30 random multiscale inputs and3 tied-input layouts; fixed120-block microbenchmark.",
+  "bound_test": "Random reference values checked against official compute_cost; no ground-truth reference enters solver",
+  "public_history": "v0060.812247 and v0070.791360 failed to beat v0050.779486; both retained. Cross-version comparison has selection bias."
+}

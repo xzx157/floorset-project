@@ -11,6 +11,16 @@ from torch.utils.data import Dataset
 VERSION_PACKAGE = 'project.ml.initial_placement.experiments.versions.v004_compact'
 
 
+def allowed_geometry(target,flags):
+    """Mask original geometry without a float32 normalize/denormalize round trip."""
+    known=torch.full_like(target,-1)
+    anchored=flags[:,1]>0
+    rigid=(flags[:,:2]>0).any(-1)
+    known[rigid,2:]=target[rigid,2:]
+    known[anchored]=target[anchored]
+    return known
+
+
 class LayoutDataset(Dataset):
     def __init__(self, root, split, limit=None, package=VERSION_PACKAGE):
         if split not in ('training', 'validation'):
@@ -70,11 +80,7 @@ class LayoutDataset(Dataset):
         valid = block[:, 0] > 0
         areas, flags = block[valid, 0], block[valid, 1:]
         target = shard[5][layout][valid][:, [2, 3, 0, 1]].float()
-        known = torch.full_like(target, -1)
-        anchored = flags[:, 1] > 0
-        rigid = (flags[:, :2] > 0).any(-1)
-        known[anchored, :2] = target[anchored, :2]
-        known[rigid, 2:] = target[rigid, 2:]
+        known = allowed_geometry(target,flags)
         result = self.encode(areas, shard[1][layout], shard[2][layout], shard[3][layout], flags, known)
         result['target'] = target / result['scale']
         return result

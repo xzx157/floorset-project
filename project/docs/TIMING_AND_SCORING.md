@@ -1,6 +1,6 @@
-# 评分与计时口径
+# 官方公式、计时与当前结果
 
-当前完整公开 100 例：**官方本地 R=1 分 1.0990497046；官方 Alpha 历史逐例时间参考估分 0.7794858204**。100/100 硬合法、100/100 非负、保存坐标后官方重评分一致。后者达到本轮 ≤0.8 目标，但不是组织方榜单成绩。[全部指标和分数贡献](../ml/initial_placement/experiments/versions/v005_neural_physics/RESULTS.md)
+当前 v008 完整公开 100 例：**本地 R=1 分 1.0678162964，官方 Alpha 历史时间参考估分 0.7492275938**。100 例全部硬合法且非负，坐标重评分一致。后者不是组织方榜单成绩。[完整各项与逐例审计](../ml/initial_placement/experiments/versions/v008_guarded_polish/RESULTS.md)
 
 ## 官方公式
 
@@ -12,69 +12,84 @@ Vrel = (Boundary + Grouping + MIB 违反数) / 该例可能违反上限
 P = exp(2 * Vrel)
 R = 本提交该例 solve 秒数 / 该例参赛提交时间中位数
 T = max(0.7, max(0.01, R)^0.3)
-C = min(Q * P * T, 9.999999)   # 硬合法；否则 C=10
-Score = sum(exp(n/12) * C) / sum(exp(n/12))
+C = min(Q * P * T, 9.999999)   # 硬合法，否则 C=10
+Score = sum(exp(N/12) * C) / sum(exp(N/12))
 ```
 
-边界按违反模块计，Grouping 按各组连通分量数减一计，MIB 按各组不同宽高数减一计。分母为有边界条件模块数及两类组各自成员数减一的合计。分母为零时相对违反率为零。优于参考的线长和面积不产生负奖励；不同因子的加权均值不能直接相乘代替逐例计分。正式理论下限为 0.7；官方本地固定 R=1，下限为 1.0。
+Boundary 按违反模块计，Grouping 按各组连通分量数减一计，MIB 按各组不同宽高数减一计。分母为有边界条件的模块数，加两类组各自成员数减一。分母为零时 Vrel 为零。优于参考不产生负奖励，因子加权均值不能直接相乘。
 
-[官方评分说明](https://github.com/IntelLabs/FloorSet/blob/main/iccad2026contest/README.md#scoring)；本项目调用原评测器函数，不修改评分文件。
+[官方评测器](../../iccad2026contest/iccad2026_evaluate.py)保持原样。正式公式理论下限 0.7；本地固定 R=1，下限为 1.0，不能混淆这两种分数。
 
-## Alpha 官方时间的使用范围
+## 使用官方历史时间
 
-[赛事 Problem C 页面](https://www.iccad-contest.org/2026/Problems.html)发布的[Alpha 时间表](https://drive.google.com/file/d/1bo0VBOLZ0yrW8OIKv3vT6gaf3bIb_aZD/view)对应同一公开 100 例。`test_id` 严格匹配，不按近似规模套用。原始文件及字节指纹见 [official/README.md](official/README.md)。隐藏 Beta 数据不同，不使用 Beta 时间。
+[赛事 Problem C 页面](https://www.iccad-contest.org/2026/Problems.html)发布的[Alpha 时间表](https://drive.google.com/file/d/1bo0VBOLZ0yrW8OIKv3vT6gaf3bIb_aZD/view)对应同一公开100例。`test_id=0..99` 严格匹配 `config_21..120`，原始字节和SHA见 [official/README.md](official/README.md)。不把隐藏 Beta 时间按规模套给公开 Alpha。
 
-中位数是历史固定值。新一轮提交后的中位数、比赛机器与当前服务器不同，最终成绩仍需组织方运行。不能把参考估分写成正式参赛排名。官方 Alpha 表的中位秒数合计为 464.078，但计算时必须逐例相除，不能用总秒数之比代替。
+这是固定历史中位数，不是新一轮提交后的实际分母；服务器与比赛机器也可能不同。最终榜单须由组织方运行。464.078秒是Alpha中位数的合计，计分必须逐例相除，不能用总秒数之比替代。
 
-当前按官方规模权重：h=2.817803%，a=2.635069%，Vrel=3.001939%，Q=1.02726436，P=1.06958288，R=0.14099546，T=0.70721078。92 例的 T 已为 0.7。全体 Boundary/Grouping/MIB 违反分别合计 83/39/0。绝对线长、参考值、面积、每例分母、权重和贡献见逐例 CSV。
+## 当前各项与贡献
 
-仅质量部分为 1.02726436；加入软约束后为 1.09904970；加入实际 Alpha 时间项后为 0.77948582。保持布局不变而时间项全部到下限，分数为 0.76933479，纯加速最多再省约 0.01015，主要改进空间已转向约束和布局质量。
-
-## 计时边界与速度
-
-官方 Q14/Q28 将库初始化和权重加载排除在计时外。`ContestEvaluator.evaluate()` 在构造模型后，以 `time.time()` 包住完整 `solve()`。本版计入输入编码、网络、CPU/GPU 传输、连续优化、锥规划、全部并行候选和最终检查；评分、数据加载、坐标保存另计。网络输出到 NumPy 时 GPU 已同步，线程池所有工作完成后才返回。固定合成签名的 Numba 编译在构造阶段，不使用测试样例。
-
-| 项目 | v005 秒 |
+| 指标 | v008，官方规模权重 |
 |---|---:|
-| 全部 solve | 58.218777 |
-| 单例均值 / 中位数 | 0.582188 / 0.326114 |
-| 单例 P95 / 最大值 | 1.870389 / 4.164448 |
-| 整个评测流水线 | 91.471624 |
-| 新进程模块导入，不含 torch 导入 | 0.833830 |
-| 新进程模型构造，含合成预编译 | 2.850479 |
+| 线长正差 / 面积正差 | 2.802901% / 2.643508% |
+| Q / Vrel / P | 1.02723204 / 1.790358% / 1.03923088 |
+| R / T | 0.12616684 / 0.70146494 |
+| Boundary / Grouping / MIB 全体合计 | 47 / 27 / 0 |
+| T 已到0.7下限 | 94/100例 |
+| 本地R=1 / Alpha参考估分 | 1.06781630 / **0.74922759** |
 
-一张 NVIDIA A100 80GB PCIe；PyTorch 2 线程、BLAS 1 线程，候选搜索最多两路并行。独立初始化是单次新进程测量，受缓存影响。GPU UUID、运行依赖与初始化实测见 `INITIALIZATION.json`，正式条件与指纹见 `config.json`。
+只算Q为1.02723204；加入软罚为1.06781630；加入实际Alpha时间为0.74922759。当前布局即使所有T触底也只能到0.74747141，所以纯加速最多再省约0.00175619。主要剩余空间是布局拓扑、边界、分组和神经初值。
 
-## 历史记录与合规更正
+## 时间边界
 
-| 版本 | 本地 R=1 分 | solve 总秒数 | 说明 |
-|---|---:|---:|---|
-| v003 同入口复测 | 1.853016 | 302.2822 | 历史公开调参及权重选择偏差保留 |
-| v004 | 1.669295 | 221.5581 | 公开本地检查器未检查非负，97 例有负坐标 |
-| v005 | 1.099050 | 58.2188 | 100 例硬合法且非负；代码、校准、权重验收前冻结 |
+官方Q14/Q28将库初始化和权重加载排除在solve外。完整solve包括编码、网络、数据传输、全部连续优化/锥规划、并行候选结束、扫描线、局部QP及输出检查。GPU输出转CPU时已同步，线程池全部结束后返回。评分、数据加载、坐标保存和重评分另计。
 
-三版记录均保存原值，不覆盖。v004 按历史 Alpha 时间重算为 1.36775524，但不能称为符合官方 Q19 的成绩。v005 本地成本下降约 34.2%，solve 比 v004 减少约 73.7%。公开验证从未参与梯度更新，本轮不用于选权重或调参。数据隔离和历史局限见 [DATA_PROTOCOL.md](DATA_PROTOCOL.md)。
+| 项目 | v008秒 |
+|---|---:|
+| 完整solve合计 | 54.017793 |
+| 单例均值 / 中位数 | 0.540178 / 0.296991 |
+| P95 / 最大值 | 1.951108 / 3.314772 |
+| 完整评测流水线 | 89.594552 |
+| 新进程模型构造，含合成签名JIT | 7.341837 |
 
-## 文件介绍与复现
+编译扫描线的合成微基准约32.04倍；整体solve比v005减少约7.2%，两者不是同一个倍数。编译使冷启动更慢，初始化已单列；仅用固定合成签名预编译，没有提前计算真实测试数据。
+
+一张A100 80GB，PyTorch2线程、BLAS1线程，最多两路CPU搜索。精修软预算0.0008*N秒，原生求解/构造/抛光可能少量超出，实际耗时照常计分。软时限和原生求解器会使部分候选受宿主负载影响。阶段插桩有开销，嵌套/并行时间不可直接相加，也不据此替代正式时间。
+
+## 质量保护和全部尝试
+
+局部精修用 `max(1,w'/w,a'/a)*exp(2*dV)≤1` 接收改善，对未知参考值保证质量与软罚乘积不增加，**不包含新增时间**。完整公开逐例复核：相对v005没有本地成本回退，48例改善。[QUALITY_AUDIT.json](../ml/initial_placement/experiments/versions/v008_guarded_polish/QUALITY_AUDIT.json)
+
+| 版本 | 本地R=1 | Alpha参考分 | solve秒 | 结论 |
+|---|---:|---:|---:|---|
+| v005 | 1.099050 | 0.779486 | 58.22 | 旧最佳 |
+| v006 | 1.100594 | 0.812247 | 56.09 | 回退，保留记录 |
+| v007 | 1.120565 | 0.791360 | 53.73 | 回退，保留记录 |
+| v008 | **1.067816** | **0.749228** | **54.02** | 当前部署 |
+
+v009继续精修的内部收益约0.00001而增加1.93秒，未做公开验收。旧v004有97例负坐标，其历史“100/100可行”只指公开本地检查器，未满足Q19，历史值保持原样。跨版本公开比较存在选择偏差，尚无隐藏测试结论；数据隔离见 [DATA_PROTOCOL.md](DATA_PROTOCOL.md)。
+
+## 文件介绍与复算
 
 | 文件 | 内容 |
 |---|---|
-| [score_report.py](../scripts/score_report.py) | 核对完整公开映射与非负坐标，调用原官方公式，生成逐例因子 |
-| [alpha_median_runtimes.csv](official/alpha_median_runtimes.csv) | 原始官方 Alpha 逐例中位时间 |
-| [RESULTS.md](../ml/initial_placement/experiments/versions/v005_neural_physics/RESULTS.md) | 当前各项指标、时间和贡献 |
-| [score_breakdown.json](../ml/initial_placement/experiments/versions/v005_neural_physics/alpha_reference/score_breakdown.json) | 汇总及源指纹 |
-| [per_case.csv](../ml/initial_placement/experiments/versions/v005_neural_physics/alpha_reference/per_case.csv) | 100 例公式各项与加权贡献 |
-| [INITIALIZATION.json](../ml/initial_placement/experiments/versions/v005_neural_physics/INITIALIZATION.json) | 无测试数据的新进程初始化记录 |
-| [test_optimizer.py](../scripts/test_optimizer.py) | 正式完整 solve 计时、官方验收与坐标重评分 |
-| [benchmark_holdout.py](../scripts/benchmark_holdout.py) | 干净内部原始任务或明确输入变体的比较 |
-| [profile_optimizer.py](../scripts/profile_optimizer.py) | 历史 v003/v004 分阶段插桩审计；v005 不支持旧阶段映射 |
+| [score_report.py](../scripts/score_report.py) | 严格匹配100例Alpha、检查非负坐标并调用原公式 |
+| [alpha_median_runtimes.csv](official/alpha_median_runtimes.csv) | 官方原始Alpha逐例中位时间 |
+| [RESULTS.md](../ml/initial_placement/experiments/versions/v008_guarded_polish/RESULTS.md) | 当前完整指标与比较 |
+| [score_breakdown.json](../ml/initial_placement/experiments/versions/v008_guarded_polish/alpha_reference/score_breakdown.json) | 分数贡献、计时和指纹 |
+| [per_case.csv](../ml/initial_placement/experiments/versions/v008_guarded_polish/alpha_reference/per_case.csv) | 每例绝对指标、参考、R/T、权重和贡献 |
+| [PROFILE.json](../ml/initial_placement/experiments/versions/v008_guarded_polish/PROFILE.json) | 原同步阶段和冷初始化审计 |
+| [PROFILE_DETAILED.json](../ml/initial_placement/experiments/versions/v008_guarded_polish/PROFILE_DETAILED.json) | 增加独立精修阶段的内部插桩审计 |
+| [SCANLINE_BENCHMARK.json](../ml/initial_placement/experiments/versions/v008_guarded_polish/SCANLINE_BENCHMARK.json) | 扫描线等价与微基准 |
+| [test_optimizer.py](../scripts/test_optimizer.py) | 正式验收、完整solve计时和坐标重评分 |
+| [benchmark_holdout.py](../scripts/benchmark_holdout.py) | 原始内部任务与明确输入变体的检查 |
+| [profile_optimizer.py](../scripts/profile_optimizer.py) | GPU同步、基础求解/精修阶段和初始化审计 |
 
-服务器课程环境中，从仓库根目录执行：
+服务器课程环境，从仓库根目录执行：
 
 ```bash
 "$PYTHON" -B project/scripts/score_report.py \
-  --summary project/ml/initial_placement/experiments/versions/v005_neural_physics/runs/<运行名>/summary.json \
-  --output project/ml/initial_placement/experiments/benchmarks/<新的重算目录>
+  --summary project/ml/initial_placement/experiments/versions/v008_guarded_polish/runs/<运行名>/summary.json \
+  --output project/ml/initial_placement/experiments/benchmarks/<新的复算目录>
 ```
 
-重算使用已保存坐标和实测时间，不重新求解。工具拒绝覆盖、错用时间表或缺失样例；历史负坐标审计必须显式指定 `--allow-legacy-negative`，此参数仅用于识别历史问题。
+复算读取保存坐标、官方诊断和实测时间，不重新求解。工具拒绝覆盖、错用时间表或缺失样例。复现实验保留每次结果，不挑最快的一次充当唯一正式成绩。

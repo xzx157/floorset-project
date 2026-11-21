@@ -6,7 +6,7 @@
 
 A100 Transformer 的独立环境和服务器复现命令见
 [Transformer 训练与验证](docs/TRANSFORMER_TRAINING.md)，依赖清单为
-[environment-a100.txt](docs/environment-a100.txt)。完整 Transformer 已在 Linux A100 环境验收。Windows 的原有 CPU 清单用于传统对照；当前 v005 的 Numba/Clarabel 清单按课程 Linux Python 3.10 验证，不能直接照搬到此 Windows Python 3.12 环境；请按 A100 环境部署并取得匹配权重。
+[environment-a100.txt](docs/environment-a100.txt)。完整 Transformer 已在 Linux A100 环境验收。Windows 的原有 CPU 清单用于传统对照；当前 v008 的 Numba/Clarabel 清单按课程 Linux Python 3.10 验证，不能直接照搬到此 Windows Python 3.12 环境；请按 A100 环境部署并取得匹配权重。
 
 已验证的 Windows CPU 环境为 Python 3.12 和 PyTorch 2.14.1。初次部署时创建虚拟环境并检查依赖：
 
@@ -88,4 +88,8 @@ solve(block_count, area_targets, b2b_connectivity, p2b_connectivity,
 
 ## 官方时间参考估分
 
-完整公开验证后，用 `project/scripts/score_report.py --summary <正式 summary.json> --output <project 内新目录>` 生成公式各项与逐例 CSV。匹配原始官方 Alpha 时间表，并额外验证非负坐标。当前参考估分 0.779486，本地 R=1 为 1.099050；不是组织方榜单成绩。详见 [评分说明](docs/TIMING_AND_SCORING.md)。
+完整公开验收后，使用 `project/scripts/score_report.py --summary <正式summary.json> --output <project内新目录>` 读取已有坐标及实测时间复算。严格匹配原始Alpha表并检查非负坐标，不使用隐藏Beta时间。
+
+当前v008参考分0.749228，本地R=1为1.067816，100例硬合法且非负；不是榜单成绩。[公式各项](docs/TIMING_AND_SCORING.md)。原始坐标、日志留在服务器课程目录，Git保留配置、摘要与诊断。
+
+内部工具默认保留原约束；`benchmark_holdout.py --mib-policy compatible-partition` 明确构造相容子组变体，`--mib-policy area-cohorts` 按输入同面积自由模块构造压力任务。变体不能称为官方实例；`--keep-errors` 将求解异常记为成本10而不筛掉样本。

@@ -1,0 +1,19 @@
+{
+  "scope": "Synthetic scanline CPU microbenchmark, not whole-solve acceleration",
+  "seed": 20261121,
+  "blocks": 120,
+  "repeats": 10,
+  "compilation_first_call_seconds": 4.649214679375291,
+  "bitwise_equal": true,
+  "times": {
+    "reference_numpy": {
+      "median_seconds": 0.17861650558188558,
+      "minimum_seconds": 0.1782311163842678
+    },
+    "compiled_scanline": {
+      "median_seconds": 0.0055739558301866055,
+      "minimum_seconds": 0.005562243051826954
+    }
+  },
+  "median_speedup": 32.04483692076653
+}

@@ -1,0 +1,745 @@
+{
+  "scope": "Internal development and final checks only; not official public scores; no gradients",
+  "input_geometry": "Original source fields masked without float32 normalization round trip",
+  "benchmark_tool_sha256": "ea6f4e5002dd1e74a5ffbe40274fe3bdf38a4bf4773ce1c920b2df8e7ca2b6b8",
+  "dataset_adapter_sha256": "1169017967834c9506044f44814becc006e24b563e91665fb806f27a1c52532c",
+  "invalid_early_runs": {
+    "names": [
+      "v006-polish-dev24",
+      "v006-outline-dev24"
+    ],
+    "reason": "Known-coordinate float32 normalization round trip introduced artificial preplaced overlap. Excluded from performance conclusions; complete original logs retained."
+  },
+  "trials": [
+    {
+      "name": "v006-exact-input-dev24",
+      "report_sha256": "9a8eefc47a830873d7c742c88f75fe418902b594c5f6aa1fc6bd479428b0ffe7",
+      "arguments": {
+        "versions": [
+          "v005_neural_physics",
+          "v006_constraint_polish"
+        ],
+        "scales": [
+          21,
+          40,
+          60,
+          80,
+          101,
+          120
+        ],
+        "per_scale": 4,
+        "offset": 24,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v006-exact-input-dev24/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v005_neural_physics": {
+          "cases": 24,
+          "feasible": 24,
+          "weighted_cost": 1.1728369901442839,
+          "solve_seconds": 16.506241190247238
+        },
+        "v006_constraint_polish": {
+          "cases": 24,
+          "feasible": 24,
+          "weighted_cost": 1.0672836217984794,
+          "solve_seconds": 13.826137221418321
+        }
+      },
+      "fingerprints": {
+        "v005_neural_physics": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        },
+        "v006_constraint_polish": {
+          "source_sha256": {
+            "conic.py": "f023f1ae373478c0c5c080128acb7ee7a1ae3a20bd52987d3c88750cd32df28a",
+            "contact_repair.py": "85fcbf0570184bea41d913f7bab0c153bd834aafb5769c673240d3d47f4cc1aa",
+            "continuous.py": "8d8ac5ce79e243d643e44912f1635fe0795af966fdb00508ad8055600668d673",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "4980db7d426171532bf560472ee9acc9eb4d0bdf69b16cfa2dc8e22b7ee752c9",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "4cea5067510cf2962ecd6572145874b967e92ae8370a5d0b505948464bbbf21c",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v006-reproject-dev24",
+      "report_sha256": "327fd9f376d133b077167bd4d6e651ac782252dbd8b004bf6605f682cb6d635b",
+      "arguments": {
+        "versions": [
+          "v006_constraint_polish"
+        ],
+        "scales": [
+          21,
+          40,
+          60,
+          80,
+          101,
+          120
+        ],
+        "per_scale": 4,
+        "offset": 24,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v006-reproject-dev24/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v006_constraint_polish": {
+          "cases": 24,
+          "feasible": 24,
+          "weighted_cost": 1.0177088204936064,
+          "solve_seconds": 16.103851248510182
+        }
+      },
+      "fingerprints": {
+        "v006_constraint_polish": {
+          "source_sha256": {
+            "conic.py": "aec27e96834ace197ce66dc2660e1520873d670fbb75e8c33ad4bbc1592c1ae0",
+            "contact_repair.py": "85fcbf0570184bea41d913f7bab0c153bd834aafb5769c673240d3d47f4cc1aa",
+            "continuous.py": "8d8ac5ce79e243d643e44912f1635fe0795af966fdb00508ad8055600668d673",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "d6959ae00c28052f2ab89dac4105f964d8bcd1b4395bc2c4d8dbe094bc7737db",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "04efa6b2105fcd7995d44c3c119a69168ab926a00ad55e2603a26de076afd7e8",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v006-early-refine-dev24",
+      "report_sha256": "48edafd326c9281d2fe13fafaaeeaafd7179cf44ee086b1ba831a32b855d1660",
+      "arguments": {
+        "versions": [
+          "v006_constraint_polish"
+        ],
+        "scales": [
+          21,
+          40,
+          60,
+          80,
+          101,
+          120
+        ],
+        "per_scale": 4,
+        "offset": 24,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v006-early-refine-dev24/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v006_constraint_polish": {
+          "cases": 24,
+          "feasible": 24,
+          "weighted_cost": 1.017716760912343,
+          "solve_seconds": 10.928822253830731
+        }
+      },
+      "fingerprints": {
+        "v006_constraint_polish": {
+          "source_sha256": {
+            "conic.py": "aec27e96834ace197ce66dc2660e1520873d670fbb75e8c33ad4bbc1592c1ae0",
+            "contact_repair.py": "85fcbf0570184bea41d913f7bab0c153bd834aafb5769c673240d3d47f4cc1aa",
+            "continuous.py": "8d8ac5ce79e243d643e44912f1635fe0795af966fdb00508ad8055600668d673",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "19fd34ab470313a674ace7367d56854f8d42afbe30858a38c12b135f427a6eb8",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "04efa6b2105fcd7995d44c3c119a69168ab926a00ad55e2603a26de076afd7e8",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v006-slater-dev24",
+      "report_sha256": "e18e1f06dd09e37e7612a39ab9eb44dc966859a70865f5b32a0cf3d92a1ca68b",
+      "arguments": {
+        "versions": [
+          "v006_constraint_polish"
+        ],
+        "scales": [
+          21,
+          40,
+          60,
+          80,
+          101,
+          120
+        ],
+        "per_scale": 4,
+        "offset": 24,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v006-slater-dev24/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v006_constraint_polish": {
+          "cases": 24,
+          "feasible": 24,
+          "weighted_cost": 1.0193411092444027,
+          "solve_seconds": 10.973649160005152
+        }
+      },
+      "fingerprints": {
+        "v006_constraint_polish": {
+          "source_sha256": {
+            "conic.py": "f6d0eec159cbc9cd69a93805446941d588ad749fcf226fb248d78d8ab899473e",
+            "contact_repair.py": "85fcbf0570184bea41d913f7bab0c153bd834aafb5769c673240d3d47f4cc1aa",
+            "continuous.py": "8d8ac5ce79e243d643e44912f1635fe0795af966fdb00508ad8055600668d673",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "19fd34ab470313a674ace7367d56854f8d42afbe30858a38c12b135f427a6eb8",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "04efa6b2105fcd7995d44c3c119a69168ab926a00ad55e2603a26de076afd7e8",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v006-three-round-dev24",
+      "report_sha256": "24897f025f5213134eed4e444a1243b9bee1a726106f9eb722ffc5ba31b0e76b",
+      "arguments": {
+        "versions": [
+          "v006_constraint_polish"
+        ],
+        "scales": [
+          21,
+          40,
+          60,
+          80,
+          101,
+          120
+        ],
+        "per_scale": 4,
+        "offset": 24,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v006-three-round-dev24/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v006_constraint_polish": {
+          "cases": 24,
+          "feasible": 24,
+          "weighted_cost": 1.0109443457272034,
+          "solve_seconds": 12.515546343289316
+        }
+      },
+      "fingerprints": {
+        "v006_constraint_polish": {
+          "source_sha256": {
+            "conic.py": "8a5902c5f709015bb778fc2b1ea4835e50760e4f6deb1f789f5c45a23817d785",
+            "contact_repair.py": "85fcbf0570184bea41d913f7bab0c153bd834aafb5769c673240d3d47f4cc1aa",
+            "continuous.py": "8d8ac5ce79e243d643e44912f1635fe0795af966fdb00508ad8055600668d673",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "19fd34ab470313a674ace7367d56854f8d42afbe30858a38c12b135f427a6eb8",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "04efa6b2105fcd7995d44c3c119a69168ab926a00ad55e2603a26de076afd7e8",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v006-adaptive-round-dev24",
+      "report_sha256": "e1e2876936d0608a800377dd5a01167cc509745559f0b5c24318c2f0e28c52ea",
+      "arguments": {
+        "versions": [
+          "v006_constraint_polish"
+        ],
+        "scales": [
+          21,
+          40,
+          60,
+          80,
+          101,
+          120
+        ],
+        "per_scale": 4,
+        "offset": 24,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v006-adaptive-round-dev24/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v006_constraint_polish": {
+          "cases": 24,
+          "feasible": 24,
+          "weighted_cost": 1.0109443457272034,
+          "solve_seconds": 13.312852249480784
+        }
+      },
+      "fingerprints": {
+        "v006_constraint_polish": {
+          "source_sha256": {
+            "conic.py": "5b8d091b67b12b8c1be4f51dc9be42f028db09f26b93b8e1e2ac7222a6ecadad",
+            "contact_repair.py": "85fcbf0570184bea41d913f7bab0c153bd834aafb5769c673240d3d47f4cc1aa",
+            "continuous.py": "8d8ac5ce79e243d643e44912f1635fe0795af966fdb00508ad8055600668d673",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "19fd34ab470313a674ace7367d56854f8d42afbe30858a38c12b135f427a6eb8",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "04efa6b2105fcd7995d44c3c119a69168ab926a00ad55e2603a26de076afd7e8",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v006-check-compatible48",
+      "report_sha256": "4a1ac7de795c2dfe667c8fbabba5b01a4a36cf19ca3c7b735d525a34c407fa02",
+      "arguments": {
+        "versions": [
+          "v005_neural_physics",
+          "v006_constraint_polish"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 40,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v006-check-compatible48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v005_neural_physics": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.102758361206602,
+          "solve_seconds": 31.581142665818334
+        },
+        "v006_constraint_polish": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.0512568469278762,
+          "solve_seconds": 28.608387796208262
+        }
+      },
+      "fingerprints": {
+        "v005_neural_physics": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        },
+        "v006_constraint_polish": {
+          "source_sha256": {
+            "conic.py": "676cd77659b8a0cbccb4d64727ad2c3638706ad8f55bafdb6e3c33c9cd31778e",
+            "contact_repair.py": "85fcbf0570184bea41d913f7bab0c153bd834aafb5769c673240d3d47f4cc1aa",
+            "continuous.py": "8d8ac5ce79e243d643e44912f1635fe0795af966fdb00508ad8055600668d673",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "19fd34ab470313a674ace7367d56854f8d42afbe30858a38c12b135f427a6eb8",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "7a864b1d433c3d49d04a187b89616ce7bd85c5c7060134173b38027a8f767d2e",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "04efa6b2105fcd7995d44c3c119a69168ab926a00ad55e2603a26de076afd7e8",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v006-check-original48",
+      "report_sha256": "4f367b65da803fe95588c44adb9d76980eb88b708a45748a3c1130447575bdf5",
+      "arguments": {
+        "versions": [
+          "v005_neural_physics",
+          "v006_constraint_polish"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 40,
+        "compatible_mib": false,
+        "mib_policy": "original",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v006-check-original48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v005_neural_physics": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.2031195399649117,
+          "solve_seconds": 25.443874162621796
+        },
+        "v006_constraint_polish": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.1300981063318154,
+          "solve_seconds": 23.857945689931512
+        }
+      },
+      "fingerprints": {
+        "v005_neural_physics": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        },
+        "v006_constraint_polish": {
+          "source_sha256": {
+            "conic.py": "676cd77659b8a0cbccb4d64727ad2c3638706ad8f55bafdb6e3c33c9cd31778e",
+            "contact_repair.py": "85fcbf0570184bea41d913f7bab0c153bd834aafb5769c673240d3d47f4cc1aa",
+            "continuous.py": "8d8ac5ce79e243d643e44912f1635fe0795af966fdb00508ad8055600668d673",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "19fd34ab470313a674ace7367d56854f8d42afbe30858a38c12b135f427a6eb8",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "7a864b1d433c3d49d04a187b89616ce7bd85c5c7060134173b38027a8f767d2e",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "04efa6b2105fcd7995d44c3c119a69168ab926a00ad55e2603a26de076afd7e8",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v006-roles-dev8",
+      "report_sha256": "dcdd9c9ffd5692d665a62c6fff1b8df9fe2511c34e894d2cd2c0a8d32c9f6bfb",
+      "arguments": {
+        "versions": [
+          "v006_constraint_polish"
+        ],
+        "scales": [
+          110,
+          120
+        ],
+        "per_scale": 4,
+        "offset": 40,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v006-roles-dev8/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v006_constraint_polish": {
+          "cases": 8,
+          "feasible": 8,
+          "weighted_cost": 1.0982006998963674,
+          "solve_seconds": 15.901152051053941
+        }
+      },
+      "fingerprints": {
+        "v006_constraint_polish": {
+          "source_sha256": {
+            "conic.py": "229e6001f943cbfecceb62dc6f699bb12dd6756d918bda41314173445f379934",
+            "contact_repair.py": "85fcbf0570184bea41d913f7bab0c153bd834aafb5769c673240d3d47f4cc1aa",
+            "continuous.py": "8d8ac5ce79e243d643e44912f1635fe0795af966fdb00508ad8055600668d673",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "d4133e57cd17668e369d130ed7a95f9798da2d0d669faec76e09dcb30d501099",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "7a864b1d433c3d49d04a187b89616ce7bd85c5c7060134173b38027a8f767d2e",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "04efa6b2105fcd7995d44c3c119a69168ab926a00ad55e2603a26de076afd7e8",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v006-l1-dev48",
+      "report_sha256": "9cd04367bd57682a930b8a650de01aac42ad1dd9e9fa383b480f9b3cc08d6c2e",
+      "arguments": {
+        "versions": [
+          "v006_constraint_polish"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 40,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v006-l1-dev48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v006_constraint_polish": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.0150788346141748,
+          "solve_seconds": 21.318701069802046
+        }
+      },
+      "fingerprints": {
+        "v006_constraint_polish": {
+          "source_sha256": {
+            "conic.py": "3c52fb97407772c57530cb2cedd6d358b7c6d4197c194325d29d718f52f71348",
+            "contact_repair.py": "85fcbf0570184bea41d913f7bab0c153bd834aafb5769c673240d3d47f4cc1aa",
+            "continuous.py": "8d8ac5ce79e243d643e44912f1635fe0795af966fdb00508ad8055600668d673",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "bce90fb4566bf800405937a464734839e6c7f82074e96f14055f58ce2e3a5590",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "7a864b1d433c3d49d04a187b89616ce7bd85c5c7060134173b38027a8f767d2e",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "04efa6b2105fcd7995d44c3c119a69168ab926a00ad55e2603a26de076afd7e8",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v006-final-original48",
+      "report_sha256": "c8028a7a92c800edc4c91dc138691a653f32eb54846e3188acef210023e23080",
+      "arguments": {
+        "versions": [
+          "v005_neural_physics",
+          "v006_constraint_polish"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 72,
+        "compatible_mib": false,
+        "mib_policy": "original",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v006-final-original48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v005_neural_physics": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.2169970645888148,
+          "solve_seconds": 27.127704405225813
+        },
+        "v006_constraint_polish": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.1351993155237081,
+          "solve_seconds": 18.685919049195945
+        }
+      },
+      "fingerprints": {
+        "v005_neural_physics": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        },
+        "v006_constraint_polish": {
+          "source_sha256": {
+            "conic.py": "3c52fb97407772c57530cb2cedd6d358b7c6d4197c194325d29d718f52f71348",
+            "contact_repair.py": "85fcbf0570184bea41d913f7bab0c153bd834aafb5769c673240d3d47f4cc1aa",
+            "continuous.py": "8d8ac5ce79e243d643e44912f1635fe0795af966fdb00508ad8055600668d673",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "bce90fb4566bf800405937a464734839e6c7f82074e96f14055f58ce2e3a5590",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "7a864b1d433c3d49d04a187b89616ce7bd85c5c7060134173b38027a8f767d2e",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "04efa6b2105fcd7995d44c3c119a69168ab926a00ad55e2603a26de076afd7e8",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    },
+    {
+      "name": "v006-final-compatible48",
+      "report_sha256": "3371a3d5ec55c773a419bb09d869ecf77596bd8400b7b04dadedacce3b906cde",
+      "arguments": {
+        "versions": [
+          "v005_neural_physics",
+          "v006_constraint_polish"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 8,
+        "offset": 72,
+        "compatible_mib": false,
+        "mib_policy": "compatible-partition",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v006-final-compatible48/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v005_neural_physics": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.1174025633771547,
+          "solve_seconds": 30.234234273433685
+        },
+        "v006_constraint_polish": {
+          "cases": 48,
+          "feasible": 48,
+          "weighted_cost": 1.0108984656871831,
+          "solve_seconds": 19.3211144246161
+        }
+      },
+      "fingerprints": {
+        "v005_neural_physics": {
+          "source_sha256": {
+            "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+            "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+            "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+            "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "a740b9723cd010e9a4bf86d18af66e17f0a4b43318d31ea3e06f135b97bfc2d8",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        },
+        "v006_constraint_polish": {
+          "source_sha256": {
+            "conic.py": "3c52fb97407772c57530cb2cedd6d358b7c6d4197c194325d29d718f52f71348",
+            "contact_repair.py": "85fcbf0570184bea41d913f7bab0c153bd834aafb5769c673240d3d47f4cc1aa",
+            "continuous.py": "8d8ac5ce79e243d643e44912f1635fe0795af966fdb00508ad8055600668d673",
+            "geometry.py": "005fe39557a90f3afc7bba6a893594e667fbaeb94db925a4f1a6f025d32f3458",
+            "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+            "kernels.py": "20a0cec8a8353c9d1eda28bcb842cd700a5e2bc824a86f8fcc03372a1b602301",
+            "legalize.py": "bce90fb4566bf800405937a464734839e6c7f82074e96f14055f58ce2e3a5590",
+            "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+            "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+            "my_optimizer.py": "7a864b1d433c3d49d04a187b89616ce7bd85c5c7060134173b38027a8f767d2e",
+            "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+            "polish.py": "04efa6b2105fcd7995d44c3c119a69168ab926a00ad55e2603a26de076afd7e8",
+            "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+          },
+          "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+        }
+      }
+    }
+  ],
+  "selection": "Retain movable outline, L1 slacks, exact contact repair, early refinement, three IRLS rounds and compiled wire accumulation. Reject role alternative, redundant-row removal and adaptive IRLS stop: no demonstrated development gain.",
+  "final_check": "Fixed final algorithm; new offset72..79 at 30/50/70/90/110/120 blocks; 48 original tasks and 48 explicitly transformed compatible-MIB tasks; both solver versions saw identical inputs."
+}

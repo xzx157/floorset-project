@@ -1,0 +1,592 @@
+{
+  "optimizer": "project/ml/initial_placement/experiments/versions/v008_guarded_polish/my_optimizer.py",
+  "optimizer_sha256": "9e5083a822ded5892e8df3c6807cf9385dab309fb69c8d3aa7862b8433027683",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "platform": "Linux-5.15.0-190-generic-x86_64-with-glibc2.35",
+  "torch": "2.1.0+cu121",
+  "device": "cuda:0",
+  "hardware": "NVIDIA A100 80GB PCIe",
+  "gpu_visibility": "GPU-be0df8ba-d9a9-5853-f1af-ff6955956315",
+  "cpu_threads": 2,
+  "initialization_seconds": 7.341836647130549,
+  "synchronized_solve_runs": [
+    {
+      "case": 9,
+      "repetition": 0,
+      "seconds": 0.3738067839294672,
+      "diagnostics": {
+        "route": "physics41_group1_boundary1_step1",
+        "candidates": 7,
+        "input_quality_proxy": 1.5702898678081778,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 3,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.019417770206928253,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.018081137910485268,
+                "outputs": 2
+              }
+            ]
+          },
+          {
+            "seed": 41,
+            "continuous_seconds": 0.06508302502334118,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.0628766268491745,
+                "outputs": 2
+              }
+            ]
+          },
+          {
+            "seed": 17,
+            "continuous_seconds": 0.06273990590125322,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.01969277299940586,
+                "outputs": 0
+              },
+              {
+                "group": false,
+                "boundary": true,
+                "seconds": 0.023770999163389206,
+                "outputs": 0
+              },
+              {
+                "group": false,
+                "boundary": false,
+                "seconds": 0.03562747221440077,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.18734219204634428,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "mib_input_conflicts": 1,
+        "guarded_polish": {
+          "accepted": 1,
+          "quality_multiplier_bound": 1.0,
+          "original_primitives": [
+            5.088822175782313,
+            9554.937479496002,
+            5
+          ],
+          "final_primitives": [
+            5.088822175508426,
+            9554.937479496002,
+            5
+          ],
+          "seconds": 0.026174516417086124,
+          "budget": 0.024
+        },
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 49,
+      "repetition": 0,
+      "seconds": 0.21146031562238932,
+      "diagnostics": {
+        "route": "physics0_group1_boundary1_step1",
+        "candidates": 3,
+        "input_quality_proxy": 1.1316949265081835,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 1,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.036678461357951164,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.08503540139645338,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.13579986989498138,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "mib_input_conflicts": 1,
+        "guarded_polish": {
+          "accepted": 1,
+          "quality_multiplier_bound": 1.0,
+          "original_primitives": [
+            35.6655570784562,
+            21205.471285760403,
+            2
+          ],
+          "final_primitives": [
+            35.643576845889775,
+            21205.4712754488,
+            2
+          ],
+          "seconds": 0.06043925788253546,
+          "budget": 0.056
+        },
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 99,
+      "repetition": 0,
+      "seconds": 0.5954212248325348,
+      "diagnostics": {
+        "route": "physics0_group1_boundary1_step1",
+        "candidates": 3,
+        "input_quality_proxy": 1.2277765548508284,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 1,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.08299257233738899,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.3391423635184765,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.4557141335681081,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "mib_input_conflicts": 1,
+        "guarded_polish": {
+          "accepted": 0,
+          "quality_multiplier_bound": 1.0,
+          "original_primitives": [
+            1228.4959116793411,
+            37197.01115911626,
+            5
+          ],
+          "final_primitives": [
+            1228.4959116793411,
+            37197.01115911626,
+            5
+          ],
+          "seconds": 0.12612737528979778,
+          "budget": 0.096
+        },
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 9,
+      "repetition": 1,
+      "seconds": 0.23995831236243248,
+      "diagnostics": {
+        "route": "physics41_group1_boundary1_step1",
+        "candidates": 7,
+        "input_quality_proxy": 1.5702898678081778,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 3,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.024522680789232254,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.021974417380988598,
+                "outputs": 2
+              }
+            ]
+          },
+          {
+            "seed": 41,
+            "continuous_seconds": 0.060341198928654194,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.06363796908408403,
+                "outputs": 2
+              }
+            ]
+          },
+          {
+            "seed": 17,
+            "continuous_seconds": 0.06704277358949184,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.028918041847646236,
+                "outputs": 0
+              },
+              {
+                "group": false,
+                "boundary": true,
+                "seconds": 0.025612076744437218,
+                "outputs": 0
+              },
+              {
+                "group": false,
+                "boundary": false,
+                "seconds": 0.02752675488591194,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.20367089565843344,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "mib_input_conflicts": 1,
+        "guarded_polish": {
+          "accepted": 2,
+          "quality_multiplier_bound": 1.0,
+          "original_primitives": [
+            5.088822175782313,
+            9554.937479496002,
+            5
+          ],
+          "final_primitives": [
+            5.0888221675999405,
+            9554.937474131584,
+            5
+          ],
+          "seconds": 0.025840751826763153,
+          "budget": 0.024
+        },
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 49,
+      "repetition": 1,
+      "seconds": 0.16778987273573875,
+      "diagnostics": {
+        "route": "physics0_group1_boundary1_step1",
+        "candidates": 3,
+        "input_quality_proxy": 1.1316949265081835,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 1,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.027614195831120014,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.06409802846610546,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.10230090096592903,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "mib_input_conflicts": 1,
+        "guarded_polish": {
+          "accepted": 1,
+          "quality_multiplier_bound": 1.0,
+          "original_primitives": [
+            35.6655570784562,
+            21205.471285760403,
+            2
+          ],
+          "final_primitives": [
+            35.64357684585554,
+            21205.4712754488,
+            2
+          ],
+          "seconds": 0.05653122439980507,
+          "budget": 0.056
+        },
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 99,
+      "repetition": 1,
+      "seconds": 0.4487848598510027,
+      "diagnostics": {
+        "route": "physics0_group1_boundary1_step1",
+        "candidates": 3,
+        "input_quality_proxy": 1.2277765548508284,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 1,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.06289781257510185,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.25369324907660484,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.3418498430401087,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "mib_input_conflicts": 1,
+        "guarded_polish": {
+          "accepted": 0,
+          "quality_multiplier_bound": 1.0,
+          "original_primitives": [
+            1228.4959116793411,
+            37197.01115911626,
+            5
+          ],
+          "final_primitives": [
+            1228.4959116793411,
+            37197.01115911626,
+            5
+          ],
+          "seconds": 0.09599681198596954,
+          "budget": 0.096
+        },
+        "device": "cuda:0"
+      }
+    }
+  ],
+  "sample_source": "Original internal held-out layouts, index 6",
+  "instrumented_profiles": [
+    {
+      "case": 9,
+      "total_seconds": 0.2241441709920764,
+      "inclusive_phase_seconds": {
+        "encode": 0.0013514822348952293,
+        "collate": 0.00015387684106826782,
+        "network": 0.00575417373329401,
+        "decode": 0.00029689352959394455,
+        "legalize.group_tree": 0.002024594694375992,
+        "legalize.optimize": 0.14105617254972458,
+        "legalize.repair": 0.12910574674606323,
+        "legalize.greedy": 0.00043013691902160645,
+        "legalize.repair_group_contacts": 0.00036543235182762146,
+        "legalize": 0.19151561707258224
+      },
+      "diagnostics": {
+        "route": "physics41_group1_boundary1_step1",
+        "candidates": 7,
+        "input_quality_proxy": 1.5702898678081778,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 3,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.018755698576569557,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.017165121622383595,
+                "outputs": 2
+              }
+            ]
+          },
+          {
+            "seed": 41,
+            "continuous_seconds": 0.054218525998294353,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.031631809659302235,
+                "outputs": 2
+              }
+            ]
+          },
+          {
+            "seed": 17,
+            "continuous_seconds": 0.06816910114139318,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.03160243947058916,
+                "outputs": 0
+              },
+              {
+                "group": false,
+                "boundary": true,
+                "seconds": 0.020975480787456036,
+                "outputs": 0
+              },
+              {
+                "group": false,
+                "boundary": false,
+                "seconds": 0.027783353812992573,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.191451296210289,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "mib_input_conflicts": 1,
+        "guarded_polish": {
+          "accepted": 2,
+          "quality_multiplier_bound": 1.0,
+          "original_primitives": [
+            5.088822175782313,
+            9554.937479496002,
+            5
+          ],
+          "final_primitives": [
+            5.0888221675999405,
+            9554.937474131584,
+            5
+          ],
+          "seconds": 0.024234222248196602,
+          "budget": 0.024
+        },
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 49,
+      "total_seconds": 0.17350251879543066,
+      "inclusive_phase_seconds": {
+        "encode": 0.0017879139631986618,
+        "collate": 0.0005352422595024109,
+        "network": 0.0057511162012815475,
+        "decode": 0.0003099953755736351,
+        "legalize.group_tree": 0.003034370020031929,
+        "legalize.optimize": 0.028672222048044205,
+        "legalize.repair": 0.06600840017199516,
+        "legalize.greedy": 0.001668398268520832,
+        "legalize.repair_group_contacts": 0.0005692364647984505,
+        "legalize": 0.10572934616357088
+      },
+      "diagnostics": {
+        "route": "physics0_group1_boundary1_step1",
+        "candidates": 3,
+        "input_quality_proxy": 1.1316949265081835,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 1,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.028677203692495823,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.06601546611636877,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.10562378633767366,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "mib_input_conflicts": 1,
+        "guarded_polish": {
+          "accepted": 1,
+          "quality_multiplier_bound": 1.0,
+          "original_primitives": [
+            35.6655570784562,
+            21205.471285760403,
+            2
+          ],
+          "final_primitives": [
+            35.64357684585554,
+            21205.4712754488,
+            2
+          ],
+          "seconds": 0.058210899122059345,
+          "budget": 0.056
+        },
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 99,
+      "total_seconds": 0.46100129280239344,
+      "inclusive_phase_seconds": {
+        "encode": 0.002659386023879051,
+        "collate": 0.0010236091911792755,
+        "network": 0.0065033920109272,
+        "decode": 0.0003048144280910492,
+        "legalize.group_tree": 0.009335099719464779,
+        "legalize.optimize": 0.06661815755069256,
+        "legalize.repair": 0.259845620021224,
+        "legalize.greedy": 0.004303318448364735,
+        "legalize.repair_group_contacts": 0.001187802292406559,
+        "legalize": 0.35256717819720507
+      },
+      "diagnostics": {
+        "route": "physics0_group1_boundary1_step1",
+        "candidates": 3,
+        "input_quality_proxy": 1.2277765548508284,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 1,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.0666247047483921,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.2598551297560334,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.35239228047430515,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "mib_input_conflicts": 1,
+        "guarded_polish": {
+          "accepted": 0,
+          "quality_multiplier_bound": 1.0,
+          "original_primitives": [
+            1228.4959116793411,
+            37197.01115911626,
+            5
+          ],
+          "final_primitives": [
+            1228.4959116793411,
+            37197.01115911626,
+            5
+          ],
+          "seconds": 0.09653587359935045,
+          "budget": 0.096
+        },
+        "device": "cuda:0"
+      }
+    }
+  ],
+  "timing_scope": "Solve only; initialization and data loading excluded. Phase timers add instrumentation overhead; nested phases are inclusive, not additive.",
+  "score_scope": "Official local RuntimeFactor=1; scenario scores are hypothetical, not leaderboard scores."
+}
