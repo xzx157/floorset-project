@@ -1,0 +1,27 @@
+{
+  "training_shards": 500,
+  "internal_held_out_shards": 100,
+  "dataset_manifest_sha256": "41cc7e88c1c433067dfa5a22179f3ef19915479aa40f9f2d6b77ce96c4bd1c62",
+  "audit_source_sha256": "de947f04611e6125ecebec9a6c85f58ae60f01bc6663c9c39badee20515f71d6",
+  "overlapping_shard_hashes": 0,
+  "layouts_checked": {
+    "training": 56000,
+    "internal_held_out": 11200
+  },
+  "public_cases": 100,
+  "public_area_matches": 0,
+  "public_geometry_matches": 0,
+  "clean_internal_validation_layouts": 10752,
+  "exclusion_policy": "Drop every held-out example whose sorted reference rectangle set also occurs in training; training unchanged.",
+  "scope": "Exact float64 canonical area vectors and sorted reference rectangle sets; this is an audit only, not a training or optimizer input.",
+  "limitations": "No approximate or geometric-isomorphism deduplication is claimed.",
+  "excluded_internal_validation_layouts": 448,
+  "full_audit_path": "project/ml/initial_placement/data/transformer/split_audit.json",
+  "full_audit_sha256": "f6c60e5a27e828bca50e7403590a92fc0b2344b09381d53042ffc48b0f29ec32",
+  "excluded_scales": [
+    42,
+    66,
+    79,
+    100
+  ]
+}

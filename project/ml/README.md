@@ -18,6 +18,8 @@
 | [experiments/INDEX.md](initial_placement/experiments/INDEX.md) | 第一阶段正式验证记录 |
 | [v004_compact/DESIGN.md](initial_placement/experiments/versions/v004_compact/DESIGN.md) | 模型和合法化设计 |
 | [v004_compact/MODEL.json](initial_placement/experiments/versions/v004_compact/MODEL.json) | 训练来源、权重指纹和验收结果 |
+| [DATA_AUDIT.json](initial_placement/experiments/versions/v004_compact/DATA_AUDIT.json) | 样本级审计及共享几何排除 |
+| [CLEAN_SELECTION.json](initial_placement/experiments/versions/v004_compact/CLEAN_SELECTION.json) | 10,752 例干净内部集的第 9、10 轮复核 |
 | [v004_compact/input.py](initial_placement/experiments/versions/v004_compact/input.py) | Token 和约束关系 |
 | [v004_compact/model.py](initial_placement/experiments/versions/v004_compact/model.py) | Transformer 与预测头 |
 | [v004_compact/output.py](initial_placement/experiments/versions/v004_compact/output.py) | 面积与共享形状解码 |
@@ -36,4 +38,6 @@
 
 数据、环境和复现见 [Transformer 训练与验证](../docs/TRANSFORMER_TRAINING.md)。本轮不新增梯度训练，开发使用内部分片，公开验证只作最终验收；旧 v003 的公开验证调参历史保留说明。
 
-与 v003 相比，本轮官方本地成本由 1.853016 降至 1.669295，100 例 solve 合计由 301.50 秒缩短至 221.56 秒；两版均 100/100 可行。初始化单列，正式比赛时间中位数仍未知。[评分与计时口径](../docs/TIMING_AND_SCORING.md)。
+与 v003 相比，本轮官方本地成本由 1.853016 降至 1.669295，100 例 solve 合计由 302.28 秒缩短至 221.56 秒；两版均 100/100 可行。初始化单列，正式比赛时间中位数仍未知。[评分与计时口径](../docs/TIMING_AND_SCORING.md)。
+
+内部原留出 11,200 例发现 448 个共享参考布局，现已从验证索引中排除，干净内部集为 10,752 例。第 10 轮经完整干净集复核仍胜于第 9 轮；生产权重和公开验收输出未变。原训练指标与旧内部 24 例的独立性限制见[数据协议](../docs/DATA_PROTOCOL.md)。

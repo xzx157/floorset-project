@@ -13,8 +13,22 @@ VERSION_PACKAGE = 'project.ml.initial_placement.experiments.versions.v004_compac
 
 class LayoutDataset(Dataset):
     def __init__(self, root, split, limit=None, package=VERSION_PACKAGE):
+        if split not in ('training', 'validation'):
+            raise ValueError('split must be training or validation')
         root = Path(root)
         self.manifest = json.loads((root / 'manifest.json').read_text())
+        audit_path = root / 'split_audit.json'
+        if not audit_path.is_file():
+            raise ValueError('Run project/scripts/audit_data_split.py --output <data>/split_audit.json before training or internal validation')
+        audit = json.loads(audit_path.read_text(encoding='utf-8'))
+        self.split_audit_sha256 = hashlib.sha256(audit_path.read_bytes()).hexdigest()
+        self.clean_internal_validation_layouts = audit.get('clean_internal_validation_layouts')
+        if hashlib.sha256((root/'manifest.json').read_bytes()).hexdigest() != audit['dataset_manifest_sha256']:
+            raise ValueError('Dataset manifest changed since the split audit; repeat the audit')
+        if audit['public_area_matches'] or audit['public_geometry_matches']:
+            raise ValueError('Potential public validation overlap found; review before training')
+        excluded = {(r['shard'], r['index']) for r in audit['exclude_from_internal_validation']}
+        self.excluded_validation_layouts = len(excluded)
         self.shards = []
         self.indices = []
         self.records = []
@@ -36,7 +50,8 @@ class LayoutDataset(Dataset):
                 index = len(self.shards)
                 self.shards.append(shard)
                 self.records.append(record)
-                self.indices.extend((index, i) for i in range(len(shard[0])))
+                self.indices.extend((index, i) for i in range(len(shard[0]))
+                                    if split != 'validation' or (record['path'], i) not in excluded)
         if limit and len(self.indices) > limit:
             generator = torch.Generator().manual_seed(20261121)
             selected = torch.randperm(len(self.indices), generator=generator)[:limit].tolist()

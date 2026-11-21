@@ -9,11 +9,13 @@
 | GPU | 单张 NVIDIA A100 80GB PCIe |
 | 参数量 | 54,829,419 |
 | 原始数据 | 600 分片、67,200 个完整布局，21～120 模块 |
-| 训练 / 内部留出 | 56,000 / 11,200 个布局，分片级划分 |
+| 训练 / 原内部留出 | 56,000 / 11,200 个布局，原分片级划分 |
+| 当前干净内部留出 | 10,752 例，已排除 448 个共享参考布局 |
 | 每轮内部验证 | 固定 2,048 个留出布局 |
 | 完成轮数 | 10；第 11 轮因完整验证达到目标而停止 |
 | 最终部署 | 第 10 轮，按原内部留出损失选择 |
-| 第 10 轮内部验证损失 | 0.0689967424，属于训练目标 |
+| 第 10 轮原内部损失 | 0.0689967424，历史固定子集指标 |
+| 第 10 轮干净内部损失 | 0.0711204741，完整 10,752 例复核 |
 | 训练批大小 / 精度 | 128 / BF16，几何损失 FP32 |
 | 峰值 allocated 显存 | 约 29.47 GiB，缓存保留显存更高 |
 | A100 官方验证 | **1.6692950230**，100/100 可行，重评分一致 |
@@ -47,7 +49,7 @@
 
 IntelLabs/FloorSet 数据固定修订为 `7dc7c1bec07bcae583a274f5ed95e5be399cb8db`。下载器保留原始七字段分片，每个规模取 6 个完整分片，记录来源及逐分片 SHA-256。
 
-每个规模按分片哈希排序，最后一个分片内部留出，其余 5 个训练。自由模块参考位置仅保留在监督标签中；输入只开放固定形状与预放置所需几何。训练与内部留出分片哈希不重叠，公开验证文件未进入训练 DataLoader。
+原划分按分片哈希留出，每规模剩余 5 个分片训练。样本审计发现不同文件仍可共享参考几何，当前加载器排除 448 个内部样本，保留 10,752 例干净验证，训练仍为 56,000 例。自由参考位置只用于监督，输入仅开放固定形状与预放置所需几何。公开验证未进入训练 DataLoader。[数据协议](DATA_PROTOCOL.md)
 
 ## 服务器目录与文件介绍
 
@@ -91,7 +93,7 @@ PYTHON="$HOME/芯片设计自动化/.venv/bin/python"
   --all --threads 2 --require-feasible
 ```
 
-`FLOORSET_DEVICE=cpu` 使用 CPU 推理。全部 26 项测试已通过。Git 不包含约 210 MiB 的权重，新部署须取得匹配的 `model.pt`。
+`FLOORSET_DEVICE=cpu` 使用 CPU 推理。全部 28 项测试已通过。Git 不包含约 210 MiB 的权重，新部署须取得匹配的 `model.pt`。
 
 ## 训练新版本与恢复
 
@@ -102,6 +104,8 @@ export CUDA_VISIBLE_DEVICES=<单张A100的UUID>
 export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=1
 PYTHON="$HOME/芯片设计自动化/.venv/bin/python"
 "$PYTHON" -B project/ml/initial_placement/fetch_transformer_data.py --mirror --shards-per-scale 6
+"$PYTHON" -B project/scripts/audit_data_split.py \
+  --output project/ml/initial_placement/data/transformer/split_audit.json
 "$PYTHON" -u -B project/ml/initial_placement/train_transformer.py \
   --version <新版本名> --epochs 12 --batch-size 128 --workers 8 --threads 8
 ```
@@ -124,4 +128,6 @@ CPU 集成检查须使用独立输出目录：
 
 ## 本轮加速与验收
 
-本轮通过扫描线和方向向量化、稀疏矩阵批量构造、组连通统计缓存及输入条件下的 IRLS-QP 紧凑化，同时降低布局成本与耗时。完整公开 100 例本地分为 1.669295，solve 合计 221.56 秒，全部可行且重评分一致。原 v003 对照为 1.853016、301.50 秒。正式比赛的跨提交时间中位数未知，不能将本地分当作最终比赛分。详见[评分与计时口径](TIMING_AND_SCORING.md)。
+本轮通过扫描线和方向向量化、稀疏矩阵批量构造、组连通统计缓存及输入条件下的 IRLS-QP 紧凑化，同时降低布局成本与耗时。完整公开 100 例本地分为 1.669295，solve 合计 221.56 秒，全部可行且重评分一致。同入口 v003 复测为 1.853016、302.28 秒。正式比赛的跨提交时间中位数未知，不能将本地分当作最终比赛分。详见[评分与计时口径](TIMING_AND_SCORING.md)。
+
+新训练须先生成或确认有效的 `data/transformer/split_audit.json`；manifest 变化后先归档旧清单再重审。历史恢复材料保留原指标，正式新训练应使用当前干净划分。检查点第 10 轮已在完整干净集复核，仍优于第 9 轮，生产权重未变。[审计与复核详情](DATA_PROTOCOL.md)

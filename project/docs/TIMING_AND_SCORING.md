@@ -78,6 +78,10 @@ R = 本提交该例的求解时间 / 所有参赛提交在该例上的时间中�
 
 ## 数据隔离
 
+样本级审计更正：原 11,200 个内部样本中，448 个共享训练参考几何，现已排除。当前干净内部集 10,752 例，完整复核仍选第 10 轮，权重与公开输出未变。公开 100 例未发现精确面积向量或参考布局重复。原 24 例不能再作为严格无泄漏泛化证据；另选规模 21、40、60、80、101、120 的干净 24 例复测，两版全可行，成本 2.337086 → 1.825129，时间 71.655 → 53.577 秒。[数据协议](DATA_PROTOCOL.md)
+
+补做的 v003 同入口完整复测为 1.8530156838、302.2822 秒，100/100 可行且重评分一致。与 v004 的 comparison_key 一致，当前同入口时间降幅为约 26.7%。原始 301.4999 秒记录保留为历史值，未覆盖。
+
 原始训练集 56,000 例参与梯度更新；分片级内部留出 11,200 例不更新权重，每轮固定检查其中 2,048 例。公开验证 100 例从未进入训练 DataLoader 或反向传播。旧 v003 曾用公开验证选择第 9 轮及调合法化，存在验证选择偏差；历史记录保留这一事实。
 
 本轮开发只用内部原始分片。算子等价检查与算法开发分开记录；额外 24 例内部样本用于独立检查。新版本权重按原训练内部留出损失选择第 10 轮，不根据本轮公开验证选权重。源码、权重、预算在完整公开验证前冻结，公开验证只做最终验收；结果不再反馈本轮训练或调参。本轮没有新增梯度训练。
@@ -90,13 +94,14 @@ R = 本提交该例的求解时间 / 所有参赛提交在该例上的时间中�
 | [benchmark_holdout.py](../scripts/benchmark_holdout.py) | 仅用原始内部留出分片比较成本、可行性与求解耗时 |
 | [test_optimizer.py](../scripts/test_optimizer.py) | 未插桩的官方验证、坐标输出及重评分 |
 | `experiments/benchmarks/timing-v003/report.json` | 基准审计完整记录，服务器本地保留 |
-| `experiments/benchmarks/holdout-independent24/report.json` | 独立内部对比、数据与源码/权重指纹，本地保留 |
+| `experiments/benchmarks/holdout-independent24/report.json` | 历史分片对比，其中 4 例共享训练几何，不作为干净泛化证据 |
+| `experiments/benchmarks/clean-pair24/report.json` | 当前干净内部对比、数据与源码/权重指纹，本地保留 |
 
 服务器上从仓库根目录执行，沿用[训练指南](TRANSFORMER_TRAINING.md)的单 GPU 与线程环境：
 
 ```bash
 "$PYTHON" -B project/scripts/benchmark_holdout.py \
-  --versions v003_transformer v004_compact --per-scale 4 --offset 2 \
+  --versions v003_transformer v004_compact --scales 21 40 60 80 101 120 --per-scale 4 --offset 2 \
   --output project/ml/initial_placement/experiments/benchmarks/<新目录>/report.json
 ```
 

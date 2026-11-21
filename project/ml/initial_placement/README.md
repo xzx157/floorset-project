@@ -17,6 +17,8 @@
 | [experiments/INDEX.md](experiments/INDEX.md) | 正式验证记录 |
 | [DESIGN.md](experiments/versions/v004_compact/DESIGN.md) | 当前架构和合法化原理 |
 | [MODEL.json](experiments/versions/v004_compact/MODEL.json) | 参数量、数据划分、训练来源、权重哈希和最终结果 |
+| [DATA_AUDIT.json](experiments/versions/v004_compact/DATA_AUDIT.json) | 样本级审计及共享几何排除 |
+| [CLEAN_SELECTION.json](experiments/versions/v004_compact/CLEAN_SELECTION.json) | 10,752 例干净内部集的第 9、10 轮复核 |
 | [input.py](experiments/versions/v004_compact/input.py) | 模块、引脚和约束组 token、关系偏置、MIB 共享形状条件 |
 | [model.py](experiments/versions/v004_compact/model.py) | 12 层编码器、4 层解码器及中心、形状、方向、接触预测头 |
 | [output.py](experiments/versions/v004_compact/output.py) | 根据面积及宽高比恢复矩形，共享同形尺寸、恢复固定几何 |
@@ -65,4 +67,6 @@
 
 正式源码与权重受指纹保护。继续实验应复制当前 Python 文件与 DESIGN 到新版本，使用 `train_transformer.py --version <新版本>`；不复制旧的 `runs/`、`checkpoints/`。第二阶段由其负责人维护。
 
-与 v003 相比，本轮官方本地成本由 1.853016 降至 1.669295，100 例 solve 合计由 301.50 秒缩短至 221.56 秒；两版均 100/100 可行。初始化单列，正式比赛时间中位数仍未知。[评分与计时口径](../../docs/TIMING_AND_SCORING.md)。
+与 v003 相比，本轮官方本地成本由 1.853016 降至 1.669295，100 例 solve 合计由 302.28 秒缩短至 221.56 秒；两版均 100/100 可行。初始化单列，正式比赛时间中位数仍未知。[评分与计时口径](../../docs/TIMING_AND_SCORING.md)。
+
+内部原留出 11,200 例发现 448 个共享参考布局，现已从验证索引中排除，干净内部集为 10,752 例。第 10 轮经完整干净集复核仍胜于第 9 轮；生产权重和公开验收输出未变。原训练指标与旧内部 24 例的独立性限制见[数据协议](../../docs/DATA_PROTOCOL.md)。

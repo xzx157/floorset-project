@@ -1,0 +1,78 @@
+{
+  "criterion": "Minimum fixed geometry_weight=1 loss, mean of nonshuffled batches, on every clean internal held-out example; no public inputs or gradients.",
+  "examples": 10752,
+  "batch_size": 128,
+  "excluded_shared_geometry_examples": 448,
+  "candidates": [
+    {
+      "path": "project/ml/initial_placement/experiments/versions/v003_transformer/checkpoints/model.pt",
+      "sha256": "2f45adfa1930f0d8cdc8f3bbe5114c1c6301fd22bb3d19452ffed182f5814675"
+    },
+    {
+      "path": "project/ml/initial_placement/experiments/versions/v004_compact/checkpoints/model.pt",
+      "sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+    }
+  ],
+  "split_audit_sha256": "f6c60e5a27e828bca50e7403590a92fc0b2344b09381d53042ffc48b0f29ec32",
+  "results": [
+    {
+      "path": "project/ml/initial_placement/experiments/versions/v003_transformer/checkpoints/model.pt",
+      "epoch": 9,
+      "sha256": "2f45adfa1930f0d8cdc8f3bbe5114c1c6301fd22bb3d19452ffed182f5814675",
+      "clean_internal_metrics": {
+        "loss": 0.0713449970242523,
+        "center": 0.0032470806074256656,
+        "shape": 0.11413422821178323,
+        "direction": 0.2045095263137704,
+        "contact": 0.7104360557028225,
+        "overlap": 0.004304342282315095,
+        "boundary": 0.00020201107327011414,
+        "group_contact": 0.03571229929193145,
+        "wire": 0.00152890017211792,
+        "bbox": 0.00547518605543744,
+        "movement": 0.0002511275812312739
+      },
+      "seconds": 15.065178262069821
+    },
+    {
+      "path": "project/ml/initial_placement/experiments/versions/v004_compact/checkpoints/model.pt",
+      "epoch": 10,
+      "sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+      "clean_internal_metrics": {
+        "loss": 0.07112047413275355,
+        "center": 0.003137719961246365,
+        "shape": 0.11334169150463172,
+        "direction": 0.2026359411399989,
+        "contact": 0.7022025606461934,
+        "overlap": 0.0036374828584181764,
+        "boundary": 0.00015327278768901515,
+        "group_contact": 0.03561086011385279,
+        "wire": 0.006710003562537687,
+        "bbox": 0.021574771586096005,
+        "movement": 0.00021880378586675286
+      },
+      "seconds": 13.08713252376765
+    }
+  ],
+  "selected": {
+    "path": "project/ml/initial_placement/experiments/versions/v004_compact/checkpoints/model.pt",
+    "epoch": 10,
+    "sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+    "clean_internal_metrics": {
+      "loss": 0.07112047413275355,
+      "center": 0.003137719961246365,
+      "shape": 0.11334169150463172,
+      "direction": 0.2026359411399989,
+      "contact": 0.7022025606461934,
+      "overlap": 0.0036374828584181764,
+      "boundary": 0.00015327278768901515,
+      "group_contact": 0.03561086011385279,
+      "wire": 0.006710003562537687,
+      "bbox": 0.021574771586096005,
+      "movement": 0.00021880378586675286
+    },
+    "seconds": 13.08713252376765
+  },
+  "public_data_read": false,
+  "gradient_updates": 0
+}

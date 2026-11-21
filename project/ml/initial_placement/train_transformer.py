@@ -97,6 +97,9 @@ def main():
         best = min(best, selected['internal_validation_loss'])
     metadata = dict(config=config, parameters=sum(p.numel() for p in model.parameters()),
                     training_samples=len(training), internal_validation_samples=len(validation),
+                    clean_internal_validation_layouts=validation.clean_internal_validation_layouts,
+                    excluded_shared_geometry_layouts=validation.excluded_validation_layouts,
+                    split_audit_sha256=validation.split_audit_sha256,
                     training_shards=training.records, internal_validation_shards=validation.records,
                     seed=args.seed, device=str(device), gpu=torch.cuda.get_device_name(0) if device.type == 'cuda' else None,
                     torch=str(torch.__version__), cuda=torch.version.cuda, source_sha256=sources,
