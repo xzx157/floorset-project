@@ -1,3 +1,5 @@
 # Preserve the exact source bytes recorded for each version.
 /traditional/experiments/versions/*/my_optimizer.py -text -whitespace
 /ml/initial_placement/experiments/versions/*/*.py -text -whitespace
+/ml/initial_placement/experiments/versions/*/PROXY_CALIBRATION.json -text
+/docs/official/alpha_median_runtimes.csv -text -whitespace

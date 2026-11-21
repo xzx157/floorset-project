@@ -1,0 +1,20 @@
+{
+  "scope": "Fresh-process initialization audit only; no test data or solve called",
+  "module_import_seconds": 0.8338299691677094,
+  "constructor_seconds": 2.850478750653565,
+  "torch_import_excluded": true,
+  "includes_fixed_synthetic_numba_warmup": true,
+  "device": "NVIDIA A100 80GB PCIe",
+  "cpu_threads": 2,
+  "maximum_search_workers": 2,
+  "source_checkpoint_calibration_verified": true,
+  "gpu_uuid": "GPU-be0df8ba-d9a9-5853-f1af-ff6955956315",
+  "python": "3.10.12",
+  "torch": "2.1.0+cu121",
+  "numpy": "1.21.5",
+  "scipy": "1.8.0",
+  "numba": "0.57.1",
+  "llvmlite": "0.40.1",
+  "clarabel": "0.9.0",
+  "openblas_threads": 1
+}

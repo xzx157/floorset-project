@@ -6,7 +6,7 @@
 
 A100 Transformer 的独立环境和服务器复现命令见
 [Transformer 训练与验证](docs/TRANSFORMER_TRAINING.md)，依赖清单为
-[environment-a100.txt](docs/environment-a100.txt)。完整 Transformer 已在 Linux A100 环境验收。Windows 的原有 CPU 清单用于传统对照；运行 Transformer 及其测试还需要额外安装 `osqp==1.1.3`，并取得匹配权重。
+[environment-a100.txt](docs/environment-a100.txt)。完整 Transformer 已在 Linux A100 环境验收。Windows 的原有 CPU 清单用于传统对照；当前 v005 的 Numba/Clarabel 清单按课程 Linux Python 3.10 验证，不能直接照搬到此 Windows Python 3.12 环境；请按 A100 环境部署并取得匹配权重。
 
 已验证的 Windows CPU 环境为 Python 3.12 和 PyTorch 2.14.1。初次部署时创建虚拟环境并检查依赖：
 
@@ -46,7 +46,7 @@ solve(block_count, area_targets, b2b_connectivity, p2b_connectivity,
 
 自由模块的 `target_positions` 四列为 `-1`。固定形状模块给定宽高，预放置模块给定全部四列。边界位左、右、上、下分别为 `1、2、4、8`，可组合为角。边界按求解后实际外接框计算。
 
-输出是按原模块编号排列的 `block_count` 个 `(x,y,w,h)`，坐标指左下角，宽高必须为正。官方检查重叠、自由模块面积 ±1%、固定尺寸和预放置几何。Grouping、MIB 和 Boundary 在可行解中计入软约束罚分。[官方评测器](../iccad2026contest/iccad2026_evaluate.py) · [官方题目说明](../iccad2026contest/README.md)
+输出是按原模块编号排列的 `block_count` 个 `(x,y,w,h)`，坐标指左下角，宽高必须为正，坐标必须非负（官方 Q19，本版本额外检查）。官方本地检查器检查重叠、自由模块面积 ±1%、固定尺寸和预放置几何。Grouping、MIB 和 Boundary 在可行解中计入软约束罚分。[官方评测器](../iccad2026contest/iccad2026_evaluate.py) · [官方题目说明](../iccad2026contest/README.md)
 
 ## 运行评测
 
@@ -84,3 +84,8 @@ solve(block_count, area_targets, b2b_connectivity, p2b_connectivity,
 ## 建立新版本
 
 在所选路线的 `experiments/versions/` 下新建目录，准备 `DESIGN.md` 和 `my_optimizer.py`。使用统一入口评测，新运行按版本归档。已有归档的求解器和默认权重受指纹保护。修改算法或重新训练用于正式评测的权重时，从新版本开始。[工作约定](AGENTS.md)
+
+
+## 官方时间参考估分
+
+完整公开验证后，用 `project/scripts/score_report.py --summary <正式 summary.json> --output <project 内新目录>` 生成公式各项与逐例 CSV。匹配原始官方 Alpha 时间表，并额外验证非负坐标。当前参考估分 0.779486，本地 R=1 为 1.099050；不是组织方榜单成绩。详见 [评分说明](docs/TIMING_AND_SCORING.md)。

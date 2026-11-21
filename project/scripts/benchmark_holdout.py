@@ -20,9 +20,12 @@ from project.ml.initial_placement.transformer_dataset import LayoutDataset
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--versions', nargs='+', required=True)
-    parser.add_argument('--scales', type=int, nargs='+', default=[21, 40, 60, 80, 100, 120])
+    parser.add_argument('--scales', type=int, nargs='+', default=[21, 40, 60, 80, 101, 120])
     parser.add_argument('--per-scale', type=int, default=2)
     parser.add_argument('--offset', type=int, default=0, help='Skip this many layouts of each held-out shard')
+    parser.add_argument('--compatible-mib', action='store_true', help='Input-only filter for jointly compatible MIB area/dimension constraints')
+    parser.add_argument('--mib-policy', choices=['original','compatible-partition'], default='original',
+                        help='Explicit input-only task variant; never used for official public inputs')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     if args.output.exists() or not args.output.resolve().is_relative_to(ROOT / 'project'):
@@ -49,12 +52,30 @@ def main():
             continue
         shard = data.shards[shard_id]
         sample = data[index]
+        if args.compatible_mib and sample['mib_conflicts']:
+            continue
         counts[n] += 1
         block = shard[0][layout]
         valid = block[:, 0] > 0
-        areas, flags = block[valid, 0], block[valid, 1:]
+        areas, flags = block[valid, 0], block[valid, 1:].clone()
         b2b, p2b, pins = [shard[j][layout] for j in (1, 2, 3)]
         known = sample['known']*sample['scale']
+        if args.mib_policy == 'compatible-partition':
+            from project.ml.initial_placement.experiments.versions.v005_neural_physics.geometry import shared_shapes
+            original=flags[:,2].clone()
+            side=np.sqrt(areas.numpy())
+            rectangles=np.column_stack((np.zeros((n,2)),side,side))
+            adjusted,shape_index,shape_groups=shared_shapes(rectangles,areas.numpy(),flags.numpy(),known.numpy())
+            flags[:,2]=0
+            next_id=1
+            for members in shape_groups:
+                if len(members)>1 and original[int(members[0])]>0:
+                    flags[members,2]=next_id;next_id+=1
+            frozen={}
+            for i in np.flatnonzero((shape_index<0)&(original.numpy()>0)):
+                frozen.setdefault((int(original[i]),*adjusted[i,2:]),[]).append(int(i))
+            for members in frozen.values():
+                if len(members)>1:flags[members,2]=next_id;next_id+=1
         target = (sample['target']*sample['scale']).tolist()
         metrics = shard[6][layout].reshape(-1)
         baseline = dict(area_baseline=float(metrics[0]), hpwl_baseline=float(metrics[-2]+metrics[-1]))
@@ -81,7 +102,7 @@ def main():
                  weighted_cost=compute_total_score([r['results'][name]['metrics']['cost'] for r in records],
                                                    [r['blocks'] for r in records]),
                  solve_seconds=sum(r['results'][name]['seconds'] for r in records)) for name in models}
-    report = dict(scope='Development on original internal held-out shards, not the official public validation set; no gradients or updates.',
+    report = dict(scope='Internal held-out data only; no gradients. mib_policy explicitly identifies original tasks or input-only compatible-MIB task variants. Not official public validation.',
                   arguments=vars(args) | {'output': str(args.output)}, fingerprints=fingerprints,
                   aggregate=aggregate, records=records)
     args.output.parent.mkdir(parents=True, exist_ok=True)
