@@ -15,3 +15,10 @@
 /ml/initial_placement/experiments/versions/v02[0-9]_*/**/*.csv -text -whitespace
 /ml/initial_placement/experiments/versions/v02[0-9]_*/DESIGN.md -text -whitespace
 /scripts/fit_quality_proxies.py -text -whitespace
+# Preserve the new RL geometry component and its validation fingerprints.
+/ml/layout_refinement/experiments/versions/*/*.py -text -whitespace
+/ml/layout_refinement/experiments/versions/*/DESIGN.md -text -whitespace
+/ml/layout_refinement/experiments/versions/*/VALIDATION.json -text -whitespace
+/ml/layout_refinement/geometry.py -text -whitespace
+/ml/layout_refinement/requirements-geometry.txt -text -whitespace
+/tests/test_rl_geometry.py -text -whitespace

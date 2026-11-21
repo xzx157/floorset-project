@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "scope": "Synthetic checks only; no official samples or model weights",
+  "timestamp_utc": "2026-11-21T18:57:28.414555+00:00",
+  "passed": true,
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "dependencies": {
+    "numpy": "1.23.5",
+    "scipy": "1.11.4",
+    "shapely": "2.1.2"
+  },
+  "unit_tests": {
+    "run": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "seed": 20261122,
+  "per_case_budget_seconds": 5.0,
+  "config": {
+    "max_shape_trials": 8,
+    "z_step": 0.22314355131420976,
+    "max_abs_z": 0.6931471805599453,
+    "gap_weight": 2.0,
+    "movement_weight": 1e-07,
+    "contact_fraction": 0.001
+  },
+  "source_sha256": {
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/checks.py": "cdd54a3fc6e0bab8c2b7e8c6b0c0118894730c97c1492f4785def6ea93a9e645",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/contracts.py": "f0528585f74f302dac328314c52399349f33ce6e05380316677be59dfa28a2c5",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/geometry.py": "31b2b566a91390243eabcb929c124d34147559bccf7fa015ee6d8525322ccf69",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/objective.py": "fe3c1951646c6fea6f44e073570d4194e8224e03312da0c232f9d738e4297f92",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/topology.py": "7b28e470ff2ad1fe2c01f6d36b31758da129f5645d4f1520dbc80d93cd4fca38",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/validate.py": "29419e39461d99af98d8d1f5d9d3d91c5935e5555bc75d07a779afb187b86f44",
+    "project/ml/layout_refinement/geometry.py": "1808927c62a5b72dfbde0ddb40318f2e2c112cf65db6771ff7ab5b2889858605",
+    "project/ml/layout_refinement/requirements-geometry.txt": "e2874e44ba0e5facad7edc12dcb567d5838dcf400723ca5867ad54b12a6ce26d",
+    "project/tests/test_rl_geometry.py": "70355298cb933e6594294ac65d5291808e57904a6b286b8d3ed957f60236093c"
+  },
+  "synthetic_cases": [
+    {
+      "name": "synthetic_grid_21",
+      "blocks": 21,
+      "status": "ok",
+      "hard_legal": true,
+      "cost_before": 48.99933907532374,
+      "cost_after": 3.683514463407991,
+      "nonworsening_proxy": true,
+      "soft_before": {
+        "boundary_violations": 0,
+        "grouping_violations": 16,
+        "mib_violations": 0,
+        "total_soft_violations": 16,
+        "max_possible_violations": 16,
+        "violations_relative": 1.0
+      },
+      "soft_after": {
+        "boundary_violations": 0,
+        "grouping_violations": 0,
+        "mib_violations": 0,
+        "total_soft_violations": 0,
+        "max_possible_violations": 16,
+        "violations_relative": 0.0
+      },
+      "elapsed_seconds": 0.06689419999020174,
+      "diagnostics": {
+        "lp_calls": 9,
+        "shape_trials": 8,
+        "rejected_candidates": 0,
+        "solver": "scipy/highs-ds",
+        "threads": 2,
+        "seed": 20261122,
+        "final_metrics": {
+          "wire": 1388.3827771121914,
+          "bbox_area": 65.0,
+          "boundary_violations": 0,
+          "grouping_violations": 0,
+          "mib_violations": 0,
+          "total_soft_violations": 0,
+          "max_possible_violations": 16,
+          "violations_relative": 0.0
+        },
+        "last_solver_status": 0,
+        "reason": "best_checked_candidate",
+        "budget_seconds": 5.0,
+        "budget_overrun_seconds": 0.0
+      }
+    },
+    {
+      "name": "synthetic_grid_70",
+      "blocks": 70,
+      "status": "ok",
+      "hard_legal": true,
+      "cost_before": 46.225545748045434,
+      "cost_after": 6.70338958157522,
+      "nonworsening_proxy": true,
+      "soft_before": {
+        "boundary_violations": 0,
+        "grouping_violations": 56,
+        "mib_violations": 0,
+        "total_soft_violations": 56,
+        "max_possible_violations": 56,
+        "violations_relative": 1.0
+      },
+      "soft_after": {
+        "boundary_violations": 0,
+        "grouping_violations": 7,
+        "mib_violations": 0,
+        "total_soft_violations": 7,
+        "max_possible_violations": 56,
+        "violations_relative": 0.125
+      },
+      "elapsed_seconds": 0.32228160003433004,
+      "diagnostics": {
+        "lp_calls": 9,
+        "shape_trials": 8,
+        "rejected_candidates": 0,
+        "solver": "scipy/highs-ds",
+        "threads": 2,
+        "seed": 20261122,
+        "final_metrics": {
+          "wire": 6815.31006497182,
+          "bbox_area": 462.0,
+          "boundary_violations": 0,
+          "grouping_violations": 7,
+          "mib_violations": 0,
+          "total_soft_violations": 7,
+          "max_possible_violations": 56,
+          "violations_relative": 0.125
+        },
+        "last_solver_status": 0,
+        "reason": "best_checked_candidate",
+        "budget_seconds": 5.0,
+        "budget_overrun_seconds": 0.0
+      }
+    },
+    {
+      "name": "synthetic_grid_120",
+      "blocks": 120,
+      "status": "ok",
+      "hard_legal": true,
+      "cost_before": 46.237948364503715,
+      "cost_after": 6.737696672818115,
+      "nonworsening_proxy": true,
+      "soft_before": {
+        "boundary_violations": 0,
+        "grouping_violations": 96,
+        "mib_violations": 0,
+        "total_soft_violations": 96,
+        "max_possible_violations": 96,
+        "violations_relative": 1.0
+      },
+      "soft_after": {
+        "boundary_violations": 0,
+        "grouping_violations": 9,
+        "mib_violations": 0,
+        "total_soft_violations": 9,
+        "max_possible_violations": 96,
+        "violations_relative": 0.09375
+      },
+      "elapsed_seconds": 0.7867545000044629,
+      "diagnostics": {
+        "lp_calls": 9,
+        "shape_trials": 8,
+        "rejected_candidates": 0,
+        "solver": "scipy/highs-ds",
+        "threads": 2,
+        "seed": 20261122,
+        "final_metrics": {
+          "wire": 13993.02476556628,
+          "bbox_area": 899.0,
+          "boundary_violations": 0,
+          "grouping_violations": 9,
+          "mib_violations": 0,
+          "total_soft_violations": 9,
+          "max_possible_violations": 96,
+          "violations_relative": 0.09375
+        },
+        "last_solver_status": 0,
+        "reason": "best_checked_candidate",
+        "budget_seconds": 5.0,
+        "budget_overrun_seconds": 0.0
+      }
+    }
+  ]
+}

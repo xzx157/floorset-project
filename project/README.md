@@ -18,7 +18,7 @@
 
 沿用原第10轮神经权重，无新增神经梯度。两个参考代理仅3000训练例拟合，1024内部例只验证；原训练56,000例，审计后的干净内部验证10,752例。公开不进入拟合，跨版本公开比较仍有长期选择偏差。代理取舍有估计风险，实测无退化不代表普遍保证或全局最优。[数据协议](docs/DATA_PROTOCOL.md)
 
-本次也保留v012公开回退0.767043及所有内部失败/未采用方案。[研究与选择依据](docs/QUALITY_RESEARCH.md)；v008及其他已归档源码、权重未覆盖。第二阶段保持原样。
+本次也保留v012公开回退0.767043及所有内部失败/未采用方案。[研究与选择依据](docs/QUALITY_RESEARCH.md)；v008及其他已归档源码、权重未覆盖。第二阶段新增独立的[固定拓扑几何后端](ml/layout_refinement/README.md#几何优化调用)，尚未接入正式求解。
 
 先读[第一阶段实现和修改方向](ml/initial_placement/README.md)，复现见[训练指南](docs/TRANSFORMER_TRAINING.md)与[评测指南](GUIDE.md)。服务器材料统一位于当前账户`$HOME/芯片设计自动化/`，只占用一张A100。
 
@@ -103,7 +103,7 @@ project/
 │   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -111,7 +111,7 @@ project/
 │   │   │   │   │   ├── model.py  神经网络架构和预测头
 │   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
 │   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   ├── v006_constraint_polish/
 │   │   │   │   │   ├── alpha_reference/
 │   │   │   │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
@@ -131,7 +131,7 @@ project/
 │   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -140,7 +140,7 @@ project/
 │   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
 │   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
 │   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   ├── v007_budget_proxy/
 │   │   │   │   │   ├── alpha_reference/
 │   │   │   │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
@@ -159,7 +159,7 @@ project/
 │   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -169,7 +169,7 @@ project/
 │   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
 │   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
 │   │   │   │   │   ├── proxy.py  输入/原神经输出特征和训练参考成本代理
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   ├── v008_guarded_polish/
 │   │   │   │   │   ├── alpha_reference/
 │   │   │   │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
@@ -191,7 +191,7 @@ project/
 │   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -201,7 +201,7 @@ project/
 │   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
 │   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
 │   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   ├── v009_guarded_continuation/
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
@@ -211,7 +211,7 @@ project/
 │   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -221,7 +221,7 @@ project/
 │   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
 │   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
 │   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   ├── v010_shape_neighborhood/
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
@@ -231,7 +231,7 @@ project/
 │   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -242,7 +242,7 @@ project/
 │   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
 │   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
 │   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   ├── v011_contact_bundle/
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
@@ -252,7 +252,7 @@ project/
 │   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -263,7 +263,7 @@ project/
 │   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
 │   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
 │   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   ├── v012_shape_restoration/
 │   │   │   │   │   ├── alpha_reference/
 │   │   │   │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
@@ -282,7 +282,7 @@ project/
 │   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -293,7 +293,7 @@ project/
 │   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
 │   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
 │   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   ├── v013_discrete_repair/
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
@@ -304,7 +304,7 @@ project/
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
 │   │   │   │   │   ├── discrete.py  未采用的固定尺寸MILP软约束修复
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -315,7 +315,7 @@ project/
 │   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
 │   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
 │   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   ├── v014_neural_portfolio/
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
@@ -325,7 +325,7 @@ project/
 │   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -338,7 +338,7 @@ project/
 │   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
 │   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
 │   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   ├── v015_selective_constraints/
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
@@ -348,7 +348,7 @@ project/
 │   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -359,7 +359,7 @@ project/
 │   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
 │   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
 │   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   ├── v016_guarded_multistart/
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
@@ -369,7 +369,7 @@ project/
 │   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -381,7 +381,7 @@ project/
 │   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
 │   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
 │   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   ├── v017_reference_guided/
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
@@ -391,7 +391,7 @@ project/
 │   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -403,7 +403,7 @@ project/
 │   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
 │   │   │   │   │   ├── proxy.py  输入/原神经输出特征和训练参考成本代理
 │   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   ├── v018_conic_polish/
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
@@ -413,7 +413,7 @@ project/
 │   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -424,7 +424,7 @@ project/
 │   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
 │   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
 │   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   ├── v019_accurate_polish/
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
@@ -434,7 +434,7 @@ project/
 │   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -445,7 +445,7 @@ project/
 │   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
 │   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
 │   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   ├── v020_refined_reference/
 │   │   │   │   │   ├── alpha_reference/
 │   │   │   │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
@@ -465,7 +465,7 @@ project/
 │   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -477,7 +477,7 @@ project/
 │   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
 │   │   │   │   │   ├── proxy.py  输入/原神经输出特征和训练参考成本代理
 │   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   ├── v021_reference_generation/
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
@@ -487,7 +487,7 @@ project/
 │   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -499,7 +499,7 @@ project/
 │   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
 │   │   │   │   │   ├── proxy.py  输入/原神经输出特征和训练参考成本代理
 │   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   │   └── v022_constraint_portfolio/
 │   │   │   │       ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │       ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
@@ -511,7 +511,7 @@ project/
 │   │   │   │       ├── conic.py  位置/形状联合面积锥合法化
 │   │   │   │       ├── contact_repair.py  保持硬几何的短程分组接触修复
 │   │   │   │       ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │       ├── geometry.py  共享形状、组树、量化和硬合法检查
+│   │   │   │       ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │       ├── input.py  模块、引脚、约束组token及关系编码
 │   │   │   │       ├── kernels.py  缓存质量统计、关系选择与几何内核
 │   │   │   │       ├── legalize.py  候选生成、搜索调度及硬合法检查
@@ -524,15 +524,28 @@ project/
 │   │   │   │       ├── portfolio.py  残余软约束候选组合的内部研究
 │   │   │   │       ├── proxy.py  输入/原神经输出特征和训练参考成本代理
 │   │   │   │       ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │       └── topology.py  同轴分离DAG的传递边约简
+│   │   │   │       └── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │   └── INDEX.md  全部正式运行及结果索引
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── fetch_transformer_data.py  固定原始分片下载和SHA校验
 │   │   ├── train_transformer.py  单GPU训练、内部验证和恢复
 │   │   └── transformer_dataset.py  原始分片、审计绑定、允许几何和干净划分
 │   ├── layout_refinement/
+│   │   ├── experiments/
+│   │   │   └── versions/
+│   │   │       └── v001_lp_geometry/
+│   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │           ├── VALIDATION.json  具名实验、审计或性能证据与指纹
+│   │   │           ├── checks.py  实际矩形硬检查和三类软约束违反统计
+│   │   │           ├── contracts.py  阶段输入适配、掩码、配置和结果类型
+│   │   │           ├── geometry.py  几何优化、输出与实际硬约束检查
+│   │   │           ├── objective.py  固定输入尺度的搜索代理目标
+│   │   │           ├── topology.py  分离DAG的提取、验证或传递边约简
+│   │   │           └── validate.py  该模块对应的数据、模型或几何实现
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
+│   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
+│   │   ├── requirements-geometry.txt  独立几何后端和合成检查的固定依赖
 │   │   └── train.py  该模块对应的数据、模型或几何实现
 │   └── README.md  目录入口、文件级介绍与修改位置
 ├── scripts/
@@ -556,6 +569,7 @@ project/
 │   ├── test_groupflow.py  对应算法与接口的自动检查
 │   ├── test_guarded_polish.py  对应算法与接口的自动检查
 │   ├── test_physics.py  对应算法与接口的自动检查
+│   ├── test_rl_geometry.py  对应算法与接口的自动检查
 │   ├── test_shape_neighborhood.py  对应算法与接口的自动检查
 │   └── test_transformer.py  对应算法与接口的自动检查
 ├── traditional/

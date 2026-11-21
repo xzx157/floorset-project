@@ -2,7 +2,7 @@
 
 两人以本文件约定第一阶段布局生成与第二阶段 RL 搜索的边界。第一阶段交付按原模块编号排列的合法矩形；第二阶段在预算内搜索，返回已检查的最佳布局。拓扑搜索采用“修改拓扑 → 内层几何优化 → 检查实际矩形 → 计算奖励”的顺序。
 
-本次在 `main` 固定协议，RL 开发分支为 `research/rl-search`。下文函数和数据类型是待实现的内部接口规范；当前官方入口和已有监督训练程序仍按各自接口运行。协议不预先限定 PPO、DQN 或某一种拓扑表示。
+本协议在 `main` 固定，RL 开发分支为 `research/rl-search`。内层 `optimize_geometry` 和输入类型现由 [v001 几何后端](../ml/layout_refinement/README.md#几何优化调用)实现；外层 `refine` 和 RL 训练仍待实现。当前官方入口和已有监督训练程序按各自接口运行。协议不预先限定 PPO、DQN 或某一种拓扑表示。
 
 ## 分工与代码位置
 
@@ -100,6 +100,8 @@ optimize_geometry(problem: ProblemInput,
 
 `GeometryResult` 包含 `status`（`ok / infeasible / timeout / error`）、`layout` 和实际 `elapsed_seconds`。只有 `ok` 可携带候选矩形并进入接收检查；其余状态的 `layout=None`。`ok` 仍须独立检查候选拓扑及硬约束。内层在限时内返回一个检查合格的可行解即可，不要求证明几何全局最优；训练与推理采用相同版本、容差和预算规则。
 
+v001 在签名末尾提供可选关键字 `config: GeometryConfig`，并向结果增加可选的 `cost`、`objective_id`、`soft_violations` 和 `diagnostics`。它使用固定尺寸位置 LP 与有限精确面积 z 候选，`infeasible` 仅表示所试尺寸未获得可行解。公共入口见 [geometry.py](../ml/layout_refinement/geometry.py)，算法与独立依赖见 [DESIGN.md](../ml/layout_refinement/experiments/versions/v001_lp_geometry/DESIGN.md)。这些是 v1 的兼容扩展；外层仍只接收 `ok` 并保留自身回退布局。
+
 `SearchResult` 包含以下字段：
 
 | 字段 | 约定 |
@@ -141,7 +143,7 @@ Grouping、MIB 和 Boundary 按官方口径计入软成本，默认不作为硬�
 
 已有 [model.py](../ml/layout_refinement/model.py) 与 [train.py](../ml/layout_refinement/train.py) 保留候选收益回归接口：`feature_names / features[M,9] / gains[M]`。其中 `gains` 是一步成本差，不是累计回报、Q 值或 PPO advantage。RL rollout、旧策略概率、value、终止标志等使用独立带版本的数据格式，不能直接写入该训练文件冒充兼容数据。
 
-实现交接时至少核对以下行为；本次仅提交协议，尚未实现或声称通过这些运行验收：
+实现完整交接时至少核对以下行为。当前几何组件仅进行了独立合成检查，尚未通过完整两阶段求解器的运行验收：
 
 - 适配器调用第一阶段后，编号、单位、掩码与硬合法性保持正确；覆盖无连线、固定形状、预放置和空实例。
 - 零预算返回初值；非法动作和几何超时可回滚；调用数、尝试数和实际时间包含失败路径；初值及输入数组不被修改。

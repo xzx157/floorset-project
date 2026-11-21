@@ -6,7 +6,7 @@
 
 单A100公开100例全部硬合法、非负且重评分一致。**Alpha官方历史逐例时间参考0.739267，本地R=1分1.042542，完整solve95.56秒**；参考分不是榜单，0.7尚未达到。[完整结果](initial_placement/experiments/versions/v020_refined_reference/RESULTS.md)
 
-原Transformer第10轮权重不变。高精度QP、共享形状搜索和仅训练集拟合的参考代理改善质量，代理取舍存在估计风险。公开长期选择偏差保留，第二阶段保持原样。
+原Transformer第10轮权重不变。高精度QP、共享形状搜索和仅训练集拟合的参考代理改善质量，代理取舍存在估计风险。公开长期选择偏差保留。第二阶段新增独立的[固定拓扑几何后端](layout_refinement/README.md#几何优化调用)，尚未接入这些正式结果。
 
 ## 文件介绍
 
@@ -40,6 +40,7 @@
 | [RESULTS.md](initial_placement/experiments/versions/v020_refined_reference/RESULTS.md) | 正式公式各项和所有局限 |
 | [experiments/INDEX.md](initial_placement/experiments/INDEX.md) | 所有正式运行 |
 | [layout_refinement/README.md](layout_refinement/README.md) | 第二阶段接口与每文件职责 |
+| [layout_refinement/geometry.py](layout_refinement/geometry.py) | 供外层 RL 调用的传统几何优化与硬软检查 |
 | [layout_refinement/model.py](layout_refinement/model.py) | 第二阶段候选收益网络，保持原样 |
 | [layout_refinement/train.py](layout_refinement/train.py) | 第二阶段独立训练入口，保持原样 |
 
