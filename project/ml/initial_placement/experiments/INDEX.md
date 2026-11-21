@@ -6,3 +6,4 @@
 | 版本 / 设计 | 运行 / 结果 | 样例 | 种子 | 线程 | 流程 | 合法数 | 成本总分 | 求解秒数合计 | 对比组 |
 |---|---|---|---|---|---|---|---|---|---|
 | [v003_transformer](versions/v003_transformer/DESIGN.md) | [v003_transformer__my_optimizer__cases_all100__20261121_030747_472827_seed20261011](versions/v003_transformer/runs/v003_transformer__my_optimizer__cases_all100__20261121_030747_472827_seed20261011/summary.json) | 全部100例 | 20261011 | 2 | 通过 | 100/100 | 1.853016 | 301.500 | 485a7aeeeac9 |
+| [v004_compact](versions/v004_compact/DESIGN.md) | [v004_compact__my_optimizer__cases_all100__20261121_124514_622382_seed20261011](versions/v004_compact/runs/v004_compact__my_optimizer__cases_all100__20261121_124514_622382_seed20261011/summary.json) | 全部100例 | 20261011 | 2 | 通过 | 100/100 | 1.669295 | 221.558 | 457ae680c527 |

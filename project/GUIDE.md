@@ -66,6 +66,8 @@ solve(block_count, area_targets, b2b_connectivity, p2b_connectivity,
 
 脚本检查接口、调用官方评分、保存坐标并重评分。退出码 `0` 表示流程通过，`1` 表示流程错误，指定 `--require-feasible` 时出现非法布局则返回 `2`。
 
+评分下限、初始化和 solve 计时边界详见[评分与计时口径](docs/TIMING_AND_SCORING.md)。本地验证分不包含正式比赛的跨提交运行时间排名。
+
 ## 阅读评测结果
 
 从路线的实验索引进入版本的 `runs/<运行名>/`。默认每次创建独立结果目录。

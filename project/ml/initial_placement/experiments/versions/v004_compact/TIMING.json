@@ -1,0 +1,299 @@
+{
+  "initialization_seconds": 0.8136433521285653,
+  "sample_source": "Original internal held-out layouts, index 6",
+  "archived_solve_seconds": {
+    "total": 221.55811882019043,
+    "mean": 2.215581188201904,
+    "median": 1.9820178747177124,
+    "p95": 4.293065357208252,
+    "maximum": 5.698207855224609
+  },
+  "archived_pipeline_wall_seconds": 249.95046875812113,
+  "archived_local_score": 1.6692950230097625,
+  "runtime_ratio_scenarios": [
+    {
+      "your_time_over_submission_median": 0.25,
+      "score": 1.168506516106834
+    },
+    {
+      "your_time_over_submission_median": 0.5,
+      "score": 1.355888882665217
+    },
+    {
+      "your_time_over_submission_median": 1.0,
+      "score": 1.6692950230097625
+    },
+    {
+      "your_time_over_submission_median": 2.0,
+      "score": 2.0551432418029427
+    },
+    {
+      "your_time_over_submission_median": 4.0,
+      "score": 2.530178120769253
+    },
+    {
+      "your_time_over_submission_median": 8.0,
+      "score": 3.1150146581526044
+    }
+  ],
+  "device": "cuda:0",
+  "hardware": "NVIDIA A100 80GB PCIe",
+  "cpu_threads": 2,
+  "gpu_visibility": "GPU-be0df8ba-d9a9-5853-f1af-ff6955956315",
+  "timing_scope": "Solve only; initialization and data loading excluded. Phase timers add instrumentation overhead; nested phases are inclusive, not additive.",
+  "score_scope": "Official local RuntimeFactor=1; scenario scores are hypothetical, not leaderboard scores.",
+  "instrumented_profiles": [
+    {
+      "case": 0,
+      "total_seconds": 0.5570615874603391,
+      "inclusive_phase_seconds": {
+        "encode": 0.001709531992673874,
+        "collate": 0.00018747802823781967,
+        "network": 0.006356954574584961,
+        "decode": 0.0003645876422524452,
+        "legalize.greedy": 0.021076934412121773,
+        "legalize.project": 0.025125276297330856,
+        "legalize.flexible_projection": 0.4546433975920081,
+        "legalize.repair_group_contacts": 0.013403848744928837,
+        "legalize.compact": 0.02755727618932724,
+        "legalize": 0.5475492095574737
+      },
+      "diagnostics": {
+        "route": "flex_group0_boundary1_irls_compact",
+        "accepted_compactions": 4,
+        "input_quality_proxy": 1.917204091814515,
+        "candidates": 8,
+        "accepted_contact_repairs": 0,
+        "unavoidable_preplaced_boundary": 0,
+        "mean_normalized_displacement": 0.08725662817136688,
+        "maximum_normalized_displacement": 0.31479558973060556,
+        "seconds": 0.5475107757374644,
+        "mib_input_conflicts": 1,
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 49,
+      "total_seconds": 1.4738746220245957,
+      "inclusive_phase_seconds": {
+        "encode": 0.0024685878306627274,
+        "collate": 0.0006242161616683006,
+        "network": 0.005605930462479591,
+        "decode": 0.00029268302023410797,
+        "legalize.greedy": 0.09807115327566862,
+        "legalize.project": 0.22985649667680264,
+        "legalize.flexible_projection": 0.8237416911870241,
+        "legalize.repair_group_contacts": 0.03260522894561291,
+        "legalize.compact": 0.26099429465830326,
+        "legalize": 1.463921481743455
+      },
+      "diagnostics": {
+        "route": "boundary_role_projection_contact_repair_irls_compact",
+        "accepted_compactions": 4,
+        "input_quality_proxy": 2.2951724596222913,
+        "candidates": 5,
+        "accepted_contact_repairs": 6,
+        "unavoidable_preplaced_boundary": 0,
+        "mean_normalized_displacement": 0.16188722527248509,
+        "maximum_normalized_displacement": 0.5421229656259257,
+        "seconds": 1.4638266023248434,
+        "mib_input_conflicts": 1,
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 99,
+      "total_seconds": 4.143782299011946,
+      "inclusive_phase_seconds": {
+        "encode": 0.002531786449253559,
+        "collate": 0.001080925576388836,
+        "network": 0.006522532552480698,
+        "decode": 0.0002907039597630501,
+        "legalize.greedy": 0.1861983835697174,
+        "legalize.project": 1.4173853993415833,
+        "legalize.flexible_projection": 1.4186418848112226,
+        "legalize.repair_group_contacts": 0.15569267235696316,
+        "legalize.compact": 0.9021615562960505,
+        "legalize": 4.132028503343463
+      },
+      "diagnostics": {
+        "route": "boundary_role_projection_contact_repair_irls_compact",
+        "accepted_compactions": 4,
+        "input_quality_proxy": 2.025306588871542,
+        "candidates": 5,
+        "accepted_contact_repairs": 6,
+        "unavoidable_preplaced_boundary": 0,
+        "mean_normalized_displacement": 0.11312837962602705,
+        "maximum_normalized_displacement": 0.3007006585701336,
+        "seconds": 4.131864515133202,
+        "mib_input_conflicts": 1,
+        "device": "cuda:0"
+      }
+    }
+  ],
+  "optimizer_sha256": "33f6a8f97edba9228dbfb988cbfcf8752c10be1313d39134f2f7b52b46a15e38",
+  "synchronized_solve_runs": [
+    {
+      "case": 0,
+      "repetition": 0,
+      "seconds": 0.7332297563552856,
+      "diagnostics": {
+        "route": "flex_group0_boundary1_irls_compact",
+        "accepted_compactions": 4,
+        "input_quality_proxy": 1.917204091814515,
+        "candidates": 8,
+        "accepted_contact_repairs": 0,
+        "unavoidable_preplaced_boundary": 0,
+        "mean_normalized_displacement": 0.08725662817136688,
+        "maximum_normalized_displacement": 0.31479558973060556,
+        "seconds": 0.5748089598491788,
+        "mib_input_conflicts": 1,
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 49,
+      "repetition": 0,
+      "seconds": 1.4951005233451724,
+      "diagnostics": {
+        "route": "boundary_role_projection_contact_repair_irls_compact",
+        "accepted_compactions": 4,
+        "input_quality_proxy": 2.2951724596222913,
+        "candidates": 5,
+        "accepted_contact_repairs": 6,
+        "unavoidable_preplaced_boundary": 0,
+        "mean_normalized_displacement": 0.16188722527248509,
+        "maximum_normalized_displacement": 0.5421229656259257,
+        "seconds": 1.4780756747350097,
+        "mib_input_conflicts": 1,
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 99,
+      "repetition": 0,
+      "seconds": 4.161438656970859,
+      "diagnostics": {
+        "route": "boundary_role_projection_contact_repair_irls_compact",
+        "accepted_compactions": 4,
+        "input_quality_proxy": 2.025306588871542,
+        "candidates": 5,
+        "accepted_contact_repairs": 6,
+        "unavoidable_preplaced_boundary": 0,
+        "mean_normalized_displacement": 0.11312837962602705,
+        "maximum_normalized_displacement": 0.3007006585701336,
+        "seconds": 4.148553567938507,
+        "mib_input_conflicts": 1,
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 0,
+      "repetition": 1,
+      "seconds": 0.5576391946524382,
+      "diagnostics": {
+        "route": "flex_group0_boundary1_irls_compact",
+        "accepted_compactions": 4,
+        "input_quality_proxy": 1.917204091814515,
+        "candidates": 8,
+        "accepted_contact_repairs": 0,
+        "unavoidable_preplaced_boundary": 0,
+        "mean_normalized_displacement": 0.08725662817136688,
+        "maximum_normalized_displacement": 0.31479558973060556,
+        "seconds": 0.5483234347775578,
+        "mib_input_conflicts": 1,
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 49,
+      "repetition": 1,
+      "seconds": 1.4730193810537457,
+      "diagnostics": {
+        "route": "boundary_role_projection_contact_repair_irls_compact",
+        "accepted_compactions": 4,
+        "input_quality_proxy": 2.2951724596222913,
+        "candidates": 5,
+        "accepted_contact_repairs": 6,
+        "unavoidable_preplaced_boundary": 0,
+        "mean_normalized_displacement": 0.16188722527248509,
+        "maximum_normalized_displacement": 0.5421229656259257,
+        "seconds": 1.463356544263661,
+        "mib_input_conflicts": 1,
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 99,
+      "repetition": 1,
+      "seconds": 4.190983633510768,
+      "diagnostics": {
+        "route": "boundary_role_projection_contact_repair_irls_compact",
+        "accepted_compactions": 4,
+        "input_quality_proxy": 2.025306588871542,
+        "candidates": 5,
+        "accepted_contact_repairs": 6,
+        "unavoidable_preplaced_boundary": 0,
+        "mean_normalized_displacement": 0.11312837962602705,
+        "maximum_normalized_displacement": 0.3007006585701336,
+        "seconds": 4.177981288172305,
+        "mib_input_conflicts": 1,
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 0,
+      "repetition": 2,
+      "seconds": 0.5608423026278615,
+      "diagnostics": {
+        "route": "flex_group0_boundary1_irls_compact",
+        "accepted_compactions": 4,
+        "input_quality_proxy": 1.917204091814515,
+        "candidates": 8,
+        "accepted_contact_repairs": 0,
+        "unavoidable_preplaced_boundary": 0,
+        "mean_normalized_displacement": 0.08725662817136688,
+        "maximum_normalized_displacement": 0.31479558973060556,
+        "seconds": 0.5512698031961918,
+        "mib_input_conflicts": 1,
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 49,
+      "repetition": 2,
+      "seconds": 1.471198907122016,
+      "diagnostics": {
+        "route": "boundary_role_projection_contact_repair_irls_compact",
+        "accepted_compactions": 4,
+        "input_quality_proxy": 2.2951724596222913,
+        "candidates": 5,
+        "accepted_contact_repairs": 6,
+        "unavoidable_preplaced_boundary": 0,
+        "mean_normalized_displacement": 0.16188722527248509,
+        "maximum_normalized_displacement": 0.5421229656259257,
+        "seconds": 1.4609584771096706,
+        "mib_input_conflicts": 1,
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 99,
+      "repetition": 2,
+      "seconds": 4.156271957792342,
+      "diagnostics": {
+        "route": "boundary_role_projection_contact_repair_irls_compact",
+        "accepted_compactions": 4,
+        "input_quality_proxy": 2.025306588871542,
+        "candidates": 5,
+        "accepted_contact_repairs": 6,
+        "unavoidable_preplaced_boundary": 0,
+        "mean_normalized_displacement": 0.11312837962602705,
+        "maximum_normalized_displacement": 0.3007006585701336,
+        "seconds": 4.144382447004318,
+        "mib_input_conflicts": 1,
+        "device": "cuda:0"
+      }
+    }
+  ]
+}

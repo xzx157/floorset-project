@@ -8,7 +8,7 @@ from pathlib import Path
 import torch
 from torch.utils.data import Dataset
 
-VERSION_PACKAGE = 'project.ml.initial_placement.experiments.versions.v003_transformer'
+VERSION_PACKAGE = 'project.ml.initial_placement.experiments.versions.v004_compact'
 
 
 class LayoutDataset(Dataset):
