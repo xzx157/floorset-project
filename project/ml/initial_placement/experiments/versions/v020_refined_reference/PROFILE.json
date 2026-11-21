@@ -1,0 +1,898 @@
+{
+  "optimizer": "project/ml/initial_placement/experiments/versions/v020_refined_reference/my_optimizer.py",
+  "optimizer_sha256": "ead8e6c5686f60fd20f972b6b431e01390cbb5c743769ab95e54af44ba8b24d7",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "platform": "Linux-5.15.0-190-generic-x86_64-with-glibc2.35",
+  "torch": "2.1.0+cu121",
+  "device": "cuda:0",
+  "hardware": "NVIDIA A100 80GB PCIe",
+  "gpu_visibility": "GPU-be0df8ba-d9a9-5853-f1af-ff6955956315",
+  "cpu_threads": 2,
+  "initialization_seconds": 7.62891467474401,
+  "synchronized_solve_runs": [
+    {
+      "case": 0,
+      "repetition": 0,
+      "seconds": 0.45268667954951525,
+      "diagnostics": {
+        "route": "physics41_group1_boundary1_step1",
+        "candidates": 7,
+        "input_quality_proxy": 1.5777532690823615,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 3,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.0194788733497262,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.01423608884215355,
+                "outputs": 2
+              }
+            ]
+          },
+          {
+            "seed": 41,
+            "continuous_seconds": 0.05078231170773506,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.03496682457625866,
+                "outputs": 2
+              }
+            ]
+          },
+          {
+            "seed": 17,
+            "continuous_seconds": 0.05980661418288946,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.032445366494357586,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.13265491370111704,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "mib_input_conflicts": 1,
+        "guarded_polish": {
+          "accepted": 0,
+          "quality_multiplier_bound": 1.0,
+          "original_primitives": [
+            15.43235892969647,
+            6745.0,
+            4
+          ],
+          "final_primitives": [
+            15.43235892969647,
+            6745.0,
+            4
+          ],
+          "seconds": 0.022116846404969692,
+          "budget": 0.016800000000000002,
+          "budget_scope": "Legacy nominal budget; at most four accurate conic QPs, each with 0.5-second native safety cap"
+        },
+        "shape_neighborhood": {
+          "accepted": 3,
+          "proxy_risk_accepted": 1,
+          "predicted_wire": 15.524269720871887,
+          "predicted_area": 6746.778722187351,
+          "original_primitives": [
+            15.43235892969647,
+            6745.0,
+            4
+          ],
+          "final_primitives": [
+            15.411692260396254,
+            6682.664867758751,
+            4
+          ],
+          "quality_multiplier_bound": 1.0,
+          "budget": 0.126,
+          "seconds": 0.1287811929360032,
+          "stages": [
+            {
+              "mode": 0,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": true,
+              "all_contacts": true,
+              "accepted": true,
+              "quality_bound": 1.0000000000369678,
+              "proxy_risk_accepted": true
+            },
+            {
+              "mode": 2,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 7,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 6,
+              "statuses": [
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 2,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            }
+          ]
+        },
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 49,
+      "repetition": 0,
+      "seconds": 0.664536539465189,
+      "diagnostics": {
+        "route": "physics0_group1_boundary1_step1",
+        "candidates": 3,
+        "input_quality_proxy": 1.1316949265081835,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 1,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.03672703355550766,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.08436537627130747,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.13519995100796223,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "mib_input_conflicts": 1,
+        "guarded_polish": {
+          "accepted": 4,
+          "quality_multiplier_bound": 1.0,
+          "original_primitives": [
+            35.6655570784562,
+            21205.471285760403,
+            2
+          ],
+          "final_primitives": [
+            35.63779181762828,
+            21205.4712754488,
+            2
+          ],
+          "seconds": 0.08686478529125452,
+          "budget": 0.056,
+          "budget_scope": "Legacy nominal budget; at most four accurate conic QPs, each with 0.5-second native safety cap"
+        },
+        "shape_neighborhood": {
+          "accepted": 3,
+          "proxy_risk_accepted": 0,
+          "predicted_wire": 35.72765856391106,
+          "predicted_area": 20905.900051354984,
+          "original_primitives": [
+            35.63779181762828,
+            21205.4712754488,
+            2
+          ],
+          "final_primitives": [
+            35.2509036964007,
+            20880.717489004135,
+            2
+          ],
+          "quality_multiplier_bound": 1.0,
+          "budget": 0.42,
+          "seconds": 0.42664135713130236,
+          "stages": [
+            {
+              "mode": 0,
+              "statuses": [
+                "AlmostSolved"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": true,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 2,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 7,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "AlmostSolved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 6,
+              "statuses": [
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 2,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            }
+          ]
+        },
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 99,
+      "repetition": 0,
+      "seconds": 1.5089699709787965,
+      "diagnostics": {
+        "route": "physics0_group1_boundary1_step1",
+        "candidates": 3,
+        "input_quality_proxy": 1.2277765548508284,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 1,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.08314746990799904,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.3405286632478237,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.4573260322213173,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "mib_input_conflicts": 1,
+        "guarded_polish": {
+          "accepted": 1,
+          "quality_multiplier_bound": 1.0,
+          "original_primitives": [
+            1228.4959116793411,
+            37197.01115911626,
+            5
+          ],
+          "final_primitives": [
+            1228.425131194905,
+            37197.01115911626,
+            5
+          ],
+          "seconds": 0.2869414556771517,
+          "budget": 0.096,
+          "budget_scope": "Legacy nominal budget; at most four accurate conic QPs, each with 0.5-second native safety cap"
+        },
+        "shape_neighborhood": {
+          "accepted": 4,
+          "proxy_risk_accepted": 0,
+          "predicted_wire": 1214.6747245171443,
+          "predicted_area": 37171.93719624921,
+          "original_primitives": [
+            1228.425131194905,
+            37197.01115911626,
+            5
+          ],
+          "final_primitives": [
+            1215.1673229431365,
+            36717.16434518905,
+            5
+          ],
+          "quality_multiplier_bound": 1.0,
+          "budget": 0.72,
+          "seconds": 0.7509176190942526,
+          "stages": [
+            {
+              "mode": 0,
+              "statuses": [
+                "AlmostSolved"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": true,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 2,
+              "statuses": [
+                "AlmostSolved",
+                "AlmostSolved",
+                "Solved",
+                "Solved",
+                "AlmostSolved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 7,
+              "statuses": [
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 2,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 6,
+              "statuses": [
+                "Solved",
+                "AlmostSolved",
+                "Solved",
+                "Solved",
+                "AlmostSolved",
+                "AlmostSolved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            }
+          ]
+        },
+        "device": "cuda:0"
+      }
+    }
+  ],
+  "sample_source": "Original internal held-out layouts, index 6",
+  "instrumented_profiles": [
+    {
+      "case": 0,
+      "total_seconds": 0.2903549801558256,
+      "inclusive_phase_seconds": {
+        "encode": 0.0014926064759492874,
+        "collate": 0.00012894626706838608,
+        "network": 0.005611540749669075,
+        "decode": 0.0002833297476172447,
+        "legalize.group_tree": 0.001481710933148861,
+        "legalize.optimize": 0.1285817911848426,
+        "legalize.repair": 0.06901554577052593,
+        "legalize.greedy": 0.00029906444251537323,
+        "legalize.repair_group_contacts": 0.00047967489808797836,
+        "legalize": 0.12629536166787148,
+        "guarded_polish": 0.02076663263142109
+      },
+      "diagnostics": {
+        "route": "physics41_group1_boundary1_step1",
+        "candidates": 7,
+        "input_quality_proxy": 1.5777532690823615,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 3,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.017513294704258442,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.013675534166395664,
+                "outputs": 2
+              }
+            ]
+          },
+          {
+            "seed": 41,
+            "continuous_seconds": 0.04692948330193758,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.030396513640880585,
+                "outputs": 2
+              }
+            ]
+          },
+          {
+            "seed": 17,
+            "continuous_seconds": 0.06420913897454739,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.024962322786450386,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.12622405774891376,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "mib_input_conflicts": 1,
+        "guarded_polish": {
+          "accepted": 0,
+          "quality_multiplier_bound": 1.0,
+          "original_primitives": [
+            15.43235892969647,
+            6745.0,
+            4
+          ],
+          "final_primitives": [
+            15.43235892969647,
+            6745.0,
+            4
+          ],
+          "seconds": 0.020729776471853256,
+          "budget": 0.016800000000000002,
+          "budget_scope": "Legacy nominal budget; at most four accurate conic QPs, each with 0.5-second native safety cap"
+        },
+        "shape_neighborhood": {
+          "accepted": 3,
+          "proxy_risk_accepted": 1,
+          "predicted_wire": 15.524269720871887,
+          "predicted_area": 6746.778722187351,
+          "original_primitives": [
+            15.43235892969647,
+            6745.0,
+            4
+          ],
+          "final_primitives": [
+            15.411692260396254,
+            6682.664867758751,
+            4
+          ],
+          "quality_multiplier_bound": 1.0,
+          "budget": 0.126,
+          "seconds": 0.13475018460303545,
+          "stages": [
+            {
+              "mode": 0,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": true,
+              "all_contacts": true,
+              "accepted": true,
+              "quality_bound": 1.0000000000369678,
+              "proxy_risk_accepted": true
+            },
+            {
+              "mode": 2,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 7,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 6,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 3,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            }
+          ]
+        },
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 49,
+      "total_seconds": 0.6675068782642484,
+      "inclusive_phase_seconds": {
+        "encode": 0.0021899323910474777,
+        "collate": 0.0005069561302661896,
+        "network": 0.0070848120376467705,
+        "decode": 0.00036603864282369614,
+        "legalize.group_tree": 0.0038240905851125717,
+        "legalize.optimize": 0.03668306581676006,
+        "legalize.repair": 0.08696512505412102,
+        "legalize.greedy": 0.002191837877035141,
+        "legalize.repair_group_contacts": 0.0007322691380977631,
+        "legalize": 0.13802163675427437,
+        "guarded_polish": 0.08825624734163284
+      },
+      "diagnostics": {
+        "route": "physics0_group1_boundary1_step1",
+        "candidates": 3,
+        "input_quality_proxy": 1.1316949265081835,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 1,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.0366913266479969,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.08697374165058136,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.13789102248847485,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "mib_input_conflicts": 1,
+        "guarded_polish": {
+          "accepted": 4,
+          "quality_multiplier_bound": 1.0,
+          "original_primitives": [
+            35.6655570784562,
+            21205.471285760403,
+            2
+          ],
+          "final_primitives": [
+            35.63779181762828,
+            21205.4712754488,
+            2
+          ],
+          "seconds": 0.08819583710283041,
+          "budget": 0.056,
+          "budget_scope": "Legacy nominal budget; at most four accurate conic QPs, each with 0.5-second native safety cap"
+        },
+        "shape_neighborhood": {
+          "accepted": 3,
+          "proxy_risk_accepted": 0,
+          "predicted_wire": 35.72765856391106,
+          "predicted_area": 20905.900051354984,
+          "original_primitives": [
+            35.63779181762828,
+            21205.4712754488,
+            2
+          ],
+          "final_primitives": [
+            35.2509036964007,
+            20880.717489004135,
+            2
+          ],
+          "quality_multiplier_bound": 1.0,
+          "budget": 0.42,
+          "seconds": 0.429715683683753,
+          "stages": [
+            {
+              "mode": 0,
+              "statuses": [
+                "AlmostSolved"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": true,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 2,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 7,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "AlmostSolved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 6,
+              "statuses": [
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 2,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            }
+          ]
+        },
+        "device": "cuda:0"
+      }
+    },
+    {
+      "case": 99,
+      "total_seconds": 1.6179114179685712,
+      "inclusive_phase_seconds": {
+        "encode": 0.0025729620829224586,
+        "collate": 0.0006424989551305771,
+        "network": 0.006911411881446838,
+        "decode": 0.00039992667734622955,
+        "legalize.group_tree": 0.012090018019080162,
+        "legalize.optimize": 0.08318630047142506,
+        "legalize.repair": 0.33962735161185265,
+        "legalize.greedy": 0.005781976506114006,
+        "legalize.repair_group_contacts": 0.001529589295387268,
+        "legalize": 0.4567858073860407,
+        "guarded_polish": 0.41539106238633394
+      },
+      "diagnostics": {
+        "route": "physics0_group1_boundary1_step1",
+        "candidates": 3,
+        "input_quality_proxy": 1.2277765548508284,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 1,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.08319363091140985,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.33963739313185215,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.456561129540205,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "mib_input_conflicts": 1,
+        "guarded_polish": {
+          "accepted": 1,
+          "quality_multiplier_bound": 1.0,
+          "original_primitives": [
+            1228.4959116793411,
+            37197.01115911626,
+            5
+          ],
+          "final_primitives": [
+            1228.425131194905,
+            37197.01115911626,
+            5
+          ],
+          "seconds": 0.4152838224545121,
+          "budget": 0.096,
+          "budget_scope": "Legacy nominal budget; at most four accurate conic QPs, each with 0.5-second native safety cap"
+        },
+        "shape_neighborhood": {
+          "accepted": 4,
+          "proxy_risk_accepted": 0,
+          "predicted_wire": 1214.6747245171443,
+          "predicted_area": 37171.93719624921,
+          "original_primitives": [
+            1228.425131194905,
+            37197.01115911626,
+            5
+          ],
+          "final_primitives": [
+            1215.1673229431365,
+            36717.16434518905,
+            5
+          ],
+          "quality_multiplier_bound": 1.0,
+          "budget": 0.72,
+          "seconds": 0.7336952537298203,
+          "stages": [
+            {
+              "mode": 0,
+              "statuses": [
+                "AlmostSolved"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": true,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 2,
+              "statuses": [
+                "AlmostSolved",
+                "AlmostSolved",
+                "Solved",
+                "Solved",
+                "AlmostSolved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 7,
+              "statuses": [
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 2,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 6,
+              "statuses": [
+                "Solved",
+                "AlmostSolved",
+                "Solved",
+                "Solved",
+                "AlmostSolved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 4,
+              "statuses": [],
+              "cuts": 0,
+              "all_boundary": true,
+              "all_contacts": false,
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            }
+          ]
+        },
+        "device": "cuda:0"
+      }
+    }
+  ],
+  "timing_scope": "Solve only; initialization and data loading excluded. Phase timers add instrumentation overhead; nested phases are inclusive, not additive.",
+  "score_scope": "Official local RuntimeFactor=1; scenario scores are hypothetical, not leaderboard scores."
+}

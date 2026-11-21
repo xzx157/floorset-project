@@ -1,0 +1,461 @@
+{
+  "scope": "Clean internal original validation only; labels used only by benchmark scorer; proxy fit uses 3000 training layouts, not internal/public labels.",
+  "trials": [
+    {
+      "name": "v018-conic36",
+      "kind": "Full paired solve; exceptions explicitly cost10; old wall-clock QP may vary",
+      "source_report": "project/ml/initial_placement/experiments/benchmarks/v018-conic36/report.json",
+      "source_report_sha256": "8bbe1ae4d764f578ee9433be38e16059e3ebd64f917005adcad802a81458849b",
+      "arguments": {
+        "versions": [
+          "v008_guarded_polish",
+          "v018_conic_polish"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 6,
+        "offset": 80,
+        "compatible_mib": false,
+        "mib_policy": "original",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v018-conic36/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v008_guarded_polish": {
+          "cases": 36,
+          "feasible": 36,
+          "weighted_cost": 1.2786507101319953,
+          "solve_seconds": 20.94448732677847
+        },
+        "v018_conic_polish": {
+          "cases": 36,
+          "feasible": 0,
+          "weighted_cost": 10.0,
+          "solve_seconds": 20.236709624528885
+        }
+      },
+      "rows": [
+        {
+          "blocks": 30,
+          "shard_sha256": "f2e41cea45f6b68417cabe58edc9a54eb97bb4d06f69819810abfef2f16ae89f",
+          "layout_index": 80,
+          "baseline": "v008_guarded_polish",
+          "old": 1.3806862320338231,
+          "new": 10.0,
+          "seconds": 0.21697097178548574,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 30,
+          "shard_sha256": "f2e41cea45f6b68417cabe58edc9a54eb97bb4d06f69819810abfef2f16ae89f",
+          "layout_index": 81,
+          "baseline": "v008_guarded_polish",
+          "old": 1.4203272726946732,
+          "new": 10.0,
+          "seconds": 0.06966716796159744,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 30,
+          "shard_sha256": "f2e41cea45f6b68417cabe58edc9a54eb97bb4d06f69819810abfef2f16ae89f",
+          "layout_index": 82,
+          "baseline": "v008_guarded_polish",
+          "old": 1.3593966395166166,
+          "new": 10.0,
+          "seconds": 0.06930325925350189,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 30,
+          "shard_sha256": "f2e41cea45f6b68417cabe58edc9a54eb97bb4d06f69819810abfef2f16ae89f",
+          "layout_index": 83,
+          "baseline": "v008_guarded_polish",
+          "old": 1.4198256808833445,
+          "new": 10.0,
+          "seconds": 0.0712411617860198,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 30,
+          "shard_sha256": "f2e41cea45f6b68417cabe58edc9a54eb97bb4d06f69819810abfef2f16ae89f",
+          "layout_index": 84,
+          "baseline": "v008_guarded_polish",
+          "old": 1.4523930624131254,
+          "new": 10.0,
+          "seconds": 0.06794766709208488,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 30,
+          "shard_sha256": "f2e41cea45f6b68417cabe58edc9a54eb97bb4d06f69819810abfef2f16ae89f",
+          "layout_index": 85,
+          "baseline": "v008_guarded_polish",
+          "old": 1.8261368384662187,
+          "new": 10.0,
+          "seconds": 0.24149155523627996,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 50,
+          "shard_sha256": "ffbbe76098a7e14abbbec1b9e479e83527ac4dc3c97ba4a593b2a4cde33c8f94",
+          "layout_index": 80,
+          "baseline": "v008_guarded_polish",
+          "old": 1.2902253479396277,
+          "new": 10.0,
+          "seconds": 0.08843131456524134,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 50,
+          "shard_sha256": "ffbbe76098a7e14abbbec1b9e479e83527ac4dc3c97ba4a593b2a4cde33c8f94",
+          "layout_index": 81,
+          "baseline": "v008_guarded_polish",
+          "old": 1.3141053090580217,
+          "new": 10.0,
+          "seconds": 0.08607141301035881,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 50,
+          "shard_sha256": "ffbbe76098a7e14abbbec1b9e479e83527ac4dc3c97ba4a593b2a4cde33c8f94",
+          "layout_index": 82,
+          "baseline": "v008_guarded_polish",
+          "old": 1.4609055275247083,
+          "new": 10.0,
+          "seconds": 0.3771019531413913,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 50,
+          "shard_sha256": "ffbbe76098a7e14abbbec1b9e479e83527ac4dc3c97ba4a593b2a4cde33c8f94",
+          "layout_index": 83,
+          "baseline": "v008_guarded_polish",
+          "old": 1.284426226912809,
+          "new": 10.0,
+          "seconds": 0.1224536094814539,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 50,
+          "shard_sha256": "ffbbe76098a7e14abbbec1b9e479e83527ac4dc3c97ba4a593b2a4cde33c8f94",
+          "layout_index": 84,
+          "baseline": "v008_guarded_polish",
+          "old": 1.3063324725063814,
+          "new": 10.0,
+          "seconds": 0.11681701336055994,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 50,
+          "shard_sha256": "ffbbe76098a7e14abbbec1b9e479e83527ac4dc3c97ba4a593b2a4cde33c8f94",
+          "layout_index": 85,
+          "baseline": "v008_guarded_polish",
+          "old": 1.2580312259599489,
+          "new": 10.0,
+          "seconds": 0.12088146526366472,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 70,
+          "shard_sha256": "ee57b2e5ab5ed43273bd8723d703afe1b2f585ffd1804f2da3d2220bd90b48f9",
+          "layout_index": 80,
+          "baseline": "v008_guarded_polish",
+          "old": 1.1715524270033906,
+          "new": 10.0,
+          "seconds": 0.6946201380342245,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 70,
+          "shard_sha256": "ee57b2e5ab5ed43273bd8723d703afe1b2f585ffd1804f2da3d2220bd90b48f9",
+          "layout_index": 81,
+          "baseline": "v008_guarded_polish",
+          "old": 1.110858117124146,
+          "new": 10.0,
+          "seconds": 0.16684552561491728,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 70,
+          "shard_sha256": "ee57b2e5ab5ed43273bd8723d703afe1b2f585ffd1804f2da3d2220bd90b48f9",
+          "layout_index": 82,
+          "baseline": "v008_guarded_polish",
+          "old": 1.139146358138649,
+          "new": 10.0,
+          "seconds": 0.16518990974873304,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 70,
+          "shard_sha256": "ee57b2e5ab5ed43273bd8723d703afe1b2f585ffd1804f2da3d2220bd90b48f9",
+          "layout_index": 83,
+          "baseline": "v008_guarded_polish",
+          "old": 1.0964333031669664,
+          "new": 10.0,
+          "seconds": 0.1641017748042941,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 70,
+          "shard_sha256": "ee57b2e5ab5ed43273bd8723d703afe1b2f585ffd1804f2da3d2220bd90b48f9",
+          "layout_index": 84,
+          "baseline": "v008_guarded_polish",
+          "old": 1.145699523968758,
+          "new": 10.0,
+          "seconds": 0.15821211226284504,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 70,
+          "shard_sha256": "ee57b2e5ab5ed43273bd8723d703afe1b2f585ffd1804f2da3d2220bd90b48f9",
+          "layout_index": 85,
+          "baseline": "v008_guarded_polish",
+          "old": 1.2040390226474367,
+          "new": 10.0,
+          "seconds": 0.16018418688327074,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 90,
+          "shard_sha256": "ea6eeb09ef3f11f8f8ad1d6f439f5130644fdb2810fd0ae76ee44e48826b8afa",
+          "layout_index": 80,
+          "baseline": "v008_guarded_polish",
+          "old": 1.1267389221093653,
+          "new": 10.0,
+          "seconds": 0.25639190804213285,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 90,
+          "shard_sha256": "ea6eeb09ef3f11f8f8ad1d6f439f5130644fdb2810fd0ae76ee44e48826b8afa",
+          "layout_index": 81,
+          "baseline": "v008_guarded_polish",
+          "old": 1.119258907576042,
+          "new": 10.0,
+          "seconds": 0.20770433731377125,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 90,
+          "shard_sha256": "ea6eeb09ef3f11f8f8ad1d6f439f5130644fdb2810fd0ae76ee44e48826b8afa",
+          "layout_index": 82,
+          "baseline": "v008_guarded_polish",
+          "old": 1.9705866695217307,
+          "new": 10.0,
+          "seconds": 2.1497523998841643,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 90,
+          "shard_sha256": "ea6eeb09ef3f11f8f8ad1d6f439f5130644fdb2810fd0ae76ee44e48826b8afa",
+          "layout_index": 83,
+          "baseline": "v008_guarded_polish",
+          "old": 1.136952420407779,
+          "new": 10.0,
+          "seconds": 0.20579526480287313,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 90,
+          "shard_sha256": "ea6eeb09ef3f11f8f8ad1d6f439f5130644fdb2810fd0ae76ee44e48826b8afa",
+          "layout_index": 84,
+          "baseline": "v008_guarded_polish",
+          "old": 1.1539152781124895,
+          "new": 10.0,
+          "seconds": 0.2356509119272232,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 90,
+          "shard_sha256": "ea6eeb09ef3f11f8f8ad1d6f439f5130644fdb2810fd0ae76ee44e48826b8afa",
+          "layout_index": 85,
+          "baseline": "v008_guarded_polish",
+          "old": 1.3216029151004658,
+          "new": 10.0,
+          "seconds": 1.4367422200739384,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 110,
+          "shard_sha256": "f6cf8c38b10ada90eb39810d216b9df53897e752ee1c60e19cb1a779847c0228",
+          "layout_index": 80,
+          "baseline": "v008_guarded_polish",
+          "old": 1.2045357564093222,
+          "new": 10.0,
+          "seconds": 2.623227594420314,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 110,
+          "shard_sha256": "f6cf8c38b10ada90eb39810d216b9df53897e752ee1c60e19cb1a779847c0228",
+          "layout_index": 81,
+          "baseline": "v008_guarded_polish",
+          "old": 1.0823666036272783,
+          "new": 10.0,
+          "seconds": 0.3865132313221693,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 110,
+          "shard_sha256": "f6cf8c38b10ada90eb39810d216b9df53897e752ee1c60e19cb1a779847c0228",
+          "layout_index": 82,
+          "baseline": "v008_guarded_polish",
+          "old": 1.090411527949747,
+          "new": 10.0,
+          "seconds": 0.39464329183101654,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 110,
+          "shard_sha256": "f6cf8c38b10ada90eb39810d216b9df53897e752ee1c60e19cb1a779847c0228",
+          "layout_index": 83,
+          "baseline": "v008_guarded_polish",
+          "old": 1.07956654603124,
+          "new": 10.0,
+          "seconds": 0.2855451824143529,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 110,
+          "shard_sha256": "f6cf8c38b10ada90eb39810d216b9df53897e752ee1c60e19cb1a779847c0228",
+          "layout_index": 84,
+          "baseline": "v008_guarded_polish",
+          "old": 1.0791249464567982,
+          "new": 10.0,
+          "seconds": 0.31341656390577555,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 110,
+          "shard_sha256": "f6cf8c38b10ada90eb39810d216b9df53897e752ee1c60e19cb1a779847c0228",
+          "layout_index": 85,
+          "baseline": "v008_guarded_polish",
+          "old": 1.0659156948098185,
+          "new": 10.0,
+          "seconds": 0.3208357933908701,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 120,
+          "shard_sha256": "f4481a3f3dd4177cdcc0ad4ab9fcf87de0f06c155b399d684762cb33dcebce24",
+          "layout_index": 80,
+          "baseline": "v008_guarded_polish",
+          "old": 1.6421623719675553,
+          "new": 10.0,
+          "seconds": 3.4677186170592904,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 120,
+          "shard_sha256": "f4481a3f3dd4177cdcc0ad4ab9fcf87de0f06c155b399d684762cb33dcebce24",
+          "layout_index": 81,
+          "baseline": "v008_guarded_polish",
+          "old": 1.1750260558957077,
+          "new": 10.0,
+          "seconds": 0.5565415630117059,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 120,
+          "shard_sha256": "f4481a3f3dd4177cdcc0ad4ab9fcf87de0f06c155b399d684762cb33dcebce24",
+          "layout_index": 82,
+          "baseline": "v008_guarded_polish",
+          "old": 1.1943036583403104,
+          "new": 10.0,
+          "seconds": 0.41342358011752367,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 120,
+          "shard_sha256": "f4481a3f3dd4177cdcc0ad4ab9fcf87de0f06c155b399d684762cb33dcebce24",
+          "layout_index": 83,
+          "baseline": "v008_guarded_polish",
+          "old": 1.153659784429389,
+          "new": 10.0,
+          "seconds": 0.5446747383102775,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 120,
+          "shard_sha256": "f4481a3f3dd4177cdcc0ad4ab9fcf87de0f06c155b399d684762cb33dcebce24",
+          "layout_index": 84,
+          "baseline": "v008_guarded_polish",
+          "old": 1.155457673188975,
+          "new": 10.0,
+          "seconds": 0.42984043061733246,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        },
+        {
+          "blocks": 120,
+          "shard_sha256": "f4481a3f3dd4177cdcc0ad4ab9fcf87de0f06c155b399d684762cb33dcebce24",
+          "layout_index": 85,
+          "baseline": "v008_guarded_polish",
+          "old": 1.8145101445439495,
+          "new": 10.0,
+          "seconds": 2.850759796798229,
+          "feasible": false,
+          "error": "AttributeError(\"'list' object has no attribute 'reshape'\")"
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+    "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+    "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+    "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+    "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+    "kernels.py": "197bd80b157e7fd7fc172311df1c93a5fdb50824a9dbfe4737b62b854e4f618f",
+    "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+    "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+    "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+    "my_optimizer.py": "1da962a0e601ff574f29461c9a592a33872fab30f53c399ea58420ea04ec13cd",
+    "neighborhood.py": "159e8b1f9904f9c3ff685ec19a215950cbbc80df79291ef1ae8c06024fe6d375",
+    "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+    "polish.py": "d10e824acf29d58db511db170dba4630c89c5e87dd36eaa4623cb47920bff790",
+    "scanline.py": "e82a4694050ac2aee471d330d7d1b0609ceeb978ce3e81c804f561489ff678c5",
+    "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+  },
+  "long_term_public_selection_bias": "Repeated public feedback across project history remains; not a hidden-test claim. v012 public regression retained, new candidates chosen by internal comparisons."
+}

@@ -1,6 +1,6 @@
 # Transformer 训练来源与复现
 
-当前部署为 `v008_guarded_polish`，沿用原第10轮Transformer权重。第一阶段独立完成官方约束到矩形输出，第二阶段尚未接入。本轮主网络不新增梯度，速度与质量改善来自编译扫描线及有保护精修。
+当前部署为 `v020_refined_reference`，沿用原第10轮Transformer权重。第一阶段独立完成官方约束到矩形输出，第二阶段尚未接入。主网络不新增梯度；当前质量改善来自高精度锥QP、共享形状搜索和仅训练集拟合的双参考代理。
 
 ## 神经网络与原训练
 
@@ -18,8 +18,8 @@
 | 原第10轮固定子集损失 | 0.0689967424，不能与干净全量损失直接比较 |
 | 批大小 / 精度 | 128 / BF16；几何损失FP32 |
 | 峰值allocated显存 | 约29.47GiB，缓存保留显存更高 |
-| v008公开本地 / Alpha参考 | 1.06781630 / 0.74922759，100例硬合法且非负 |
-| 完整solve | 54.02秒，不含初始化 |
+| v020公开本地 / Alpha参考 | 1.04254156 / 0.73926650，100例硬合法且非负 |
+| 完整solve | 95.56秒，不含初始化 |
 
 24维特征描述模块、引脚、MIB/Grouping组与全局token，5类关系进入注意力偏置。预测中心、共享形状、方向及接触。固定尺寸与预放置只开放官方允许几何；自由参考坐标只作训练标签。当前方向头主要保留接口，实际分离以几何选择为主。
 
@@ -35,7 +35,7 @@
 |---|---|
 | `floorset-project/project/ml/initial_placement/data/transformer/manifest.json`、`worker_*/layouts_*.th` | 原始七字段分片和来源哈希 |
 | 同数据目录 `split_audit.json` | 共享几何排除及公开精确重复检查 |
-| `floorset-project/project/ml/initial_placement/experiments/versions/v008_guarded_polish/checkpoints/model.pt` | 当前原第10轮权重 |
+| `floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt` | 当前原第10轮权重 |
 | `.../v004_compact/checkpoints/model.training.json` | 原训练完整记录 |
 | 当前版本 `MODEL.json`、`DESIGN.md`、`RESULTS.md` | 冻结来源、算法和完整验收 |
 | 当前版本 `runs/<运行名>/config.json`、`summary.json`、`diagnostics.json` | 配置指纹、结果和逐例诊断 |
@@ -43,7 +43,7 @@
 | `artifacts/transformer-training-source.tar.gz` | 原训练实际源码快照 |
 | `artifacts/training-resume/manifest.json` | 原第10轮恢复状态、指纹和命令 |
 | 同恢复目录 `source/.../train_transformer.py`、`checkpoints/model.pt`、`last.pt`、`model.training.json` | 匹配原检查点的代码、权重、优化器与记录 |
-| `logs/v008-public100.log`、`logs/v008-tests.log` | 本次正式验收与50项测试 |
+| `logs/v020-public100.log`、`logs/v020-tests.log` | 本次正式验收与60项测试 |
 | `.venv/bin/python` | 课程Python3.10、PyTorch2.1.0+CUDA12.1解释器 |
 
 恢复原训练使用其保存源码；新训练使用当前加载器与干净划分。原训练修复过推理空引脚分支，代表性训练编码兼容性已审计；恢复来源不与当前部署代码混淆。
@@ -64,11 +64,11 @@ mkdir -p "$TMPDIR" "$MPLCONFIGDIR" "$CUDA_CACHE_PATH"
 PYTHON="$COURSE_DIR/.venv/bin/python"
 "$PYTHON" -B -m unittest discover -s project/tests -v
 "$PYTHON" -B project/scripts/test_optimizer.py \
-  --optimizer project/ml/initial_placement/experiments/versions/v008_guarded_polish/my_optimizer.py \
+  --optimizer project/ml/initial_placement/experiments/versions/v020_refined_reference/my_optimizer.py \
   --all --threads 2 --require-feasible
 ```
 
-50项测试已通过。Git不包含约210MiB的神经权重，新部署须取得匹配SHA的model.pt。`FLOORSET_DEVICE=cpu`可选择CPU，但本次成绩来自A100。Numba/OSQP/Clarabel已在课程Python3.10验证，比赛新版Python打包兼容性另验。
+60项测试已通过。Git不包含约210MiB的神经权重，新部署须取得匹配SHA的model.pt。`FLOORSET_DEVICE=cpu`可选择CPU，但本次成绩来自A100。Numba/OSQP/Clarabel已在课程Python3.10验证，比赛新版Python打包兼容性另验。
 
 ## 新训练与恢复
 
@@ -90,7 +90,7 @@ PYTHON="$COURSE_DIR/.venv/bin/python"
 
 v007另外用500个训练分片各6例、共3000例拟合16维标准化岭回归，原Transformer保持eval/inference_mode。1024个干净内部例仅计算误差，验证对数RMSE0.021404，固定系数为0.090292，代理平均相对误差1.4021%。
 
-该代理/预算/几何组合的公开参考分0.791360未优于v005，当前v008沿用原校准。整体对照不能把回退归因单一组件。权重和数据来源记录保留，以便继续研究。
+该代理/预算/几何组合的公开参考分0.791360未优于v005，v007没有被采用。后续v020另做高精度QP与双训练代理组合，整体对照不能把v007的回退归因单一组件。权重和数据来源记录保留，以便继续研究。
 
 | 文件 | 内容 |
 |---|---|
@@ -99,3 +99,17 @@ v007另外用500个训练分片各6例、共3000例拟合16维标准化岭回归
 | [v007 PROXY_CALIBRATION.json](../ml/initial_placement/experiments/versions/v007_budget_proxy/PROXY_CALIBRATION.json) | 标准化、系数、训练/验证选择哈希和误差 |
 
 复现使用`fit_reference_proxy.py --version <含proxy.py和匹配权重的新版本> --output <project内新文件>`。任何新校准只部署到未归档版本，不能改动已测版本。完整评分与时间见 [TIMING_AND_SCORING.md](TIMING_AND_SCORING.md)。
+
+
+## 当前双参考代理复现
+
+[fit_quality_proxies.py](../scripts/fit_quality_proxies.py)固定原Transformer，只拟合两个16维岭回归，不反向传播。3000训练布局拟合、1024干净内部布局只验证。线长验证相对MAE1.4021%，面积0.4105%。代码和原结果见当前版本PROXY_CALIBRATION.json与INTERNAL_EVIDENCE.json。
+
+在上述单GPU课程环境中，使用新的输出路径复核，不能覆盖归档校准：
+
+```bash
+"$PYTHON" -B project/scripts/fit_quality_proxies.py --version v020_refined_reference \
+  --output project/ml/initial_placement/experiments/benchmarks/refit-quality-proxies.json
+```
+
+当前完整验证为60项检查。highspy==1.12.0仅用于未采用的v013 MILP研究，安装在课程虚拟环境，无全局环境修改；正式v020不依赖它。完整正式solve计时95.56秒，独立构造7.63秒，分阶段审计不替代完整时间。[研究选择与失败记录](QUALITY_RESEARCH.md)

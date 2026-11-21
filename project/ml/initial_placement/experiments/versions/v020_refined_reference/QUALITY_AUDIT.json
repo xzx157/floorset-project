@@ -1,0 +1,1013 @@
+{
+  "scope": "Saved-coordinate public audit; proxy tradeoffs are not covered by the universal bound; no new solves.",
+  "old_archived_score": 1.0678162963522462,
+  "current_before_qp": 1.0990497046286964,
+  "current_after_qp": 1.0605167114288336,
+  "current_final": 1.0425415648699874,
+  "improved_vs_archive": 98,
+  "regressed_vs_archive": 0,
+  "regressed_vs_own_qp": 0,
+  "proxy_risk_acceptances": 70,
+  "rows": [
+    {
+      "test_id": 0,
+      "blocks": 21,
+      "old_archived_cost": 1.0506102736179646,
+      "current_before_qp": 1.0506102736179646,
+      "current_after_qp": 1.0506102736179646,
+      "current_final": 1.0311250582750842,
+      "proxy_risk_accepts": 2,
+      "shape_quality_multiplier_bound": 1.005845814421782
+    },
+    {
+      "test_id": 1,
+      "blocks": 22,
+      "old_archived_cost": 1.017149025155128,
+      "current_before_qp": 1.0171490259623281,
+      "current_after_qp": 1.0171490251469826,
+      "current_final": 1.012436248103263,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0016060346300524
+    },
+    {
+      "test_id": 2,
+      "blocks": 23,
+      "old_archived_cost": 1.0449646040260987,
+      "current_before_qp": 1.0449646040260987,
+      "current_after_qp": 1.04496460390449,
+      "current_final": 1.03948940433599,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 3,
+      "blocks": 24,
+      "old_archived_cost": 1.1343969797807079,
+      "current_before_qp": 1.1343969824314417,
+      "current_after_qp": 1.1343969824314417,
+      "current_final": 1.1343969824314417,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 4,
+      "blocks": 25,
+      "old_archived_cost": 1.0070294531716038,
+      "current_before_qp": 1.00702945323488,
+      "current_after_qp": 1.00702945323488,
+      "current_final": 1.0008980639041396,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 5,
+      "blocks": 26,
+      "old_archived_cost": 1.2609722933041165,
+      "current_before_qp": 1.2609722933041163,
+      "current_after_qp": 1.2609722933041163,
+      "current_final": 1.2501908216328856,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 6,
+      "blocks": 27,
+      "old_archived_cost": 1.007968367573514,
+      "current_before_qp": 1.0079683679183322,
+      "current_after_qp": 1.007968367573514,
+      "current_final": 1.0034681788094306,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 7,
+      "blocks": 28,
+      "old_archived_cost": 1.0178511024965173,
+      "current_before_qp": 1.0178511024965173,
+      "current_after_qp": 1.0178511024965173,
+      "current_final": 1.0153246514932228,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 8,
+      "blocks": 29,
+      "old_archived_cost": 1.005157317789272,
+      "current_before_qp": 1.0051573187067468,
+      "current_after_qp": 1.0051573187067468,
+      "current_final": 1.0051376737585471,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 9,
+      "blocks": 30,
+      "old_archived_cost": 1.0145272173692457,
+      "current_before_qp": 1.0145272173692454,
+      "current_after_qp": 1.0145184260369309,
+      "current_final": 1.008909741236099,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 10,
+      "blocks": 31,
+      "old_archived_cost": 1.0,
+      "current_before_qp": 1.0,
+      "current_after_qp": 1.0,
+      "current_final": 1.0,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 11,
+      "blocks": 32,
+      "old_archived_cost": 1.564445961788899,
+      "current_before_qp": 1.564445961788899,
+      "current_after_qp": 1.3556668044166633,
+      "current_final": 1.3006119063421089,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 12,
+      "blocks": 33,
+      "old_archived_cost": 1.1993961020353858,
+      "current_before_qp": 1.1993961020353858,
+      "current_after_qp": 1.1993961020353858,
+      "current_final": 1.0951694398746643,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 0.9131007162822623
+    },
+    {
+      "test_id": 13,
+      "blocks": 34,
+      "old_archived_cost": 1.014410386196451,
+      "current_before_qp": 1.0144788258398618,
+      "current_after_qp": 1.0144788258398618,
+      "current_final": 1.0096639290414624,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 14,
+      "blocks": 35,
+      "old_archived_cost": 1.0475284127046864,
+      "current_before_qp": 1.047528413996383,
+      "current_after_qp": 1.04752841388117,
+      "current_final": 1.033667715254172,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 15,
+      "blocks": 36,
+      "old_archived_cost": 1.0030417138622651,
+      "current_before_qp": 1.003052793664291,
+      "current_after_qp": 1.0030413223187198,
+      "current_final": 1.0013991161540094,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 16,
+      "blocks": 37,
+      "old_archived_cost": 1.0038109746590869,
+      "current_before_qp": 1.0038539109394404,
+      "current_after_qp": 1.00380632455766,
+      "current_final": 1.0,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 17,
+      "blocks": 38,
+      "old_archived_cost": 1.0262001156806946,
+      "current_before_qp": 1.0262001159210359,
+      "current_after_qp": 1.0262001159210359,
+      "current_final": 1.011693948699582,
+      "proxy_risk_accepts": 3,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 18,
+      "blocks": 39,
+      "old_archived_cost": 1.2781135217973907,
+      "current_before_qp": 1.7686240059289777,
+      "current_after_qp": 1.278002377250287,
+      "current_final": 1.2081716384150316,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 19,
+      "blocks": 40,
+      "old_archived_cost": 1.0478409259189159,
+      "current_before_qp": 1.0478409259189159,
+      "current_after_qp": 1.0478409259189159,
+      "current_final": 1.0287201972833622,
+      "proxy_risk_accepts": 2,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 20,
+      "blocks": 41,
+      "old_archived_cost": 1.233665317926863,
+      "current_before_qp": 1.2336653179268633,
+      "current_after_qp": 1.0906129734536287,
+      "current_final": 1.0,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 0.945988371100332
+    },
+    {
+      "test_id": 21,
+      "blocks": 42,
+      "old_archived_cost": 1.010511027956472,
+      "current_before_qp": 1.010511027956472,
+      "current_after_qp": 1.010511027956472,
+      "current_final": 1.009460507955366,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0009516814994286
+    },
+    {
+      "test_id": 22,
+      "blocks": 43,
+      "old_archived_cost": 1.0690786081767019,
+      "current_before_qp": 1.069078608176702,
+      "current_after_qp": 1.0689872204473243,
+      "current_final": 1.0478092583673733,
+      "proxy_risk_accepts": 2,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 23,
+      "blocks": 44,
+      "old_archived_cost": 1.021570804669042,
+      "current_before_qp": 1.021580624553787,
+      "current_after_qp": 1.0215708051901293,
+      "current_final": 1.003484036357353,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 24,
+      "blocks": 45,
+      "old_archived_cost": 1.0232738070823135,
+      "current_before_qp": 1.023273807082313,
+      "current_after_qp": 1.023273807082313,
+      "current_final": 1.0146786159835983,
+      "proxy_risk_accepts": 2,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 25,
+      "blocks": 46,
+      "old_archived_cost": 1.0538963012834592,
+      "current_before_qp": 1.053914601901663,
+      "current_after_qp": 1.05387769520592,
+      "current_final": 1.038730384644705,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 26,
+      "blocks": 47,
+      "old_archived_cost": 1.0117723031351415,
+      "current_before_qp": 1.0117723031351415,
+      "current_after_qp": 1.0117723031351415,
+      "current_final": 1.0002094453785357,
+      "proxy_risk_accepts": 2,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 27,
+      "blocks": 48,
+      "old_archived_cost": 1.0233072199298099,
+      "current_before_qp": 1.0233130631417706,
+      "current_after_qp": 1.023306549533069,
+      "current_final": 1.006648750545624,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 28,
+      "blocks": 49,
+      "old_archived_cost": 1.0210042245510738,
+      "current_before_qp": 1.021004224780125,
+      "current_after_qp": 1.021004224291132,
+      "current_final": 1.0128173202781339,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 29,
+      "blocks": 50,
+      "old_archived_cost": 1.1294600486298696,
+      "current_before_qp": 1.1297854738485424,
+      "current_after_qp": 1.1288520006693328,
+      "current_final": 1.0628400869022685,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 30,
+      "blocks": 51,
+      "old_archived_cost": 1.017419039531813,
+      "current_before_qp": 1.0174779684082889,
+      "current_after_qp": 1.0173869595679301,
+      "current_final": 1.00067325303037,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 31,
+      "blocks": 52,
+      "old_archived_cost": 1.1288141083339374,
+      "current_before_qp": 1.1288141083339371,
+      "current_after_qp": 1.1287714483003843,
+      "current_final": 1.1242287509694722,
+      "proxy_risk_accepts": 2,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 32,
+      "blocks": 53,
+      "old_archived_cost": 1.035473891496139,
+      "current_before_qp": 1.0356215779847457,
+      "current_after_qp": 1.0353961615952811,
+      "current_final": 1.013761846791872,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 33,
+      "blocks": 54,
+      "old_archived_cost": 1.136174853408293,
+      "current_before_qp": 1.1979198238243083,
+      "current_after_qp": 1.1359696048033865,
+      "current_final": 1.0038030894938856,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 0.9000876262522592
+    },
+    {
+      "test_id": 34,
+      "blocks": 55,
+      "old_archived_cost": 1.0833262227098457,
+      "current_before_qp": 1.253754344049799,
+      "current_after_qp": 1.083234298157524,
+      "current_final": 1.036793798620465,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 35,
+      "blocks": 56,
+      "old_archived_cost": 1.053539007313566,
+      "current_before_qp": 1.053539007966985,
+      "current_after_qp": 1.053539007966985,
+      "current_final": 1.0424499739643849,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 36,
+      "blocks": 57,
+      "old_archived_cost": 1.0670379329849646,
+      "current_before_qp": 1.0670379329849649,
+      "current_after_qp": 1.0667932033406906,
+      "current_final": 1.0104210819143349,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 37,
+      "blocks": 58,
+      "old_archived_cost": 1.0168571143848661,
+      "current_before_qp": 1.016857114384866,
+      "current_after_qp": 1.0167995903962739,
+      "current_final": 1.0024233148576502,
+      "proxy_risk_accepts": 2,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 38,
+      "blocks": 59,
+      "old_archived_cost": 1.1024008104539909,
+      "current_before_qp": 1.102632308273729,
+      "current_after_qp": 1.10227060830371,
+      "current_final": 1.0889650858290885,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 39,
+      "blocks": 60,
+      "old_archived_cost": 1.022885062009185,
+      "current_before_qp": 1.0228850634453417,
+      "current_after_qp": 1.0228850634453417,
+      "current_final": 1.0081116276622704,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 40,
+      "blocks": 61,
+      "old_archived_cost": 1.014007096034547,
+      "current_before_qp": 1.014007096695745,
+      "current_after_qp": 1.014007096261303,
+      "current_final": 1.0,
+      "proxy_risk_accepts": 2,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 41,
+      "blocks": 62,
+      "old_archived_cost": 1.0144801848398706,
+      "current_before_qp": 1.0144801848398703,
+      "current_after_qp": 1.0144801848398703,
+      "current_final": 1.001034480465239,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 42,
+      "blocks": 63,
+      "old_archived_cost": 1.0187112310798807,
+      "current_before_qp": 1.0187112313319173,
+      "current_after_qp": 1.0187112310798807,
+      "current_final": 1.0077237401319061,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 43,
+      "blocks": 64,
+      "old_archived_cost": 1.041167830982022,
+      "current_before_qp": 1.041215744328654,
+      "current_after_qp": 1.0411678336635666,
+      "current_final": 1.0303444958026002,
+      "proxy_risk_accepts": 3,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 44,
+      "blocks": 65,
+      "old_archived_cost": 1.038618135243199,
+      "current_before_qp": 1.0386594117764942,
+      "current_after_qp": 1.0386015803524604,
+      "current_final": 1.0212248016668726,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 45,
+      "blocks": 66,
+      "old_archived_cost": 1.0228431687701427,
+      "current_before_qp": 1.0229362239485897,
+      "current_after_qp": 1.0227409189137409,
+      "current_final": 1.0133229279575064,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 46,
+      "blocks": 67,
+      "old_archived_cost": 1.0207001342260082,
+      "current_before_qp": 1.0207001342260082,
+      "current_after_qp": 1.0207001340581812,
+      "current_final": 1.0147528783740587,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 47,
+      "blocks": 68,
+      "old_archived_cost": 1.0667724078637018,
+      "current_before_qp": 1.0670434938600462,
+      "current_after_qp": 1.0660635239622898,
+      "current_final": 1.0395218276405154,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 48,
+      "blocks": 69,
+      "old_archived_cost": 1.0430675555704798,
+      "current_before_qp": 1.0431926922678767,
+      "current_after_qp": 1.0429043753588245,
+      "current_final": 1.031317685937163,
+      "proxy_risk_accepts": 2,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 49,
+      "blocks": 70,
+      "old_archived_cost": 1.0881692264932274,
+      "current_before_qp": 1.0881928358687691,
+      "current_after_qp": 1.0881599495513903,
+      "current_final": 1.0747632807127203,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 50,
+      "blocks": 71,
+      "old_archived_cost": 1.0315201286933506,
+      "current_before_qp": 1.031520128693351,
+      "current_after_qp": 1.0312937353029352,
+      "current_final": 1.015742517937885,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 51,
+      "blocks": 72,
+      "old_archived_cost": 1.005167468853876,
+      "current_before_qp": 1.005167468853876,
+      "current_after_qp": 1.0051674686777394,
+      "current_final": 1.0005447270599663,
+      "proxy_risk_accepts": 2,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 52,
+      "blocks": 73,
+      "old_archived_cost": 1.0319614185787473,
+      "current_before_qp": 1.0319614185787476,
+      "current_after_qp": 1.0318430517491433,
+      "current_final": 1.0165584552172169,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 53,
+      "blocks": 74,
+      "old_archived_cost": 1.2940825333449248,
+      "current_before_qp": 1.6999985487597693,
+      "current_after_qp": 1.2938021310967827,
+      "current_final": 1.2887587869286723,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 54,
+      "blocks": 75,
+      "old_archived_cost": 2.4531521742216365,
+      "current_before_qp": 2.4531521742216365,
+      "current_after_qp": 1.8155042503542274,
+      "current_final": 1.7006108310541872,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 0.9600054412854777
+    },
+    {
+      "test_id": 55,
+      "blocks": 76,
+      "old_archived_cost": 1.0169816307711896,
+      "current_before_qp": 1.0169873689627345,
+      "current_after_qp": 1.0169673139468614,
+      "current_final": 1.0047887091308365,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 56,
+      "blocks": 77,
+      "old_archived_cost": 1.0859343926185652,
+      "current_before_qp": 1.086455433536567,
+      "current_after_qp": 1.0846424535056587,
+      "current_final": 1.0122886983259942,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 0.9600054412854777
+    },
+    {
+      "test_id": 57,
+      "blocks": 78,
+      "old_archived_cost": 1.0044672502808503,
+      "current_before_qp": 1.167020419807617,
+      "current_after_qp": 1.0044655721222249,
+      "current_final": 1.0021085975438857,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 58,
+      "blocks": 79,
+      "old_archived_cost": 1.0271245978840637,
+      "current_before_qp": 1.0271605245109767,
+      "current_after_qp": 1.0270605859356678,
+      "current_final": 1.0098589594169105,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 59,
+      "blocks": 80,
+      "old_archived_cost": 1.0694490925967732,
+      "current_before_qp": 1.0706238314724479,
+      "current_after_qp": 1.0679495658288223,
+      "current_final": 1.0354093356260141,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 60,
+      "blocks": 81,
+      "old_archived_cost": 1.0806237447158447,
+      "current_before_qp": 1.080777090971651,
+      "current_after_qp": 1.0805166634076278,
+      "current_final": 1.0474288830245215,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 61,
+      "blocks": 82,
+      "old_archived_cost": 1.0995096932367803,
+      "current_before_qp": 1.0996663003983864,
+      "current_after_qp": 1.0994254001822172,
+      "current_final": 1.0970773551561759,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 62,
+      "blocks": 83,
+      "old_archived_cost": 1.0211910774297497,
+      "current_before_qp": 1.02125403135796,
+      "current_after_qp": 1.0210949495974506,
+      "current_final": 1.0047824990834617,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 63,
+      "blocks": 84,
+      "old_archived_cost": 1.1655079765396974,
+      "current_before_qp": 1.5660669842770414,
+      "current_after_qp": 1.1653855664545711,
+      "current_final": 1.1501724693504822,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 64,
+      "blocks": 85,
+      "old_archived_cost": 1.091010935975464,
+      "current_before_qp": 1.0910109359754647,
+      "current_after_qp": 1.090296510254706,
+      "current_final": 1.056037765478039,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 65,
+      "blocks": 86,
+      "old_archived_cost": 1.0082692105221558,
+      "current_before_qp": 1.008279266045634,
+      "current_after_qp": 1.008268167439577,
+      "current_final": 1.0,
+      "proxy_risk_accepts": 2,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 66,
+      "blocks": 87,
+      "old_archived_cost": 1.0443161620427783,
+      "current_before_qp": 1.044316162042778,
+      "current_after_qp": 1.043682015900052,
+      "current_final": 1.025620018240909,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 67,
+      "blocks": 88,
+      "old_archived_cost": 1.0235075737018637,
+      "current_before_qp": 1.0235075737018637,
+      "current_after_qp": 1.0232643562135788,
+      "current_final": 1.0118597721624218,
+      "proxy_risk_accepts": 3,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 68,
+      "blocks": 89,
+      "old_archived_cost": 1.049378394223161,
+      "current_before_qp": 1.0496301349075876,
+      "current_after_qp": 1.0492628430984738,
+      "current_final": 1.0210498883888104,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 69,
+      "blocks": 90,
+      "old_archived_cost": 1.1968803548552767,
+      "current_before_qp": 1.1968803548552767,
+      "current_after_qp": 1.1080245049657478,
+      "current_final": 1.0133466996792657,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 0.925961078642316
+    },
+    {
+      "test_id": 70,
+      "blocks": 91,
+      "old_archived_cost": 1.0537958624698862,
+      "current_before_qp": 1.0537958624698862,
+      "current_after_qp": 1.0534394654186658,
+      "current_final": 1.0383171435569913,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 71,
+      "blocks": 92,
+      "old_archived_cost": 1.0050199248636191,
+      "current_before_qp": 1.0050199248636198,
+      "current_after_qp": 1.0050031395794121,
+      "current_final": 1.0050031395794117,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 72,
+      "blocks": 93,
+      "old_archived_cost": 1.0053819390312935,
+      "current_before_qp": 1.0054825840161246,
+      "current_after_qp": 1.0053193934392448,
+      "current_final": 1.00220002523278,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 73,
+      "blocks": 94,
+      "old_archived_cost": 1.0107048411633512,
+      "current_before_qp": 1.0107048411633515,
+      "current_after_qp": 1.0104823478365184,
+      "current_final": 1.0018533020587286,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 74,
+      "blocks": 95,
+      "old_archived_cost": 1.1134650152850678,
+      "current_before_qp": 1.4127118048491776,
+      "current_after_qp": 1.1132850736476707,
+      "current_final": 1.0893753585520525,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 75,
+      "blocks": 96,
+      "old_archived_cost": 1.1585007064241346,
+      "current_before_qp": 1.5265335116707892,
+      "current_after_qp": 1.1583494692724505,
+      "current_final": 1.1442483744757062,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 76,
+      "blocks": 97,
+      "old_archived_cost": 1.0412760136197576,
+      "current_before_qp": 1.0412760136197572,
+      "current_after_qp": 1.0404605652388481,
+      "current_final": 1.0228235214444863,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 77,
+      "blocks": 98,
+      "old_archived_cost": 1.0065649165362525,
+      "current_before_qp": 1.006564916536251,
+      "current_after_qp": 1.0065397536240042,
+      "current_final": 1.0,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 78,
+      "blocks": 99,
+      "old_archived_cost": 1.0124896008033935,
+      "current_before_qp": 1.0125028110469059,
+      "current_after_qp": 1.012489600483418,
+      "current_final": 1.006424595517798,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 79,
+      "blocks": 100,
+      "old_archived_cost": 1.1076571284497316,
+      "current_before_qp": 1.1093191405693141,
+      "current_after_qp": 1.106875882130218,
+      "current_final": 1.0913806267105894,
+      "proxy_risk_accepts": 2,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 80,
+      "blocks": 101,
+      "old_archived_cost": 1.0562769084018961,
+      "current_before_qp": 1.0562769084018973,
+      "current_after_qp": 1.0559689712583564,
+      "current_final": 1.0176719295924654,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 81,
+      "blocks": 102,
+      "old_archived_cost": 1.0910840457272175,
+      "current_before_qp": 1.0910840457272173,
+      "current_after_qp": 1.0910840457272173,
+      "current_final": 1.023507194983043,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 0.9661049965255964
+    },
+    {
+      "test_id": 82,
+      "blocks": 103,
+      "old_archived_cost": 1.1046366920205992,
+      "current_before_qp": 1.105452717829608,
+      "current_after_qp": 1.104162640778116,
+      "current_final": 1.0772396523399115,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 83,
+      "blocks": 104,
+      "old_archived_cost": 1.046267814385113,
+      "current_before_qp": 1.046325177299575,
+      "current_after_qp": 1.0462093198324123,
+      "current_final": 1.0170050595948368,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 84,
+      "blocks": 105,
+      "old_archived_cost": 1.0337933670633792,
+      "current_before_qp": 1.0338052839784382,
+      "current_after_qp": 1.033766627652255,
+      "current_final": 1.0265048525266918,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 85,
+      "blocks": 106,
+      "old_archived_cost": 1.0267490375683463,
+      "current_before_qp": 1.0268173986057487,
+      "current_after_qp": 1.0268173986057487,
+      "current_final": 1.01358835356245,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 86,
+      "blocks": 107,
+      "old_archived_cost": 1.080577617665516,
+      "current_before_qp": 1.0805776176655164,
+      "current_after_qp": 1.0795126754482867,
+      "current_final": 1.0390034219361826,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 87,
+      "blocks": 108,
+      "old_archived_cost": 1.016439872632147,
+      "current_before_qp": 1.0164398726321464,
+      "current_after_qp": 1.0162555073593293,
+      "current_final": 1.0033463874921256,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 88,
+      "blocks": 109,
+      "old_archived_cost": 1.0547726243343263,
+      "current_before_qp": 1.054772624334326,
+      "current_after_qp": 1.0544755143882534,
+      "current_final": 1.04651545758536,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 89,
+      "blocks": 110,
+      "old_archived_cost": 1.319772527277252,
+      "current_before_qp": 1.3197725272772516,
+      "current_after_qp": 1.2235477037777933,
+      "current_final": 1.2205197897971332,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 90,
+      "blocks": 111,
+      "old_archived_cost": 1.0573009325601113,
+      "current_before_qp": 1.0573009325601108,
+      "current_after_qp": 1.0566914204508957,
+      "current_final": 1.037295701450212,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 91,
+      "blocks": 112,
+      "old_archived_cost": 1.0105604483543804,
+      "current_before_qp": 1.010660729715266,
+      "current_after_qp": 1.010467518945931,
+      "current_final": 1.0,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 92,
+      "blocks": 113,
+      "old_archived_cost": 1.0240041547582823,
+      "current_before_qp": 1.024058768628128,
+      "current_after_qp": 1.0239872924136302,
+      "current_final": 1.007164011948194,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 93,
+      "blocks": 114,
+      "old_archived_cost": 1.0189854561779719,
+      "current_before_qp": 1.019264121000759,
+      "current_after_qp": 1.0189425830605825,
+      "current_final": 1.0043767808713833,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 94,
+      "blocks": 115,
+      "old_archived_cost": 1.0114911523075223,
+      "current_before_qp": 1.0114911523075227,
+      "current_after_qp": 1.011387811833525,
+      "current_final": 1.0006369836016926,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 95,
+      "blocks": 116,
+      "old_archived_cost": 1.0106964341086664,
+      "current_before_qp": 1.0108287045930262,
+      "current_after_qp": 1.0105664784270625,
+      "current_final": 1.0001330421109342,
+      "proxy_risk_accepts": 1,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 96,
+      "blocks": 117,
+      "old_archived_cost": 1.1909139069970442,
+      "current_before_qp": 1.190913906997047,
+      "current_after_qp": 1.1594459326862931,
+      "current_final": 1.1353793348141108,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 97,
+      "blocks": 118,
+      "old_archived_cost": 1.0058746608440046,
+      "current_before_qp": 1.0058746608440043,
+      "current_after_qp": 1.005633760519483,
+      "current_final": 1.0000179496078685,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 98,
+      "blocks": 119,
+      "old_archived_cost": 1.0152783676170836,
+      "current_before_qp": 1.0152783676170842,
+      "current_after_qp": 1.0151336177765864,
+      "current_final": 1.0082997213061793,
+      "proxy_risk_accepts": 2,
+      "shape_quality_multiplier_bound": 1.0
+    },
+    {
+      "test_id": 99,
+      "blocks": 120,
+      "old_archived_cost": 1.149320038680015,
+      "current_before_qp": 1.4165602844106957,
+      "current_after_qp": 1.1492198790980888,
+      "current_final": 1.1115117620354502,
+      "proxy_risk_accepts": 0,
+      "shape_quality_multiplier_bound": 0.970590386975144
+    }
+  ]
+}

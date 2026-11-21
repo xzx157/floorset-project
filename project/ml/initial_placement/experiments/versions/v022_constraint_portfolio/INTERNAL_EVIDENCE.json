@@ -1,0 +1,1254 @@
+{
+  "scope": "Clean original internal validation only; complete paired solve; no public acceptance.",
+  "source_sha256": {
+    "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+    "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+    "polish.py": "eb8529820de6e541f651a7bb9fb171a74c605681c780eafc5fc01e6c2f18a071",
+    "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+    "neighborhood.py": "805c580c3f5c43dee782193193dafa4bf7b1bf16982b975e60960d2f51e0e583",
+    "kernels.py": "197bd80b157e7fd7fc172311df1c93a5fdb50824a9dbfe4737b62b854e4f618f",
+    "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+    "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17",
+    "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+    "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+    "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+    "my_optimizer.py": "b22aa630b83c6c5b4eb7de0604a2c192d00907b2d822dfead9c3bb67b806c235",
+    "portfolio.py": "7136faa6c3e9da7da93c45d215c5014cca18b8a2cf32dbbe43b21b7b4dce8601",
+    "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+    "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+    "scanline.py": "e82a4694050ac2aee471d330d7d1b0609ceeb978ce3e81c804f561489ff678c5",
+    "proxy.py": "7bd372f015450b224b86aa48f22acad5cfd38b50c4acd24ce12277762373b134",
+    "alternate.py": "6583d558cb196f0c88f9f9ea909af4c167c613af1e5aa6202fc4756ad7f41754",
+    "alternate_conic.py": "c21a061daf940f54a922c73c7362b9503891c932862258d35f1b58f94723d377"
+  },
+  "trials": [
+    {
+      "name": "v022-portfolio24",
+      "source_report_sha256": "9c27bbf7d8d7385ba9c1da660a0634240b133526778376b6aedb2dc1097c68c9",
+      "arguments": {
+        "versions": [
+          "v020_refined_reference",
+          "v022_constraint_portfolio"
+        ],
+        "scales": [
+          30,
+          50,
+          70,
+          90,
+          110,
+          120
+        ],
+        "per_scale": 4,
+        "offset": 54,
+        "compatible_mib": false,
+        "mib_policy": "original",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v022-portfolio24/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v020_refined_reference": {
+          "cases": 24,
+          "feasible": 24,
+          "weighted_cost": 1.1624348254953965,
+          "solve_seconds": 29.025025405921042
+        },
+        "v022_constraint_portfolio": {
+          "cases": 24,
+          "feasible": 24,
+          "weighted_cost": 1.1622875477539643,
+          "solve_seconds": 32.97646896727383
+        }
+      },
+      "rows": [
+        {
+          "blocks": 30,
+          "shard_sha256": "f2e41cea45f6b68417cabe58edc9a54eb97bb4d06f69819810abfef2f16ae89f",
+          "layout_index": 54,
+          "old": 1.3562569179491497,
+          "new": 1.337505189498318,
+          "seconds": 0.43651651218533516,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 4,
+            "original_primitives": [
+              4.8143643715721955,
+              10295.216763402417,
+              4
+            ],
+            "final_primitives": [
+              4.8143643715721955,
+              10295.216763402417,
+              4
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0007370412349700928
+          }
+        },
+        {
+          "blocks": 30,
+          "shard_sha256": "f2e41cea45f6b68417cabe58edc9a54eb97bb4d06f69819810abfef2f16ae89f",
+          "layout_index": 55,
+          "old": 1.419796611452225,
+          "new": 1.419796611452225,
+          "seconds": 0.2447611503303051,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 5,
+            "original_primitives": [
+              3.743242248223779,
+              10747.184004604505,
+              5
+            ],
+            "final_primitives": [
+              3.743242248223779,
+              10747.184004604505,
+              5
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0007339147850871086
+          }
+        },
+        {
+          "blocks": 30,
+          "shard_sha256": "f2e41cea45f6b68417cabe58edc9a54eb97bb4d06f69819810abfef2f16ae89f",
+          "layout_index": 56,
+          "old": 1.3806862320338231,
+          "new": 1.3806862320338231,
+          "seconds": 0.35406469739973545,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 5,
+            "original_primitives": [
+              4.766635965062724,
+              9274.014697055552,
+              5
+            ],
+            "final_primitives": [
+              4.766635965062724,
+              9274.014697055552,
+              5
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0007084701210260391
+          }
+        },
+        {
+          "blocks": 30,
+          "shard_sha256": "f2e41cea45f6b68417cabe58edc9a54eb97bb4d06f69819810abfef2f16ae89f",
+          "layout_index": 57,
+          "old": 1.2526218945850796,
+          "new": 1.2526218945850796,
+          "seconds": 0.2578268460929394,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 3,
+            "original_primitives": [
+              3.7010678649783544,
+              8183.148925634035,
+              3
+            ],
+            "final_primitives": [
+              3.7010678649783544,
+              8183.148925634035,
+              3
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0007393863052129745
+          }
+        },
+        {
+          "blocks": 50,
+          "shard_sha256": "ffbbe76098a7e14abbbec1b9e479e83527ac4dc3c97ba4a593b2a4cde33c8f94",
+          "layout_index": 54,
+          "old": 1.2488488690016821,
+          "new": 1.2488488690016821,
+          "seconds": 0.4325569672510028,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 4,
+            "original_primitives": [
+              61.12614942075683,
+              16065.745470148853,
+              4
+            ],
+            "final_primitives": [
+              61.12614942075683,
+              16065.745470148853,
+              4
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0008619204163551331
+          }
+        },
+        {
+          "blocks": 50,
+          "shard_sha256": "ffbbe76098a7e14abbbec1b9e479e83527ac4dc3c97ba4a593b2a4cde33c8f94",
+          "layout_index": 55,
+          "old": 1.2688300280258125,
+          "new": 1.2688300280258125,
+          "seconds": 0.41807637084275484,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 5,
+            "original_primitives": [
+              56.888332161878914,
+              14035.182273957766,
+              5
+            ],
+            "final_primitives": [
+              56.888332161878914,
+              14035.182273957766,
+              5
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.00087692029774189
+          }
+        },
+        {
+          "blocks": 50,
+          "shard_sha256": "ffbbe76098a7e14abbbec1b9e479e83527ac4dc3c97ba4a593b2a4cde33c8f94",
+          "layout_index": 56,
+          "old": 1.313646420779779,
+          "new": 1.313646420779779,
+          "seconds": 0.42686213459819555,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 5,
+            "original_primitives": [
+              72.74270507779548,
+              18592.011258442635,
+              5
+            ],
+            "final_primitives": [
+              72.74270507779548,
+              18592.011258442635,
+              5
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0008370410650968552
+          }
+        },
+        {
+          "blocks": 50,
+          "shard_sha256": "ffbbe76098a7e14abbbec1b9e479e83527ac4dc3c97ba4a593b2a4cde33c8f94",
+          "layout_index": 57,
+          "old": 1.2491915283941568,
+          "new": 1.2491915283941568,
+          "seconds": 0.43652904499322176,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 5,
+            "original_primitives": [
+              63.31962127809443,
+              14461.812752395006,
+              5
+            ],
+            "final_primitives": [
+              63.31962127809443,
+              14461.812752395006,
+              5
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0009290492162108421
+          }
+        },
+        {
+          "blocks": 70,
+          "shard_sha256": "ee57b2e5ab5ed43273bd8723d703afe1b2f585ffd1804f2da3d2220bd90b48f9",
+          "layout_index": 54,
+          "old": 1.1105097263746622,
+          "new": 1.1105097263746622,
+          "seconds": 0.6064386973157525,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 2,
+            "original_primitives": [
+              35.29989225502795,
+              19622.58165884018,
+              2
+            ],
+            "final_primitives": [
+              35.29989225502795,
+              19622.58165884018,
+              2
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0008709095418453217
+          }
+        },
+        {
+          "blocks": 70,
+          "shard_sha256": "ee57b2e5ab5ed43273bd8723d703afe1b2f585ffd1804f2da3d2220bd90b48f9",
+          "layout_index": 55,
+          "old": 1.2444498958631431,
+          "new": 1.1838695027882367,
+          "seconds": 1.8559388471767306,
+          "feasible": true,
+          "portfolio": {
+            "triggered": true,
+            "accepted": true,
+            "unavoidable_input_soft": 2,
+            "original_primitives": [
+              34.68971097420155,
+              22393.80496670531,
+              4
+            ],
+            "final_primitives": [
+              33.80654180662832,
+              22246.791588883912,
+              3
+            ],
+            "proposal": {
+              "primitives": [
+                33.80654180662832,
+                22246.791588883912,
+                3
+              ],
+              "bound": 0.954553461046589,
+              "generation": {
+                "route": "physics0_group0_boundary1_step1_contact_repair",
+                "candidates": 3,
+                "input_quality_proxy": 1.3050764004931776,
+                "nonnegative": true,
+                "maximum_workers": 2,
+                "starts": 3,
+                "stages": [
+                  {
+                    "seed": 0,
+                    "continuous_seconds": 0.029149062931537628,
+                    "repair_seconds": [
+                      {
+                        "group": true,
+                        "boundary": true,
+                        "seconds": 0.0414661867544055,
+                        "outputs": 0
+                      },
+                      {
+                        "group": false,
+                        "boundary": true,
+                        "seconds": 0.06417561694979668,
+                        "outputs": 2
+                      }
+                    ]
+                  },
+                  {
+                    "seed": 41,
+                    "continuous_seconds": 0.08242782857269049,
+                    "repair_seconds": [
+                      {
+                        "group": true,
+                        "boundary": true,
+                        "seconds": 0.16139368060976267,
+                        "outputs": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seed": 17,
+                    "continuous_seconds": 0.0745046604424715,
+                    "repair_seconds": [
+                      {
+                        "group": true,
+                        "boundary": true,
+                        "seconds": 0.047506166622042656,
+                        "outputs": 0
+                      },
+                      {
+                        "group": false,
+                        "boundary": true,
+                        "seconds": 0.1247058343142271,
+                        "outputs": 0
+                      }
+                    ]
+                  }
+                ],
+                "seconds": 0.40583891328424215,
+                "continuous_optimizer": "compiled analytic L-BFGS-B",
+                "legalizer": "Clarabel SOC area cones",
+                "predicted_wire": 34.36173138228092,
+                "predicted_area": 20899.77882732366
+              },
+              "qp": {
+                "accepted": 4,
+                "quality_multiplier_bound": 0.9210279323952926,
+                "original_primitives": [
+                  33.999579155226236,
+                  22020.16376443801,
+                  5
+                ],
+                "final_primitives": [
+                  34.08360456606137,
+                  22258.343104230888,
+                  3
+                ],
+                "seconds": 0.08483207784593105,
+                "budget": 0.056,
+                "budget_scope": "Legacy nominal budget; at most four accurate conic QPs, each with 0.5-second native safety cap"
+              },
+              "shape": {
+                "accepted": 1,
+                "proxy_risk_accepted": 0,
+                "predicted_wire": 34.3617312730457,
+                "predicted_area": 20899.7787961576,
+                "original_primitives": [
+                  34.08360456606137,
+                  22258.343104230888,
+                  3
+                ],
+                "final_primitives": [
+                  33.80654180662832,
+                  22246.791588883912,
+                  3
+                ],
+                "quality_multiplier_bound": 1.0,
+                "budget": 0.14,
+                "seconds": 0.16202024556696415,
+                "stages": [
+                  {
+                    "mode": 0,
+                    "statuses": [
+                      "PrimalInfeasible"
+                    ],
+                    "cuts": 1,
+                    "all_boundary": true,
+                    "all_contacts": true,
+                    "shape_discovery": {
+                      "mode": 0,
+                      "statuses": [
+                        "PrimalInfeasible"
+                      ],
+                      "cuts": 1,
+                      "all_boundary": true,
+                      "all_contacts": true
+                    },
+                    "accepted": false,
+                    "quality_bound": 1.0,
+                    "proxy_risk_accepted": false
+                  },
+                  {
+                    "mode": 2,
+                    "statuses": [
+                      "Solved",
+                      "Solved",
+                      "Solved",
+                      "Solved",
+                      "AlmostSolved"
+                    ],
+                    "cuts": 5,
+                    "all_boundary": false,
+                    "all_contacts": false,
+                    "accepted": true,
+                    "quality_bound": 1.0,
+                    "proxy_risk_accepted": false
+                  }
+                ]
+              }
+            },
+            "quality_multiplier_bound": 0.954553461046589,
+            "seconds": 0.6546847522258759
+          }
+        },
+        {
+          "blocks": 70,
+          "shard_sha256": "ee57b2e5ab5ed43273bd8723d703afe1b2f585ffd1804f2da3d2220bd90b48f9",
+          "layout_index": 56,
+          "old": 1.2715852724763455,
+          "new": 1.2715821707778592,
+          "seconds": 2.0068302685394883,
+          "feasible": true,
+          "portfolio": {
+            "triggered": true,
+            "accepted": false,
+            "unavoidable_input_soft": 2,
+            "original_primitives": [
+              36.39714247761134,
+              23010.484026515194,
+              5
+            ],
+            "final_primitives": [
+              36.39714247761134,
+              23010.484026515194,
+              5
+            ],
+            "proposal": {
+              "primitives": [
+                36.517036653932905,
+                23336.173180181406,
+                5
+              ],
+              "bound": 1.0141539462312448,
+              "generation": {
+                "route": "physics0_group0_boundary0_step1_contact_repair",
+                "candidates": 3,
+                "input_quality_proxy": 1.5521126225825053,
+                "nonnegative": true,
+                "maximum_workers": 2,
+                "starts": 3,
+                "stages": [
+                  {
+                    "seed": 0,
+                    "continuous_seconds": 0.03766622394323349,
+                    "repair_seconds": [
+                      {
+                        "group": true,
+                        "boundary": true,
+                        "seconds": 0.04500970710068941,
+                        "outputs": 0
+                      },
+                      {
+                        "group": false,
+                        "boundary": true,
+                        "seconds": 0.05215982906520367,
+                        "outputs": 0
+                      },
+                      {
+                        "group": false,
+                        "boundary": false,
+                        "seconds": 0.08046285714954138,
+                        "outputs": 2
+                      }
+                    ]
+                  },
+                  {
+                    "seed": 41,
+                    "continuous_seconds": 0.08972249738872051,
+                    "repair_seconds": [
+                      {
+                        "group": true,
+                        "boundary": true,
+                        "seconds": 0.0695655019953847,
+                        "outputs": 0
+                      }
+                    ]
+                  },
+                  {
+                    "seed": 17,
+                    "continuous_seconds": 0.09560898505151272,
+                    "repair_seconds": [
+                      {
+                        "group": true,
+                        "boundary": true,
+                        "seconds": 0.07545109838247299,
+                        "outputs": 0
+                      }
+                    ]
+                  }
+                ],
+                "seconds": 0.4423670694231987,
+                "continuous_optimizer": "compiled analytic L-BFGS-B",
+                "legalizer": "Clarabel SOC area cones",
+                "predicted_wire": 37.03516986841384,
+                "predicted_area": 22710.341580530647
+              },
+              "qp": {
+                "accepted": 3,
+                "quality_multiplier_bound": 0.8703252477404777,
+                "original_primitives": [
+                  36.64450348796652,
+                  23338.527960453048,
+                  9
+                ],
+                "final_primitives": [
+                  36.66820528432231,
+                  23338.52795378162,
+                  6
+                ],
+                "seconds": 0.09060222655534744,
+                "budget": 0.056,
+                "budget_scope": "Legacy nominal budget; at most four accurate conic QPs, each with 0.5-second native safety cap"
+              },
+              "shape": {
+                "accepted": 1,
+                "proxy_risk_accepted": 0,
+                "predicted_wire": 37.03517021062884,
+                "predicted_area": 22710.341624492707,
+                "original_primitives": [
+                  36.66820528432231,
+                  23338.52795378162,
+                  6
+                ],
+                "final_primitives": [
+                  36.517036653932905,
+                  23336.173180181406,
+                  5
+                ],
+                "quality_multiplier_bound": 0.954553461046589,
+                "budget": 0.14,
+                "seconds": 0.15326668228954077,
+                "stages": [
+                  {
+                    "mode": 0,
+                    "statuses": [
+                      "PrimalInfeasible"
+                    ],
+                    "cuts": 1,
+                    "all_boundary": true,
+                    "all_contacts": true,
+                    "shape_discovery": {
+                      "mode": 0,
+                      "statuses": [
+                        "PrimalInfeasible"
+                      ],
+                      "cuts": 1,
+                      "all_boundary": true,
+                      "all_contacts": true
+                    },
+                    "accepted": false,
+                    "quality_bound": 1.0,
+                    "proxy_risk_accepted": false
+                  },
+                  {
+                    "mode": 2,
+                    "statuses": [
+                      "Solved",
+                      "Solved",
+                      "Solved",
+                      "Solved"
+                    ],
+                    "cuts": 4,
+                    "all_boundary": false,
+                    "all_contacts": false,
+                    "accepted": true,
+                    "quality_bound": 0.954553461046589,
+                    "proxy_risk_accepted": false
+                  }
+                ]
+              }
+            },
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.6879612226039171
+          }
+        },
+        {
+          "blocks": 70,
+          "shard_sha256": "ee57b2e5ab5ed43273bd8723d703afe1b2f585ffd1804f2da3d2220bd90b48f9",
+          "layout_index": 57,
+          "old": 1.1075783022345902,
+          "new": 1.1075783022345902,
+          "seconds": 0.6529247229918838,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 2,
+            "original_primitives": [
+              39.10508603206025,
+              25045.815527059913,
+              2
+            ],
+            "final_primitives": [
+              39.10508603206025,
+              25045.815527059913,
+              2
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0012910515069961548
+          }
+        },
+        {
+          "blocks": 90,
+          "shard_sha256": "ea6eeb09ef3f11f8f8ad1d6f439f5130644fdb2810fd0ae76ee44e48826b8afa",
+          "layout_index": 54,
+          "old": 1.122400308566671,
+          "new": 1.122400308566671,
+          "seconds": 0.933519302867353,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 3,
+            "original_primitives": [
+              124.64498146028023,
+              30469.39052883418,
+              3
+            ],
+            "final_primitives": [
+              124.64498146028023,
+              30469.39052883418,
+              3
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0015003951266407967
+          }
+        },
+        {
+          "blocks": 90,
+          "shard_sha256": "ea6eeb09ef3f11f8f8ad1d6f439f5130644fdb2810fd0ae76ee44e48826b8afa",
+          "layout_index": 55,
+          "old": 1.1118758711657897,
+          "new": 1.1118758711657897,
+          "seconds": 2.2093475749716163,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 3,
+            "original_primitives": [
+              121.49613941587984,
+              26197.799701690674,
+              3
+            ],
+            "final_primitives": [
+              121.49613941587984,
+              26197.799701690674,
+              3
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0015523424372076988
+          }
+        },
+        {
+          "blocks": 90,
+          "shard_sha256": "ea6eeb09ef3f11f8f8ad1d6f439f5130644fdb2810fd0ae76ee44e48826b8afa",
+          "layout_index": 56,
+          "old": 1.3463291324206776,
+          "new": 1.3463291324206776,
+          "seconds": 3.287495273165405,
+          "feasible": true,
+          "portfolio": {
+            "triggered": true,
+            "accepted": false,
+            "unavoidable_input_soft": 3,
+            "original_primitives": [
+              135.88576554926556,
+              29844.376622408898,
+              8
+            ],
+            "final_primitives": [
+              135.88576554926556,
+              29844.376622408898,
+              8
+            ],
+            "proposal": {
+              "primitives": [
+                135.1387184557624,
+                29196.283386194355,
+                9
+              ],
+              "bound": 1.0350841819432672,
+              "generation": {
+                "route": "physics0_group0_boundary0_step1_contact_repair",
+                "candidates": 3,
+                "input_quality_proxy": 1.6756021478402179,
+                "nonnegative": true,
+                "maximum_workers": 2,
+                "starts": 3,
+                "stages": [
+                  {
+                    "seed": 0,
+                    "continuous_seconds": 0.0457313135266304,
+                    "repair_seconds": [
+                      {
+                        "group": true,
+                        "boundary": true,
+                        "seconds": 0.07746824529021978,
+                        "outputs": 0
+                      },
+                      {
+                        "group": false,
+                        "boundary": true,
+                        "seconds": 0.08297984302043915,
+                        "outputs": 0
+                      },
+                      {
+                        "group": false,
+                        "boundary": false,
+                        "seconds": 0.18483649659901857,
+                        "outputs": 2
+                      }
+                    ]
+                  },
+                  {
+                    "seed": 17,
+                    "continuous_seconds": 0.08841764274984598,
+                    "repair_seconds": []
+                  },
+                  {
+                    "seed": 41,
+                    "continuous_seconds": 0.09490104205906391,
+                    "repair_seconds": []
+                  }
+                ],
+                "seconds": 0.5407718364149332,
+                "continuous_optimizer": "compiled analytic L-BFGS-B",
+                "legalizer": "Clarabel SOC area cones",
+                "predicted_wire": 132.86399581055454,
+                "predicted_area": 28695.23267705058
+              },
+              "qp": {
+                "accepted": 4,
+                "quality_multiplier_bound": 0.8711587695892689,
+                "original_primitives": [
+                  136.11542418256633,
+                  29196.384728817724,
+                  14
+                ],
+                "final_primitives": [
+                  136.0652297660456,
+                  29196.384728817724,
+                  10
+                ],
+                "seconds": 0.14379966724663973,
+                "budget": 0.07200000000000001,
+                "budget_scope": "Legacy nominal budget; at most four accurate conic QPs, each with 0.5-second native safety cap"
+              },
+              "shape": {
+                "accepted": 1,
+                "proxy_risk_accepted": 0,
+                "predicted_wire": 132.8639952286762,
+                "predicted_area": 28695.232615635396,
+                "original_primitives": [
+                  136.0652297660456,
+                  29196.384728817724,
+                  10
+                ],
+                "final_primitives": [
+                  135.1387184557624,
+                  29196.283386194355,
+                  9
+                ],
+                "quality_multiplier_bound": 0.9661049965255964,
+                "budget": 0.18,
+                "seconds": 0.19609175622463226,
+                "stages": [
+                  {
+                    "mode": 0,
+                    "statuses": [
+                      "PrimalInfeasible"
+                    ],
+                    "cuts": 1,
+                    "all_boundary": true,
+                    "all_contacts": true,
+                    "shape_discovery": {
+                      "mode": 0,
+                      "statuses": [
+                        "PrimalInfeasible"
+                      ],
+                      "cuts": 1,
+                      "all_boundary": true,
+                      "all_contacts": true
+                    },
+                    "accepted": false,
+                    "quality_bound": 1.0,
+                    "proxy_risk_accepted": false
+                  },
+                  {
+                    "mode": 2,
+                    "statuses": [
+                      "Solved",
+                      "Solved",
+                      "AlmostSolved",
+                      "MaxTime"
+                    ],
+                    "cuts": 4,
+                    "all_boundary": false,
+                    "all_contacts": false,
+                    "accepted": true,
+                    "quality_bound": 0.9661049965255964,
+                    "proxy_risk_accepted": false
+                  }
+                ]
+              }
+            },
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.8830510508269072
+          }
+        },
+        {
+          "blocks": 90,
+          "shard_sha256": "ea6eeb09ef3f11f8f8ad1d6f439f5130644fdb2810fd0ae76ee44e48826b8afa",
+          "layout_index": 57,
+          "old": 1.1184449571588801,
+          "new": 1.1184449571588801,
+          "seconds": 0.9334560455754399,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 3,
+            "original_primitives": [
+              136.9487994435246,
+              27629.521618529176,
+              3
+            ],
+            "final_primitives": [
+              136.9487994435246,
+              27629.521618529176,
+              3
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0015057660639286041
+          }
+        },
+        {
+          "blocks": 110,
+          "shard_sha256": "f6cf8c38b10ada90eb39810d216b9df53897e752ee1c60e19cb1a779847c0228",
+          "layout_index": 54,
+          "old": 1.0839450654819454,
+          "new": 1.0841892300661518,
+          "seconds": 2.7550755562260747,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 2,
+            "original_primitives": [
+              302.69921159421307,
+              33756.40676201357,
+              2
+            ],
+            "final_primitives": [
+              302.69921159421307,
+              33756.40676201357,
+              2
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0018809130415320396
+          }
+        },
+        {
+          "blocks": 110,
+          "shard_sha256": "f6cf8c38b10ada90eb39810d216b9df53897e752ee1c60e19cb1a779847c0228",
+          "layout_index": 55,
+          "old": 1.0791064026312327,
+          "new": 1.0789657124746024,
+          "seconds": 1.0856686374172568,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 2,
+            "original_primitives": [
+              318.3815785000844,
+              33007.17773176489,
+              2
+            ],
+            "final_primitives": [
+              318.3815785000844,
+              33007.17773176489,
+              2
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0014208368957042694
+          }
+        },
+        {
+          "blocks": 110,
+          "shard_sha256": "f6cf8c38b10ada90eb39810d216b9df53897e752ee1c60e19cb1a779847c0228",
+          "layout_index": 56,
+          "old": 1.059684279778761,
+          "new": 1.059684279778761,
+          "seconds": 1.0883342837914824,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 2,
+            "original_primitives": [
+              307.5249126724954,
+              33390.15650703023,
+              2
+            ],
+            "final_primitives": [
+              307.5249126724954,
+              33390.15650703023,
+              2
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0016236966475844383
+          }
+        },
+        {
+          "blocks": 110,
+          "shard_sha256": "f6cf8c38b10ada90eb39810d216b9df53897e752ee1c60e19cb1a779847c0228",
+          "layout_index": 57,
+          "old": 1.0627920872718541,
+          "new": 1.0627920872718541,
+          "seconds": 1.1272700438275933,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 2,
+            "original_primitives": [
+              279.2127830905845,
+              30685.422529229563,
+              2
+            ],
+            "final_primitives": [
+              279.2127830905845,
+              30685.422529229563,
+              2
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0015677427873015404
+          }
+        },
+        {
+          "blocks": 120,
+          "shard_sha256": "f4481a3f3dd4177cdcc0ad4ab9fcf87de0f06c155b399d684762cb33dcebce24",
+          "layout_index": 54,
+          "old": 1.17668304585887,
+          "new": 1.17668304585887,
+          "seconds": 1.307245851494372,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 5,
+            "original_primitives": [
+              1351.328275501602,
+              35838.26952955395,
+              5
+            ],
+            "final_primitives": [
+              1351.328275501602,
+              35838.26952955395,
+              5
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0021317806094884872
+          }
+        },
+        {
+          "blocks": 120,
+          "shard_sha256": "f4481a3f3dd4177cdcc0ad4ab9fcf87de0f06c155b399d684762cb33dcebce24",
+          "layout_index": 55,
+          "old": 1.1745951283237293,
+          "new": 1.1745951283237293,
+          "seconds": 3.92709469050169,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 5,
+            "original_primitives": [
+              1279.895671189223,
+              37874.16324186325,
+              5
+            ],
+            "final_primitives": [
+              1279.895671189223,
+              37874.16324186325,
+              5
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0021474985405802727
+          }
+        },
+        {
+          "blocks": 120,
+          "shard_sha256": "f4481a3f3dd4177cdcc0ad4ab9fcf87de0f06c155b399d684762cb33dcebce24",
+          "layout_index": 56,
+          "old": 1.28339779110815,
+          "new": 1.28339779110815,
+          "seconds": 4.843736977316439,
+          "feasible": true,
+          "portfolio": {
+            "triggered": true,
+            "accepted": false,
+            "unavoidable_input_soft": 4,
+            "original_primitives": [
+              1331.9342600849304,
+              39693.52265061806,
+              8
+            ],
+            "final_primitives": [
+              1331.9342600849304,
+              39693.52265061806,
+              8
+            ],
+            "proposal": {
+              "primitives": [
+                1593.6655950988209,
+                51263.7445696623,
+                27
+              ],
+              "bound": 2.205616406857356,
+              "generation": {
+                "route": "nonnegative_scanline_contact_repair",
+                "candidates": 2,
+                "input_quality_proxy": 4.1620730809480255,
+                "nonnegative": true,
+                "maximum_workers": 2,
+                "starts": 1,
+                "stages": [
+                  {
+                    "seed": 0,
+                    "continuous_seconds": 0.06596715468913317,
+                    "repair_seconds": [
+                      {
+                        "group": true,
+                        "boundary": true,
+                        "seconds": 0.18469308130443096,
+                        "outputs": 0
+                      },
+                      {
+                        "group": false,
+                        "boundary": true,
+                        "seconds": 0.16959287226200104,
+                        "outputs": 0
+                      },
+                      {
+                        "group": false,
+                        "boundary": false,
+                        "seconds": 0.15605639852583408,
+                        "outputs": 1
+                      }
+                    ]
+                  }
+                ],
+                "seconds": 0.6254635872319341,
+                "continuous_optimizer": "compiled analytic L-BFGS-B",
+                "legalizer": "Clarabel SOC area cones",
+                "predicted_wire": 1305.0093376354478,
+                "predicted_area": 38306.673388993295
+              },
+              "qp": {
+                "accepted": 4,
+                "quality_multiplier_bound": 0.7503973289898445,
+                "original_primitives": [
+                  1647.5634203720572,
+                  56658.77028000155,
+                  39
+                ],
+                "final_primitives": [
+                  1733.5532603426823,
+                  55980.79627179089,
+                  27
+                ],
+                "seconds": 0.23209664784371853,
+                "budget": 0.096,
+                "budget_scope": "Legacy nominal budget; at most four accurate conic QPs, each with 0.5-second native safety cap"
+              },
+              "shape": {
+                "accepted": 1,
+                "proxy_risk_accepted": 0,
+                "predicted_wire": 1305.0093340130236,
+                "predicted_area": 38306.67333329468,
+                "original_primitives": [
+                  1733.5532603426823,
+                  55980.79627179089,
+                  27
+                ],
+                "final_primitives": [
+                  1593.6655950988209,
+                  51263.7445696623,
+                  27
+                ],
+                "quality_multiplier_bound": 1.0,
+                "budget": 0.24,
+                "seconds": 0.26528796181082726,
+                "stages": [
+                  {
+                    "mode": 0,
+                    "statuses": [
+                      "PrimalInfeasible"
+                    ],
+                    "cuts": 1,
+                    "all_boundary": true,
+                    "all_contacts": true,
+                    "shape_discovery": {
+                      "mode": 0,
+                      "statuses": [
+                        "PrimalInfeasible"
+                      ],
+                      "cuts": 1,
+                      "all_boundary": true,
+                      "all_contacts": true
+                    },
+                    "accepted": false,
+                    "quality_bound": 1.0,
+                    "proxy_risk_accepted": false
+                  },
+                  {
+                    "mode": 2,
+                    "statuses": [
+                      "Solved",
+                      "Solved",
+                      "Solved",
+                      "Solved"
+                    ],
+                    "cuts": 4,
+                    "all_boundary": false,
+                    "all_contacts": false,
+                    "accepted": true,
+                    "quality_bound": 1.0,
+                    "proxy_risk_accepted": false
+                  }
+                ]
+              }
+            },
+            "quality_multiplier_bound": 1.0,
+            "seconds": 1.1260627275332808
+          }
+        },
+        {
+          "blocks": 120,
+          "shard_sha256": "f4481a3f3dd4177cdcc0ad4ab9fcf87de0f06c155b399d684762cb33dcebce24",
+          "layout_index": 57,
+          "old": 1.16631144044593,
+          "new": 1.16631144044593,
+          "seconds": 1.348898470401764,
+          "feasible": true,
+          "portfolio": {
+            "triggered": false,
+            "accepted": false,
+            "unavoidable_input_soft": 5,
+            "original_primitives": [
+              1304.2443618675961,
+              35077.3564324379,
+              5
+            ],
+            "final_primitives": [
+              1304.2443618675961,
+              35077.3564324379,
+              5
+            ],
+            "proposal": null,
+            "quality_multiplier_bound": 1.0,
+            "seconds": 0.0020862556993961334
+          }
+        }
+      ]
+    }
+  ],
+  "decision": "Not promoted: one n70 improvement gives weighted gain0.0001473 but adds3.95s across24 cases; no public run"
+}

@@ -1,0 +1,229 @@
+{
+  "scope": "Clean internal original validation only; no new public evaluation used in selection. Fixed postprocessing and complete solve times explicitly distinguished.",
+  "trials": [
+    {
+      "name": "v014-neural18",
+      "kind": "Complete paired solve; original v008 prefix may differ because of wall-clock QP exits",
+      "source_report": "project/ml/initial_placement/experiments/benchmarks/v014-neural18/report.json",
+      "source_report_sha256": "fb14f0eff82cf5f0dac478cd711d3d21455c80d9fa55dc5a91f3d9ad4bce308f",
+      "arguments": {
+        "versions": [
+          "v008_guarded_polish",
+          "v014_neural_portfolio"
+        ],
+        "scales": [
+          21,
+          40,
+          60,
+          80,
+          101,
+          120
+        ],
+        "per_scale": 3,
+        "offset": 32,
+        "compatible_mib": false,
+        "mib_policy": "original",
+        "output": "project/ml/initial_placement/experiments/benchmarks/v014-neural18/report.json",
+        "keep_errors": true
+      },
+      "aggregate": {
+        "v008_guarded_polish": {
+          "cases": 18,
+          "feasible": 18,
+          "weighted_cost": 1.2364963676517156,
+          "solve_seconds": 11.703671797178686
+        },
+        "v014_neural_portfolio": {
+          "cases": 18,
+          "feasible": 18,
+          "weighted_cost": 1.2141972256899225,
+          "solve_seconds": 26.033012283034623
+        }
+      },
+      "rows": [
+        {
+          "blocks": 21,
+          "shard_sha256": "e2e9e6812e55752af73d9152226cebb41f0ce722041a96335174ffa76e7b7d79",
+          "layout_index": 32,
+          "old": 1.4292400324179777,
+          "new": 1.4292400324179777,
+          "seconds": 0.2185749588534236,
+          "feasible": true
+        },
+        {
+          "blocks": 21,
+          "shard_sha256": "e2e9e6812e55752af73d9152226cebb41f0ce722041a96335174ffa76e7b7d79",
+          "layout_index": 33,
+          "old": 1.249334620385015,
+          "new": 1.2488488690016821,
+          "seconds": 0.31629039719700813,
+          "feasible": true
+        },
+        {
+          "blocks": 21,
+          "shard_sha256": "e2e9e6812e55752af73d9152226cebb41f0ce722041a96335174ffa76e7b7d79",
+          "layout_index": 34,
+          "old": 1.4636779048023556,
+          "new": 1.4636779048023556,
+          "seconds": 0.20114844758063555,
+          "feasible": true
+        },
+        {
+          "blocks": 40,
+          "shard_sha256": "f64ebdc632280dbf5632975226431902cfe47e77a08b6cb14a1a47d56a99f2f3",
+          "layout_index": 32,
+          "old": 1.7510650295040315,
+          "new": 1.6100698166870988,
+          "seconds": 0.7498164074495435,
+          "feasible": true
+        },
+        {
+          "blocks": 40,
+          "shard_sha256": "f64ebdc632280dbf5632975226431902cfe47e77a08b6cb14a1a47d56a99f2f3",
+          "layout_index": 33,
+          "old": 1.2652808554396466,
+          "new": 1.2652808554396466,
+          "seconds": 0.5948476949706674,
+          "feasible": true
+        },
+        {
+          "blocks": 40,
+          "shard_sha256": "f64ebdc632280dbf5632975226431902cfe47e77a08b6cb14a1a47d56a99f2f3",
+          "layout_index": 34,
+          "old": 1.3515774776303546,
+          "new": 1.351577477348272,
+          "seconds": 0.5811441773548722,
+          "feasible": true
+        },
+        {
+          "blocks": 60,
+          "shard_sha256": "a37e4e8a03ad3025f5023a7dee850c8051893014452135fab5af3dfa6e81347b",
+          "layout_index": 32,
+          "old": 1.228024117805042,
+          "new": 1.2055958267879978,
+          "seconds": 1.0643146317452192,
+          "feasible": true
+        },
+        {
+          "blocks": 60,
+          "shard_sha256": "a37e4e8a03ad3025f5023a7dee850c8051893014452135fab5af3dfa6e81347b",
+          "layout_index": 33,
+          "old": 1.3211530842075967,
+          "new": 1.3064429259694395,
+          "seconds": 0.7692865952849388,
+          "feasible": true
+        },
+        {
+          "blocks": 60,
+          "shard_sha256": "a37e4e8a03ad3025f5023a7dee850c8051893014452135fab5af3dfa6e81347b",
+          "layout_index": 34,
+          "old": 1.3133431613782105,
+          "new": 1.3059989242754193,
+          "seconds": 1.1446073930710554,
+          "feasible": true
+        },
+        {
+          "blocks": 80,
+          "shard_sha256": "d17208012afe4417412c7f79e36e20f54b4a8bc2f21513deebaedfa440327f2e",
+          "layout_index": 32,
+          "old": 1.5391584630794917,
+          "new": 1.242520614672405,
+          "seconds": 1.8916969019919634,
+          "feasible": true
+        },
+        {
+          "blocks": 80,
+          "shard_sha256": "d17208012afe4417412c7f79e36e20f54b4a8bc2f21513deebaedfa440327f2e",
+          "layout_index": 33,
+          "old": 1.22468973816978,
+          "new": 1.2214027581601699,
+          "seconds": 1.1869848174974322,
+          "feasible": true
+        },
+        {
+          "blocks": 80,
+          "shard_sha256": "d17208012afe4417412c7f79e36e20f54b4a8bc2f21513deebaedfa440327f2e",
+          "layout_index": 34,
+          "old": 1.253302005235967,
+          "new": 1.189952087226817,
+          "seconds": 1.261827165260911,
+          "feasible": true
+        },
+        {
+          "blocks": 101,
+          "shard_sha256": "e360103701ec50b173cf737289ae4d3fd4d91f5737b626f1510c436e77874f8d",
+          "layout_index": 32,
+          "old": 1.1884504517364507,
+          "new": 1.1813217933499742,
+          "seconds": 2.797781927511096,
+          "feasible": true
+        },
+        {
+          "blocks": 101,
+          "shard_sha256": "e360103701ec50b173cf737289ae4d3fd4d91f5737b626f1510c436e77874f8d",
+          "layout_index": 33,
+          "old": 1.3847147283875192,
+          "new": 1.2948668923294417,
+          "seconds": 2.9077388932928443,
+          "feasible": true
+        },
+        {
+          "blocks": 101,
+          "shard_sha256": "e360103701ec50b173cf737289ae4d3fd4d91f5737b626f1510c436e77874f8d",
+          "layout_index": 34,
+          "old": 1.1767671849068604,
+          "new": 1.1637329337606714,
+          "seconds": 2.296580265276134,
+          "feasible": true
+        },
+        {
+          "blocks": 120,
+          "shard_sha256": "f4481a3f3dd4177cdcc0ad4ab9fcf87de0f06c155b399d684762cb33dcebce24",
+          "layout_index": 32,
+          "old": 1.3423548267250087,
+          "new": 1.3058578494650646,
+          "seconds": 4.081272786483169,
+          "feasible": true
+        },
+        {
+          "blocks": 120,
+          "shard_sha256": "f4481a3f3dd4177cdcc0ad4ab9fcf87de0f06c155b399d684762cb33dcebce24",
+          "layout_index": 33,
+          "old": 1.1745850870960497,
+          "new": 1.16631144044593,
+          "seconds": 1.94037046097219,
+          "feasible": true
+        },
+        {
+          "blocks": 120,
+          "shard_sha256": "f4481a3f3dd4177cdcc0ad4ab9fcf87de0f06c155b399d684762cb33dcebce24",
+          "layout_index": 34,
+          "old": 1.1712889801780308,
+          "new": 1.168511778806811,
+          "seconds": 2.0287283612415195,
+          "feasible": true
+        }
+      ]
+    }
+  ],
+  "public_selection_bias": "Previous versions were compared repeatedly on public100; this long-term selection bias remains. No public gradients or new checkpoint selection.",
+  "source_sha256": {
+    "conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+    "contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+    "continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+    "geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+    "input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+    "kernels.py": "197bd80b157e7fd7fc172311df1c93a5fdb50824a9dbfe4737b62b854e4f618f",
+    "legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+    "loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+    "model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+    "my_optimizer.py": "d6306e7f7c3db97d8c80ad288fa84a5c695212190866d5244452cb8dc3323a06",
+    "neighborhood.py": "159e8b1f9904f9c3ff685ec19a215950cbbc80df79291ef1ae8c06024fe6d375",
+    "neural_candidates.py": "b13ae6fc79aa08ff81ccf647d9b0175a19cb62fe871ef17930c217baf01c98a7",
+    "neural_conic.py": "f0546ea8d56327ece477ece32750e59bf1f47d5a1b840cc6288dedb4db149bc8",
+    "output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+    "polish.py": "9da29a62ecf62bc45aa6354fa99970c198f65a7e3f95086796076ae08213b0cb",
+    "scanline.py": "e82a4694050ac2aee471d330d7d1b0609ceeb978ce3e81c804f561489ff678c5",
+    "topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17"
+  }
+}

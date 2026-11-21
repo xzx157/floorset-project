@@ -1,95 +1,85 @@
-# 官方公式、计时与当前结果
+# 官方计时与分数
 
-当前 v008 完整公开 100 例：**本地 R=1 分 1.0678162964，官方 Alpha 历史时间参考估分 0.7492275938**。100 例全部硬合法且非负，坐标重评分一致。后者不是组织方榜单成绩。[完整各项与逐例审计](../ml/initial_placement/experiments/versions/v008_guarded_polish/RESULTS.md)
+当前推荐v020：**Alpha官方历史逐例时间参考0.7392665002，本地R=1分1.0425415649**。这是固定历史时间参考估计，不是组织方榜单或隐藏Beta结果。0.7尚未达到。
 
-## 官方公式
+## 原官方公式
+
+每例：
 
 ```text
-h = max(0, HPWL / HPWL_reference - 1)
-a = max(0, bbox_area / area_reference - 1)
-Q = 1 + 0.5 * (h + a)
-Vrel = (Boundary + Grouping + MIB 违反数) / 该例可能违反上限
-P = exp(2 * Vrel)
-R = 本提交该例 solve 秒数 / 该例参赛提交时间中位数
-T = max(0.7, max(0.01, R)^0.3)
-C = min(Q * P * T, 9.999999)   # 硬合法，否则 C=10
-Score = sum(exp(N/12) * C) / sum(exp(N/12))
+h = max(0, HPWL / HPWL_ref - 1)
+a = max(0, bbox_area / area_ref - 1)
+Q = 1 + 0.5*(h+a)
+Vrel = (Boundary + Grouping + MIB violations) / Nsoft
+P = exp(2*Vrel)
+R = actual_solve_seconds / case_median_seconds
+T = max(0.7, max(0.01,R)^0.3)
+C = min(Q*P*T, 9.999999)  if hard feasible, else 10
+total = sum(exp(N/12)*C) / sum(exp(N/12))
 ```
 
-Boundary 按违反模块计，Grouping 按各组连通分量数减一计，MIB 按各组不同宽高数减一计。分母为有边界条件的模块数，加两类组各自成员数减一。分母为零时 Vrel 为零。优于参考不产生负奖励，因子加权均值不能直接相乘。
+官方本地评测将R强制设为1；本地理论下限1.0。跨提交计时公式的理论下限0.7，不证明所有任务均可达到。Nsoft为有边界要求的模块数，加各Grouping和MIB组的成员数减一。Boundary按违反的模块计，Grouping按矩形并集连通分量减一，MIB按四位小数宽高的不同形状数减一；点接触不能连接组。
 
-[官方评测器](../../iccad2026contest/iccad2026_evaluate.py)保持原样。正式公式理论下限 0.7；本地固定 R=1，下限为 1.0，不能混淆这两种分数。
+硬检查包括无重叠、自由模块面积1%容差、固定尺寸和预放置保持；额外按官方Q19检查非负。官方源码保持原样。
 
-## 使用官方历史时间
+## 当前各项
 
-[赛事 Problem C 页面](https://www.iccad-contest.org/2026/Problems.html)发布的[Alpha 时间表](https://drive.google.com/file/d/1bo0VBOLZ0yrW8OIKv3vT6gaf3bIb_aZD/view)对应同一公开100例。`test_id=0..99` 严格匹配 `config_21..120`，原始字节和SHA见 [official/README.md](official/README.md)。不把隐藏 Beta 时间按规模套给公开 Alpha。
-
-这是固定历史中位数，不是新一轮提交后的实际分母；服务器与比赛机器也可能不同。最终榜单须由组织方运行。464.078秒是Alpha中位数的合计，计分必须逐例相除，不能用总秒数之比替代。
-
-## 当前各项与贡献
-
-| 指标 | v008，官方规模权重 |
+| 项目 | v020 |
 |---|---:|
-| 线长正差 / 面积正差 | 2.802901% / 2.643508% |
-| Q / Vrel / P | 1.02723204 / 1.790358% / 1.03923088 |
-| R / T | 0.12616684 / 0.70146494 |
-| Boundary / Grouping / MIB 全体合计 | 47 / 27 / 0 |
-| T 已到0.7下限 | 94/100例 |
-| 本地R=1 / Alpha参考估分 | 1.06781630 / **0.74922759** |
+| 加权线长正差h | 1.594673% |
+| 加权外框面积正差a | 1.158777% |
+| 加权Q | 1.01376725 |
+| 加权Vrel | 1.324117% |
+| 加权P | 1.02823709 |
+| Boundary / Grouping / MIB总数 | 32 / 16 / 0 |
+| 加权R | 0.21589604 |
+| 加权T | 0.70840773 |
+| T=0.7例数 | 89/100 |
+| 官方本地R=1 | 1.04254156 |
+| Alpha历史时间参考 | **0.73926650** |
 
-只算Q为1.02723204；加入软罚为1.06781630；加入实际Alpha时间为0.74922759。当前布局即使所有T触底也只能到0.74747141，所以纯加速最多再省约0.00175619。主要剩余空间是布局拓扑、边界、分组和神经初值。
+因子均值不能相乘；必须逐例相乘、截断再加权。违反总数未加权。100例全部硬合法、非负、保存坐标后官方重评分一致。相对v008，98例本地成本改善、2例持平（1e-7容差）。
 
-## 时间边界
+## 计时边界与实际资源
 
-官方Q14/Q28将库初始化和权重加载排除在solve外。完整solve包括编码、网络、数据传输、全部连续优化/锥规划、并行候选结束、扫描线、局部QP及输出检查。GPU输出转CPU时已同步，线程池全部结束后返回。评分、数据加载、坐标保存和重评分另计。
+官方Q14/Q28将库/模型初始化与权重加载排除在solve外；输入编码、推理、传输、连续搜索、全部锥程序、QP、候选比较、精修和输出检查均计入完整solve。没有后台漏计工作。
 
-| 项目 | v008秒 |
-|---|---:|
-| 完整solve合计 | 54.017793 |
-| 单例均值 / 中位数 | 0.540178 / 0.296991 |
-| P95 / 最大值 | 1.951108 / 3.314772 |
-| 完整评测流水线 | 89.594552 |
-| 新进程模型构造，含合成签名JIT | 7.341837 |
+v020完整solve合计95.564182秒，均值0.955642、中位数0.764419、P95=2.517094、最慢4.149627。新进程构造7.628915秒，含固定合成签名JIT；PROFILE.json基于内部样例同步测量，不能替代正式时间或用于选最快公开重跑。单张A10080GB PCIe，CPU最多2路候选搜索，PyTorch2线程、BLAS1线程。
 
-编译扫描线的合成微基准约32.04倍；整体solve比v005减少约7.2%，两者不是同一个倍数。编译使冷启动更慢，初始化已单列；仅用固定合成签名预编译，没有提前计算真实测试数据。
+精确QP最多4次，每次80迭代及0.5秒原生安全限，旧budget参数只作诊断；联合形状追加软预算0.006*N秒，构造可能小幅超限，全部实际耗时进入评分。高精度精修不接收墙钟截止的中间解，但联合搜索仍有软时限，未保证整体逐位可复现。
 
-一张A100 80GB，PyTorch2线程、BLAS1线程，最多两路CPU搜索。精修软预算0.0008*N秒，原生求解/构造/抛光可能少量超出，实际耗时照常计分。软时限和原生求解器会使部分候选受宿主负载影响。阶段插桩有开销，嵌套/并行时间不可直接相加，也不据此替代正式时间。
+## 来源与重算
 
-## 质量保护和全部尝试
-
-局部精修用 `max(1,w'/w,a'/a)*exp(2*dV)≤1` 接收改善，对未知参考值保证质量与软罚乘积不增加，**不包含新增时间**。完整公开逐例复核：相对v005没有本地成本回退，48例改善。[QUALITY_AUDIT.json](../ml/initial_placement/experiments/versions/v008_guarded_polish/QUALITY_AUDIT.json)
-
-| 版本 | 本地R=1 | Alpha参考分 | solve秒 | 结论 |
-|---|---:|---:|---:|---|
-| v005 | 1.099050 | 0.779486 | 58.22 | 旧最佳 |
-| v006 | 1.100594 | 0.812247 | 56.09 | 回退，保留记录 |
-| v007 | 1.120565 | 0.791360 | 53.73 | 回退，保留记录 |
-| v008 | **1.067816** | **0.749228** | **54.02** | 当前部署 |
-
-v009继续精修的内部收益约0.00001而增加1.93秒，未做公开验收。旧v004有97例负坐标，其历史“100/100可行”只指公开本地检查器，未满足Q19，历史值保持原样。跨版本公开比较存在选择偏差，尚无隐藏测试结论；数据隔离见 [DATA_PROTOCOL.md](DATA_PROTOCOL.md)。
-
-## 文件介绍与复算
-
-| 文件 | 内容 |
-|---|---|
-| [score_report.py](../scripts/score_report.py) | 严格匹配100例Alpha、检查非负坐标并调用原公式 |
-| [alpha_median_runtimes.csv](official/alpha_median_runtimes.csv) | 官方原始Alpha逐例中位时间 |
-| [RESULTS.md](../ml/initial_placement/experiments/versions/v008_guarded_polish/RESULTS.md) | 当前完整指标与比较 |
-| [score_breakdown.json](../ml/initial_placement/experiments/versions/v008_guarded_polish/alpha_reference/score_breakdown.json) | 分数贡献、计时和指纹 |
-| [per_case.csv](../ml/initial_placement/experiments/versions/v008_guarded_polish/alpha_reference/per_case.csv) | 每例绝对指标、参考、R/T、权重和贡献 |
-| [PROFILE.json](../ml/initial_placement/experiments/versions/v008_guarded_polish/PROFILE.json) | 原同步阶段和冷初始化审计 |
-| [PROFILE_DETAILED.json](../ml/initial_placement/experiments/versions/v008_guarded_polish/PROFILE_DETAILED.json) | 增加独立精修阶段的内部插桩审计 |
-| [SCANLINE_BENCHMARK.json](../ml/initial_placement/experiments/versions/v008_guarded_polish/SCANLINE_BENCHMARK.json) | 扫描线等价与微基准 |
-| [test_optimizer.py](../scripts/test_optimizer.py) | 正式验收、完整solve计时和坐标重评分 |
-| [benchmark_holdout.py](../scripts/benchmark_holdout.py) | 原始内部任务与明确输入变体的检查 |
-| [profile_optimizer.py](../scripts/profile_optimizer.py) | GPU同步、基础求解/精修阶段和初始化审计 |
-
-服务器课程环境，从仓库根目录执行：
+[官方Alpha时间来源](official/README.md)的100行test_id=0..99与公开config21..120逐例匹配，CSV哈希804c3432febb88a8f8ee0a8c0ede4b4598a5cf3c109d68de6a6ca86f05d211bd；时间合计464.078秒。分母是逐例中位数，不能使用总时间比值或隐藏Beta时间。
 
 ```bash
 "$PYTHON" -B project/scripts/score_report.py \
-  --summary project/ml/initial_placement/experiments/versions/v008_guarded_polish/runs/<运行名>/summary.json \
-  --output project/ml/initial_placement/experiments/benchmarks/<新的复算目录>
+  --summary project/ml/initial_placement/experiments/versions/v020_refined_reference/runs/v020_refined_reference__my_optimizer__cases_all100__20261121_174905_936025_seed20261011/summary.json \
+  --output project/ml/initial_placement/experiments/benchmarks/score-verification-v020
 ```
 
-复算读取保存坐标、官方诊断和实测时间，不重新求解。工具拒绝覆盖、错用时间表或缺失样例。复现实验保留每次结果，不挑最快的一次充当唯一正式成绩。
+输入摘要旁需有服务器保存的diagnostics.json和solutions.json。脚本调用原官方compute_cost和compute_total_score；已有输出不覆盖。
+
+## 剩余差距与历史回退
+
+当前只算Q为1.01376725，加入软罚到1.04254156，再加入实际时间到0.73926650。保持布局而令全部T触底，只能到0.72977910；再移除软违反则为0.70963708。0.7还需要消除线长/面积正超额；纯速度优化不足。
+
+| 版本 | 本地R=1 | Alpha参考 | solve秒 |
+|---|---:|---:|---:|
+| v005 | 1.099050 | 0.779486 | 58.22 |
+| v008 | 1.067816 | 0.749228 | 54.02 |
+| v012，回退 | 1.070875 | 0.767043 | 116.39 |
+| v020，当前 | **1.042542** | **0.739267** | 95.56 |
+
+v012相对自身本次初始结果均不退化，但旧限时QP独立运行的初值有差异；不能把局部保护扩展为跨次保证。v020代理取舍也有估计风险；实际无退化不等于普遍证明。所有公开比较有长期选择偏差，不代表隐藏集结果。
+
+## 文件介绍
+
+- [score_report.py](../scripts/score_report.py)：时间表指纹、映射、非负及逐项重算。
+- [test_optimizer.py](../scripts/test_optimizer.py)：原官方完整solve、硬检查、保存坐标重评分。
+- [profile_optimizer.py](../scripts/profile_optimizer.py)：内部同步阶段与构造审计。
+- [score_breakdown.json](../ml/initial_placement/experiments/versions/v020_refined_reference/alpha_reference/score_breakdown.json)：全部公式项与贡献。
+- [per_case.csv](../ml/initial_placement/experiments/versions/v020_refined_reference/alpha_reference/per_case.csv)：100例绝对值、参考值、R/T、权重和分数。
+- [QUALITY_AUDIT.json](../ml/initial_placement/experiments/versions/v020_refined_reference/QUALITY_AUDIT.json)：原生成/QP/最终/旧版逐例成本及代理风险接收。
+- [PROFILE.json](../ml/initial_placement/experiments/versions/v020_refined_reference/PROFILE.json)：内部样例初始化/阶段计时。
+- [QUALITY_RESEARCH.md](QUALITY_RESEARCH.md)：内部研究、失败、选择依据与局限。

@@ -8,3 +8,10 @@
 /ml/initial_placement/experiments/versions/v00[6-9]_*/**/*.csv -text -whitespace
 /ml/initial_placement/experiments/versions/v00[6-9]_*/DESIGN.md -text -whitespace
 /scripts/fit_reference_proxy.py -text -whitespace
+/ml/initial_placement/experiments/versions/v01[0-9]_*/**/*.json -text -whitespace
+/ml/initial_placement/experiments/versions/v01[0-9]_*/**/*.csv -text -whitespace
+/ml/initial_placement/experiments/versions/v01[0-9]_*/DESIGN.md -text -whitespace
+/ml/initial_placement/experiments/versions/v02[0-9]_*/**/*.json -text -whitespace
+/ml/initial_placement/experiments/versions/v02[0-9]_*/**/*.csv -text -whitespace
+/ml/initial_placement/experiments/versions/v02[0-9]_*/DESIGN.md -text -whitespace
+/scripts/fit_quality_proxies.py -text -whitespace
