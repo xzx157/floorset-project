@@ -15,6 +15,7 @@ import numpy as np
 import torch
 from iccad2026_evaluate import evaluate_solution, compute_total_score
 from project.ml.initial_placement.transformer_dataset import LayoutDataset,allowed_geometry
+from project.scripts.experiment_store import checkpoint_info
 
 
 def main():
@@ -44,7 +45,7 @@ def main():
         models[version] = module.MyOptimizer()
         fingerprints[version] = dict(source_sha256={f.name: hashlib.sha256(f.read_bytes()).hexdigest()
                                                    for f in sorted(path.parent.glob('*.py'))},
-                                     checkpoint_sha256=hashlib.sha256((path.parent/'checkpoints/model.pt').read_bytes()).hexdigest())
+                                     **checkpoint_info(path.parent))
     counts = {n: 0 for n in args.scales}
     records = []
     for index, (shard_id, layout) in enumerate(data.indices):

@@ -67,6 +67,7 @@ DESCRIPTIONS = {
     'benchmark_holdout.py': '干净内部原始任务与显式变体的完整求解比较',
     'update_file_inventory.py': '根据Git维护README的每文件目录树',
     'test_optimizer.py': '统一官方输入、完整solve计时和坐标重评分',
+    'run_ppo.py': '一键运行PPO演示或两阶段训练并生成结果摘要',
     'experiment_store.py': '归档指纹、不可变版本和结果索引',
     'score_report.py': '按固定官方Alpha历史时间表重算各指标',
     'profile_optimizer.py': '同步阶段与初始化计时审计',

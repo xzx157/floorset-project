@@ -2,12 +2,38 @@
 
 本阶段的 v003 使用 ECBL 和 PPO 改进第一阶段合法布局。训练逐步调用尺寸搜索获得奖励，推理每轮只在终点调用一次尺寸搜索。每个候选尺寸先重新解码 rooms，再调用 v002 位置 LP 优化块在 room 内的偏移。v023 将这套搜索接到 v020 第一阶段。
 
+v004 增加 FloorSet-Lite 参考布局扰动预训练，以及从已有 PPO 检查点出发、用 v020 初值继续训练的入口。
+
 外层状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
+
+## 运行与结果
+
+在 `floorset-project` 根目录的 PowerShell 运行这一行即可。它会完成合成数据训练和验证，并在终端打印结果表。
+
+```powershell
+& .\project\.venv\Scripts\python.exe -B -X utf8 project/scripts/run_ppo.py
+```
+
+终端最后一行给出本次的 `summary.md` 路径。先看「布局」是否合法，再看「初值 → 推理代价」，右边较低表示改进。「逐步 → 轮末 LP 次数」显示减少了多少位置优化调用。每次运行创建一个新的结果目录。
+
+在课程服务器的仓库根目录，使用 `floorset` 模式即可依次执行官方训练分片预训练、v020 微调和内部留出评测。
+
+```bash
+"$HOME/芯片设计自动化/.venv/bin/python" -B project/scripts/run_ppo.py floorset
+```
+
+服务器结果表对比 v020 与 v020 + PPO 在同一组内部留出例上的合法数、成本和完整求解用时。使用课程环境，数据放在 `project/ml/initial_placement/data/transformer`，v020 权重放在其版本的 `checkpoints/model.pt`。几何评分需要 SciPy 1.11.4 或更新版。[环境与分阶段用法](#floorset-lite-预训练与微调)
 
 ## 文件介绍
 
 | 文件 | 职责 |
 |---|---|
+| [run_ppo.py](../../scripts/run_ppo.py) | 一条命令运行本机演示或 FloorSet-Lite 两阶段训练，输出终端结果表 |
+| [DESIGN.md（v004）](experiments/versions/v004_floorset_training/DESIGN.md) | 官方训练分片、参考扰动、PPO 权重继承和验证范围 |
+| [cases.py（v004）](experiments/versions/v004_floorset_training/cases.py) | 读取训练分片参考矩形、掩码已知输入、生成合法 ECBL 扰动初值 |
+| [train.py（v004）](experiments/versions/v004_floorset_training/train.py) | 预训练、微调、重抽及权重来源记录 |
+| [test_floorset_ppo_training.py](../../tests/test_floorset_ppo_training.py) | 扰动合法性、重抽边界与权重继承验证 |
+| [benchmark_holdout.py](../../scripts/benchmark_holdout.py) | 在干净内部留出集上比较 v020 与 v023，记录双检查点指纹 |
 | [search.py](search.py) | 公共接口，加载策略、接收第一阶段合法初值和执行推理 |
 | [DESIGN.md（v003）](experiments/versions/v003_topology_ppo/DESIGN.md) | ECBLλ、逐步奖励、轮末评价及适用范围 |
 | [ecbl.py](experiments/versions/v003_topology_ppo/ecbl.py) | S/L/T 编解码、FB 动作、墙约束图与确定性锚点处理 |
@@ -47,6 +73,53 @@
 | `data/train_candidates.pt` | 候选生成器的预定输出，包含特征和离线收益标签 |
 | `checkpoints/model.pt` | 训练生成的本地权重，附带特征顺序和数据指纹 |
 | `checkpoints/v003_ecbl_synthetic.npz` | 以下合成训练命令生成的功能验证权重 |
+| `experiments/benchmarks/ppo-*/summary.md` | 一键入口生成的结果表，同目录存放检查点、逐例数据和运行日志 |
+| `checkpoints/v004_reference.npz`、`checkpoints/v004_v020.npz` | 手动分阶段命令的本地预训练和微调输出 |
+
+## FloorSet-Lite 预训练与微调
+
+<details>
+<summary>手动分阶段运行和公开验收</summary>
+
+从课程服务器的仓库根目录运行。两个阶段都使用已审计的 FloorSet-Lite **训练分片**，数据目录包含 manifest.json、split_audit.json 和原始分片。预训练需要 PyTorch 来读取数据，以及 requirements-geometry.txt 的几何依赖。微调另外加载 v020 的 checkpoints/model.pt，并需要 v020 的运行依赖。两阶段几何奖励要求 SciPy 1.11.4 或更新版。数据位置见[数据协议](../../docs/DATA_PROTOCOL.md)和[第一阶段训练记录](../../docs/TRANSFORMER_TRAINING.md#服务器文件介绍)。
+
+```bash
+rl_python="$HOME/芯片设计自动化/.venv/bin/python"
+rl_package=project.ml.layout_refinement.experiments.versions.v004_floorset_training
+rl_data=project/ml/initial_placement/data/transformer
+rl_weights="$PWD/project/ml/layout_refinement/checkpoints"
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+
+"$rl_python" -B -m "${rl_package}.train" --internal-data "$rl_data" \
+  --initial-source reference --perturb-steps 4 --seed 173 \
+  --output "$rl_weights/v004_reference.npz"
+
+"$rl_python" -B -m "${rl_package}.train" --internal-data "$rl_data" \
+  --initial-source v020 --init-checkpoint "$rl_weights/v004_reference.npz" \
+  --learning-rate 0.001 --seed 174 --output "$rl_weights/v004_v020.npz"
+```
+
+上例每阶段使用默认的 4 次 PPO 更新，每次采 2 条轨迹。用 `--updates`、`--cases-per-update` 调整训练量。每次更新至多抽取目标轨迹数乘以 `--attempts-per-case` 个实例，默认倍率为 4。日志和检查点记录实际轨迹数、拒绝理由和几何调用。加载父检查点后，轮长、候选数和尺寸试探等默认继承，优化器和轨迹从本次训练重新建立。重复训练使用新的输出路径。
+
+使用相同留出集比较检查点时，把 `FLOORSET_RL_CHECKPOINT` 指向对应权重，每个检查点写一个新结果。v023 在留出题上依次执行 v020 生成和 PPO 轮末评价。
+
+```bash
+FLOORSET_RL_CHECKPOINT="$rl_weights/v004_v020.npz" \
+  "$rl_python" -B project/scripts/benchmark_holdout.py \
+  --versions v020_refined_reference v023_topology_ppo \
+  --output project/.tmp-v004-v020-holdout.json
+```
+
+冻结所选权重后，用统一脚本运行公开验收。
+
+```bash
+FLOORSET_RL_CHECKPOINT="$rl_weights/v004_v020.npz" \
+  "$rl_python" -B project/scripts/test_optimizer.py \
+  --optimizer project/ml/initial_placement/experiments/versions/v023_topology_ppo/my_optimizer.py \
+  --case-ids 0 49 99 --threads 2 --require-feasible
+```
+
+</details>
 
 ## ECBL 搜索与训练
 
@@ -72,7 +145,7 @@ result = refiner.refine(problem, InitialPlacement(stage_one_layout), SearchBudge
 positions = result.layout
 ```
 
-正式内部训练使用同一 train 模块，将 `--synthetic` 换为 `--internal-data project/ml/initial_placement/data/transformer`。它通过 LayoutDataset 验证训练分片和划分审计，在第一阶段课程环境中加载 v020 检查点，生成合法初值。传入第二阶段的已知几何经过掩码。公开样例只用于冻结后的统一验收。v023 默认从自己版本目录的 `checkpoints/policy.npz` 加载第二阶段权重，也可通过 `FLOORSET_RL_CHECKPOINT` 指定；第一阶段仍从 v020 自身的检查点初始化。
+v003 的 `--internal-data project/ml/initial_placement/data/transformer` 可从 v020 初值直接训练。预训练后微调使用上面的 v004 入口。v023 默认从自己版本目录的 `checkpoints/policy.npz` 加载第二阶段权重，也可通过 `FLOORSET_RL_CHECKPOINT` 指定。第一阶段从 v020 自己的检查点初始化。
 
 几何调用数指逐尺寸的 LP 接口调用。一次拓扑评价可以调用多次。起点评价只在训练时发生一次。尺寸搜索保持参考尺寸、已知固定块及锚点独立，几何失败仍继续当前拓扑。默认每轮 8 步、最多 5 种尺寸，连续 4 个轮末未刷新最佳代价时停止；从检查点加载会恢复训练时的搜索配置。训练每步的奖励只用于更新 PPO。与轮末相关的停止判断只读取轮末评分。
 

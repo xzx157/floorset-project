@@ -24,6 +24,8 @@
 
 两阶段协作见[固定 room 位置 LP](docs/RL_HANDOFF_V2.md)与[ECBL 外层搜索协议](docs/RL_SEARCH_V3.md)。RL 开发分支为 `research/rl-search`。
 
+第二阶段的一键入口支持本机合成演示和服务器上的 FloorSet-Lite 两阶段训练，运行结束后打印结果表。[运行与结果](ml/layout_refinement/README.md#运行与结果)
+
 ## 文件介绍
 
 以下列出每个Git文件。当前入口为v020；其他版本为可追溯历史、对照或失败原型。
@@ -557,18 +559,22 @@ project/
 │   │   │       │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │       │   ├── rooms.py  固定room分区、给定尺寸和block映射校验
 │   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
-│   │   │       └── v003_topology_ppo/
+│   │   │       ├── v003_topology_ppo/
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── VALIDATION.json  合成验证结果、环境和源码指纹
+│   │   │       │   ├── cases.py  合成输入和内部训练初值适配
+│   │   │       │   ├── ecbl.py  ECBL三序列、空房间和墙约束图解码
+│   │   │       │   ├── environment.py  原始布局上的合法拓扑动作和策略观测
+│   │   │       │   ├── infer.py  从初值或合成输入执行轮末评价推理
+│   │   │       │   ├── ppo.py  分类策略、价值估计、GAE与PPO更新
+│   │   │       │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       │   ├── sizing.py  固定拓扑的尺寸搜索和逐候选位置LP
+│   │   │       │   ├── train.py  该模块对应的数据、模型或几何实现
+│   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
+│   │   │       └── v004_floorset_training/
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │           ├── VALIDATION.json  合成验证结果、环境和源码指纹
 │   │   │           ├── cases.py  合成输入和内部训练初值适配
-│   │   │           ├── ecbl.py  ECBL三序列、空房间和墙约束图解码
-│   │   │           ├── environment.py  原始布局上的合法拓扑动作和策略观测
-│   │   │           ├── infer.py  从初值或合成输入执行轮末评价推理
-│   │   │           ├── ppo.py  分类策略、价值估计、GAE与PPO更新
-│   │   │           ├── search.py  拓扑搜索入口、跨轮状态和评分调度
-│   │   │           ├── sizing.py  固定拓扑的尺寸搜索和逐候选位置LP
-│   │   │           ├── train.py  该模块对应的数据、模型或几何实现
-│   │   │           └── validate.py  合成验证、运行指标和源码指纹记录
+│   │   │           └── train.py  该模块对应的数据、模型或几何实现
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -584,6 +590,7 @@ project/
 │   ├── fit_quality_proxies.py  3000训练例双代理拟合、1024内部例只验证
 │   ├── fit_reference_proxy.py  固定Transformer及训练数据的岭回归代理研究
 │   ├── profile_optimizer.py  同步阶段与初始化计时审计
+│   ├── run_ppo.py  一键运行PPO演示或两阶段训练并生成结果摘要
 │   ├── score_report.py  按固定官方Alpha历史时间表重算各指标
 │   ├── select_checkpoint.py  干净内部验证集上的检查点复核
 │   ├── test_optimizer.py  统一官方输入、完整solve计时和坐标重评分
@@ -596,6 +603,7 @@ project/
 │   ├── test_experiment_store.py  对应算法与接口的自动检查
 │   ├── test_fast_kernels.py  对应算法与接口的自动检查
 │   ├── test_fixed_rooms.py  对应算法与接口的自动检查
+│   ├── test_floorset_ppo_training.py  对应算法与接口的自动检查
 │   ├── test_groupflow.py  对应算法与接口的自动检查
 │   ├── test_guarded_polish.py  对应算法与接口的自动检查
 │   ├── test_physics.py  对应算法与接口的自动检查
