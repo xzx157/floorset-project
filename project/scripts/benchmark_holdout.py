@@ -1,4 +1,4 @@
-"""Compare solvers on internal held-out original shards, never public validation."""
+"""Compare solvers on the audited internal validation set."""
 
 import argparse
 from dataclasses import asdict
@@ -23,7 +23,7 @@ def main():
     parser.add_argument('--versions', nargs='+', required=True)
     parser.add_argument('--scales', type=int, nargs='+', default=[21, 40, 60, 80, 101, 120])
     parser.add_argument('--per-scale', type=int, default=2)
-    parser.add_argument('--offset', type=int, default=0, help='Skip this many layouts of each held-out shard')
+    parser.add_argument('--offset', type=int, default=0, help='Skip this many layouts in each internal validation shard')
     parser.add_argument('--compatible-mib', action='store_true', help='Input-only filter for jointly compatible MIB area/dimension constraints')
     parser.add_argument('--mib-policy', choices=['original','compatible-partition','area-cohorts'], default='original',
                         help='Explicit input-only task variant; never used for official public inputs')
@@ -124,7 +124,7 @@ def main():
                  weighted_cost=compute_total_score([r['results'][name]['metrics']['cost'] for r in records],
                                                    [r['blocks'] for r in records]),
                  solve_seconds=sum(r['results'][name]['seconds'] for r in records)) for name in models}
-    report = dict(scope='Internal held-out data only; no gradients. mib_policy explicitly identifies original tasks or input-only compatible-MIB task variants. Not official public validation.',
+    report = dict(scope='Evaluation on the audited internal validation set with frozen weights. mib_policy identifies original tasks or input-only compatible-MIB task variants.',
                   arguments=vars(args) | {'output': str(args.output)}, fingerprints=fingerprints,
                   aggregate=aggregate, records=records)
     args.output.parent.mkdir(parents=True, exist_ok=True)

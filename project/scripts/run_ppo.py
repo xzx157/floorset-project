@@ -100,9 +100,9 @@ def run_floorset(folder, log, env, data):
     lines = [
         "# FloorSet-Lite 训练结果",
         "",
-        f"完成预训练和微调，对 {after['cases']} 个干净内部留出布局做了成对评测。",
+        f"完成预训练和微调，在内部验证集上对 {after['cases']} 个布局做了成对评测。",
         "",
-        "| 方法 | 合法布局 | 内部留出成本 ↓ | 完整求解总秒数 |",
+        "| 方法 | 合法布局 | 内部验证成本 ↓ | 完整求解总秒数 |",
         "|---|---:|---:|---:|",
     ]
     for label, stats in (("v020", before), ("v020 + PPO", after)):

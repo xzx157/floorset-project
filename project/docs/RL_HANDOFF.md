@@ -141,7 +141,7 @@ Grouping、MIB 和 Boundary 按官方口径计入软成本，默认不作为硬�
 
 ## 数据、兼容与验收
 
-第一阶段的合法输出是第二阶段的起点。遵守[数据隔离协议](DATA_PROTOCOL.md)：仅内部训练划分用于 RL rollout 和梯度更新，干净内部留出用于选型；同一原始问题的多初值、多动作和多步轨迹不得跨划分。公开验证不得进入训练、奖励调参或本轮检查点选择，冻结算法、预算、目标及权重后再最终验收。
+第一阶段的合法输出是第二阶段的起点。遵守[数据隔离协议](DATA_PROTOCOL.md)：仅内部训练划分用于 RL rollout 和梯度更新，去重后的内部验证集用于选型；同一原始问题的多初值、多动作和多步轨迹不得跨划分。公开验证不得进入训练、奖励调参或本轮检查点选择，冻结算法、预算、目标及权重后再最终验收。
 
 已有 [model.py](../ml/layout_refinement/model.py) 与 [train.py](../ml/layout_refinement/train.py) 保留候选收益回归接口：`feature_names / features[M,9] / gains[M]`。其中 `gains` 是一步成本差，不是累计回报、Q 值或 PPO advantage。RL rollout、旧策略概率、value、终止标志等使用独立带版本的数据格式，不能直接写入该训练文件冒充兼容数据。
 

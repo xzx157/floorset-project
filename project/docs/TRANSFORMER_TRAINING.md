@@ -9,7 +9,7 @@
 | 参数 / 架构 | 54,829,419；512维、8头、12层关系编码器和4层模块查询解码器 |
 | GPU | 单张A100 80GB PCIe |
 | 原始数据 | 固定IntelLabs/FloorSet修订7dc7c1bec07bcae583a274f5ed95e5be399cb8db；600分片、67,200布局 |
-| 训练 / 原内部留出 | 56,000 / 11,200 |
+| 训练集 / 原内部验证集 | 56,000 / 11,200 |
 | 当前干净内部验证 | 10,752，排除448个共享参考布局 |
 | 原每轮内部检查 | 固定2,048例；历史指标受共享几何影响 |
 | 完成轮数 | 10；第11轮历史训练在此前达到目标后中止 |
@@ -94,7 +94,7 @@ v007另外用500个训练分片各6例、共3000例拟合16维标准化岭回归
 
 | 文件 | 内容 |
 |---|---|
-| [fit_reference_proxy.py](../scripts/fit_reference_proxy.py) | 只用训练分片拟合，内部留出只报告误差 |
+| [fit_reference_proxy.py](../scripts/fit_reference_proxy.py) | 只用训练分片拟合，内部验证集用于报告误差 |
 | [v007 proxy.py](../ml/initial_placement/experiments/versions/v007_budget_proxy/proxy.py) | 输入与网络初值特征及线长参考预测 |
 | [v007 PROXY_CALIBRATION.json](../ml/initial_placement/experiments/versions/v007_budget_proxy/PROXY_CALIBRATION.json) | 标准化、系数、训练/验证选择哈希和误差 |
 

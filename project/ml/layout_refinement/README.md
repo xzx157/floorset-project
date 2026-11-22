@@ -16,7 +16,7 @@ v004 增加 FloorSet-Lite 参考布局扰动预训练，以及从已有 PPO 检�
 
 终端最后一行给出本次的 `summary.md` 路径。结果汇总本机完成的训练步数和三个合成布局的推理检查。先看「布局」是否合法，再看「初值 → 推理代理代价」，右边较低表示改进。「逐步 → 轮末 LP 次数」对比两种评分调度的调用量。每次运行创建一个新的结果目录。
 
-演示时可将 `pretrain` 换为 `demo`，用合成数据跑一遍。需要做 v020 微调时，将 v020 权重放到该版本的 `checkpoints/model.pt`，在具备其运行依赖的本机环境中将 `pretrain` 换为 `floorset`。完整模式会在同一组内部留出题上对比 v020 与 v020 + PPO 的合法数、成本和求解用时。几何评分需要 SciPy 1.11.4 或更新版。
+演示时可将 `pretrain` 换为 `demo`，用合成数据跑一遍。需要做 v020 微调时，将 v020 权重放到该版本的 `checkpoints/model.pt`，在具备其运行依赖的本机环境中将 `pretrain` 换为 `floorset`。完整模式会在同一批内部验证样例上对比 v020 与 v020 + PPO 的合法数、成本和求解用时。几何评分需要 SciPy 1.11.4 或更新版。
 
 [环境与分阶段用法](#floorset-lite-预训练与微调)
 
@@ -29,7 +29,7 @@ v004 增加 FloorSet-Lite 参考布局扰动预训练，以及从已有 PPO 检�
 | [cases.py（v004）](experiments/versions/v004_floorset_training/cases.py) | 读取训练分片参考矩形、掩码已知输入、生成合法 ECBL 扰动初值 |
 | [train.py（v004）](experiments/versions/v004_floorset_training/train.py) | 预训练、微调、重抽及权重来源记录 |
 | [test_floorset_ppo_training.py](../../tests/test_floorset_ppo_training.py) | 扰动合法性、重抽边界与权重继承验证 |
-| [benchmark_holdout.py](../../scripts/benchmark_holdout.py) | 在干净内部留出集上比较 v020 与 v023，记录双检查点指纹 |
+| [benchmark_holdout.py](../../scripts/benchmark_holdout.py) | 在去重后的内部验证集上比较 v020 与 v023，记录双检查点指纹 |
 | [search.py](search.py) | 公共接口，加载策略、接收第一阶段合法初值和执行推理 |
 | [DESIGN.md（v003）](experiments/versions/v003_topology_ppo/DESIGN.md) | ECBLλ、逐步奖励、轮末评价及适用范围 |
 | [ecbl.py](experiments/versions/v003_topology_ppo/ecbl.py) | S/L/T 编解码、FB 动作、墙约束图与确定性锚点处理 |
@@ -109,7 +109,7 @@ $env:OPENBLAS_NUM_THREADS = '2'
 
 上例每阶段使用默认的 4 次 PPO 更新，每次采 2 条轨迹。用 `--updates`、`--cases-per-update` 调整训练量。每次更新至多抽取目标轨迹数乘以 `--attempts-per-case` 个实例，默认倍率为 4。日志和检查点记录实际轨迹数、拒绝理由和几何调用。加载父检查点后，轮长、候选数和尺寸试探等默认继承，优化器和轨迹从本次训练重新建立。重复训练使用新的输出路径。
 
-使用相同留出集比较检查点时，把 `FLOORSET_RL_CHECKPOINT` 指向对应权重，每个检查点写一个新结果。v023 在留出题上依次执行 v020 生成和 PPO 轮末评价。
+比较检查点时固定内部验证集，把 `FLOORSET_RL_CHECKPOINT` 指向对应权重，每个检查点写一个新结果。v023 对每个验证样例先用 v020 生成布局，再做 PPO 轮末评价。
 
 ```powershell
 $env:FLOORSET_RL_CHECKPOINT = "$rlWeights/v004_v020.npz"
