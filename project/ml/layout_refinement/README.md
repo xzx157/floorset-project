@@ -8,6 +8,8 @@ v006 在固定 ECBL 拓扑下做尺寸退火，最多 512 次新提案并对入�
 
 v007 接续 v005 权重，用 v006 的近零温尺寸评价重新训练 PPO。v026 从新检查点读取尺寸配置进行推理。[训练与验证命令](experiments/versions/v007_annealed_reward_ppo/DESIGN.md) · [重训结果](experiments/versions/v007_annealed_reward_ppo/RESULTS.md)
 
+v008 优先用完整尺寸评价优化初始拓扑，再按实测耗时预留下一次轮末评价。v027 在官方入口启用此预算分配。[预算设计与复现](experiments/versions/v008_sizing_first/DESIGN.md) · [对照结果](experiments/versions/v008_sizing_first/RESULTS.md)
+
 外层状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 ## 运行与结果
@@ -48,6 +50,11 @@ v007 接续 v005 权重，用 v006 的近零温尺寸评价重新训练 PPO。v0
 | [validate.py（v007）](experiments/versions/v007_annealed_reward_ppo/validate.py) | 同初值、同尺寸评价及同限时的旧新策略对照 |
 | [RESULTS.md（v007）](experiments/versions/v007_annealed_reward_ppo/RESULTS.md) | 新奖励训练规模、权重和配对评测结果 |
 | [my_optimizer.py（v026）](../initial_placement/experiments/versions/v026_groupflow_adapted_ppo/my_optimizer.py) | 接上新奖励训练的 PPO 权重 |
+| [search.py（v008）](experiments/versions/v008_sizing_first/search.py) | 初始尺寸优先、短轮和逐次评价计时 |
+| [validate.py（v008）](experiments/versions/v008_sizing_first/validate.py) | 固定拓扑及原、新预算的等限时对照 |
+| [RESULTS.md（v008）](experiments/versions/v008_sizing_first/RESULTS.md) | 实际尺寸试探深度、成本和限时复核 |
+| [test_sizing_first.py](../../tests/test_sizing_first.py) | 尺寸评价预留、短轮和保底布局的检查 |
+| [my_optimizer.py（v027）](../initial_placement/experiments/versions/v027_groupflow_sizing_first/my_optimizer.py) | 优先尺寸评价的官方求解入口 |
 | [test_annealed_sizing.py](../../tests/test_annealed_sizing.py) | 尺寸覆盖、预算、回退及训练推理状态隔离 |
 | [my_optimizer.py（v025）](../initial_placement/experiments/versions/v025_groupflow_annealed/my_optimizer.py) | GroupFlow 与尺寸退火版 PPO 的官方入口 |
 | [test_floorset_ppo_training.py](../../tests/test_floorset_ppo_training.py) | 扰动合法性、重抽边界与权重继承验证 |

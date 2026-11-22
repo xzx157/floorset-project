@@ -13,3 +13,7 @@ SearchConfig 调节每轮步数、连续未改善轮数、策略候选数、尺�
 ## 尺寸退火变体
 
 v006 使用同一交接、动作状态和 SearchResult 接口。训练在起点与每步评价，推理在初始拓扑和各轮末评价。初始拓扑评价计入 `evaluations`，可参与最优布局比较，`episodes` 仍统计真正执行拓扑动作的轮。状态继续使用参考宽高与未优化位置。`size_trials` 包含快速解码筛选的尺寸提案，`geometry_calls` 统计实际调用位置优化器的次数，`lp_calls` 统计实际求解 LP 的次数。[v006 设计](../ml/layout_refinement/experiments/versions/v006_annealed_sizing/DESIGN.md)
+
+## 初始拓扑优先变体
+
+v008 先运行初始尺寸评价，再根据已执行评价的耗时预留每次轮末评价的时间和 LP 次数。临近预留时间可在已到达的拓扑结束短轮。出具可行布局的轮末用于停滞计数。将拓扑步数或轮数设为零时，只评价初始拓扑。`diagnostics.sizing_passes` 记录各次尺寸评价。训练沿用 v006 的逐步评价路径。[v008 设计](../ml/layout_refinement/experiments/versions/v008_sizing_first/DESIGN.md)
