@@ -8,7 +8,9 @@ v004 增加 FloorSet-Lite 参考布局扰动预训练，以及从已有 PPO 检�
 
 ## 运行与结果
 
-在 `floorset-project` 根目录的 PowerShell 运行这一行。它使用已下载的 FloorSet-Lite 分片在本机做 PPO 预训练。
+正式训练用 FloorSet-Lite 参考布局继续预训练，再用 GroupFlow 初值微调。[运行命令](experiments/versions/v005_groupflow_training/DESIGN.md) · [训练和内部验证结果](experiments/versions/v005_groupflow_training/RESULTS.md)
+
+在 `floorset-project` 根目录的 PowerShell 运行这一行，可用已下载的 FloorSet-Lite 分片完成短预训练和合成布局检查。
 
 ```powershell
 & .\project\.venv\Scripts\python.exe -B -X utf8 project/scripts/run_ppo.py pretrain
@@ -28,6 +30,10 @@ v004 增加 FloorSet-Lite 参考布局扰动预训练，以及从已有 PPO 检�
 | [DESIGN.md（v004）](experiments/versions/v004_floorset_training/DESIGN.md) | 官方训练分片、参考扰动、PPO 权重继承和验证范围 |
 | [cases.py（v004）](experiments/versions/v004_floorset_training/cases.py) | 读取训练分片参考矩形、掩码已知输入、生成合法 ECBL 扰动初值 |
 | [train.py（v004）](experiments/versions/v004_floorset_training/train.py) | 预训练、微调、重抽及权重来源记录 |
+| [cases.py（v005）](experiments/versions/v005_groupflow_training/cases.py) | 从审计分片提取输入并生成 GroupFlow 初值 |
+| [train.py（v005）](experiments/versions/v005_groupflow_training/train.py) | GroupFlow 初值微调、逐次更新日志和阶段权重 |
+| [validate.py（v005）](experiments/versions/v005_groupflow_training/validate.py) | 在内部验证集成对比较多份 PPO 权重的官方公式成本 |
+| [RESULTS.md（v005）](experiments/versions/v005_groupflow_training/RESULTS.md) | 本轮交互步、检查点和内部验证集成本 |
 | [test_floorset_ppo_training.py](../../tests/test_floorset_ppo_training.py) | 扰动合法性、重抽边界与权重继承验证 |
 | [benchmark_holdout.py](../../scripts/benchmark_holdout.py) | 在去重后的内部验证集上比较 v020 与 v023，记录双检查点指纹 |
 | [search.py](search.py) | 公共接口，加载策略、接收第一阶段合法初值和执行推理 |

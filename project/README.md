@@ -581,10 +581,16 @@ project/
 │   │   │       │   ├── sizing.py  固定拓扑的尺寸搜索和逐候选位置LP
 │   │   │       │   ├── train.py  该模块对应的数据、模型或几何实现
 │   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
-│   │   │       └── v004_floorset_training/
+│   │   │       ├── v004_floorset_training/
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── cases.py  合成输入和内部训练初值适配
+│   │   │       │   └── train.py  该模块对应的数据、模型或几何实现
+│   │   │       └── v005_groupflow_training/
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │           ├── cases.py  合成输入和内部训练初值适配
-│   │   │           └── train.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── train.py  该模块对应的数据、模型或几何实现
+│   │   │           └── validate.py  合成验证、运行指标和源码指纹记录
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
