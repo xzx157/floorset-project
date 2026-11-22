@@ -77,7 +77,7 @@ v004 增加 FloorSet-Lite 参考布局扰动预训练，以及从已有 PPO 检�
 <details>
 <summary>手动分阶段运行和公开验收</summary>
 
-从本机仓库根目录运行。两个阶段都使用 `project/ml/initial_placement/data/transformer` 中已审计的 FloorSet-Lite **训练分片**。目录包含 manifest.json、split_audit.json 和原始分片。预训练需要 PyTorch 来读取数据，以及 requirements-geometry.txt 的几何依赖。微调加载本机 v020 的 checkpoints/model.pt，并需要 v020 的运行依赖。[数据协议](../../docs/DATA_PROTOCOL.md)
+从本机仓库根目录运行。两个阶段都使用 `project/ml/initial_placement/data/transformer` 中已审计的 FloorSet-Lite **训练分片**。目录包含 manifest.json、split_audit.json 和原始分片。预训练需要 PyTorch 来读取数据，以及 requirements-geometry.txt 的几何依赖。[数据协议](../../docs/DATA_PROTOCOL.md)
 
 ```powershell
 $rlPython = '.\project\.venv\Scripts\python.exe'
@@ -87,8 +87,23 @@ $rlWeights = Join-Path (Get-Location).Path 'project/ml/layout_refinement/checkpo
 $env:OMP_NUM_THREADS = '2'
 $env:MKL_NUM_THREADS = '2'
 $env:OPENBLAS_NUM_THREADS = '2'
+```
 
+生成预训练权重时执行以下命令。
+
+```powershell
 & $rlPython -B -X utf8 -m "$rlPackage.train" --internal-data $rlData --initial-source reference --perturb-steps 4 --seed 173 --output "$rlWeights/v004_reference.npz"
+```
+
+已有 `v004_reference.npz` 时可直接进入微调。微调需要 `project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt`，以及本机项目环境中的 Numba 和 Clarabel。Windows Python 3.10 项目环境的补充依赖如下。
+
+```powershell
+& $rlPython -m pip install "numba==0.57.1" "llvmlite==0.40.1" "clarabel==0.9.0"
+```
+
+权重和依赖齐备后，用已有预训练权重继续训练。
+
+```powershell
 & $rlPython -B -X utf8 -m "$rlPackage.train" --internal-data $rlData --initial-source v020 --init-checkpoint "$rlWeights/v004_reference.npz" --learning-rate 0.001 --seed 174 --output "$rlWeights/v004_v020.npz"
 ```
 
