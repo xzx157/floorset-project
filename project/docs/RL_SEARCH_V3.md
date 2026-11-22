@@ -9,3 +9,7 @@
 外层调用为 `TopologyRefiner.from_checkpoint(path).refine(problem, initial, budget)`。第一阶段可只给合法矩形，或在可选 topology 字段传入 ecbl/v1 的 S/L/T。S 包含每个原模块 ID 恰好一次和多个字符串 FB。L 每一位对应一次插入，T 为以 0 分隔的接点数一元编码。扩展因子指定槽数下限，diagnostics 记录实际有效因子。
 
 SearchConfig 调节每轮步数、连续未改善轮数、策略候选数、尺寸试探数与步长。SearchBudget 控制全程步数、轮数、逐尺寸几何调用数、总墙钟和单次几何限时。训练在当前点评价失败时给有限负奖励，恢复可行后的第一步奖励为零，随后继续使用相邻分数差。历史最佳与停止判定只在轮末更新。整次搜索达到硬上限时保留之前已验收的最佳布局。
+
+## 尺寸退火变体
+
+v006 使用同一交接、动作状态和 SearchResult 接口。训练在起点与每步评价，推理在初始拓扑和各轮末评价。初始拓扑评价计入 `evaluations`，可参与最优布局比较，`episodes` 仍统计真正执行拓扑动作的轮。状态继续使用参考宽高与未优化位置。`size_trials` 包含快速解码筛选的尺寸提案，`geometry_calls` 统计实际调用位置优化器的次数，`lp_calls` 统计实际求解 LP 的次数。[v006 设计](../ml/layout_refinement/experiments/versions/v006_annealed_sizing/DESIGN.md)

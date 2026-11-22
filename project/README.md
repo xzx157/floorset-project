@@ -535,15 +535,24 @@ project/
 │   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   └── v024_groupflow_ppo/
+│   │   │   │   ├── v024_groupflow_ppo/
+│   │   │   │   │   ├── runs/
+│   │   │   │   │   │   └── v024_groupflow_ppo__my_optimizer__cases_all100__20261123_012121_052775_seed20261011/
+│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   └── v025_groupflow_annealed/
 │   │   │   │       ├── runs/
-│   │   │   │       │   └── v024_groupflow_ppo__my_optimizer__cases_all100__20261123_012121_052775_seed20261011/
+│   │   │   │       │   └── v025_groupflow_annealed__my_optimizer__cases_0-49-99__20261123_024057_664698_seed20261011/
 │   │   │   │       │       ├── config.json  原始命令、数据/源码/权重及环境指纹
 │   │   │   │       │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
 │   │   │   │       │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │   │       ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │   │       ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │       ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │   │       └── my_optimizer.py  本版本官方MyOptimizer接口入口
 │   │   │   └── INDEX.md  全部正式运行及结果索引
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
@@ -585,11 +594,17 @@ project/
 │   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │       │   ├── cases.py  合成输入和内部训练初值适配
 │   │   │       │   └── train.py  该模块对应的数据、模型或几何实现
-│   │   │       └── v005_groupflow_training/
+│   │   │       ├── v005_groupflow_training/
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── cases.py  合成输入和内部训练初值适配
+│   │   │       │   ├── train.py  该模块对应的数据、模型或几何实现
+│   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
+│   │   │       └── v006_annealed_sizing/
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │           ├── cases.py  合成输入和内部训练初值适配
-│   │   │           ├── train.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │           ├── sizing.py  固定拓扑的尺寸搜索和逐候选位置LP
 │   │   │           └── validate.py  合成验证、运行指标和源码指纹记录
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
@@ -612,6 +627,7 @@ project/
 │   ├── test_optimizer.py  统一官方输入、完整solve计时和坐标重评分
 │   └── update_file_inventory.py  根据Git维护README的每文件目录树
 ├── tests/
+│   ├── test_annealed_sizing.py  对应算法与接口的自动检查
 │   ├── test_budget_proxy.py  对应算法与接口的自动检查
 │   ├── test_constraint_polish.py  对应算法与接口的自动检查
 │   ├── test_data_split.py  对应算法与接口的自动检查
@@ -629,13 +645,21 @@ project/
 ├── traditional/
 │   ├── experiments/
 │   │   ├── versions/
-│   │   │   └── v002_groupflow/
+│   │   │   ├── v002_groupflow/
+│   │   │   │   ├── runs/
+│   │   │   │   │   ├── v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/
+│   │   │   │   │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   └── v002_groupflow__my_optimizer__cases_all100__20261123_011909_624006_seed20261011/
+│   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   └── v003_groupflow_sizing/
 │   │   │       ├── runs/
-│   │   │       │   ├── v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/
-│   │   │       │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │       │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │       │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │       │   └── v002_groupflow__my_optimizer__cases_all100__20261123_011909_624006_seed20261011/
+│   │   │       │   └── v003_groupflow_sizing__my_optimizer__cases_0-49-99__20261123_024725_761451_seed20261011/
 │   │   │       │       ├── config.json  原始命令、数据/源码/权重及环境指纹
 │   │   │       │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
 │   │   │       │       └── summary.json  逐例本地成本、solve时间与验收状态

@@ -4,6 +4,8 @@
 
 v004 增加 FloorSet-Lite 参考布局扰动预训练，以及从已有 PPO 检查点出发、用 v020 初值继续训练的入口。
 
+v006 在固定 ECBL 拓扑下做尺寸退火，最多 512 次新提案并对入围尺寸求位置 LP。v025 用冻结的 GroupFlow 微调权重串起完整推理。还提供固定初始拓扑的低温尺寸搜索入口。[设计与复现](experiments/versions/v006_annealed_sizing/DESIGN.md) · [对照结果](experiments/versions/v006_annealed_sizing/RESULTS.md)
+
 外层状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 ## 运行与结果
@@ -34,6 +36,12 @@ v004 增加 FloorSet-Lite 参考布局扰动预训练，以及从已有 PPO 检�
 | [train.py（v005）](experiments/versions/v005_groupflow_training/train.py) | GroupFlow 初值微调、逐次更新日志和阶段权重 |
 | [validate.py（v005）](experiments/versions/v005_groupflow_training/validate.py) | 在内部验证集成对比较多份 PPO 权重的官方公式成本 |
 | [RESULTS.md（v005）](experiments/versions/v005_groupflow_training/RESULTS.md) | 本轮交互步、检查点和内部验证集成本 |
+| [sizing.py（v006）](experiments/versions/v006_annealed_sizing/sizing.py) | 全单元提案、快速解码评分、退火接受和位置 LP |
+| [search.py（v006）](experiments/versions/v006_annealed_sizing/search.py) | 初始拓扑、逐步训练及轮末推理的尺寸评价和预算 |
+| [validate.py（v006）](experiments/versions/v006_annealed_sizing/validate.py) | 同一初值下比较固定拓扑搜索和完整推理 |
+| [RESULTS.md（v006）](experiments/versions/v006_annealed_sizing/RESULTS.md) | 尺寸试探、温度对照、位置 LP 基线与公开基本验收 |
+| [test_annealed_sizing.py](../../tests/test_annealed_sizing.py) | 尺寸覆盖、预算、回退及训练推理状态隔离 |
+| [my_optimizer.py（v025）](../initial_placement/experiments/versions/v025_groupflow_annealed/my_optimizer.py) | GroupFlow 与尺寸退火版 PPO 的官方入口 |
 | [test_floorset_ppo_training.py](../../tests/test_floorset_ppo_training.py) | 扰动合法性、重抽边界与权重继承验证 |
 | [benchmark_holdout.py](../../scripts/benchmark_holdout.py) | 在去重后的内部验证集上比较 v020 与 v023，记录双检查点指纹 |
 | [search.py](search.py) | 公共接口，加载策略、接收第一阶段合法初值和执行推理 |
