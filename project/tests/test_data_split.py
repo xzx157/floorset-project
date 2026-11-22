@@ -5,8 +5,10 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import torch
+from project.ml.initial_placement import transformer_dataset
 from project.ml.initial_placement.transformer_dataset import LayoutDataset
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -59,6 +61,25 @@ class DataSplitTests(unittest.TestCase):
         self.write_audit()
         with self.assertRaisesRegex(ValueError,'manifest changed'):
             LayoutDataset(self.root,'validation')
+
+    def test_lazy_shards_use_same_split_and_load_on_demand(self):
+        manifest_path = self.root / 'manifest.json'
+        manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+        for record in manifest['shards']:
+            record['samples'] = 2
+        manifest_path.write_text(json.dumps(manifest), encoding='utf-8')
+        self.audit['dataset_manifest_sha256'] = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+        self.write_audit()
+        eager = LayoutDataset(self.root, 'validation')
+        read_shard = transformer_dataset._read_shard
+        with patch.object(transformer_dataset, '_read_shard', wraps=read_shard) as read:
+            lazy = LayoutDataset(self.root, 'validation', preload=False)
+            self.assertEqual(lazy.indices, eager.indices)
+            self.assertEqual(lazy.records, eager.records)
+            read.assert_not_called()
+            torch.testing.assert_close(lazy.shards[0][5], eager.shards[0][5])
+            torch.testing.assert_close(lazy.shards[0][0], eager.shards[0][0])
+            read.assert_called_once()
 
 
 if __name__=='__main__':

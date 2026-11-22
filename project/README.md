@@ -545,9 +545,18 @@ project/
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   └── v025_groupflow_annealed/
+│   │   │   │   ├── v025_groupflow_annealed/
+│   │   │   │   │   ├── runs/
+│   │   │   │   │   │   └── v025_groupflow_annealed__my_optimizer__cases_0-49-99__20261123_024057_664698_seed20261011/
+│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   └── v026_groupflow_adapted_ppo/
 │   │   │   │       ├── runs/
-│   │   │   │       │   └── v025_groupflow_annealed__my_optimizer__cases_0-49-99__20261123_024057_664698_seed20261011/
+│   │   │   │       │   └── v026_groupflow_adapted_ppo__my_optimizer__cases_0-49-99__20261123_035333_272168_seed20261011/
 │   │   │   │       │       ├── config.json  原始命令、数据/源码/权重及环境指纹
 │   │   │   │       │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
 │   │   │   │       │       └── summary.json  逐例本地成本、solve时间与验收状态
@@ -600,11 +609,18 @@ project/
 │   │   │       │   ├── cases.py  合成输入和内部训练初值适配
 │   │   │       │   ├── train.py  该模块对应的数据、模型或几何实现
 │   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
-│   │   │       └── v006_annealed_sizing/
+│   │   │       ├── v006_annealed_sizing/
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       │   ├── sizing.py  固定拓扑的尺寸搜索和逐候选位置LP
+│   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
+│   │   │       └── v007_annealed_reward_ppo/
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │           ├── search.py  拓扑搜索入口、跨轮状态和评分调度
-│   │   │           ├── sizing.py  固定拓扑的尺寸搜索和逐候选位置LP
+│   │   │           ├── cases.py  合成输入和内部训练初值适配
+│   │   │           ├── checkpoint.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── train.py  该模块对应的数据、模型或几何实现
 │   │   │           └── validate.py  合成验证、运行指标和源码指纹记录
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查

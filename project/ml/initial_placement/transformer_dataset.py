@@ -1,6 +1,7 @@
 """Original shard loading with disjoint shard-level internal validation."""
 
 import hashlib
+from functools import lru_cache
 from importlib import import_module
 import json
 from pathlib import Path
@@ -21,8 +22,39 @@ def allowed_geometry(target,flags):
     return known
 
 
+def _read_shard(root, record):
+    path = root / record['path']
+    if hashlib.sha256(path.read_bytes()).hexdigest() != record['sha256']:
+        raise ValueError(f'Shard fingerprint changed: {path}')
+    shard = torch.load(path, map_location='cpu', weights_only=True)
+    if len(shard) != 7:
+        raise ValueError(f'Expected seven original fields: {path}')
+    return shard
+
+
+class _LazyShards:
+    def __init__(self, root, records):
+        self.records = records
+
+        @lru_cache(maxsize=4)
+        def load(index):
+            record = records[index]
+            shard = _read_shard(root, record)
+            if len(shard[0]) != record.get('samples', len(shard[0])):
+                raise ValueError(f'Shard sample count changed: {record["path"]}')
+            return shard
+
+        self._load = load
+
+    def __len__(self):
+        return len(self.records)
+
+    def __getitem__(self, index):
+        return self._load(index)
+
+
 class LayoutDataset(Dataset):
-    def __init__(self, root, split, limit=None, package=VERSION_PACKAGE):
+    def __init__(self, root, split, limit=None, package=VERSION_PACKAGE, *, preload=True):
         if split not in ('training', 'validation'):
             raise ValueError('split must be training or validation')
         root = Path(root)
@@ -39,9 +71,9 @@ class LayoutDataset(Dataset):
             raise ValueError('Potential public validation overlap found; review before training')
         excluded = {(r['shard'], r['index']) for r in audit['exclude_from_internal_validation']}
         self.excluded_validation_layouts = len(excluded)
-        self.shards = []
         self.indices = []
         self.records = []
+        self.shards = [] if preload else _LazyShards(root, self.records)
         by_scale = {}
         for record in self.manifest['shards']:
             by_scale.setdefault(record['blocks'], []).append(record)
@@ -51,16 +83,15 @@ class LayoutDataset(Dataset):
             records = sorted(records, key=lambda r: r['sha256'])
             selected = records[-1:] if split == 'validation' else records[:-1]
             for record in selected:
-                path = root / record['path']
-                if hashlib.sha256(path.read_bytes()).hexdigest() != record['sha256']:
-                    raise ValueError(f'Shard fingerprint changed: {path}')
-                shard = torch.load(path, map_location='cpu', weights_only=True)
-                if len(shard) != 7:
-                    raise ValueError(f'Expected seven original fields: {path}')
-                index = len(self.shards)
-                self.shards.append(shard)
+                samples = record.get('samples')
+                if preload or samples is None:
+                    shard = _read_shard(root, record)
+                    samples = len(shard[0])
+                    if preload:
+                        self.shards.append(shard)
+                index = len(self.records)
                 self.records.append(record)
-                self.indices.extend((index, i) for i in range(len(shard[0]))
+                self.indices.extend((index, i) for i in range(samples)
                                     if split != 'validation' or (record['path'], i) not in excluded)
         if limit and len(self.indices) > limit:
             generator = torch.Generator().manual_seed(20261121)
