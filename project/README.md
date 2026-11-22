@@ -529,11 +529,21 @@ project/
 │   │   │   │   │   ├── proxy.py  输入/原神经输出特征和训练参考成本代理
 │   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
 │   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
-│   │   │   │   └── v023_topology_ppo/
+│   │   │   │   ├── v023_topology_ppo/
+│   │   │   │   │   ├── runs/
+│   │   │   │   │   │   └── README.md  目录入口、文件级介绍与修改位置
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   └── v024_groupflow_ppo/
 │   │   │   │       ├── runs/
-│   │   │   │       │   └── README.md  目录入口、文件级介绍与修改位置
+│   │   │   │       │   └── v024_groupflow_ppo__my_optimizer__cases_all100__20261123_012121_052775_seed20261011/
+│   │   │   │       │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │       │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │       │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │   │       ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │   │       ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │       ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │   │       └── my_optimizer.py  本版本官方MyOptimizer接口入口
 │   │   │   └── INDEX.md  全部正式运行及结果索引
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
@@ -615,7 +625,11 @@ project/
 │   │   ├── versions/
 │   │   │   └── v002_groupflow/
 │   │   │       ├── runs/
-│   │   │       │   └── v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/
+│   │   │       │   ├── v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/
+│   │   │       │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │       │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │       │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   └── v002_groupflow__my_optimizer__cases_all100__20261123_011909_624006_seed20261011/
 │   │   │       │       ├── config.json  原始命令、数据/源码/权重及环境指纹
 │   │   │       │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
 │   │   │       │       └── summary.json  逐例本地成本、solve时间与验收状态

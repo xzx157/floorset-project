@@ -44,6 +44,7 @@ v004 增加 FloorSet-Lite 参考布局扰动预训练，以及从已有 PPO 检�
 | [VALIDATION.json（v003）](experiments/versions/v003_topology_ppo/VALIDATION.json) | 合成 PPO 训练和端点布局对照的实测摘要 |
 | [test_ecbl_ppo.py](../../tests/test_ecbl_ppo.py) | 论文图例、跨轮状态、实际评分频率、PPO 梯度和两阶段接线测试 |
 | [my_optimizer.py（v023）](../initial_placement/experiments/versions/v023_topology_ppo/my_optimizer.py) | 对接 v020 及独立 PPO 检查点的官方七参数入口 |
+| [RESULTS.md（v024）](../initial_placement/experiments/versions/v024_groupflow_ppo/RESULTS.md) | v004_reference 在官方公开验证集上的 GroupFlow 成对成本与用时 |
 | [RL_HANDOFF_V2.md](../../docs/RL_HANDOFF_V2.md) | 当前固定 room 接口、原始输入及预算/回退约定 |
 | [RL_HANDOFF.md](../../docs/RL_HANDOFF.md) | 保留 v1 的分离 DAG 历史方案 |
 | [geometry.py](geometry.py) | 当前 v002 公共入口，导出 FixedRooms 和固定 room 位置 LP |
