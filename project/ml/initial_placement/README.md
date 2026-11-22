@@ -1,6 +1,6 @@
 # 第一阶段布局生成
 
-当前推荐 **v020_refined_reference**：官方约束 → Transformer → 连续/面积锥候选 → 高精度QP → 共享形状与位置联合精修 → 原编号(x,y,w,h)。第二阶段尚未接入正式求解。
+当前推荐 **v020_refined_reference**：官方约束 → Transformer → 连续/面积锥候选 → 高精度QP → 共享形状与位置联合精修 → 原编号(x,y,w,h)。v023 实验入口在 v020 之后执行 ECBL 拓扑 PPO 搜索。
 
 向第二阶段交接时遵循[交接协议 v2](../../docs/RL_HANDOFF_V2.md)：现有 `solve` 的合法矩形仍由适配器包装，并记录来源版本和权重指纹；固定 room 和 block 映射由 RL 阶段在拓扑/尺寸确定后解码，第一阶段接口不变。
 
@@ -13,6 +13,7 @@
 | 文件 | 职责 |
 |---|---|
 | [README.md](README.md) | 当前接口、源码、产物及修改位置 |
+| [my_optimizer.py（v023）](experiments/versions/v023_topology_ppo/my_optimizer.py) | v020 合法初值与 ECBL PPO 轮末评价的两阶段入口 |
 | [RL_HANDOFF_V2.md](../../docs/RL_HANDOFF_V2.md) | 合法初值、固定 room 位置 LP 及 RL 输入输出共同约定 |
 | [fetch_transformer_data.py](fetch_transformer_data.py) | 固定原始分片下载、来源和SHA |
 | [transformer_dataset.py](transformer_dataset.py) | 审计绑定、干净划分及按位保留允许几何 |

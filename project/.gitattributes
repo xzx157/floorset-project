@@ -23,3 +23,5 @@
 /ml/layout_refinement/requirements-geometry.txt -text -whitespace
 /tests/test_rl_geometry.py -text -whitespace
 /tests/test_fixed_rooms.py -text -whitespace
+/tests/test_ecbl_ppo.py -text -whitespace
+/ml/layout_refinement/search.py -text -whitespace

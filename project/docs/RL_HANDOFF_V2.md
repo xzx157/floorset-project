@@ -1,6 +1,6 @@
 # 初始布局与 RL 搜索交接协议 v2：固定 room 位置 LP
 
-本协议替代 [v1 的几何接口](RL_HANDOFF.md)。第一阶段的官方 `solve` 七参数和合法初值 `InitialPlacement` 不变；改变的是内层几何执行器：拓扑和模块尺寸给定后，由上游完成 room 解码，LP 只优化 block 在已确定 room 内的位置。外层 `refine`、CBL/ECBL 编解码和 RL 训练尚未实现。
+本协议替代 [v1 的几何接口](RL_HANDOFF.md)。第一阶段交付七个允许输入下的合法初值。上游给定拓扑和尺寸并解码 room，LP 只优化 block 在所属 room 内的位置。外层 ECBL 搜索和 PPO 采用[v3 搜索协议](RL_SEARCH_V3.md)。
 
 ## 职责与流程
 

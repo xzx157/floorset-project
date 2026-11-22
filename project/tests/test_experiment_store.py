@@ -79,6 +79,24 @@ class ExperimentStoreTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Archived checkpoint changed"):
             self.store.prepare(self.optimizer)
 
+    def test_two_declared_checkpoints_are_both_bound_to_the_run(self):
+        (self.folder / "CHECKPOINTS.json").write_text(json.dumps({
+            "stage_one": {"path": "first.pt"}, "refinement": {"path": "policy.npz"}}), encoding="utf-8")
+        a, b = self.folder/"first.pt", self.folder/"policy.npz"
+        a.write_bytes(b"frozen first stage")
+        with self.assertRaisesRegex(ValueError, "Missing refinement checkpoint"):
+            self.store.prepare(self.optimizer)
+        b.write_bytes(b"frozen refinement")
+        folder, meta = self.store.prepare(self.optimizer)
+        roles = {"stage_one": sha256(a), "refinement": sha256(b)}
+        self.assertEqual(meta["checkpoint_sha256"], fingerprint(roles))
+        self.assertEqual(meta["checkpoint_sha256_by_role"], roles)
+        run = self.store.start_run(folder, meta, {"run_id": "two_stage"})
+        self.assertEqual(json.loads((run/"config.json").read_text())["checkpoint_sha256_by_role"], roles)
+        a.write_bytes(b"different first stage")
+        with self.assertRaisesRegex(ValueError, "Archived checkpoint changed"):
+            self.store.prepare(self.optimizer)
+
     def test_retains_failed_runs_and_previous_measurements(self):
         folder, metadata = self.store.prepare(self.optimizer)
         def run(run_id, passed):

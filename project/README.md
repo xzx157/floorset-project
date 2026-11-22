@@ -1,6 +1,6 @@
 # FloorSet 芯片布局规划
 
-基于Intel FloorSet与ICCAD2026 Problem C，研究面积、连线、引脚及放置约束下的矩形布局。传统方法与机器学习并列；第一阶段独立完成官方输入到合法输出，第二阶段由其负责人维护，尚未接入正式求解。
+基于 Intel FloorSet 与 ICCAD2026 Problem C，研究面积、连线、引脚及放置约束下的矩形布局。第一阶段生成合法初值，实验版本 v023 将 v020 初值交给 ECBL 拓扑 PPO 搜索。
 
 当前推荐 **v020_refined_reference**：原54,829,419参数Transformer给初值，连续/面积锥生成布局，高精度QP消除数值残差，再联合优化位置与共享形状。训练集拟合的两个成本代理允许有余量的线长/面积互换。输入、神经网络、输出和本阶段合法化分文件。
 
@@ -18,11 +18,11 @@
 
 沿用原第10轮神经权重，无新增神经梯度。两个参考代理仅3000训练例拟合，1024内部例只验证；原训练56,000例，审计后的干净内部验证10,752例。公开不进入拟合，跨版本公开比较仍有长期选择偏差。代理取舍有估计风险，实测无退化不代表普遍保证或全局最优。[数据协议](docs/DATA_PROTOCOL.md)
 
-本次也保留v012公开回退0.767043及所有内部失败/未采用方案。[研究与选择依据](docs/QUALITY_RESEARCH.md)；v008及其他已归档源码、权重未覆盖。第二阶段提供独立的[固定 room 位置 LP](ml/layout_refinement/README.md#几何优化调用)，尚未接入正式求解。
+本次也保留v012公开回退0.767043及所有内部失败/未采用方案。[研究与选择依据](docs/QUALITY_RESEARCH.md)；v008及其他已归档源码、权重未覆盖。v003 第二阶段的合成验证和 v023 集成入口见 [ECBL 搜索与训练](ml/layout_refinement/README.md#ecbl-搜索与训练)。上表成绩属于 v020。
 
 先读[第一阶段实现和修改方向](ml/initial_placement/README.md)，复现见[训练指南](docs/TRANSFORMER_TRAINING.md)与[评测指南](GUIDE.md)。服务器材料统一位于当前账户`$HOME/芯片设计自动化/`，只占用一张A100。
 
-两阶段协作接口见[交接协议 v2：固定 room 位置 LP](docs/RL_HANDOFF_V2.md)；RL 开发分支为 `research/rl-search`。
+两阶段协作见[固定 room 位置 LP](docs/RL_HANDOFF_V2.md)与[ECBL 外层搜索协议](docs/RL_SEARCH_V3.md)。RL 开发分支为 `research/rl-search`。
 
 ## 文件介绍
 
@@ -38,6 +38,7 @@ project/
 │   ├── QUALITY_RESEARCH.md  该主题的协议、来源、实施及复现说明
 │   ├── RL_HANDOFF.md  该主题的协议、来源、实施及复现说明
 │   ├── RL_HANDOFF_V2.md  该主题的协议、来源、实施及复现说明
+│   ├── RL_SEARCH_V3.md  该主题的协议、来源、实施及复现说明
 │   ├── TIMING_AND_SCORING.md  该主题的协议、来源、实施及复现说明
 │   ├── TRANSFORMER_TRAINING.md  该主题的协议、来源、实施及复现说明
 │   ├── environment-a100.txt  对应运行环境的固定依赖
@@ -501,31 +502,37 @@ project/
 │   │   │   │   │   ├── proxy.py  输入/原神经输出特征和训练参考成本代理
 │   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
 │   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
-│   │   │   │   └── v022_constraint_portfolio/
+│   │   │   │   ├── v022_constraint_portfolio/
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
+│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
+│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
+│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │   │   │   ├── alternate.py  另一参考目标的限时候选生成研究
+│   │   │   │   │   ├── alternate_conic.py  限时面积锥投影研究
+│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
+│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
+│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
+│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
+│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
+│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
+│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
+│   │   │   │   │   ├── model.py  神经网络架构和预测头
+│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   │   ├── neighborhood.py  共享形状、可移动外框与线长支撑平面搜索
+│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
+│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
+│   │   │   │   │   ├── portfolio.py  残余软约束候选组合的内部研究
+│   │   │   │   │   ├── proxy.py  输入/原神经输出特征和训练参考成本代理
+│   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
+│   │   │   │   │   └── topology.py  分离DAG的提取、验证或传递边约简
+│   │   │   │   └── v023_topology_ppo/
+│   │   │   │       ├── runs/
+│   │   │   │       │   └── README.md  目录入口、文件级介绍与修改位置
+│   │   │   │       ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │   │       ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │       ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │       ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │       ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │       ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │       ├── alternate.py  另一参考目标的限时候选生成研究
-│   │   │   │       ├── alternate_conic.py  限时面积锥投影研究
-│   │   │   │       ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │       ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │       ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │       ├── geometry.py  几何优化、输出与实际硬约束检查
-│   │   │   │       ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │       ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │       ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │       ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │       ├── model.py  神经网络架构和预测头
-│   │   │   │       ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │       ├── neighborhood.py  共享形状、可移动外框与线长支撑平面搜索
-│   │   │   │       ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │       ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │       ├── portfolio.py  残余软约束候选组合的内部研究
-│   │   │   │       ├── proxy.py  输入/原神经输出特征和训练参考成本代理
-│   │   │   │       ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │       └── topology.py  分离DAG的提取、验证或传递边约简
+│   │   │   │       └── my_optimizer.py  本版本官方MyOptimizer接口入口
 │   │   │   └── INDEX.md  全部正式运行及结果索引
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── fetch_transformer_data.py  固定原始分片下载和SHA校验
@@ -543,17 +550,30 @@ project/
 │   │   │       │   ├── objective.py  固定输入尺度的搜索代理目标
 │   │   │       │   ├── topology.py  分离DAG的提取、验证或传递边约简
 │   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
-│   │   │       └── v002_fixed_rooms/
+│   │   │       ├── v002_fixed_rooms/
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── VALIDATION.json  合成验证结果、环境和源码指纹
+│   │   │       │   ├── checks.py  实际矩形硬检查和三类软约束违反统计
+│   │   │       │   ├── geometry.py  几何优化、输出与实际硬约束检查
+│   │   │       │   ├── rooms.py  固定room分区、给定尺寸和block映射校验
+│   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
+│   │   │       └── v003_topology_ppo/
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── VALIDATION.json  合成验证结果、环境和源码指纹
-│   │   │           ├── checks.py  实际矩形硬检查和三类软约束违反统计
-│   │   │           ├── geometry.py  几何优化、输出与实际硬约束检查
-│   │   │           ├── rooms.py  固定room分区、给定尺寸和block映射校验
+│   │   │           ├── cases.py  合成输入和内部训练初值适配
+│   │   │           ├── ecbl.py  ECBL三序列、空房间和墙约束图解码
+│   │   │           ├── environment.py  原始布局上的合法拓扑动作和策略观测
+│   │   │           ├── infer.py  从初值或合成输入执行轮末评价推理
+│   │   │           ├── ppo.py  分类策略、价值估计、GAE与PPO更新
+│   │   │           ├── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │           ├── sizing.py  固定拓扑的尺寸搜索和逐候选位置LP
+│   │   │           ├── train.py  该模块对应的数据、模型或几何实现
 │   │   │           └── validate.py  合成验证、运行指标和源码指纹记录
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
 │   │   ├── requirements-geometry.txt  独立几何后端和合成检查的固定依赖
+│   │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
 │   │   └── train.py  该模块对应的数据、模型或几何实现
 │   └── README.md  目录入口、文件级介绍与修改位置
 ├── scripts/
@@ -572,6 +592,7 @@ project/
 │   ├── test_budget_proxy.py  对应算法与接口的自动检查
 │   ├── test_constraint_polish.py  对应算法与接口的自动检查
 │   ├── test_data_split.py  对应算法与接口的自动检查
+│   ├── test_ecbl_ppo.py  对应算法与接口的自动检查
 │   ├── test_experiment_store.py  对应算法与接口的自动检查
 │   ├── test_fast_kernels.py  对应算法与接口的自动检查
 │   ├── test_fixed_rooms.py  对应算法与接口的自动检查

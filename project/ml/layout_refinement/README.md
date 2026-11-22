@@ -1,13 +1,27 @@
 # 布局改进网络
 
-本阶段提供候选收益回归基线，以及供外层 RL 调用的固定 room 位置 LP。上游先给定模块尺寸并解码确定 rooms；LP 只优化 block 在所属 room 内的偏移。room、外框和模块尺寸均不作为变量，也没有面积目标或内部 z 搜索。RL 环境、CBL 编解码和正式两阶段求解器尚未接入。
+本阶段的 v003 使用 ECBL 和 PPO 改进第一阶段合法布局。训练逐步调用尺寸搜索获得奖励，推理每轮只在终点调用一次尺寸搜索。每个候选尺寸先重新解码 rooms，再调用 v002 位置 LP 优化块在 room 内的偏移。v023 将这套搜索接到 v020 第一阶段。
 
-RL 搜索开发遵循[交接协议 v2](../../docs/RL_HANDOFF_V2.md)，包括已解码 rooms、内层位置 LP、硬检查、奖励、预算和回退。现有 MLP 及本页的九维数据接口作为候选收益回归基线保留；RL 轨迹采用独立带版本的数据格式。
+外层状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 ## 文件介绍
 
 | 文件 | 职责 |
 |---|---|
+| [search.py](search.py) | 公共接口，加载策略、接收第一阶段合法初值和执行推理 |
+| [DESIGN.md（v003）](experiments/versions/v003_topology_ppo/DESIGN.md) | ECBLλ、逐步奖励、轮末评价及适用范围 |
+| [ecbl.py](experiments/versions/v003_topology_ppo/ecbl.py) | S/L/T 编解码、FB 动作、墙约束图与确定性锚点处理 |
+| [environment.py](experiments/versions/v003_topology_ppo/environment.py) | 未优化状态、合法动作表和策略观测 |
+| [sizing.py](experiments/versions/v003_topology_ppo/sizing.py) | 固定拓扑下枚举尺寸候选，每个候选重新解码并求位置 LP |
+| [search.py（v003）](experiments/versions/v003_topology_ppo/search.py) | 共用一步转移、两种评分频率、预算和最佳输出 |
+| [ppo.py](experiments/versions/v003_topology_ppo/ppo.py) | 随候选集变化的分类策略、价值网络、GAE、clipped PPO 和权重读写 |
+| [cases.py](experiments/versions/v003_topology_ppo/cases.py) | 合成初值和经过审计的内部训练分片与 v020 初值接口 |
+| [train.py（v003）](experiments/versions/v003_topology_ppo/train.py) | 采集在线奖励并训练 PPO，写入新的本地 .npz 权重 |
+| [infer.py](experiments/versions/v003_topology_ppo/infer.py) | 从交接 JSON 或指定的合成样例执行轮末评价搜索 |
+| [validate.py（v003）](experiments/versions/v003_topology_ppo/validate.py) | 三种规模的相同策略轨迹对照、自动检查和源码指纹 |
+| [VALIDATION.json（v003）](experiments/versions/v003_topology_ppo/VALIDATION.json) | 合成 PPO 训练和端点布局对照的实测摘要 |
+| [test_ecbl_ppo.py](../../tests/test_ecbl_ppo.py) | 论文图例、跨轮状态、实际评分频率、PPO 梯度和两阶段接线测试 |
+| [my_optimizer.py（v023）](../initial_placement/experiments/versions/v023_topology_ppo/my_optimizer.py) | 对接 v020 及独立 PPO 检查点的官方七参数入口 |
 | [RL_HANDOFF_V2.md](../../docs/RL_HANDOFF_V2.md) | 当前固定 room 接口、原始输入及预算/回退约定 |
 | [RL_HANDOFF.md](../../docs/RL_HANDOFF.md) | 保留 v1 的分离 DAG 历史方案 |
 | [geometry.py](geometry.py) | 当前 v002 公共入口，导出 FixedRooms 和固定 room 位置 LP |
@@ -32,6 +46,39 @@ RL 搜索开发遵循[交接协议 v2](../../docs/RL_HANDOFF_V2.md)，包括已�
 | [train.py](train.py) | 验证候选数据，用 Smooth L1 拟合收益，保存独立权重 |
 | `data/train_candidates.pt` | 候选生成器的预定输出，包含特征和离线收益标签 |
 | `checkpoints/model.pt` | 训练生成的本地权重，附带特征顺序和数据指纹 |
+| `checkpoints/v003_ecbl_synthetic.npz` | 以下合成训练命令生成的功能验证权重 |
+
+## ECBL 搜索与训练
+
+从仓库根目录使用安装了 requirements-geometry.txt 的 Python。独立 PPO 在 CPU 上运行。下例用 8 模块合成样例训练，保存 3 次 PPO 更新后的权重，然后在新的 21 模块布局上搜索 3 轮，每轮 4 步。训练命令只写新文件，重复训练时选择新的输出路径。
+
+```powershell
+$python = '.\project\.venv\Scripts\python.exe'
+$package = 'project.ml.layout_refinement.experiments.versions.v003_topology_ppo'
+$weights = 'project/ml/layout_refinement/checkpoints/v003_ecbl_synthetic.npz'
+$env:OPENBLAS_NUM_THREADS = '2'
+$env:OMP_NUM_THREADS = '2'
+& $python -B -m "$package.train" --synthetic --blocks 8 --updates 3 --cases-per-update 2 --steps-per-episode 4 --episodes 3 --size-trials 3 --seed 173 --output $weights
+& $python -B -m "$package.infer" --checkpoint $weights --synthetic-blocks 21 --max-steps 12 --max-episodes 3 --seed 19021
+```
+
+使用真实初值时向 infer 传入 `--input handoff.json`，其中 `problem` 是按名称给出的七个 solve 输入，`initial` 包含 `schema_version=1`、原编号的 `layout` 和 `producer`。默认从布局提取 ECBL。也可显式提供 `initial.topology`，填写 `encoding="ecbl/v1"`、S 列表（FB 用字符串 `"FB"`）及 L、T 二进制字符串。指定 `--output` 可保存合法坐标。集成到已有 Python 求解器时使用以下调用。
+
+```python
+from project.ml.layout_refinement.search import InitialPlacement, SearchBudget, TopologyRefiner
+
+refiner = TopologyRefiner.from_checkpoint(checkpoint_path)
+result = refiner.refine(problem, InitialPlacement(stage_one_layout), SearchBudget(max_steps=48))
+positions = result.layout
+```
+
+正式内部训练使用同一 train 模块，将 `--synthetic` 换为 `--internal-data project/ml/initial_placement/data/transformer`。它通过 LayoutDataset 验证训练分片和划分审计，在第一阶段课程环境中加载 v020 检查点，生成合法初值。传入第二阶段的已知几何经过掩码。公开样例只用于冻结后的统一验收。v023 默认从自己版本目录的 `checkpoints/policy.npz` 加载第二阶段权重，也可通过 `FLOORSET_RL_CHECKPOINT` 指定；第一阶段仍从 v020 自身的检查点初始化。
+
+几何调用数指逐尺寸的 LP 接口调用。一次拓扑评价可以调用多次。起点评价只在训练时发生一次。尺寸搜索保持参考尺寸、已知固定块及锚点独立，几何失败仍继续当前拓扑。默认每轮 8 步、最多 5 种尺寸，连续 4 个轮末未刷新最佳代价时停止；从检查点加载会恢复训练时的搜索配置。训练每步的奖励只用于更新 PPO。与轮末相关的停止判断只读取轮末评分。
+
+合成验证通过 80 项测试。同一份策略权重在 21、70、120 模块上各走 3 轮、每轮 4 步。逐步评分每例执行 13 次尺寸搜索、39 次 LP，轮末评分每例执行 3 次尺寸搜索、9 次 LP。两种模式逐例返回相同的合法最佳布局。120 模块例的第二阶段用时分别为 0.845 秒和 0.318 秒。训练脚本用独立的 8 模块随机样例做了 72 步交互，这组观测用于验证流程。内部训练与官方成绩需使用 v020 权重和对应数据另行验证。[验证记录](experiments/versions/v003_topology_ppo/VALIDATION.json)
+
+复现该对照可使用 `python -B -m project.ml.layout_refinement.experiments.versions.v003_topology_ppo.validate --checkpoint <上述权重路径> --output <新的验证摘要路径>`。
 
 ## 几何优化调用
 
@@ -76,7 +123,7 @@ print(result.status, result.cost, layout.tolist())
 
 本次 v002 的 23 项新检查及 v001 的 30 项回归全部通过；21/70/120 模块固定 room 合成检查均硬合法、room/尺寸不变且代理成本不增加，函数耗时约 0.006/0.015/0.024 秒。记录见 v002 的 `VALIDATION.json`。复现使用 `python -B -m project.ml.layout_refinement.experiments.versions.v002_fixed_rooms.validate --output project/ml/layout_refinement/experiments/versions/v002_fixed_rooms/runs/<新运行>/validation.json`，已有记录不覆盖。
 
-完整 CBL 编解码和正式两阶段求解器尚未接入；当前仅有合成验证。原 v001 的源码、旧模型和历史验证 JSON 均保留，其测试入口现已显式绑定原版本。
+v003 的合成记录单独归档，v001 与 v002 各自保留当时的验证记录。
 
 ## 数据接口
 

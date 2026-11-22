@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -35,6 +36,39 @@ def fingerprint(data):
                                      separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
+def checkpoint_paths(folder):
+    """Resolve the files the selected solver actually loads."""
+    manifest = folder / "CHECKPOINTS.json"
+    if not manifest.is_file():
+        legacy = folder / "checkpoints/model.pt"
+        return {"model": legacy} if legacy.is_file() else {}
+    declared = json.loads(manifest.read_text(encoding="utf-8"))
+    if not isinstance(declared, dict) or not declared:
+        raise ValueError("CHECKPOINTS.json must declare named checkpoint files")
+    paths = {}
+    for role, record in declared.items():
+        override = os.environ.get(record.get("env", "")) if "env" in record else None
+        path = Path(override).expanduser() if override else folder / record["path"]
+        # Relative overrides always use the version directory, even if the runner changes cwd.
+        if override and not path.is_absolute():
+            path = folder / path
+        paths[role] = path.resolve()
+    return paths
+
+
+def checkpoint_info(folder):
+    paths = checkpoint_paths(folder)
+    if not paths:
+        return {}
+    for role, path in paths.items():
+        if not path.is_file():
+            raise ValueError(f"Missing {role} checkpoint: {path}")
+    hashes = {role: sha256(path) for role, path in paths.items()}
+    if not (folder/"CHECKPOINTS.json").is_file():
+        return {"checkpoint_sha256": hashes["model"]}
+    return {"checkpoint_sha256": fingerprint(hashes), "checkpoint_sha256_by_role": hashes}
+
+
 def git_state(root):
     def read(*args):
         try:
@@ -59,7 +93,7 @@ class ExperimentStore:
         self.root = Path(root).resolve()
         self.path = self.root / "experiments"
 
-    def verify(self, folder, metadata=None):
+    def verify(self, folder, metadata=None, *, weights=None):
         optimizer = folder / "my_optimizer.py"
         if not optimizer.is_file() or not (folder / "DESIGN.md").is_file():
             raise ValueError("A version needs DESIGN.md and my_optimizer.py")
@@ -68,7 +102,6 @@ class ExperimentStore:
         if metadata and metadata.get("source_sha256", source_hashes) != source_hashes:
             raise ValueError("Archived optimizer source files changed; use a new version or restore from Git")
         expected = {metadata["optimizer_sha256"]} if metadata else set()
-        checkpoint = folder / "checkpoints/model.pt"
         expected_checkpoints = set()
         if metadata and "checkpoint_sha256" in metadata:
             expected_checkpoints.add(metadata["checkpoint_sha256"])
@@ -87,9 +120,10 @@ class ExperimentStore:
                 expected_checkpoints.add(config["checkpoint_sha256"])
         if expected and expected != {digest}:
             raise ValueError("Archived optimizer changed; use a new version or restore it from Git")
-        if expected_checkpoints and (not checkpoint.is_file()
-                                     or expected_checkpoints != {sha256(checkpoint)}):
-            raise ValueError("Archived checkpoint changed; restore it or use a new version")
+        if expected_checkpoints:
+            weights = checkpoint_info(folder) if weights is None else weights
+            if expected_checkpoints != {weights.get("checkpoint_sha256")}:
+                raise ValueError("Archived checkpoint changed; restore it or use a new version")
         return source_hashes
 
     def prepare(self, optimizer):
@@ -105,13 +139,12 @@ class ExperimentStore:
             raise ValueError(f"Missing Python optimizer: {optimizer}")
         if optimizer.stat().st_size > 10 * 1024 * 1024:
             raise ValueError("Optimizer file exceeds 10 MiB")
-        source_hashes = self.verify(folder)
+        weights = checkpoint_info(folder)
+        source_hashes = self.verify(folder, weights=weights)
         metadata = {"version": folder.name, "optimizer_sha256": source_hashes["my_optimizer.py"]}
         if len(source_hashes) > 1:
             metadata["source_sha256"] = source_hashes
-        checkpoint = folder / "checkpoints/model.pt"
-        if checkpoint.is_file():
-            metadata["checkpoint_sha256"] = sha256(checkpoint)
+        metadata.update(weights)
         return folder, metadata
 
     def start_run(self, folder, metadata, config):
@@ -121,6 +154,9 @@ class ExperimentStore:
                       design_sha256=sha256(folder / "DESIGN.md"))
         if "source_sha256" in metadata:
             config["source_sha256"] = metadata["source_sha256"]
+        for key in ("checkpoint_sha256", "checkpoint_sha256_by_role"):
+            if key in metadata:
+                config[key] = metadata[key]
         save_json(run / "config.json", config)
         return run
 
