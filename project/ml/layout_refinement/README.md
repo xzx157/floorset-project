@@ -8,21 +8,17 @@ v004 增加 FloorSet-Lite 参考布局扰动预训练，以及从已有 PPO 检�
 
 ## 运行与结果
 
-在 `floorset-project` 根目录的 PowerShell 运行这一行即可。它会完成合成数据训练和验证，并在终端打印结果表。
+在 `floorset-project` 根目录的 PowerShell 运行这一行。它使用已下载的 FloorSet-Lite 分片在本机做 PPO 预训练。
 
 ```powershell
-& .\project\.venv\Scripts\python.exe -B -X utf8 project/scripts/run_ppo.py
+& .\project\.venv\Scripts\python.exe -B -X utf8 project/scripts/run_ppo.py pretrain
 ```
 
-终端最后一行给出本次的 `summary.md` 路径。先看「布局」是否合法，再看「初值 → 推理代价」，右边较低表示改进。「逐步 → 轮末 LP 次数」显示减少了多少位置优化调用。每次运行创建一个新的结果目录。
+终端最后一行给出本次的 `summary.md` 路径。结果汇总本机完成的训练步数和三个合成布局的推理检查。先看「布局」是否合法，再看「初值 → 推理代理代价」，右边较低表示改进。「逐步 → 轮末 LP 次数」对比两种评分调度的调用量。每次运行创建一个新的结果目录。
 
-在课程服务器的仓库根目录，使用 `floorset` 模式即可依次执行官方训练分片预训练、v020 微调和内部留出评测。
+演示时可将 `pretrain` 换为 `demo`，用合成数据跑一遍。需要做 v020 微调时，将 v020 权重放到该版本的 `checkpoints/model.pt`，在具备其运行依赖的本机环境中将 `pretrain` 换为 `floorset`。完整模式会在同一组内部留出题上对比 v020 与 v020 + PPO 的合法数、成本和求解用时。几何评分需要 SciPy 1.11.4 或更新版。
 
-```bash
-"$HOME/芯片设计自动化/.venv/bin/python" -B project/scripts/run_ppo.py floorset
-```
-
-服务器结果表对比 v020 与 v020 + PPO 在同一组内部留出例上的合法数、成本和完整求解用时。使用课程环境，数据放在 `project/ml/initial_placement/data/transformer`，v020 权重放在其版本的 `checkpoints/model.pt`。几何评分需要 SciPy 1.11.4 或更新版。[环境与分阶段用法](#floorset-lite-预训练与微调)
+[环境与分阶段用法](#floorset-lite-预训练与微调)
 
 ## 文件介绍
 
@@ -81,42 +77,35 @@ v004 增加 FloorSet-Lite 参考布局扰动预训练，以及从已有 PPO 检�
 <details>
 <summary>手动分阶段运行和公开验收</summary>
 
-从课程服务器的仓库根目录运行。两个阶段都使用已审计的 FloorSet-Lite **训练分片**，数据目录包含 manifest.json、split_audit.json 和原始分片。预训练需要 PyTorch 来读取数据，以及 requirements-geometry.txt 的几何依赖。微调另外加载 v020 的 checkpoints/model.pt，并需要 v020 的运行依赖。两阶段几何奖励要求 SciPy 1.11.4 或更新版。数据位置见[数据协议](../../docs/DATA_PROTOCOL.md)和[第一阶段训练记录](../../docs/TRANSFORMER_TRAINING.md#服务器文件介绍)。
+从本机仓库根目录运行。两个阶段都使用 `project/ml/initial_placement/data/transformer` 中已审计的 FloorSet-Lite **训练分片**。目录包含 manifest.json、split_audit.json 和原始分片。预训练需要 PyTorch 来读取数据，以及 requirements-geometry.txt 的几何依赖。微调加载本机 v020 的 checkpoints/model.pt，并需要 v020 的运行依赖。[数据协议](../../docs/DATA_PROTOCOL.md)
 
-```bash
-rl_python="$HOME/芯片设计自动化/.venv/bin/python"
-rl_package=project.ml.layout_refinement.experiments.versions.v004_floorset_training
-rl_data=project/ml/initial_placement/data/transformer
-rl_weights="$PWD/project/ml/layout_refinement/checkpoints"
-export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+```powershell
+$rlPython = '.\project\.venv\Scripts\python.exe'
+$rlPackage = 'project.ml.layout_refinement.experiments.versions.v004_floorset_training'
+$rlData = 'project/ml/initial_placement/data/transformer'
+$rlWeights = Join-Path (Get-Location).Path 'project/ml/layout_refinement/checkpoints'
+$env:OMP_NUM_THREADS = '2'
+$env:MKL_NUM_THREADS = '2'
+$env:OPENBLAS_NUM_THREADS = '2'
 
-"$rl_python" -B -m "${rl_package}.train" --internal-data "$rl_data" \
-  --initial-source reference --perturb-steps 4 --seed 173 \
-  --output "$rl_weights/v004_reference.npz"
-
-"$rl_python" -B -m "${rl_package}.train" --internal-data "$rl_data" \
-  --initial-source v020 --init-checkpoint "$rl_weights/v004_reference.npz" \
-  --learning-rate 0.001 --seed 174 --output "$rl_weights/v004_v020.npz"
+& $rlPython -B -X utf8 -m "$rlPackage.train" --internal-data $rlData --initial-source reference --perturb-steps 4 --seed 173 --output "$rlWeights/v004_reference.npz"
+& $rlPython -B -X utf8 -m "$rlPackage.train" --internal-data $rlData --initial-source v020 --init-checkpoint "$rlWeights/v004_reference.npz" --learning-rate 0.001 --seed 174 --output "$rlWeights/v004_v020.npz"
 ```
 
 上例每阶段使用默认的 4 次 PPO 更新，每次采 2 条轨迹。用 `--updates`、`--cases-per-update` 调整训练量。每次更新至多抽取目标轨迹数乘以 `--attempts-per-case` 个实例，默认倍率为 4。日志和检查点记录实际轨迹数、拒绝理由和几何调用。加载父检查点后，轮长、候选数和尺寸试探等默认继承，优化器和轨迹从本次训练重新建立。重复训练使用新的输出路径。
 
 使用相同留出集比较检查点时，把 `FLOORSET_RL_CHECKPOINT` 指向对应权重，每个检查点写一个新结果。v023 在留出题上依次执行 v020 生成和 PPO 轮末评价。
 
-```bash
-FLOORSET_RL_CHECKPOINT="$rl_weights/v004_v020.npz" \
-  "$rl_python" -B project/scripts/benchmark_holdout.py \
-  --versions v020_refined_reference v023_topology_ppo \
-  --output project/.tmp-v004-v020-holdout.json
+```powershell
+$env:FLOORSET_RL_CHECKPOINT = "$rlWeights/v004_v020.npz"
+& $rlPython -B -X utf8 project/scripts/benchmark_holdout.py --versions v020_refined_reference v023_topology_ppo --output project/.tmp-v004-v020-holdout.json
 ```
 
 冻结所选权重后，用统一脚本运行公开验收。
 
-```bash
-FLOORSET_RL_CHECKPOINT="$rl_weights/v004_v020.npz" \
-  "$rl_python" -B project/scripts/test_optimizer.py \
-  --optimizer project/ml/initial_placement/experiments/versions/v023_topology_ppo/my_optimizer.py \
-  --case-ids 0 49 99 --threads 2 --require-feasible
+```powershell
+$env:FLOORSET_RL_CHECKPOINT = "$rlWeights/v004_v020.npz"
+& $rlPython -B -X utf8 project/scripts/test_optimizer.py --optimizer project/ml/initial_placement/experiments/versions/v023_topology_ppo/my_optimizer.py --case-ids 0 49 99 --threads 2 --require-feasible
 ```
 
 </details>

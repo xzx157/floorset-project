@@ -1,6 +1,6 @@
 # 本仓库的工作约定
 
-- 本地改动限于本仓库 `project/`；服务器工作统一位于当前账户 `$HOME/芯片设计自动化/`，使用该课程目录的 `.venv`，不改全局环境。训练与推理仅占用一张经分配的 A100。
+- 在本机工作，改动限于本仓库 `project/`。运行使用 `project/.venv`，保持全局环境原样。训练和推理默认使用本机 CPU。
 - 可评测的求解器放在传统方法或初始布局阶段的 `experiments/versions/<版本>/my_optimizer.py`，每版含 `DESIGN.md` 与 `runs/`。机器学习的每阶段各自保存输入、网络、输出和本阶段的合法性处理。初始布局代码位于 `project/ml/initial_placement/`，布局改进由 `project/ml/layout_refinement/` 的负责人维护；各自的权重保存在本地 `checkpoints/`。
 - 两阶段的几何接口遵循 [RL_HANDOFF_V2.md](docs/RL_HANDOFF_V2.md)，ECBL 外层状态、评分频率和跨轮交接遵循 [RL_SEARCH_V3.md](docs/RL_SEARCH_V3.md)。第一阶段交付合法初值，RL 阶段先解码 rooms、映射和模块尺寸，再用 LP 优化 room 内 block 偏移。字段或语义改变先同步协议，破坏兼容时提升协议版本。
 - 新版先创建版本目录并写明设计、算法来源和局限。已经留下测试记录的算法代码不可覆盖；改算法须新建下一版本。

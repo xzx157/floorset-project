@@ -25,22 +25,22 @@ def run_stage(title, args, log, env):
         subprocess.run(command, cwd=ROOT, env=env, stdout=stream, stderr=subprocess.STDOUT, check=True)
 
 
-def run_demo(folder, log, env):
-    checkpoint = folder / "checkpoints/demo.npz"
+def validate_synthetic(checkpoint, folder, log, env):
     report = folder / "validation.json"
-    run_stage("检查预训练与微调接线", ["-m", "unittest", "project.tests.test_floorset_ppo_training"], log, env)
-    run_stage("用合成数据训练", ["-m", f"{V003}.train", "--synthetic", "--blocks", 8,
-              "--updates", 3, "--cases-per-update", 2, "--steps-per-episode", 4,
-              "--episodes", 3, "--size-trials", 3, "--seed", 173, "--output", checkpoint], log, env)
-    run_stage("评测三个规模的合成布局", ["-m", f"{V003}.validate", "--checkpoint", checkpoint,
+    run_stage("在三个合成布局上检查推理", ["-m", f"{V003}.validate", "--checkpoint", checkpoint,
               "--output", report], log, env)
-    results = json.loads(report.read_text(encoding="utf-8"))
+    return json.loads(report.read_text(encoding="utf-8"))
+
+
+def synthetic_summary(results, title, description, checkpoint):
     lines = [
-        "# PPO 演示结果",
+        f"# {title}",
         "",
-        f"使用合成数据。{results['unit_tests']['run']} 项回归和 v004 的 5 项接线与扰动测试通过。",
+        description,
         "",
-        "| 模块数 | 布局 | 初值 → 推理代价 ↓ | 逐步 → 轮末 LP 次数 |",
+        f"以下是合成布局的推理检查。{results['unit_tests']['run']} 项回归测试通过。",
+        "",
+        "| 模块数 | 布局 | 初值 → 推理代理代价 ↓ | 逐步 → 轮末 LP 次数 |",
         "|---:|---|---:|---:|",
     ]
     for case in results["cases"]:
@@ -48,20 +48,46 @@ def run_demo(folder, log, env):
         legality = "合法" if sparse["hard_legal"] else "不合法"
         lines.append(f"| {case['blocks']} | {legality} | {case['initial_cost']:.3f} → "
                      f"{sparse['best_cost']:.3f} | {dense['lp_calls']} → {sparse['lp_calls']} |")
-    lines += ["", "代价越低越好。LP 次数用于比较两种评分频率。",
-              "", "[逐例数据和耗时](validation.json) · [运行日志](run.log)"]
+    lines += ["", "代理代价越低越好。LP 次数用于比较两种评分频率。",
+              "", f"[权重](checkpoints/{checkpoint.name}) · [逐例数据和耗时](validation.json) · [运行日志](run.log)"]
     return "\n".join(lines)
 
 
+def run_demo(folder, log, env):
+    checkpoint = folder / "checkpoints/demo.npz"
+    run_stage("检查预训练与微调接线", ["-m", "unittest", "project.tests.test_floorset_ppo_training"], log, env)
+    run_stage("用合成数据训练", ["-m", f"{V003}.train", "--synthetic", "--blocks", 8,
+              "--updates", 3, "--cases-per-update", 2, "--steps-per-episode", 4,
+              "--episodes", 3, "--size-trials", 3, "--seed", 173, "--output", checkpoint], log, env)
+    results = validate_synthetic(checkpoint, folder, log, env)
+    return synthetic_summary(results, "PPO 演示结果", "训练使用合成数据。v004 的接线与扰动测试通过。", checkpoint)
+
+
+def train_reference(folder, log, env, data):
+    checkpoint = folder / "checkpoints/pretrain.npz"
+    run_stage("在本机用 FloorSet-Lite 分片预训练", [
+        "-m", f"{V004}.train", "--internal-data", data,
+        "--initial-source", "reference", "--seed", 173, "--output", checkpoint,
+    ], log, env)
+    return checkpoint
+
+
+def run_pretrain(folder, log, env, data):
+    checkpoint = train_reference(folder, log, env, data)
+    results = validate_synthetic(checkpoint, folder, log, env)
+    history = results["checkpoint_metadata"]["history"]
+    description = (f"本机使用官方 FloorSet-Lite 训练分片，完成 {len(history)} 次 PPO 更新，"
+                   f"共采集 {sum(x['cases'] for x in history)} 条轨迹和 "
+                   f"{sum(x['transitions'] for x in history)} 个交互步。")
+    return synthetic_summary(results, "FloorSet-Lite 本机预训练结果", description, checkpoint)
+
+
 def run_floorset(folder, log, env, data):
-    pretrain = folder / "checkpoints/pretrain.npz"
+    pretrain = train_reference(folder, log, env, data)
     finetune = folder / "checkpoints/finetune.npz"
     report = folder / "holdout.json"
-    train = ["-m", f"{V004}.train", "--internal-data", data]
-    run_stage("在 FloorSet-Lite 训练分片上预训练", train + [
-        "--initial-source", "reference", "--seed", 173, "--output", pretrain,
-    ], log, env)
-    run_stage("从 v020 初值微调", train + [
+    run_stage("从 v020 初值微调", [
+        "-m", f"{V004}.train", "--internal-data", data,
         "--initial-source", "v020", "--init-checkpoint", pretrain,
         "--seed", 174, "--learning-rate", ".001", "--output", finetune,
     ], log, env)
@@ -90,16 +116,18 @@ def run_floorset(folder, log, env, data):
 
 def main():
     parser = argparse.ArgumentParser(description="一条命令训练并评测 PPO，结束后生成 summary.md。")
-    parser.add_argument("mode", nargs="?", choices=("demo", "floorset"), default="demo",
-                        help="demo 使用合成数据。floorset 使用课程训练分片和 v020 权重。")
+    parser.add_argument("mode", nargs="?", choices=("demo", "pretrain", "floorset"), default="demo",
+                        help="demo 用合成数据。pretrain 用本机 FloorSet-Lite 分片。floorset 再用 v020 权重微调。")
     args = parser.parse_args()
     data = INITIAL / "data/transformer"
-    if args.mode == "floorset":
-        required = (data / "manifest.json", data / "split_audit.json",
-                    INITIAL / "experiments/versions/v020_refined_reference/checkpoints/model.pt")
-        missing = [str(path.relative_to(ROOT)) for path in required if not path.is_file()]
+    if args.mode != "demo":
+        missing = [str((data / name).relative_to(ROOT)) for name in ("manifest.json", "split_audit.json")
+                   if not (data / name).is_file()]
         if missing:
-            parser.error("FloorSet 训练需要课程服务器上的这些文件\n  " + "\n  ".join(missing))
+            parser.error("本机缺少 FloorSet-Lite 训练数据文件\n  " + "\n  ".join(missing))
+    v020_weights = INITIAL / "experiments/versions/v020_refined_reference/checkpoints/model.pt"
+    if args.mode == "floorset" and not v020_weights.is_file():
+        parser.error(f"微调需要本机的 {v020_weights.relative_to(ROOT)}。可先用 pretrain 模式训练 PPO。")
     try:
         from numpy.lib import NumpyVersion
         from scipy import __version__ as scipy_version
@@ -115,7 +143,12 @@ def main():
     env = dict(os.environ, OMP_NUM_THREADS="2", MKL_NUM_THREADS="2", OPENBLAS_NUM_THREADS="2")
     print(f"本次运行目录 {folder.relative_to(ROOT)}", flush=True)
     try:
-        summary = run_demo(folder, log, env) if args.mode == "demo" else run_floorset(folder, log, env, data)
+        if args.mode == "demo":
+            summary = run_demo(folder, log, env)
+        elif args.mode == "pretrain":
+            summary = run_pretrain(folder, log, env, data)
+        else:
+            summary = run_floorset(folder, log, env, data)
     except subprocess.CalledProcessError as exc:
         print(f"运行在当前步骤退出。错误详情见 {log}", file=sys.stderr)
         return exc.returncode

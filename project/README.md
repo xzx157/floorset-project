@@ -20,11 +20,11 @@
 
 本次也保留v012公开回退0.767043及所有内部失败/未采用方案。[研究与选择依据](docs/QUALITY_RESEARCH.md)；v008及其他已归档源码、权重未覆盖。v003 第二阶段的合成验证和 v023 集成入口见 [ECBL 搜索与训练](ml/layout_refinement/README.md#ecbl-搜索与训练)。上表成绩属于 v020。
 
-先读[第一阶段实现和修改方向](ml/initial_placement/README.md)，复现见[训练指南](docs/TRANSFORMER_TRAINING.md)与[评测指南](GUIDE.md)。服务器材料统一位于当前账户`$HOME/芯片设计自动化/`，只占用一张A100。
+第一阶段实现见[第一阶段说明](ml/initial_placement/README.md)，原训练和评测见[训练记录](docs/TRANSFORMER_TRAINING.md)与[评测指南](GUIDE.md)。
 
 两阶段协作见[固定 room 位置 LP](docs/RL_HANDOFF_V2.md)与[ECBL 外层搜索协议](docs/RL_SEARCH_V3.md)。RL 开发分支为 `research/rl-search`。
 
-第二阶段的一键入口支持本机合成演示和服务器上的 FloorSet-Lite 两阶段训练，运行结束后打印结果表。[运行与结果](ml/layout_refinement/README.md#运行与结果)
+第二阶段的一键入口支持在本机使用 FloorSet-Lite 官方数据做预训练，运行结束后打印结果表。[运行与结果](ml/layout_refinement/README.md#运行与结果)
 
 ## 文件介绍
 
@@ -631,6 +631,6 @@ project/
 └── README.md  目录入口、文件级介绍与修改位置
 ```
 
-大文件仅在服务器：`data/transformer/manifest.json`与原始分片保存来源/哈希，`split_audit.json`保存隔离清单；各版本`checkpoints/model.pt`保存权重；`runs/<运行>/solutions.json/result.json/rescore.json/run.log`保存完整输出；`experiments/benchmarks/<试验>/report.json`保存内部成对布局与原始报告。原训练源码和恢复状态位于课程`artifacts/training-resume/`。具体文件与命令见第一阶段README和训练指南。
+训练分片、权重和完整输出保存在本地。训练数据目录的 `manifest.json` 保存分片来源与哈希，`split_audit.json` 保存划分清单。权重放在各版本的 `checkpoints/`，评测完整输出放在 `runs/<运行>/`，PPO 本机运行报告放在 `experiments/benchmarks/<试验>/`。原训练源码与恢复状态的位置见训练记录。
 
 后续修改先建新版本：神经表示改input.py/model.py/output.py/loss.py，形状与拓扑改continuous.py/conic.py/neighborhood.py，代理改proxy.py及训练拟合脚本。已归档源码、校准和权重不覆盖。仓库根目录官方源码与公开数据保持原样；全部项目改动限于project/。
