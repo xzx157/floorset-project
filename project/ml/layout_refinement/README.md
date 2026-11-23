@@ -52,7 +52,8 @@ v008 优先用完整尺寸评价优化初始拓扑，再按实测耗时预留下
 | [my_optimizer.py（v026）](../initial_placement/experiments/versions/v026_groupflow_adapted_ppo/my_optimizer.py) | 接上新奖励训练的 PPO 权重 |
 | [search.py（v008）](experiments/versions/v008_sizing_first/search.py) | 初始尺寸优先、短轮和逐次评价计时 |
 | [validate.py（v008）](experiments/versions/v008_sizing_first/validate.py) | 固定拓扑及原、新预算的等限时对照 |
-| [RESULTS.md（v008）](experiments/versions/v008_sizing_first/RESULTS.md) | 实际尺寸试探深度、成本和限时复核 |
+| [topology_ablation.py（v008）](experiments/versions/v008_sizing_first/topology_ablation.py) | 不限时比较 PPO 搜拓扑与等次数的固定拓扑尺寸搜索 |
+| [RESULTS.md（v008）](experiments/versions/v008_sizing_first/RESULTS.md) | 尺寸试探深度、限时复核和不限时拓扑对照 |
 | [test_sizing_first.py](../../tests/test_sizing_first.py) | 尺寸评价预留、短轮和保底布局的检查 |
 | [my_optimizer.py（v027）](../initial_placement/experiments/versions/v027_groupflow_sizing_first/my_optimizer.py) | 优先尺寸评价的官方求解入口 |
 | [test_annealed_sizing.py](../../tests/test_annealed_sizing.py) | 尺寸覆盖、预算、回退及训练推理状态隔离 |

@@ -25,3 +25,15 @@ $env:OPENBLAS_NUM_THREADS = '2'
 ```
 
 官方运行入口见 [v027](../../../../initial_placement/experiments/versions/v027_groupflow_sizing_first/DESIGN.md)。
+
+## 取消总时限的拓扑对照
+
+`topology_ablation.py` 让 v007 在参考宽高下走完默认 8 轮，每轮 8 步。初始拓扑和各轮末都用同一套 v006 尺寸评价，完成至多 517 次尺寸试探和 16 次位置 LP。拓扑和尺寸搜索都取消墙钟限时。几何接口要求有限的单次 LP 时限，因此保留 60 秒保护值。触发该限制时实验报错。
+
+固定拓扑组共享初始评价。此后每到一个 PPO 轮末，固定组用相同随机种子在初始拓扑独立再跑一次尺寸搜索，两组尺寸评价次数相同。返回布局按代理代价选择，官方公式得分用于事后比较，固定 `RuntimeFactor=1`。
+
+继续使用上面的 PowerShell 变量，执行下面一行。终端逐例输出 Cost，JSON 另存每次尺寸评价及总分。
+
+```powershell
+& $layoutPython -B -X utf8 -m project.ml.layout_refinement.experiments.versions.v008_sizing_first.topology_ablation --internal-data $layoutData --checkpoint $layoutWeights --output project/ml/layout_refinement/experiments/benchmarks/topology-recheck/internal_24.json
+```

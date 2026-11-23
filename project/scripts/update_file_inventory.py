@@ -26,6 +26,7 @@ DESCRIPTIONS = {
     'ecbl.py': 'ECBL三序列、空房间和墙约束图解码',
     'environment.py': '原始布局上的合法拓扑动作和策略观测',
     'sizing.py': '固定拓扑的尺寸搜索和逐候选位置LP',
+    'topology_ablation.py': '不限时比较拓扑搜索与等次数尺寸重启',
     'ppo.py': '分类策略、价值估计、GAE与PPO更新',
     'search.py': '拓扑搜索入口、跨轮状态和评分调度',
     'cases.py': '合成输入和内部训练初值适配',
