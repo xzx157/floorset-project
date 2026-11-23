@@ -1,5 +1,7 @@
 # Project-owned generated files and local experiment output
 .venv/
+__pycache__/
+*.py[cod]
 floorset_lite/
 LiteTensorData/
 PrimeTensorData/

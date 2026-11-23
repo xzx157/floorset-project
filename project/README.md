@@ -36,6 +36,8 @@ v016/v033 完成等实际 LP 工作量对照与计划 LP 数条件监督。12 �
 
 新增 reference-only 图 PPO 开发入口：从目标参考布局的合法扰动训练，Actor 由纯 reference v004 权重迁移，不使用 GroupFlow 初值、缓存或后置质量树。三更新预训练的 P0B 中 Actor 比无 Actor 回退 0.348%，当前检查点不继续扩训；P0 已定位到入围覆盖问题。[设计](ml/layout_refinement/experiments/versions/v020_reference_graph_ppo/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v020_reference_graph_ppo/RESULTS.md)
 
+P0C 进一步实现 coverage raw 与 strong Actor，并在每种方法固定 24 个候选 LP 的 18 个配对中验证。coverage raw 相对 stock raw 回退 0.048%，strong Actor 回退 2.740%，两者组合回退 6.114%，均保留为未采用实验。[设计](ml/layout_refinement/experiments/versions/v021_coverage_graph_ppo/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v021_coverage_graph_ppo/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -838,17 +840,26 @@ project/
 │   │   │       │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
 │   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
 │   │   │       │   └── train.py  保留拓扑Actor职责、对齐实际搜索及最终尺寸评价的PPO训练
-│   │   │       └── v020_reference_graph_ppo/
+│   │   │       ├── v020_reference_graph_ppo/
+│   │   │       │   ├── runs/
+│   │   │       │   │   └── 20261126_p0_dev/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   ├── audit_p0.py  无GroupFlow参考初值的候选oracle、动作收益和多搜索种子P0审计
+│   │   │       │   ├── cases.py  合成输入和内部训练初值适配
+│   │   │       │   ├── runtime.py  该模块对应的数据、模型或几何实现
+│   │   │       │   └── train.py  该模块对应的数据、模型或几何实现
+│   │   │       └── v021_coverage_graph_ppo/
 │   │   │           ├── runs/
-│   │   │           │   └── 20261126_p0_dev/
+│   │   │           │   └── 20261127_p0c_dev/
 │   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │           ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │           ├── audit_p0.py  无GroupFlow参考初值的候选oracle、动作收益和多搜索种子P0审计
-│   │   │           ├── cases.py  合成输入和内部训练初值适配
-│   │   │           ├── runtime.py  该模块对应的数据、模型或几何实现
-│   │   │           └── train.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── audit_p0c.py  固定LP比较stock/coverage raw与普通/强化Actor的P0C审计
+│   │   │           └── coverage.py  多样几何入围窗口和可配置强Actor图搜索控制
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -902,6 +913,7 @@ project/
 │   ├── test_budgeted_guided.py  对应算法与接口的自动检查
 │   ├── test_calibrated_quality.py  对应算法与接口的自动检查
 │   ├── test_constraint_polish.py  对应算法与接口的自动检查
+│   ├── test_coverage_graph_ppo.py  对应算法与接口的自动检查
 │   ├── test_data_split.py  对应算法与接口的自动检查
 │   ├── test_deferred_quality.py  对应算法与接口的自动检查
 │   ├── test_ecbl_ppo.py  对应算法与接口的自动检查
