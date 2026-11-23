@@ -1,0 +1,40 @@
+{
+  "status": "p0d_not_accepted",
+  "groupflow_used": false,
+  "post_quality_model_used": false,
+  "observation": {
+    "format": "ecbl_ppo/v3",
+    "actor_features": 45,
+    "menu_features": 9
+  },
+  "training_target": "100_log_raw_frontier_best_over_actor_frontier_best",
+  "fixed_work": {
+    "initial_lp": 4,
+    "candidate_lp": 24,
+    "total_lp_per_method": 28
+  },
+  "checks": {
+    "structural_actor_contracts": {
+      "passed": 5,
+      "failed": 0
+    },
+    "combined_structural_reference_coverage_graph": {
+      "passed": 42,
+      "failed": 0
+    },
+    "all_non_osqp_regression": {
+      "passed": 202,
+      "failed": 0,
+      "excluded_legacy_osqp_modules": [
+        "test_transformer.py",
+        "test_shape_neighborhood.py",
+        "test_fast_kernels.py",
+        "test_guarded_polish.py"
+      ]
+    }
+  },
+  "artifacts": {
+    "results": "RESULTS.md",
+    "summary": "runs/20261124_p0d_dev/summary.json"
+  }
+}

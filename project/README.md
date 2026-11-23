@@ -38,6 +38,8 @@ v016/v033 完成等实际 LP 工作量对照与计划 LP 数条件监督。12 �
 
 P0C 进一步实现 coverage raw 与 strong Actor，并在每种方法固定 24 个候选 LP 的 18 个配对中验证。coverage raw 相对 stock raw 回退 0.048%，strong Actor 回退 2.740%，两者组合回退 6.114%，均保留为未采用实验。[设计](ml/layout_refinement/experiments/versions/v021_coverage_graph_ppo/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v021_coverage_graph_ppo/RESULTS.md)
 
+v022 将 Actor 观测扩为 45 维并改用同图 raw 边际奖励。12 次更新中 24 个训练图仅 1 个非零奖励，P0D 新旧 Actor 搜索图 0/18 改变、成本完全相同，说明当前终局目标仍过于稀疏；保留为未采用实验。[设计](ml/layout_refinement/experiments/versions/v022_structural_actor_ppo/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v022_structural_actor_ppo/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -851,15 +853,26 @@ project/
 │   │   │       │   ├── cases.py  合成输入和内部训练初值适配
 │   │   │       │   ├── runtime.py  该模块对应的数据、模型或几何实现
 │   │   │       │   └── train.py  该模块对应的数据、模型或几何实现
-│   │   │       └── v021_coverage_graph_ppo/
+│   │   │       ├── v021_coverage_graph_ppo/
+│   │   │       │   ├── runs/
+│   │   │       │   │   └── 20261127_p0c_dev/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   ├── audit_p0c.py  固定LP比较stock/coverage raw与普通/强化Actor的P0C审计
+│   │   │       │   └── coverage.py  多样几何入围窗口和可配置强Actor图搜索控制
+│   │   │       └── v022_structural_actor_ppo/
 │   │   │           ├── runs/
-│   │   │           │   └── 20261127_p0c_dev/
+│   │   │           │   └── 20261124_p0d_dev/
 │   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │           ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │           ├── audit_p0c.py  固定LP比较stock/coverage raw与普通/强化Actor的P0C审计
-│   │   │           └── coverage.py  多样几何入围窗口和可配置强Actor图搜索控制
+│   │   │           ├── audit_p0d.py  固定LP比较raw、旧Actor和结构观测新Actor的P0D审计
+│   │   │           ├── guide.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── observation.py  v3菜单结构Actor观测、v2迁移和raw边际奖励
+│   │   │           └── train.py  该模块对应的数据、模型或几何实现
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -933,6 +946,7 @@ project/
 │   ├── test_shape_neighborhood.py  对应算法与接口的自动检查
 │   ├── test_sizing_first.py  对应算法与接口的自动检查
 │   ├── test_soft_observation.py  对应算法与接口的自动检查
+│   ├── test_structural_actor_ppo.py  对应算法与接口的自动检查
 │   ├── test_transformer.py  对应算法与接口的自动检查
 │   └── test_work_control.py  对应算法与接口的自动检查
 ├── traditional/

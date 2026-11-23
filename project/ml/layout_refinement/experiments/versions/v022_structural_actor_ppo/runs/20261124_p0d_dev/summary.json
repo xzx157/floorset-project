@@ -1,0 +1,22 @@
+{
+  "status": "p0d_not_accepted",
+  "scope": "reference-only internal development audit",
+  "groupflow_used": false,
+  "observation_schema": "ecbl_ppo/v3",
+  "training_target": "marginal_cost_over_raw_frontier",
+  "training": {
+    "updates": 12,
+    "graphs": 24,
+    "new_lp_calls": 760,
+    "nonzero_reward_graphs": 1,
+    "nonpositive_reward_graphs": 1
+  },
+  "p0d": {
+    "pairs": 18,
+    "raw": 1.8241282940,
+    "old_actor": 1.8741025179,
+    "new_actor": 1.8741025179,
+    "new_vs_old_graph_changed": 0,
+    "new_vs_old_cost_changed": 0
+  }
+}
