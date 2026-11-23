@@ -12,6 +12,8 @@ v008 优先用完整尺寸评价优化初始拓扑，再按实测耗时预留下
 
 v010 补入三类软约束违反统计、总 V_rel 与候选变化。Critic 为 13 维、Actor 为每候选 36 维，训练和推理共享原始布局观测，不新增 LP。v028 对接新的 v2 检查点。[观测协议](../../docs/RL_OBSERVATION_V2.md) · [迁移与训练](experiments/versions/v010_soft_observation/DESIGN.md)。完整接触图、逐模块边界需求和墙路径仍是后续结构特征，不属于此次统计补齐。
 
+当前短训练权重的 24 题 × 2 搜索种子配对测试：新/旧 PPO Cost 为 4.241397/4.242200，下降 0.01894%，3 胜 44 平 1 负；大规模结果仍相同。[布局效果与对照图](../../docs/SOFT_OBSERVATION_EVALUATION_20261123.md)
+
 外层状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -47,6 +49,11 @@ result = refiner.refine(problem, initial, budget)
 |---|---|
 | [run_ppo.py](../../scripts/run_ppo.py) | 一条命令运行本机演示或 FloorSet-Lite 两阶段训练，输出终端结果表 |
 | [audit_ppo.py](../../scripts/audit_ppo.py) | 冻结策略的训练记录、全参数梯度、动作分布与等几何预算随机对照；完整输出保存在本地 `experiments/benchmarks/ppo-audit-*/` |
+| [benchmark_soft_observation.py](../../scripts/benchmark_soft_observation.py) | 复用内部初值、配置和种子比较旧/新 PPO 与固定拓扑，输出本地逐例指标和坐标 |
+| [plot_soft_observation.py](../../scripts/plot_soft_observation.py) | 从本地配对结果导出最大改善、最大回退和大规模布局图 |
+| [SOFT_OBSERVATION_EVALUATION_20261123.md](../../docs/SOFT_OBSERVATION_EVALUATION_20261123.md) | 24 题双种子实测、软约束差异、计时边界与图片复现 |
+| `experiments/benchmarks/soft-observation-effect-20261123/summary.json`、`records.jsonl`、`layouts.jsonl` | 本机完整配对汇总、逐运行指标和原始布局，不提交 Git |
+| `experiments/benchmarks/soft-observation-effect-20261123/layout_comparison.png`、`plot_selection.json` | 本机图片及按规则选择的对照样例 |
 | [PPO_DIAGNOSIS_20261123.md](../../docs/PPO_DIAGNOSIS_20261123.md) | 现有 PPO 的实测限制、原因证据与改进实验顺序 |
 | [RL_OBSERVATION_V2.md](../../docs/RL_OBSERVATION_V2.md) | 三类软违反的共同分母、13/36 维字段及 v2 检查点语义 |
 | [DESIGN.md（v010）](experiments/versions/v010_soft_observation/DESIGN.md) | 统计观测补齐的范围、来源和训练/推理边界 |

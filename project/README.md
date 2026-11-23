@@ -45,6 +45,7 @@ project/
 │   ├── RL_HANDOFF_V2.md  该主题的协议、来源、实施及复现说明
 │   ├── RL_OBSERVATION_V2.md  完整软约束统计、13/36维输入和v2策略权重协议
 │   ├── RL_SEARCH_V3.md  该主题的协议、来源、实施及复现说明
+│   ├── SOFT_OBSERVATION_EVALUATION_20261123.md  新版PPO双种子质量、软约束、时间与布局对照结果
 │   ├── TIMING_AND_SCORING.md  该主题的协议、来源、实施及复现说明
 │   ├── TRANSFORMER_TRAINING.md  该主题的协议、来源、实施及复现说明
 │   ├── environment-a100.txt  对应运行环境的固定依赖
@@ -675,9 +676,11 @@ project/
 │   ├── audit_ppo.py  冻结策略、梯度、动作分布与等预算随机对照的内部审计
 │   ├── benchmark_holdout.py  干净内部原始任务与显式变体的完整求解比较
 │   ├── benchmark_postprocess.py  固定内部布局成对精修；计时不冒充完整solve
+│   ├── benchmark_soft_observation.py  旧新PPO同初值、预算和种子的内部布局效果对照
 │   ├── experiment_store.py  归档指纹、不可变版本和结果索引
 │   ├── fit_quality_proxies.py  3000训练例双代理拟合、1024内部例只验证
 │   ├── fit_reference_proxy.py  固定Transformer及训练数据的岭回归代理研究
+│   ├── plot_soft_observation.py  配对布局的最大改善、最大回退与大规模图示
 │   ├── profile_optimizer.py  同步阶段与初始化计时审计
 │   ├── run_ppo.py  一键运行PPO演示或两阶段训练并生成结果摘要
 │   ├── score_report.py  按固定官方Alpha历史时间表重算各指标
