@@ -32,6 +32,8 @@ P0C 进一步隔离 raw 覆盖与 Actor 控制权：coverage raw 使用 16×1-LP
 
 v022 将 Actor 输入扩为 45 维，增加菜单 raw 排名、相对成本、深度、guided-swap 和候选绝对软约束；训练目标改为相对同图无 Actor raw 前沿的边际收益。12 次更新、24 个训练图中仅 1 个非零奖励，新增参数虽更新但 P0D 新旧 Actor 搜索图 0/18 改变、成本完全相同，因此不采用。[设计](experiments/versions/v022_structural_actor_ppo/DESIGN.md) · [P0D 结果](experiments/versions/v022_structural_actor_ppo/RESULTS.md)
 
+v023 用真实 post-sizing 候选成本训练 pairwise/listwise Actor。pairwise 在内部菜单验证达到 75% pairwise accuracy，P0E 相对 raw 为 3 胜 / 15 平 / 0 负，但改善全部来自一道 40 模块题，官方加权仅改善 0.0067%；listwise 在大规模题回退，PPO 微调奖励全为零。pairwise 保留为研究候选，不替换默认 raw。[设计](experiments/versions/v023_rank_supervised_actor_ppo/DESIGN.md) · [P0E 结果](experiments/versions/v023_rank_supervised_actor_ppo/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -105,6 +107,15 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [audit_p0d.py（structural Actor）](experiments/versions/v022_structural_actor_ppo/audit_p0d.py) | raw、旧Actor、新Actor固定LP对照 |
 | [RESULTS.md（structural Actor）](experiments/versions/v022_structural_actor_ppo/RESULTS.md) | 稀疏奖励、P0D无策略差异和限制 |
 | [VALIDATION.json（structural Actor）](experiments/versions/v022_structural_actor_ppo/VALIDATION.json) | v3观测、训练目标和P0D未采用状态 |
+| [DESIGN.md（rank-supervised Actor）](experiments/versions/v023_rank_supervised_actor_ppo/DESIGN.md) | 真实post-sizing pairwise/listwise监督与P0E协议 |
+| [labels.py（rank-supervised Actor）](experiments/versions/v023_rank_supervised_actor_ppo/labels.py) | 参考扰动菜单、候选分层选择和真实精评标签 |
+| [collect.py（rank-supervised Actor）](experiments/versions/v023_rank_supervised_actor_ppo/collect.py) | 训练/内部验证菜单标签采集 |
+| [ranking.py（rank-supervised Actor）](experiments/versions/v023_rank_supervised_actor_ppo/ranking.py) | pairwise/listwise梯度、Actor-only更新及排序指标 |
+| [train_ranker.py（rank-supervised Actor）](experiments/versions/v023_rank_supervised_actor_ppo/train_ranker.py) | 按内部验证菜单选择排序检查点 |
+| [finetune_ppo.py（rank-supervised Actor）](experiments/versions/v023_rank_supervised_actor_ppo/finetune_ppo.py) | 监督Actor后的raw边际PPO微调 |
+| [audit_p0e.py（rank-supervised Actor）](experiments/versions/v023_rank_supervised_actor_ppo/audit_p0e.py) | raw、旧Actor、监督Actor和监督后PPO固定LP对照 |
+| [RESULTS.md（rank-supervised Actor）](experiments/versions/v023_rank_supervised_actor_ppo/RESULTS.md) | 排序验证、P0E小规模收益和大规模回退 |
+| [VALIDATION.json（rank-supervised Actor）](experiments/versions/v023_rank_supervised_actor_ppo/VALIDATION.json) | 标签规模、排序指标和pairwise研究候选状态 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |
