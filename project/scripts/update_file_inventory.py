@@ -101,6 +101,21 @@ DESCRIPTIONS = {
     'RL_QUALITY_BUDGET_V2.md': '计划LP数条件输入、前缀目标和实际工作量计数协议',
     'FIXED_WORK.json': '三方法等实际LP量对照、聚类区间和完整性审计',
     'TIMED_WORK.json': '独立限时对照、实际LP量及配对聚类统计',
+    'collect_selection_ppo.py': '全候选真实LP结果和无未来标签输入的选择PPO训练表',
+    'evaluate_selection_ppo.py': '训练内选权重后独立对照原始、随机、监督与PPO选择',
+    'benchmark_selection_ppo.py': '新PPO、监督热启动及原始排序的实际等LP布局对照',
+    'summarize_selection_ppo.py': '真实几何监督、PPO交互及成对布局的完整性汇总',
+    'compare_selection_previous.py': '补齐v017与原v032的同初值同实际工作量直接对照',
+    'benchmark_graph_ppo.py': '原推理实现内比较旧Actor、关闭Actor及重训拓扑Actor',
+    'benchmark_graph_advantage.py': '新题比较原Actor、关闭Actor及两轮同职责重训权重',
+    'summarize_graph_retraining.py': '核验物理工作量及源指纹，汇总模型与公开前冻结决定',
+    'GRAPH_PPO_RETRAIN_20261124.md': '纠正PPO职责迁移，汇总原拓扑Actor重训、对照及局限',
+    'test_graph_advantage.py': '训练控制变量不改变期望策略梯度的精确枚举检查',
+    'rollout.py': '按原分支图规则采样排名并以真实最终布局奖励训练',
+    'RL_GRAPH_TRAINING_V1.md': '保持13/36输入和拓扑搜索职责的图排名PPO训练协议',
+    'simulator.py': '仅在动作执行后揭示结果的反事实选择环境',
+    'RL_SELECTION_PPO_V1.md': '精评选择Actor/Critic、历史最优奖励及缓存交互计数协议',
+    'PPO_RETRAIN_20261124.md': '现有PPO失效原因、新任务对齐及独立重训方案',
     'ablate_deferred_quality.py': '相同拓扑缓存与固定LP/尺寸次数的质量预测隔离复核',
     'features.py': '允许输入与精评前原始拓扑的显式质量特征',
     'models.py': '质量回归/树集成模型及严格权重模式',
@@ -118,6 +133,17 @@ DESCRIPTIONS = {
 
 
 def describe(path):
+    if 'v018_graph_ppo' in path.parts or 'v019_graph_advantage' in path.parts:
+        roles={'train.py':'保留拓扑Actor职责、对齐实际搜索及最终尺寸评价的PPO训练',
+            'inference.py':'原GuidedTopologyRefiner与新奖励权重元数据的严格加载',
+            'rollout.py':'完整候选随机排序、原拓扑搜索规则与真实末端尺寸评价'}
+        if path.name in roles:return roles[path.name]
+    if 'v017_selection_ppo' in path.parts:
+        roles={'features.py':'Grouping/MIB/边界及墙松弛统计与预算上下文',
+            'policy.py':'94/178维选择Actor/Critic与严格新权重格式',
+            'train.py':'纯PPO、监督热启动及热启动后PPO的整题留出训练',
+            'search.py':'统一候选池、原始最佳保护和PPO真实精评调度'}
+        if path.name in roles:return roles[path.name]
     if 'v016_work_control' in path.parts and path.name == 'model.py':
         return '计划LP预算条件树模型的角色与目标加载校验'
     if path.name in DESCRIPTIONS: return DESCRIPTIONS[path.name]

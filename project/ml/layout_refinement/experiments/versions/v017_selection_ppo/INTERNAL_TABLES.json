@@ -1,0 +1,111 @@
+{
+  "validation_problems": 12,
+  "excluded_validation_tables": 0,
+  "variants": {
+    "raw": {
+      "checkpoint": "initial",
+      "sha256": "39d95d7e4cdd77d465efd572c5d295a7d0365bf2161c263732d4104b28c7b0f2",
+      "weighted_official_cost": 4.818785847029915,
+      "by_budget": {
+        "8lp_2finalists": 4.923693079506177,
+        "8lp_4finalists": 4.7668213606716945,
+        "8lp_6finalists": 4.766032576584431,
+        "16lp_2finalists": 4.923315363320479,
+        "16lp_4finalists": 4.7668213606716945,
+        "16lp_6finalists": 4.766031341425004
+      }
+    },
+    "random": {
+      "checkpoint": "initial",
+      "sha256": "39d95d7e4cdd77d465efd572c5d295a7d0365bf2161c263732d4104b28c7b0f2",
+      "weighted_official_cost": 4.803838185874135,
+      "by_budget": {
+        "8lp_2finalists": 4.857987384472489,
+        "8lp_4finalists": 4.7931345024182175,
+        "8lp_6finalists": 4.761569493981261,
+        "16lp_2finalists": 4.856106532568618,
+        "16lp_4finalists": 4.792796533409522,
+        "16lp_6finalists": 4.7614346683946955
+      }
+    },
+    "warm": {
+      "checkpoint": "warm_256",
+      "sha256": "c8bea482cdc92db58da027206876f257f8fd3192d987e7bee4199d3f188b8e0d",
+      "weighted_official_cost": 4.825286125712283,
+      "by_budget": {
+        "8lp_2finalists": 4.878411249550669,
+        "8lp_4finalists": 4.827883790760268,
+        "8lp_6finalists": 4.7695669190949275,
+        "16lp_2finalists": 4.878406651519615,
+        "16lp_4finalists": 4.827882459412717,
+        "16lp_6finalists": 4.7695656839355
+      }
+    },
+    "ppo_cold": {
+      "checkpoint": "cold_096",
+      "sha256": "e50f14e49b075b5752b07b17188a5c3e2cf8051602cb388ffc480297b468b264",
+      "weighted_official_cost": 4.783525186229102,
+      "by_budget": {
+        "8lp_2finalists": 4.797882750733212,
+        "8lp_4finalists": 4.776396898036313,
+        "8lp_6finalists": 4.776298305162172,
+        "16lp_2finalists": 4.797880526751405,
+        "16lp_4finalists": 4.776395566688764,
+        "16lp_6finalists": 4.776297070002745
+      }
+    },
+    "ppo_warm": {
+      "checkpoint": "warmppo_160",
+      "sha256": "8eecd2f53109e17b7e73d7be4b1614f1d29eb61c7c9e7bdc71bc9a31f79b65b7",
+      "weighted_official_cost": 4.822953968732047,
+      "by_budget": {
+        "8lp_2finalists": 4.916116196566974,
+        "8lp_4finalists": 4.776473033652841,
+        "8lp_6finalists": 4.776276258245339,
+        "16lp_2finalists": 4.916111598535921,
+        "16lp_4finalists": 4.776471702305292,
+        "16lp_6finalists": 4.776275023085912
+      }
+    },
+    "selected": {
+      "checkpoint": "selected",
+      "sha256": "faf906bb63e96bf5da6e695c5d493fa6f646bc02ec278a0b453f4b3d2e3ca513",
+      "weighted_official_cost": 4.783525186229102,
+      "by_budget": {
+        "8lp_2finalists": 4.797882750733212,
+        "8lp_4finalists": 4.776396898036313,
+        "8lp_6finalists": 4.776298305162172,
+        "16lp_2finalists": 4.797880526751405,
+        "16lp_4finalists": 4.776395566688764,
+        "16lp_6finalists": 4.776297070002745
+      }
+    }
+  },
+  "paired_vs_selected": {
+    "raw": {
+      "relative_percent": -0.7317333021251704,
+      "wins": 22,
+      "ties": 24,
+      "losses": 26
+    },
+    "random": {
+      "relative_percent": -0.4228493729194205,
+      "wins": 34,
+      "ties": 0,
+      "losses": 38
+    },
+    "warm": {
+      "relative_percent": -0.8654603767567548,
+      "wins": 8,
+      "ties": 46,
+      "losses": 18
+    }
+  },
+  "oracle_all_pool_weighted_official_cost": 4.694998505622068,
+  "all_pool_calibrated_winner_official_cost": 4.694998505622068,
+  "selection_source_sha256": "d59e0dea3c69e2d80a0f8042ffef26e501bb308f84a33088c33d3904b78b4f64",
+  "validation_tables_sha256": "9d1b30940f00b19b638adc57db5e0404d67583841f61b8f40b42910ea81ec34e",
+  "actual_geometry_evaluated_before_policy_training": true,
+  "replay_is_not_live_lp_execution": true,
+  "random_baseline": "exact uniform without-replacement expectation; protected raw winner first"
+}

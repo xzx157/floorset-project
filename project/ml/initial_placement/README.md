@@ -12,6 +12,16 @@
 
 | 文件 | 职责 |
 |---|---|
+| [my_optimizer.py（v036）](experiments/versions/v036_graph_advantage/my_optimizer.py)、[DESIGN.md（v036）](experiments/versions/v036_graph_advantage/DESIGN.md) | 原 v032 推理类加载控制变量训练 Actor，基线计算仅在训练时发生 |
+| [CHECKPOINTS.json（v036）](experiments/versions/v036_graph_advantage/CHECKPOINTS.json) | v019 Actor 与原参考、原入围模型的位置 |
+| [RESULTS.md（v036）](experiments/versions/v036_graph_advantage/RESULTS.md)、[RESULTS.md（v035）](experiments/versions/v035_graph_ppo/RESULTS.md) | 内部对照与不采用决定，公开基本合法性及完整 solve 时间 |
+| `experiments/versions/v036_graph_advantage/runs/` | 冻结后统一公开验收的配置、摘要和本地完整输出 |
+| [my_optimizer.py（v035）](experiments/versions/v035_graph_ppo/my_optimizer.py)、[DESIGN.md（v035）](experiments/versions/v035_graph_ppo/DESIGN.md) | 保持 v032 拓扑搜索与精评实现，只替换对齐训练后的 Actor 权重 |
+| [CHECKPOINTS.json（v035）](experiments/versions/v035_graph_ppo/CHECKPOINTS.json) | 重训图搜索 Actor、原参考模型、原入围预测模型的本地路径 |
+| `experiments/versions/v035_graph_ppo/runs/` | 冻结后统一公开验收的摘要、诊断及本地坐标和日志 |
+| [my_optimizer.py（v034）](experiments/versions/v034_selection_ppo/my_optimizer.py)、[DESIGN.md（v034）](experiments/versions/v034_selection_ppo/DESIGN.md) | 已停止的职责迁移实验入口，未作公开验收或替换原策略 |
+| [CHECKPOINTS.json（v034）](experiments/versions/v034_selection_ppo/CHECKPOINTS.json) | 新 PPO 和原参考模型的本地权重，加载时校验预算与候选池契约 |
+| `experiments/versions/v034_selection_ppo/runs/` | 冻结后的公开最终验收配置、摘要、诊断及本地完整坐标/日志 |
 | [my_optimizer.py（v033）](experiments/versions/v033_budgeted_quality/my_optimizer.py)、[DESIGN.md（v033）](experiments/versions/v033_budgeted_quality/DESIGN.md) | 限制初值精评并按计划 LP 档位预测、选择不同拓扑的独立实验入口 |
 | [CHECKPOINTS.json（v033）](experiments/versions/v033_budgeted_quality/CHECKPOINTS.json) | 冻结 Actor、参考模型和新增预算条件树的本地路径 |
 | [RESULTS.md（v033）](experiments/versions/v033_budgeted_quality/RESULTS.md) | 保留实验入口的内部证据、公开合法性和完整 solve 计时 |

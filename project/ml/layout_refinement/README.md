@@ -80,6 +80,31 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 
 | 文件 | 职责 |
 |---|---|
+| [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
+| [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
+| [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |
+| [MODEL.json（v019）](experiments/versions/v019_graph_advantage/MODEL.json)、[EVALUATION.json（v019）](experiments/versions/v019_graph_advantage/EVALUATION.json)、[RESULTS.md（v019）](experiments/versions/v019_graph_advantage/RESULTS.md) | 基线重训的实际工作量、回退结果及重复题审计 |
+| [SELECTION.json（v018）](experiments/versions/v018_graph_ppo/SELECTION.json)、[SELECTION.json（v019）](experiments/versions/v019_graph_advantage/SELECTION.json) | 公开前冻结，不替换默认 v032 的决定 |
+| [VALIDATION.json（v018）](experiments/versions/v018_graph_ppo/VALIDATION.json)、[VALIDATION.json（v019）](experiments/versions/v019_graph_advantage/VALIDATION.json) | 121 项相关检查、公开基本验收、单独初始化计时及源/权重指纹 |
+| [test_graph_advantage.py](../../tests/test_graph_advantage.py)、[benchmark_graph_advantage.py](../../scripts/benchmark_graph_advantage.py) | 控制变量的精确期望梯度检查，以及原/关闭/v018/v019 四者新题等工作量对照 |
+| `experiments/versions/v019_graph_advantage/checkpoints/retrain_20261124/`、`benchmarks/graph_advantage_fixed_20261124/` | 本地权重、逐图物理评价与训练日志，以及新题实际布局对照 |
+| [DESIGN.md（v018）](experiments/versions/v018_graph_ppo/DESIGN.md)、[rollout.py（v018）](experiments/versions/v018_graph_ppo/rollout.py) | 保持原拓扑职责，按完整菜单排名训练孩子保留、前沿与父节点搜索 |
+| [train.py（v018）](experiments/versions/v018_graph_ppo/train.py)、[inference.py（v018）](experiments/versions/v018_graph_ppo/inference.py) | 六规模图搜索重训、实际尺寸终局奖励，以及直接加载进原 v032 推理类 |
+| [RL_GRAPH_TRAINING_V1.md](../../docs/RL_GRAPH_TRAINING_V1.md)、[test_graph_ppo.py](../../tests/test_graph_ppo.py) | 保持角色的协议、掩码概率、图一致性、Actor 确实改变拓扑搜索的检查 |
+| [compare_selection_previous.py](../../scripts/compare_selection_previous.py)、[benchmark_graph_ppo.py](../../scripts/benchmark_graph_ppo.py) | 补齐 v017-v032 整版本对照，并独立比较旧 Actor、关闭 Actor 和新拓扑 Actor |
+| `experiments/versions/v018_graph_ppo/checkpoints/retrain_20261124/` | 本地 `initial.npz`、逐八更新检查点、`final.npz`、`training.jsonl`、`geometry.jsonl`、`report.json` |
+| `benchmarks/selection_v017_vs_v032_20261124/`、`graph_ppo_fixed_20261124/`、`graph_ppo_timed_20261124/` | 本地原策略直接对照、保持职责的等工作量/限时测试及完整坐标 |
+| [STATUS.md（v017）](experiments/versions/v017_selection_ppo/STATUS.md) | 用户纠正的职责迁移问题；v017 仅保留归档，未替换原拓扑搜索 |
+| [DESIGN.md（v017）](experiments/versions/v017_selection_ppo/DESIGN.md)、[search.py（v017）](experiments/versions/v017_selection_ppo/search.py) | 已停止的精评调度实验，改变了 PPO 职责，不作为原拓扑 PPO 改进 |
+| [features.py（v017）](experiments/versions/v017_selection_ppo/features.py)、[policy.py（v017）](experiments/versions/v017_selection_ppo/policy.py) | 84 维静态关系观测、94/178 维 Actor/Critic、训练归一化和新权重格式 |
+| [simulator.py（v017）](experiments/versions/v017_selection_ppo/simulator.py)、[train.py（v017）](experiments/versions/v017_selection_ppo/train.py) | 仅揭示所选结果的缓存环境、最优分奖励、纯 PPO 和监督热启动对照训练 |
+| [PPO_RETRAIN_20261124.md](../../docs/PPO_RETRAIN_20261124.md)、[RL_SELECTION_PPO_V1.md](../../docs/RL_SELECTION_PPO_V1.md) | 当前 Actor 失效的已知原因、新任务、输入隔离和训练/部署契约 |
+| [collect_selection_ppo.py](../../scripts/collect_selection_ppo.py)、[evaluate_selection_ppo.py](../../scripts/evaluate_selection_ppo.py)、[benchmark_selection_ppo.py](../../scripts/benchmark_selection_ppo.py) | 全候选物理评估、独立反事实对照及真实等工作量/限时布局复核 |
+| [summarize_selection_ppo.py](../../scripts/summarize_selection_ppo.py) | 汇总独立 LP 监督、实际 PPO 交互、参数变化和真实工作量配对统计 |
+| [test_selection_ppo.py](../../tests/test_selection_ppo.py) | 无未来结果泄漏、回报一致性、结构距离、图可重复与实际 PPO 参数更新 |
+| `benchmarks/selection_ppo_training_20261124/`、`selection_ppo_validation_20261124/` | 本地 `config.json`、`tables.jsonl`、`candidates.jsonl`、`summary.json`；真实 LP 记录、拓扑和坐标，不提交 Git |
+| `benchmarks/selection_ppo_live_fixed_20261124/`、`selection_ppo_live_timed_20261124/` | 本地逐例配置、布局及实际搜索/LP 工作量，区分完整等工作量与限时结果 |
+| `experiments/versions/v017_selection_ppo/checkpoints/retrain_20261124/` | 本地监督、纯 PPO、热启动 PPO 的独立检查点、`selected.npz`、`training.jsonl` 和完整 `report.json` |
 | [DESIGN.md（v016）](experiments/versions/v016_work_control/DESIGN.md)、[engine.py](experiments/versions/v016_work_control/engine.py) | 固定 LP 工作量的三方法对照，以及初值限额和逐候选计划 LP 调度 |
 | [greedy.py（v016）](experiments/versions/v016_work_control/greedy.py)、[sizing.py（v016）](experiments/versions/v016_work_control/sizing.py) | 显式 observer 记录实际完成的 LP 前缀，不修改历史尺寸算法 |
 | [model.py（v016）](experiments/versions/v016_work_control/model.py)、[RL_QUALITY_BUDGET_V2.md](../../docs/RL_QUALITY_BUDGET_V2.md) | 62 维预算条件模型加载校验、监督及计数协议 |

@@ -1,0 +1,65 @@
+{
+  "source": {
+    "version": "v002_groupflow",
+    "optimizer_sha256": "e1c8a335059285c8625fc5b2002eaa842a531ac56109ae7769418c0fbecb9f44",
+    "split": "validation",
+    "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d"
+  },
+  "sample_seed": 2026112404,
+  "per_scale": 1,
+  "seeds": [
+    0,
+    1
+  ],
+  "fixed_budget": {
+    "max_topology_trials": 16384,
+    "max_fast_scores": 4096,
+    "max_expansions": 256,
+    "max_sizing_evaluations": 7,
+    "max_geometry_calls": 400,
+    "max_seconds": 300.0,
+    "geometry_max_seconds": 1.0,
+    "seed": 0
+  },
+  "shared_initial": true,
+  "runtime_factor": 1.0,
+  "experiment": "whole-version comparison, not an isolated actor ablation",
+  "source_sha256": "6ee130d2c2132788bc74d7a332dc9ee844e0e764289802c534877fccf55d325d",
+  "v017_sha256": "faf906bb63e96bf5da6e695c5d493fa6f646bc02ec278a0b453f4b3d2e3ca513",
+  "aggregate": {
+    "v032": {
+      "cost": 8.589495216010189,
+      "runs": 12,
+      "feasible": 12,
+      "lp_calls": 1344,
+      "size_trials": 43428,
+      "fast_scores": 49152,
+      "fixed_complete": 12
+    },
+    "v017": {
+      "cost": 8.586610915189425,
+      "runs": 12,
+      "feasible": 12,
+      "lp_calls": 1344,
+      "size_trials": 43428,
+      "fast_scores": 49152,
+      "fixed_complete": 12
+    }
+  },
+  "pair": {
+    "baseline": "v032",
+    "candidate": "v017",
+    "relative_percent": -0.03357939841900359,
+    "wins": 4,
+    "ties": 2,
+    "losses": 6,
+    "problem_clusters": 6,
+    "bootstrap95_relative_percent": [
+      -0.7868346989944541,
+      1.3844102808501013
+    ]
+  },
+  "same_objective_all_pairs": true,
+  "all_planned_work_complete": true,
+  "note": "Whole-version comparison; v017 changed PPO role and is abandoned, not evidence of improvement in the original topology Actor."
+}

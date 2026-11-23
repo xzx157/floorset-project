@@ -1,0 +1,173 @@
+{
+  "fixed": {
+    "source": {
+      "version": "v002_groupflow",
+      "optimizer_sha256": "e1c8a335059285c8625fc5b2002eaa842a531ac56109ae7769418c0fbecb9f44",
+      "split": "validation",
+      "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d"
+    },
+    "seeds": [
+      0,
+      1
+    ],
+    "sample_seed": 2026112407,
+    "per_scale": 2,
+    "fixed": true,
+    "policy_sha256": {
+      "v032": "8b91138141e8f84bc55f8524cc20c22bf21a727b3c49e48dadc9511a9edea092",
+      "v018": "79f9fab51fa042f989cf17ca6381af35e278ddba361d304940066788f116c793"
+    },
+    "reference_sha256": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "forest_sha256": "b7f1069b1fae8ed70d6dfb0d25bf00aa79f9bf19610b99d28ab573532548c23a",
+    "inference_implementation": "unchanged_v015_GuidedTopologyRefiner",
+    "source_sha256": "2d1e35052ee623afd7b4b2923ecc6705300c99eb813ddc239540bbd0ef97d40c",
+    "aggregate": {
+      "v032": {
+        "cost": 3.410516639284001,
+        "runs": 24,
+        "feasible": 24,
+        "lp_calls": 2688,
+        "size_trials": 86856,
+        "fast_scores": 98304,
+        "fixed_complete": 24,
+        "seconds": 452.5040160001372
+      },
+      "no_actor": {
+        "cost": 3.3552691315977996,
+        "runs": 24,
+        "feasible": 24,
+        "lp_calls": 2688,
+        "size_trials": 86856,
+        "fast_scores": 98304,
+        "fixed_complete": 24,
+        "seconds": 510.44523879984627
+      },
+      "v018": {
+        "cost": 3.389416627998666,
+        "runs": 24,
+        "feasible": 24,
+        "lp_calls": 2688,
+        "size_trials": 86856,
+        "fast_scores": 98304,
+        "fixed_complete": 24,
+        "seconds": 455.19610510009807
+      }
+    },
+    "pairs": [
+      {
+        "baseline": "v032",
+        "candidate": "v018",
+        "relative_percent": -0.6186749257369284,
+        "wins": 2,
+        "ties": 22,
+        "losses": 0,
+        "problem_clusters": 12,
+        "bootstrap95_relative_percent": [
+          -1.3985888820807224,
+          0.0
+        ]
+      },
+      {
+        "baseline": "no_actor",
+        "candidate": "v018",
+        "relative_percent": 1.0177274925366575,
+        "wins": 12,
+        "ties": 4,
+        "losses": 8,
+        "problem_clusters": 12,
+        "bootstrap95_relative_percent": [
+          -0.43788018158146286,
+          2.5690492023806617
+        ]
+      }
+    ],
+    "summary_sha256": "9b22b019f9ecfd5c74a2f78ec3480d4989e8af5c482133abcca241f865693622",
+    "changed_graphs": 13,
+    "initial_shared": true
+  },
+  "timed": {
+    "source": {
+      "version": "v002_groupflow",
+      "optimizer_sha256": "e1c8a335059285c8625fc5b2002eaa842a531ac56109ae7769418c0fbecb9f44",
+      "split": "validation",
+      "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d"
+    },
+    "seeds": [
+      0
+    ],
+    "sample_seed": 2026112407,
+    "per_scale": 1,
+    "fixed": false,
+    "policy_sha256": {
+      "v032": "8b91138141e8f84bc55f8524cc20c22bf21a727b3c49e48dadc9511a9edea092",
+      "v018": "79f9fab51fa042f989cf17ca6381af35e278ddba361d304940066788f116c793"
+    },
+    "reference_sha256": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "forest_sha256": "b7f1069b1fae8ed70d6dfb0d25bf00aa79f9bf19610b99d28ab573532548c23a",
+    "inference_implementation": "unchanged_v015_GuidedTopologyRefiner",
+    "source_sha256": "2d1e35052ee623afd7b4b2923ecc6705300c99eb813ddc239540bbd0ef97d40c",
+    "aggregate": {
+      "v032": {
+        "cost": 4.31873210944675,
+        "runs": 6,
+        "feasible": 6,
+        "lp_calls": 496,
+        "size_trials": 15896,
+        "fast_scores": 7552,
+        "fixed_complete": 0,
+        "seconds": 59.87133660004474
+      },
+      "no_actor": {
+        "cost": 4.314919576518964,
+        "runs": 6,
+        "feasible": 6,
+        "lp_calls": 442,
+        "size_trials": 14307,
+        "fast_scores": 9064,
+        "fixed_complete": 0,
+        "seconds": 57.524354699940886
+      },
+      "v018": {
+        "cost": 4.317828582719673,
+        "runs": 6,
+        "feasible": 6,
+        "lp_calls": 370,
+        "size_trials": 11614,
+        "fast_scores": 6561,
+        "fixed_complete": 0,
+        "seconds": 60.101241099997424
+      }
+    },
+    "pairs": [
+      {
+        "baseline": "v032",
+        "candidate": "v018",
+        "relative_percent": -0.020921110737603943,
+        "wins": 1,
+        "ties": 5,
+        "losses": 0,
+        "problem_clusters": 6,
+        "bootstrap95_relative_percent": [
+          -0.9471944978643121,
+          0.0
+        ]
+      },
+      {
+        "baseline": "no_actor",
+        "candidate": "v018",
+        "relative_percent": 0.06741739096456367,
+        "wins": 0,
+        "ties": 4,
+        "losses": 2,
+        "problem_clusters": 6,
+        "bootstrap95_relative_percent": [
+          0.0,
+          3.1483375251449175
+        ]
+      }
+    ],
+    "summary_sha256": "f6696e30db031a9d209c774ab647cd028d760867bb89c8805d1593a77ae6c5ac",
+    "changed_graphs": 6,
+    "initial_shared": true
+  }
+}

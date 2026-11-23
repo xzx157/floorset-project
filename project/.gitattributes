@@ -47,3 +47,14 @@
 /scripts/benchmark_budgeted_quality.py -text -whitespace
 /scripts/analyze_work_control.py -text -whitespace
 /ml/layout_refinement/experiments/versions/v016_work_control/*.json -text -whitespace
+/scripts/collect_selection_ppo.py -text -whitespace
+/scripts/evaluate_selection_ppo.py -text -whitespace
+/scripts/benchmark_selection_ppo.py -text -whitespace
+/scripts/summarize_selection_ppo.py -text -whitespace
+/scripts/compare_selection_previous.py -text -whitespace
+/scripts/benchmark_graph_ppo.py -text -whitespace
+/ml/layout_refinement/experiments/versions/v018_graph_ppo/*.json -text -whitespace
+/ml/layout_refinement/experiments/versions/v019_graph_advantage/*.json -text -whitespace
+/scripts/benchmark_graph_advantage.py -text -whitespace
+/scripts/summarize_graph_retraining.py -text -whitespace
+/ml/layout_refinement/experiments/versions/v017_selection_ppo/*.json -text -whitespace

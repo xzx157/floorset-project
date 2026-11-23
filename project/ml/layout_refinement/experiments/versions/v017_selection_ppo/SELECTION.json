@@ -1,0 +1,42 @@
+{
+  "current_status": "stopped_role_change_rejected_by_user_archive_only",
+  "current_public_acceptance": "cancelled_no_public_run",
+  "historical_decision_note": "The status/reason below preserve the initial internal decision; the user's later scope correction supersedes it. Original topology PPO is retrained in v018/v019.",
+  "status": "experimental_budget_dependent_gains_keep_v032_default",
+  "frozen_before_public": true,
+  "reason": "Independent candidate tables improve under scarce refinement slots but regress slightly with six finalists; retain the new role as an experimental PPO entry. Public results will not select weights or change this adoption decision.",
+  "training_only_checkpoint": {
+    "name": "cold_096",
+    "stage": "cold",
+    "steps": 13838,
+    "weighted_official_cost": 8.531221499828666,
+    "weighted_calibrated_cost": 8.51597158291701,
+    "sha256": "e50f14e49b075b5752b07b17188a5c3e2cf8051602cb388ffc480297b468b264"
+  },
+  "selected_policy_sha256": "faf906bb63e96bf5da6e695c5d493fa6f646bc02ec278a0b453f4b3d2e3ca513",
+  "reference_sha256": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+  "source_sha256": {
+    "project\\ml\\layout_refinement\\experiments\\versions\\v017_selection_ppo\\features.py": "23262f5dfe13a077a219b03336550ebc346d7559eea7927d176d5a123e17ae03",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v017_selection_ppo\\policy.py": "d51619c28e2013c7d470cf8b2269e3641673efe5bcc0f1a5e855e97148614537",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v017_selection_ppo\\search.py": "0c487ec2c107aac81c5051d4a34705be636ef9f25fcfdf63dc991fc14aa3c86a",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v017_selection_ppo\\simulator.py": "198d01914a7339a4c5ee14d33f20a54f5b9288e8963c1b82d2a1f7ddc96961cd",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v017_selection_ppo\\train.py": "f6aa93d53ee97d34e1dea962ec8558539092651cbb35e287b9b28c9958597484",
+    "project\\ml\\initial_placement\\experiments\\versions\\v034_selection_ppo\\my_optimizer.py": "2add1dd1ac0ee23e2a3d3116eaff48fde8be3c3e531df774746e1fbdba6b2845"
+  },
+  "checkpoints_manifest_sha256": "584969a692a6b8918cd48f50c5b942a56301d93a7ac68a4f83b1e3c7912dcb7e",
+  "internal_table_report_sha256": "56d1d1509c93ae3aa416d5d778318f26192b3c4031598abe7bd2fb2dd85404a7",
+  "unit_tests_passed": 95,
+  "protocol": "RL_SELECTION_PPO_V1",
+  "role": "shortlist_selection_not_legacy_edit_actor",
+  "runtime": {
+    "max_seconds": 10.0,
+    "fast_limit": 4096,
+    "pool_limit": 24,
+    "max_finalists": 6,
+    "initial_lp": 16,
+    "candidate_lp": [
+      8,
+      16
+    ]
+  }
+}

@@ -36,6 +36,8 @@ v016/v033 完成等实际 LP 工作量对照与计划 LP 数条件监督。12 �
 
 ## 文件介绍
 
+本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
+
 以下列出每个Git文件。当前入口为v020；其他版本为可追溯历史、对照或失败原型。
 
 ```text
@@ -45,10 +47,13 @@ project/
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   └── alpha_median_runtimes.csv  具名实验或官方参考的逐例表
 │   ├── DATA_PROTOCOL.md  该主题的协议、来源、实施及复现说明
+│   ├── GRAPH_PPO_RETRAIN_20261124.md  纠正PPO职责迁移，汇总原拓扑Actor重训、对照及局限
 │   ├── GUIDED_TOPOLOGY_EVALUATION_20261123.md  大候选池与延迟精评的消融、真实搜索量和质量回退诊断
 │   ├── PPO_DIAGNOSIS_20261123.md  现有PPO瓶颈、配对诊断与下一轮消融计划
+│   ├── PPO_RETRAIN_20261124.md  现有PPO失效原因、新任务对齐及独立重训方案
 │   ├── QUALITY_RESEARCH.md  该主题的协议、来源、实施及复现说明
 │   ├── QUALITY_TARGET_ALIGNMENT_20261123.md  参考校准、优化后预测、选择错序和完整布局质量的分层验证
+│   ├── RL_GRAPH_TRAINING_V1.md  保持13/36输入和拓扑搜索职责的图排名PPO训练协议
 │   ├── RL_HANDOFF.md  该主题的协议、来源、实施及复现说明
 │   ├── RL_HANDOFF_V2.md  该主题的协议、来源、实施及复现说明
 │   ├── RL_OBSERVATION_V2.md  完整软约束统计、13/36维输入和v2策略权重协议
@@ -56,6 +61,7 @@ project/
 │   ├── RL_QUALITY_TARGET_V1.md  统一官方gap形式、固定预测参考与优化后质量监督协议
 │   ├── RL_SEARCH_V3.md  该主题的协议、来源、实施及复现说明
 │   ├── RL_SEARCH_V4.md  拓扑候选图、规范解码、快筛预算与延迟尺寸精评协议
+│   ├── RL_SELECTION_PPO_V1.md  精评选择Actor/Critic、历史最优奖励及缓存交互计数协议
 │   ├── SOFT_OBSERVATION_EVALUATION_20261123.md  新版PPO双种子质量、软约束、时间与布局对照结果
 │   ├── TIMING_AND_SCORING.md  该主题的协议、来源、实施及复现说明
 │   ├── TRANSFORMER_TRAINING.md  该主题的协议、来源、实施及复现说明
@@ -637,9 +643,33 @@ project/
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   └── v033_budgeted_quality/
+│   │   │   │   ├── v033_budgeted_quality/
+│   │   │   │   │   ├── runs/
+│   │   │   │   │   │   └── v033_budgeted_quality__my_optimizer__cases_0-49-99__20261123_235851_125938_seed20261011/
+│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v034_selection_ppo/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v035_graph_ppo/
+│   │   │   │   │   ├── runs/
+│   │   │   │   │   │   └── v035_graph_ppo__my_optimizer__cases_0-49-99__20261124_024003_019494_seed20261011/
+│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   └── v036_graph_advantage/
 │   │   │   │       ├── runs/
-│   │   │   │       │   └── v033_budgeted_quality__my_optimizer__cases_0-49-99__20261123_235851_125938_seed20261011/
+│   │   │   │       │   └── v036_graph_advantage__my_optimizer__cases_0-49-99__20261124_024041_918268_seed20261011/
 │   │   │   │       │       ├── config.json  原始命令、数据/源码/权重及环境指纹
 │   │   │   │       │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
 │   │   │   │       │       └── summary.json  逐例本地成本、solve时间与验收状态
@@ -764,18 +794,48 @@ project/
 │   │   │       │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
 │   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
 │   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
-│   │   │       └── v016_work_control/
+│   │   │       ├── v016_work_control/
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── FIXED_WORK.json  三方法等实际LP量对照、聚类区间和完整性审计
+│   │   │       │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── TIMED_WORK.json  独立限时对照、实际LP量及配对聚类统计
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   ├── engine.py  固定工作量搜索、LP前缀及限时预算调度
+│   │   │       │   ├── greedy.py  统一目标下的初始尺寸与局部贪心评价
+│   │   │       │   ├── model.py  计划LP预算条件树模型的角色与目标加载校验
+│   │   │       │   └── sizing.py  固定拓扑的尺寸搜索和逐候选位置LP
+│   │   │       ├── v017_selection_ppo/
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── INTERNAL_TABLES.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── PREVIOUS_COMPARISON.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── STATUS.md  该主题的协议、来源、实施及复现说明
+│   │   │       │   ├── features.py  Grouping/MIB/边界及墙松弛统计与预算上下文
+│   │   │       │   ├── policy.py  94/178维选择Actor/Critic与严格新权重格式
+│   │   │       │   ├── search.py  统一候选池、原始最佳保护和PPO真实精评调度
+│   │   │       │   ├── simulator.py  仅在动作执行后揭示结果的反事实选择环境
+│   │   │       │   └── train.py  纯PPO、监督热启动及热启动后PPO的整题留出训练
+│   │   │       ├── v018_graph_ppo/
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── EVALUATION.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   ├── inference.py  原GuidedTopologyRefiner与新奖励权重元数据的严格加载
+│   │   │       │   ├── rollout.py  完整候选随机排序、原拓扑搜索规则与真实末端尺寸评价
+│   │   │       │   └── train.py  保留拓扑Actor职责、对齐实际搜索及最终尺寸评价的PPO训练
+│   │   │       └── v019_graph_advantage/
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │           ├── FIXED_WORK.json  三方法等实际LP量对照、聚类区间和完整性审计
+│   │   │           ├── EVALUATION.json  具名实验、审计或性能证据与指纹
 │   │   │           ├── MODEL.json  源码/校准/权重指纹及冻结状态
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │           ├── SELECTION.json  具名实验、审计或性能证据与指纹
-│   │   │           ├── TIMED_WORK.json  独立限时对照、实际LP量及配对聚类统计
 │   │   │           ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │           ├── engine.py  固定工作量搜索、LP前缀及限时预算调度
-│   │   │           ├── greedy.py  统一目标下的初始尺寸与局部贪心评价
-│   │   │           ├── model.py  计划LP预算条件树模型的角色与目标加载校验
-│   │   │           └── sizing.py  固定拓扑的尺寸搜索和逐候选位置LP
+│   │   │           └── train.py  保留拓扑Actor职责、对齐实际搜索及最终尺寸评价的PPO训练
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -793,13 +853,19 @@ project/
 │   ├── benchmark_budgeted_quality.py  旧入口、预算调度及预算预测的重复限时比较
 │   ├── benchmark_calibrated_quality.py  目标校准与优化后预测的四组同预算内部对照
 │   ├── benchmark_deferred_quality.py  原始前沿搜索后预测入围的配对内部对照
+│   ├── benchmark_graph_advantage.py  新题比较原Actor、关闭Actor及两轮同职责重训权重
+│   ├── benchmark_graph_ppo.py  原推理实现内比较旧Actor、关闭Actor及重训拓扑Actor
 │   ├── benchmark_guided_topology.py  原8/64候选与拓扑快筛的同预算内部对照
 │   ├── benchmark_holdout.py  干净内部原始任务与显式变体的完整求解比较
 │   ├── benchmark_postprocess.py  固定内部布局成对精修；计时不冒充完整solve
+│   ├── benchmark_selection_ppo.py  新PPO、监督热启动及原始排序的实际等LP布局对照
 │   ├── benchmark_soft_observation.py  旧新PPO同初值、预算和种子的内部布局效果对照
 │   ├── benchmark_work_control.py  固定拓扑、无Actor和Actor搜索的等实际LP多题对照
 │   ├── collect_budgeted_quality.py  完整拓扑、原始几何及1/2/4/8/16次LP前缀采集
 │   ├── collect_post_sizing_quality.py  精评前观测与真实拓扑尺寸优化结果采集
+│   ├── collect_selection_ppo.py  全候选真实LP结果和无未来标签输入的选择PPO训练表
+│   ├── compare_selection_previous.py  补齐v017与原v032的同初值同实际工作量直接对照
+│   ├── evaluate_selection_ppo.py  训练内选权重后独立对照原始、随机、监督与PPO选择
 │   ├── experiment_store.py  归档指纹、不可变版本和结果索引
 │   ├── fit_bounded_post_quality.py  训练整题留出选择有界树预测及分歧惩罚
 │   ├── fit_budgeted_quality.py  按完整训练题选择预算条件树模型并独立验证
@@ -812,6 +878,8 @@ project/
 │   ├── run_ppo.py  一键运行PPO演示或两阶段训练并生成结果摘要
 │   ├── score_report.py  按固定官方Alpha历史时间表重算各指标
 │   ├── select_checkpoint.py  干净内部验证集上的检查点复核
+│   ├── summarize_graph_retraining.py  核验物理工作量及源指纹，汇总模型与公开前冻结决定
+│   ├── summarize_selection_ppo.py  真实几何监督、PPO交互及成对布局的完整性汇总
 │   ├── test_optimizer.py  统一官方输入、完整solve计时和坐标重评分
 │   └── update_file_inventory.py  根据Git维护README的每文件目录树
 ├── tests/
@@ -828,11 +896,14 @@ project/
 │   ├── test_fast_kernels.py  对应算法与接口的自动检查
 │   ├── test_fixed_rooms.py  对应算法与接口的自动检查
 │   ├── test_floorset_ppo_training.py  对应算法与接口的自动检查
+│   ├── test_graph_advantage.py  训练控制变量不改变期望策略梯度的精确枚举检查
+│   ├── test_graph_ppo.py  对应算法与接口的自动检查
 │   ├── test_groupflow.py  对应算法与接口的自动检查
 │   ├── test_guarded_polish.py  对应算法与接口的自动检查
 │   ├── test_guided_topology.py  对应算法与接口的自动检查
 │   ├── test_physics.py  对应算法与接口的自动检查
 │   ├── test_rl_geometry.py  对应算法与接口的自动检查
+│   ├── test_selection_ppo.py  对应算法与接口的自动检查
 │   ├── test_shape_neighborhood.py  对应算法与接口的自动检查
 │   ├── test_sizing_first.py  对应算法与接口的自动检查
 │   ├── test_soft_observation.py  对应算法与接口的自动检查
