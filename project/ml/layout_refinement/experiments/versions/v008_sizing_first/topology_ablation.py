@@ -58,8 +58,8 @@ def evaluate(env, state, refiner, step, seed, score):
                 seconds=seconds, failure_reasons=trial.failure_reasons)
 
 
-def summarize(groupflow, trials, preparation, move_seconds=0.):
-    best = groupflow
+def summarize(initial, trials, preparation, move_seconds=0.):
+    best = initial
     for trial in trials:
         if trial["proxy"] is not None and trial["proxy"] < best["proxy"] - 1e-12:
             best = trial
@@ -70,8 +70,7 @@ def summarize(groupflow, trials, preparation, move_seconds=0.):
                 lp_calls=sum(row["lp_calls"] for row in trials))
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+def parse_ablation_args(parser, argv):
     parser.add_argument("--internal-data", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -83,9 +82,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.output.exists() or min(args.rounds, args.per_scale) < 1 or min(args.seed, args.sample_seed) < 0:
         parser.error("choose a new output, positive counts and nonnegative seeds")
+    return args
 
-    refiner = load_refiner(args.checkpoint)
-    cases = LazyGroupFlowCases(args.internal_data, "validation")
+
+def run_ablation(args, refiner, cases, *, initial_label="groupflow", sizing_checkpoint=None):
     from iccad2026_evaluate import compute_total_score, evaluate_solution
 
     records = []
@@ -110,8 +110,8 @@ def main(argv=None):
         env = TopologyEnvironment(ProblemInput.from_solve(*inputs), layout,
                                   refiner.config.extend_factor, initial.topology)
         preparation = time.perf_counter() - started
-        groupflow = dict(**score(layout), proxy=float(env.objective.measure(layout)[0]),
-                         step=0, same_initial_topology=True)
+        initial_result = dict(**score(layout), proxy=float(env.objective.measure(layout)[0]),
+                              step=0, same_initial_topology=True)
         topology, restarts = [], []
         move_seconds = 0.
         for step, state, elapsed in endpoints(env, refiner, args.rounds, args.seed):
@@ -120,12 +120,12 @@ def main(argv=None):
             topology.append(trial)
             restarts.append(evaluate(env, env.initial, refiner, step, args.seed, score)
                             if step else trial)
-        results = dict(
-            groupflow=summarize(groupflow, [], stage_one),
-            fixed_once=summarize(groupflow, restarts[:1], preparation),
-            fixed_restarts=summarize(groupflow, restarts, preparation),
-            ppo=summarize(groupflow, topology, preparation, move_seconds),
-        )
+        results = {
+            initial_label: summarize(initial_result, [], stage_one),
+            "fixed_once": summarize(initial_result, restarts[:1], preparation),
+            "fixed_restarts": summarize(initial_result, restarts, preparation),
+            "ppo": summarize(initial_result, topology, preparation, move_seconds),
+        }
         records.append(dict(blocks=n, layout_index=index, shard_sha256=shard["sha256"],
                             moves=topology[-1]["step"], results=results,
                             topology_trials=topology, fixed_trials=restarts))
@@ -146,10 +146,18 @@ def main(argv=None):
                   rounds=args.rounds, seed=args.seed, sample_seed=args.sample_seed,
                   per_scale=args.per_scale, blocks=args.blocks, lp_guard_seconds=LP_GUARD_SECONDS,
                   runtime_factor=1., aggregate=aggregate, records=records)
+    if sizing_checkpoint is not None:
+        report["sizing_checkpoint_sha256"] = sha256(sizing_checkpoint)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("x", encoding="utf-8") as stream:
         json.dump(report, stream, indent=2, allow_nan=False)
     print(json.dumps(aggregate, allow_nan=False), flush=True)
+
+
+def main(argv=None):
+    args = parse_ablation_args(argparse.ArgumentParser(description=__doc__), argv)
+    refiner = load_refiner(args.checkpoint)
+    run_ablation(args, refiner, LazyGroupFlowCases(args.internal_data, "validation"))
 
 
 if __name__ == "__main__":

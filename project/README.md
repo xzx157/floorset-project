@@ -631,11 +631,15 @@ project/
 │   │   │       │   ├── checkpoint.py  该模块对应的数据、模型或几何实现
 │   │   │       │   ├── train.py  该模块对应的数据、模型或几何实现
 │   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
-│   │   │       └── v008_sizing_first/
+│   │   │       ├── v008_sizing_first/
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       │   ├── topology_ablation.py  不限时比较拓扑搜索与等次数尺寸重启
+│   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
+│   │   │       └── v009_pretrained_direct/
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │           ├── search.py  拓扑搜索入口、跨轮状态和评分调度
-│   │   │           ├── topology_ablation.py  不限时比较拓扑搜索与等次数尺寸重启
 │   │   │           └── validate.py  合成验证、运行指标和源码指纹记录
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查

@@ -56,6 +56,9 @@ v008 优先用完整尺寸评价优化初始拓扑，再按实测耗时预留下
 | [RESULTS.md（v008）](experiments/versions/v008_sizing_first/RESULTS.md) | 尺寸试探深度、限时复核和不限时拓扑对照 |
 | [test_sizing_first.py](../../tests/test_sizing_first.py) | 尺寸评价预留、短轮和保底布局的检查 |
 | [my_optimizer.py（v027）](../initial_placement/experiments/versions/v027_groupflow_sizing_first/my_optimizer.py) | 优先尺寸评价的官方求解入口 |
+| [validate.py（v009）](experiments/versions/v009_pretrained_direct/validate.py) | 用本题输入分排构造 ECBL 起点，比较预训练 PPO 和固定拓扑尺寸搜索 |
+| [DESIGN.md（v009）](experiments/versions/v009_pretrained_direct/DESIGN.md) | 无 GroupFlow 初值、检查点和不限时对照的复现命令 |
+| [RESULTS.md（v009）](experiments/versions/v009_pretrained_direct/RESULTS.md) | 分排起点下的拓扑收益和官方 Cost 封顶诊断 |
 | [test_annealed_sizing.py](../../tests/test_annealed_sizing.py) | 尺寸覆盖、预算、回退及训练推理状态隔离 |
 | [my_optimizer.py（v025）](../initial_placement/experiments/versions/v025_groupflow_annealed/my_optimizer.py) | GroupFlow 与尺寸退火版 PPO 的官方入口 |
 | [test_floorset_ppo_training.py](../../tests/test_floorset_ppo_training.py) | 扰动合法性、重抽边界与权重继承验证 |
