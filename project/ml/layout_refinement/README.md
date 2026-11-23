@@ -10,11 +10,22 @@ v007 接续 v005 权重，用 v006 的近零温尺寸评价重新训练 PPO。v0
 
 v008 优先用完整尺寸评价优化初始拓扑，再按实测耗时预留下一次轮末评价。v027 在官方入口启用此预算分配。[预算设计与复现](experiments/versions/v008_sizing_first/DESIGN.md) · [对照结果](experiments/versions/v008_sizing_first/RESULTS.md)
 
+v010 补入三类软约束违反统计、总 V_rel 与候选变化。Critic 为 13 维、Actor 为每候选 36 维，训练和推理共享原始布局观测，不新增 LP。v028 对接新的 v2 检查点。[观测协议](../../docs/RL_OBSERVATION_V2.md) · [迁移与训练](experiments/versions/v010_soft_observation/DESIGN.md)。完整接触图、逐模块边界需求和墙路径仍是后续结构特征，不属于此次统计补齐。
+
 外层状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
 
 ## 运行与结果
+
+使用新版观测时显式导入 `SoftObservationRefiner`，加载 v010 训练得到的 ecbl_ppo/v2 检查点。原 `TopologyRefiner` 保留归档的 v003 行为。
+
+```python
+from project.ml.layout_refinement.search import SoftObservationRefiner
+
+refiner = SoftObservationRefiner.from_checkpoint(checkpoint_path)
+result = refiner.refine(problem, initial, budget)
+```
 
 正式训练用 FloorSet-Lite 参考布局继续预训练，再用 GroupFlow 初值微调。[运行命令](experiments/versions/v005_groupflow_training/DESIGN.md) · [训练和内部验证结果](experiments/versions/v005_groupflow_training/RESULTS.md)
 
@@ -37,6 +48,19 @@ v008 优先用完整尺寸评价优化初始拓扑，再按实测耗时预留下
 | [run_ppo.py](../../scripts/run_ppo.py) | 一条命令运行本机演示或 FloorSet-Lite 两阶段训练，输出终端结果表 |
 | [audit_ppo.py](../../scripts/audit_ppo.py) | 冻结策略的训练记录、全参数梯度、动作分布与等几何预算随机对照；完整输出保存在本地 `experiments/benchmarks/ppo-audit-*/` |
 | [PPO_DIAGNOSIS_20261123.md](../../docs/PPO_DIAGNOSIS_20261123.md) | 现有 PPO 的实测限制、原因证据与改进实验顺序 |
+| [RL_OBSERVATION_V2.md](../../docs/RL_OBSERVATION_V2.md) | 三类软违反的共同分母、13/36 维字段及 v2 检查点语义 |
+| [DESIGN.md（v010）](experiments/versions/v010_soft_observation/DESIGN.md) | 统计观测补齐的范围、来源和训练/推理边界 |
+| [environment.py（v010）](experiments/versions/v010_soft_observation/environment.py) | 保留原候选采样，追加当前软违反统计及候选变化 |
+| [policy.py（v010）](experiments/versions/v010_soft_observation/policy.py) | v2 权重读写、按特征名迁移及原 PPOTrainer |
+| [search.py（v010）](experiments/versions/v010_soft_observation/search.py) | 使用新观测的逐步奖励训练 |
+| [inference.py（v010）](experiments/versions/v010_soft_observation/inference.py) | 使用新观测的初始尺寸优先推理 |
+| [train.py（v010）](experiments/versions/v010_soft_observation/train.py) | 内部训练、观测范围、候选变化及新增权重更新日志 |
+| [VALIDATION.json（v010）](experiments/versions/v010_soft_observation/VALIDATION.json) | 42 项测试、32 步短训练、公开基本合法性与源码/权重指纹 |
+| [RESULTS.md（v010）](experiments/versions/v010_soft_observation/RESULTS.md) | 新输入学习证据、集成验证和仍缺失的结构观测 |
+| [test_soft_observation.py](../../tests/test_soft_observation.py) | 统计语义、迁移兼容性、梯度及训练推理一致性 |
+| [my_optimizer.py（v028）](../initial_placement/experiments/versions/v028_soft_observation_ppo/my_optimizer.py) | GroupFlow 与新观测 PPO 的官方入口 |
+| `experiments/versions/v010_soft_observation/checkpoints/soft_observation_smoke_20261123.npz` | 本机短训练 v2 权重，仅验证集成，不代表质量改进 |
+| `experiments/versions/v010_soft_observation/runs/integration_20261123/train.log` | 本机内部训练来源、观测范围和新增参数更新记录 |
 | [DESIGN.md（v004）](experiments/versions/v004_floorset_training/DESIGN.md) | 官方训练分片、参考扰动、PPO 权重继承和验证范围 |
 | [cases.py（v004）](experiments/versions/v004_floorset_training/cases.py) | 读取训练分片参考矩形、掩码已知输入、生成合法 ECBL 扰动初值 |
 | [train.py（v004）](experiments/versions/v004_floorset_training/train.py) | 预训练、微调、重抽及权重来源记录 |

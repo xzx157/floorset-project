@@ -26,6 +26,8 @@
 
 第二阶段的一键入口支持在本机使用 FloorSet-Lite 官方数据做预训练，运行结束后打印结果表。[运行与结果](ml/layout_refinement/README.md#运行与结果)
 
+PPO 新增 v010/v028 统计观测：三类软约束违反、总 V_rel 与候选变化，输入为 13/36 维；短训练和公开基本合法性检查见 [接入验证](ml/layout_refinement/experiments/versions/v010_soft_observation/RESULTS.md)。完整关系图与墙路径尚未加入，质量提升仍需正式训练和内部对照。
+
 ## 文件介绍
 
 以下列出每个Git文件。当前入口为v020；其他版本为可追溯历史、对照或失败原型。
@@ -41,6 +43,7 @@ project/
 │   ├── QUALITY_RESEARCH.md  该主题的协议、来源、实施及复现说明
 │   ├── RL_HANDOFF.md  该主题的协议、来源、实施及复现说明
 │   ├── RL_HANDOFF_V2.md  该主题的协议、来源、实施及复现说明
+│   ├── RL_OBSERVATION_V2.md  完整软约束统计、13/36维输入和v2策略权重协议
 │   ├── RL_SEARCH_V3.md  该主题的协议、来源、实施及复现说明
 │   ├── TIMING_AND_SCORING.md  该主题的协议、来源、实施及复现说明
 │   ├── TRANSFORMER_TRAINING.md  该主题的协议、来源、实施及复现说明
@@ -564,9 +567,18 @@ project/
 │   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   └── v027_groupflow_sizing_first/
+│   │   │   │   ├── v027_groupflow_sizing_first/
+│   │   │   │   │   ├── runs/
+│   │   │   │   │   │   └── v027_groupflow_sizing_first__my_optimizer__cases_0-49-99__20261123_043716_611758_seed20261011/
+│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   └── v028_soft_observation_ppo/
 │   │   │   │       ├── runs/
-│   │   │   │       │   └── v027_groupflow_sizing_first__my_optimizer__cases_0-49-99__20261123_043716_611758_seed20261011/
+│   │   │   │       │   └── v028_soft_observation_ppo__my_optimizer__cases_0-49-99__20261123_150108_842221_seed20261011/
 │   │   │   │       │       ├── config.json  原始命令、数据/源码/权重及环境指纹
 │   │   │   │       │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
 │   │   │   │       │       └── summary.json  逐例本地成本、solve时间与验收状态
@@ -583,7 +595,7 @@ project/
 │   │   │   └── versions/
 │   │   │       ├── v001_lp_geometry/
 │   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │       │   ├── VALIDATION.json  合成验证结果、环境和源码指纹
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
 │   │   │       │   ├── checks.py  实际矩形硬检查和三类软约束违反统计
 │   │   │       │   ├── contracts.py  阶段输入适配、掩码、配置和结果类型
 │   │   │       │   ├── geometry.py  几何优化、输出与实际硬约束检查
@@ -592,17 +604,17 @@ project/
 │   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
 │   │   │       ├── v002_fixed_rooms/
 │   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │       │   ├── VALIDATION.json  合成验证结果、环境和源码指纹
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
 │   │   │       │   ├── checks.py  实际矩形硬检查和三类软约束违反统计
 │   │   │       │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │       │   ├── rooms.py  固定room分区、给定尺寸和block映射校验
 │   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
 │   │   │       ├── v003_topology_ppo/
 │   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │       │   ├── VALIDATION.json  合成验证结果、环境和源码指纹
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
 │   │   │       │   ├── cases.py  合成输入和内部训练初值适配
 │   │   │       │   ├── ecbl.py  ECBL三序列、空房间和墙约束图解码
-│   │   │       │   ├── environment.py  原始布局上的合法拓扑动作和策略观测
+│   │   │       │   ├── environment.py  拓扑候选、原始布局与策略观测提取
 │   │   │       │   ├── infer.py  从初值或合成输入执行轮末评价推理
 │   │   │       │   ├── ppo.py  分类策略、价值估计、GAE与PPO更新
 │   │   │       │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
@@ -638,10 +650,19 @@ project/
 │   │   │       │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
 │   │   │       │   ├── topology_ablation.py  不限时比较拓扑搜索与等次数尺寸重启
 │   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
-│   │   │       └── v009_pretrained_direct/
+│   │   │       ├── v009_pretrained_direct/
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
+│   │   │       └── v010_soft_observation/
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │           └── validate.py  合成验证、运行指标和源码指纹记录
+│   │   │           ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │           ├── environment.py  拓扑候选、原始布局与策略观测提取
+│   │   │           ├── inference.py  尺寸优先推理和新版策略观测
+│   │   │           ├── policy.py  CPU策略、观测版本与旧权重迁移
+│   │   │           ├── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │           └── train.py  该模块对应的数据、模型或几何实现
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -679,6 +700,7 @@ project/
 │   ├── test_rl_geometry.py  对应算法与接口的自动检查
 │   ├── test_shape_neighborhood.py  对应算法与接口的自动检查
 │   ├── test_sizing_first.py  对应算法与接口的自动检查
+│   ├── test_soft_observation.py  对应算法与接口的自动检查
 │   └── test_transformer.py  对应算法与接口的自动检查
 ├── traditional/
 │   ├── experiments/

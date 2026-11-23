@@ -14,6 +14,10 @@
 |---|---|
 | [README.md](README.md) | 当前接口、源码、产物及修改位置 |
 | [my_optimizer.py（v023）](experiments/versions/v023_topology_ppo/my_optimizer.py) | v020 合法初值与 ECBL PPO 轮末评价的两阶段入口 |
+| [my_optimizer.py（v028）](experiments/versions/v028_soft_observation_ppo/my_optimizer.py) | GroupFlow 合法初值与 13/36 维软约束观测 PPO 的集成入口 |
+| [CHECKPOINTS.json（v028）](experiments/versions/v028_soft_observation_ppo/CHECKPOINTS.json) | v010 本地 v2 策略文件位置 |
+| [DESIGN.md（v028）](experiments/versions/v028_soft_observation_ppo/DESIGN.md) | 观测升级、10 秒第二阶段预算及短训练验收边界 |
+| `experiments/versions/v028_soft_observation_ppo/runs/` | 统一验收生成的本地坐标、日志与逐例摘要 |
 | [RL_HANDOFF_V2.md](../../docs/RL_HANDOFF_V2.md) | 合法初值、固定 room 位置 LP 及 RL 输入输出共同约定 |
 | [fetch_transformer_data.py](fetch_transformer_data.py) | 固定原始分片下载、来源和SHA |
 | [transformer_dataset.py](transformer_dataset.py) | 审计绑定、干净划分及按位保留允许几何 |
