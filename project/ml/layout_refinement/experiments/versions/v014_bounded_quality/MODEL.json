@@ -1,0 +1,207 @@
+{
+  "version": "v014_bounded_quality",
+  "format": "layout_quality_forest/v1",
+  "frozen": true,
+  "model_path": "checkpoints/post_sizing_forest_20261123.npz",
+  "model_sha256": "b7f1069b1fae8ed70d6dfb0d25bf00aa79f9bf19610b99d28ab573532548c23a",
+  "training_groups": 36,
+  "training_rows": 288,
+  "internal_validation_groups": 12,
+  "internal_validation_rows": 96,
+  "metadata": {
+    "role": "post_sizing",
+    "training_split": "training",
+    "target": "post_sizing_component_residual/v1",
+    "target_names": [
+      "log_wire_ratio",
+      "log_bbox_ratio",
+      "soft_relative_delta"
+    ],
+    "reference_model_sha256": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "actor_sha256": "8b91138141e8f84bc55f8524cc20c22bf21a727b3c49e48dadc9511a9edea092",
+    "search_config": {
+      "steps_per_episode": 8,
+      "patience": 4,
+      "candidate_limit": 8,
+      "size_trials": 5,
+      "z_step": 0.22314355131420976,
+      "extend_factor": 2.0,
+      "failure_penalty": 1.0
+    },
+    "annealing": {
+      "proposals": 512,
+      "lp_trials": 16,
+      "initial_temperature": 1e-09,
+      "final_temperature": 1e-09,
+      "greedy_fraction": 0.3,
+      "screen_fraction": 0.6
+    },
+    "target_sizing_seconds": 20.0,
+    "blend": 1.0,
+    "risk": 1.0,
+    "training_records_sha256": "77c77c4713b8de4bc4e4b1fdc6b65776d41769f39ffafc83b7d62a1392133771",
+    "heldout_training_groups": [
+      "00c46b932c7ceec341005ad7044eb6eef1762dad24a3f72f8e7bf12959312937:97",
+      "615fc4fa17e97de8a617bfbf6b77d6fa9f3360e5dd4a9b6c2451193f38acbce3:43",
+      "6bce56f80d3a1ae1b3044890b123235806b283bc2593489f76c5af050d8cb569:86",
+      "b65f97455463e6d2a99810362c9626948095461408a7dbeaa676c180f878787c:54",
+      "c7f8638a193f394aa6783b05628f5b53b3f4c209beb615b5a12ec787490159a0:96",
+      "e6963551fe7bf7105408e8f9667caa91ef02a376581d3fd1855c08ab1dac88e7:73"
+    ],
+    "selection": "same six scale-stratified heldout training problems; weighted top1 + .5*top3 regret",
+    "source_sha256": {
+      "environment.py": "f849afcf5f1c4ba19965063460128f4cd1e86614a12665b0d1b83582d71cc3ea",
+      "models.py": "db447bcefc8841cff68c152edba531c9e47ee429f352289f2ac60fa7a053ce22",
+      "search.py": "96ad72023ab88bbd3651c96ea253ce9e3b22dfd2e853ba397e067a97da39d680"
+    },
+    "max_depth": 3,
+    "min_leaf": 16,
+    "trees": 64,
+    "target_min": [
+      -0.3732135918642131,
+      -0.6780043450125984,
+      -0.2857142857142857
+    ],
+    "target_max": [
+      0.017273600152816,
+      0.005970932408084984,
+      0.0
+    ]
+  },
+  "selected": {
+    "max_depth": 3,
+    "min_leaf": 16,
+    "blend": 1.0,
+    "risk": 1.0,
+    "ranking": {
+      "groups": 6,
+      "candidates": 48,
+      "top1_regret": 0.06302650015876894,
+      "top3_regret": 0.03323267170503774,
+      "top6_regret": 0.019955332173368385,
+      "mean_spearman": 0.6150793650793651,
+      "pairwise_accuracy": 0.75,
+      "comparable_pairs": 168,
+      "weighted_top1_regret": 0.03380080950420657,
+      "weighted_top3_regret": 0.023569940859051876,
+      "weighted_top6_regret": 0.01967582577003111
+    },
+    "selection_loss": 0.045585779933732515
+  },
+  "evaluation": {
+    "training": {
+      "calibrated_raw": {
+        "groups": 36,
+        "candidates": 288,
+        "top1_regret": 0.07616828485411754,
+        "top3_regret": 0.017176143516429807,
+        "top6_regret": 0.00350155798443715,
+        "mean_spearman": 0.6011904761904763,
+        "pairwise_accuracy": 0.7450396825396826,
+        "comparable_pairs": 1008,
+        "weighted_top1_regret": 0.159057482684497,
+        "weighted_top3_regret": 0.0548343705564693,
+        "weighted_top6_regret": 0.003284989293712075
+      },
+      "regression": {
+        "groups": 36,
+        "candidates": 288,
+        "top1_regret": 0.049175824185920564,
+        "top3_regret": 0.0228348559957995,
+        "top6_regret": 0.00350155798443715,
+        "mean_spearman": 0.5945767195767195,
+        "pairwise_accuracy": 0.7440476190476191,
+        "comparable_pairs": 1008,
+        "weighted_top1_regret": 0.05253594273148425,
+        "weighted_top3_regret": 0.023355788515204597,
+        "weighted_top6_regret": 0.003284989293712075
+      },
+      "bounded": {
+        "groups": 36,
+        "candidates": 288,
+        "top1_regret": 0.07454638618391833,
+        "top3_regret": 0.017176143516429807,
+        "top6_regret": 0.00350155798443715,
+        "mean_spearman": 0.5972222222222222,
+        "pairwise_accuracy": 0.7440476190476191,
+        "comparable_pairs": 1008,
+        "weighted_top1_regret": 0.16160218744995236,
+        "weighted_top3_regret": 0.0548343705564693,
+        "weighted_top6_regret": 0.003284989293712075
+      },
+      "component_rmse": [
+        0.035274424083974625,
+        0.05724150236471999,
+        0.03305145372848606
+      ],
+      "raw_component_rmse": [
+        0.09939048659531692,
+        0.16510993044359293,
+        0.04997224861948118
+      ]
+    },
+    "validation": {
+      "calibrated_raw": {
+        "groups": 12,
+        "candidates": 96,
+        "top1_regret": 0.05115352507536105,
+        "top3_regret": 0.01108418326067645,
+        "top6_regret": 0.0,
+        "mean_spearman": 0.6289682539682541,
+        "pairwise_accuracy": 0.7559523809523809,
+        "comparable_pairs": 336,
+        "weighted_top1_regret": 0.10020272785130192,
+        "weighted_top3_regret": 0.04850393572080373,
+        "weighted_top6_regret": 0.0
+      },
+      "regression": {
+        "groups": 12,
+        "candidates": 96,
+        "top1_regret": 0.05232860160384678,
+        "top3_regret": 0.014092632238240052,
+        "top6_regret": 0.0,
+        "mean_spearman": 0.5714285714285715,
+        "pairwise_accuracy": 0.7142857142857143,
+        "comparable_pairs": 336,
+        "weighted_top1_regret": 0.06845910027956004,
+        "weighted_top3_regret": 0.035351049960503554,
+        "weighted_top6_regret": 0.0
+      },
+      "bounded": {
+        "groups": 12,
+        "candidates": 96,
+        "top1_regret": 0.04890420379267013,
+        "top3_regret": 0.01184847263443702,
+        "top6_regret": 0.0,
+        "mean_spearman": 0.6150793650793652,
+        "pairwise_accuracy": 0.7440476190476191,
+        "comparable_pairs": 336,
+        "weighted_top1_regret": 0.0972322866778996,
+        "weighted_top3_regret": 0.04850489475762602,
+        "weighted_top6_regret": 0.0
+      },
+      "component_rmse": [
+        0.039282258590017445,
+        0.06502410283912455,
+        0.03714046682888349
+      ],
+      "raw_component_rmse": [
+        0.10376634844600657,
+        0.14630912313343789,
+        0.05591817500056538
+      ]
+    }
+  },
+  "full_report": "project\\ml\\layout_refinement\\experiments\\benchmarks\\bounded-quality-fit-20261123\\report.json",
+  "full_report_sha256": "045a29142b4da7f3564506b9c3eb5af308cafaa8b3c3bb698607340eb892e483",
+  "source_sha256": {
+    "environment.py": "f849afcf5f1c4ba19965063460128f4cd1e86614a12665b0d1b83582d71cc3ea",
+    "models.py": "db447bcefc8841cff68c152edba531c9e47ee429f352289f2ac60fa7a053ce22",
+    "search.py": "96ad72023ab88bbd3651c96ea253ce9e3b22dfd2e853ba397e067a97da39d680"
+  },
+  "known_limitations": [
+    "The model family was revised after v013 internal development feedback; this is not a blind holdout claim.",
+    "Ensemble disagreement is a heuristic, not a calibrated confidence interval.",
+    "Bounded predictions do not guarantee correct ranking or improved final layouts."
+  ]
+}

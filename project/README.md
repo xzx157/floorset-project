@@ -30,6 +30,8 @@ PPO 新增 v010/v028 统计观测：三类软约束违反、总 V_rel 与候选�
 
 v012/v029 实验实现 64 候选、结构化动作与 Actor 先验、有界拓扑快筛和入围后尺寸精评。12 题双种子对照取得 15 胜 / 7 平 / 2 负，但大规模回退使加权 Cost 上升 0.3843%，尚不替换原有入口。61 项组件及回归检查通过，公开基本验收 3/3 合法。[实现、对照及限制](docs/GUIDED_TOPOLOGY_EVALUATION_20261123.md)
 
+PPO 后续入口 **v032_deferred_quality**：统一官方 gap 形式并预测参考尺度，搜索后才用有界模型排序入围。目标校准相对同轮 v012 Cost 下降 2.636%；后置预测在相同拓扑池及 448 次 LP 的四题复核中再改善 0.246%，2 胜 / 2 平。81 项组件及回归检查通过，公开基本验收 3/3 合法。训练深度覆盖和估计误差仍有限，预测主导前沿的失败原型保留。[目标、预测与完整证据](docs/QUALITY_TARGET_ALIGNMENT_20261123.md)
+
 ## 文件介绍
 
 以下列出每个Git文件。当前入口为v020；其他版本为可追溯历史、对照或失败原型。
@@ -44,9 +46,11 @@ project/
 │   ├── GUIDED_TOPOLOGY_EVALUATION_20261123.md  大候选池与延迟精评的消融、真实搜索量和质量回退诊断
 │   ├── PPO_DIAGNOSIS_20261123.md  现有PPO瓶颈、配对诊断与下一轮消融计划
 │   ├── QUALITY_RESEARCH.md  该主题的协议、来源、实施及复现说明
+│   ├── QUALITY_TARGET_ALIGNMENT_20261123.md  参考校准、优化后预测、选择错序和完整布局质量的分层验证
 │   ├── RL_HANDOFF.md  该主题的协议、来源、实施及复现说明
 │   ├── RL_HANDOFF_V2.md  该主题的协议、来源、实施及复现说明
 │   ├── RL_OBSERVATION_V2.md  完整软约束统计、13/36维输入和v2策略权重协议
+│   ├── RL_QUALITY_TARGET_V1.md  统一官方gap形式、固定预测参考与优化后质量监督协议
 │   ├── RL_SEARCH_V3.md  该主题的协议、来源、实施及复现说明
 │   ├── RL_SEARCH_V4.md  拓扑候选图、规范解码、快筛预算与延迟尺寸精评协议
 │   ├── SOFT_OBSERVATION_EVALUATION_20261123.md  新版PPO双种子质量、软约束、时间与布局对照结果
@@ -590,9 +594,39 @@ project/
 │   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   └── v029_guided_topology/
+│   │   │   │   ├── v029_guided_topology/
+│   │   │   │   │   ├── runs/
+│   │   │   │   │   │   └── v029_guided_topology__my_optimizer__cases_0-49-99__20261123_165254_237277_seed20261011/
+│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v030_calibrated_quality/
+│   │   │   │   │   ├── runs/
+│   │   │   │   │   │   └── v030_calibrated_quality__my_optimizer__cases_0-49-99__20261123_185329_784431_seed20261011/
+│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v031_bounded_quality/
+│   │   │   │   │   ├── runs/
+│   │   │   │   │   │   └── v031_bounded_quality__my_optimizer__cases_0-49-99__20261123_185412_699427_seed20261011/
+│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   └── v032_deferred_quality/
 │   │   │   │       ├── runs/
-│   │   │   │       │   └── v029_guided_topology__my_optimizer__cases_0-49-99__20261123_165254_237277_seed20261011/
+│   │   │   │       │   └── v032_deferred_quality__my_optimizer__cases_0-49-99__20261123_185452_064784_seed20261011/
 │   │   │   │       │       ├── config.json  原始命令、数据/源码/权重及环境指纹
 │   │   │   │       │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
 │   │   │   │       │       └── summary.json  逐例本地成本、solve时间与验收状态
@@ -685,9 +719,36 @@ project/
 │   │   │       │   ├── environment.py  拓扑候选、原始布局与策略观测提取
 │   │   │       │   ├── screening.py  输入代理快评分与向量化软约束统计
 │   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
-│   │   │       └── v012_budgeted_guided/
+│   │   │       ├── v012_budgeted_guided/
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       ├── v013_calibrated_quality/
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   ├── environment.py  拓扑候选、原始布局与策略观测提取
+│   │   │       │   ├── features.py  允许输入与精评前原始拓扑的显式质量特征
+│   │   │       │   ├── geometry.py  几何优化、输出与实际硬约束检查
+│   │   │       │   ├── greedy.py  统一目标下的初始尺寸与局部贪心评价
+│   │   │       │   ├── models.py  质量回归/树集成模型及严格权重模式
+│   │   │       │   ├── objective.py  固定输入尺度的搜索代理目标
+│   │   │       │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       │   └── sizing.py  固定拓扑的尺寸搜索和逐候选位置LP
+│   │   │       ├── v014_bounded_quality/
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   ├── environment.py  拓扑候选、原始布局与策略观测提取
+│   │   │       │   ├── models.py  质量回归/树集成模型及严格权重模式
+│   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       └── v015_deferred_quality/
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │           ├── SELECTION.json  具名实验、审计或性能证据与指纹
 │   │   │           ├── VALIDATION.json  组件验证结果、环境和源码指纹
 │   │   │           └── search.py  拓扑搜索入口、跨轮状态和评分调度
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
@@ -698,13 +759,22 @@ project/
 │   │   └── train.py  该模块对应的数据、模型或几何实现
 │   └── README.md  目录入口、文件级介绍与修改位置
 ├── scripts/
+│   ├── ablate_deferred_quality.py  相同拓扑缓存与固定LP/尺寸次数的质量预测隔离复核
+│   ├── audit_calibrated_selection.py  历史冻结布局的最终选择错序复核
 │   ├── audit_data_split.py  原始样本级重复/共享几何及公开重合审计
 │   ├── audit_ppo.py  冻结策略、梯度、动作分布与等预算随机对照的内部审计
+│   ├── benchmark_bounded_quality.py  校准原始评分与有界质量预测的配对内部对照
+│   ├── benchmark_calibrated_quality.py  目标校准与优化后预测的四组同预算内部对照
+│   ├── benchmark_deferred_quality.py  原始前沿搜索后预测入围的配对内部对照
 │   ├── benchmark_guided_topology.py  原8/64候选与拓扑快筛的同预算内部对照
 │   ├── benchmark_holdout.py  干净内部原始任务与显式变体的完整求解比较
 │   ├── benchmark_postprocess.py  固定内部布局成对精修；计时不冒充完整solve
 │   ├── benchmark_soft_observation.py  旧新PPO同初值、预算和种子的内部布局效果对照
+│   ├── collect_post_sizing_quality.py  精评前观测与真实拓扑尺寸优化结果采集
 │   ├── experiment_store.py  归档指纹、不可变版本和结果索引
+│   ├── fit_bounded_post_quality.py  训练整题留出选择有界树预测及分歧惩罚
+│   ├── fit_layout_quality_references.py  允许输入的参考尺度拟合与干净内部验证误差
+│   ├── fit_post_sizing_quality.py  完整训练题分组的优化后预测和入围遗憾选择
 │   ├── fit_quality_proxies.py  3000训练例双代理拟合、1024内部例只验证
 │   ├── fit_reference_proxy.py  固定Transformer及训练数据的岭回归代理研究
 │   ├── plot_soft_observation.py  配对布局的最大改善、最大回退与大规模图示
@@ -716,10 +786,13 @@ project/
 │   └── update_file_inventory.py  根据Git维护README的每文件目录树
 ├── tests/
 │   ├── test_annealed_sizing.py  对应算法与接口的自动检查
+│   ├── test_bounded_quality.py  对应算法与接口的自动检查
 │   ├── test_budget_proxy.py  对应算法与接口的自动检查
 │   ├── test_budgeted_guided.py  对应算法与接口的自动检查
+│   ├── test_calibrated_quality.py  对应算法与接口的自动检查
 │   ├── test_constraint_polish.py  对应算法与接口的自动检查
 │   ├── test_data_split.py  对应算法与接口的自动检查
+│   ├── test_deferred_quality.py  对应算法与接口的自动检查
 │   ├── test_ecbl_ppo.py  对应算法与接口的自动检查
 │   ├── test_experiment_store.py  对应算法与接口的自动检查
 │   ├── test_fast_kernels.py  对应算法与接口的自动检查

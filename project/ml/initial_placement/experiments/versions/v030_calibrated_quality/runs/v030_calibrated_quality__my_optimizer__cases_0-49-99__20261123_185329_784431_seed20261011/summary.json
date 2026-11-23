@@ -1,0 +1,106 @@
+{
+  "started_at": "2026-11-23T18:53:29.956942+08:00",
+  "command": [
+    "C:\\Users\\15184\\AppData\\Local\\Programs\\Thonny\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "project/scripts/test_optimizer.py",
+    "--optimizer",
+    "project\\ml\\initial_placement\\experiments\\versions\\v030_calibrated_quality\\my_optimizer.py",
+    "--case-ids",
+    "0",
+    "49",
+    "99",
+    "--threads",
+    "2",
+    "--require-feasible",
+    "--note",
+    "Frozen internal quality-target selection; public legality acceptance only"
+  ],
+  "cwd": "D:\\LiChade\\PKU\\major\\芯片设计自动化与智能优化\\course_project\\floorset-project",
+  "optimizer": "D:\\LiChade\\PKU\\major\\芯片设计自动化与智能优化\\course_project\\floorset-project\\project\\ml\\initial_placement\\experiments\\versions\\v030_calibrated_quality\\my_optimizer.py",
+  "version": "v030_calibrated_quality",
+  "run_id": "v030_calibrated_quality__my_optimizer__cases_0-49-99__20261123_185329_784431_seed20261011",
+  "save_snapshot": true,
+  "optimizer_filename": "my_optimizer.py",
+  "archive_dir": "D:\\LiChade\\PKU\\major\\芯片设计自动化与智能优化\\course_project\\floorset-project\\project\\ml\\initial_placement\\experiments\\versions\\v030_calibrated_quality\\runs\\v030_calibrated_quality__my_optimizer__cases_0-49-99__20261123_185329_784431_seed20261011",
+  "data_path": "D:\\LiChade\\PKU\\major\\芯片设计自动化与智能优化\\course_project\\floorset-project",
+  "output_dir": "D:\\LiChade\\PKU\\major\\芯片设计自动化与智能优化\\course_project\\floorset-project\\project\\ml\\initial_placement\\experiments\\versions\\v030_calibrated_quality\\runs\\v030_calibrated_quality__my_optimizer__cases_0-49-99__20261123_185329_784431_seed20261011",
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "case_ids": [
+    0,
+    49,
+    99
+  ],
+  "seed": 20261011,
+  "cpu_threads": 2,
+  "require_feasible": true,
+  "pipeline_passed": true,
+  "all_feasible": true,
+  "stages_passed": [
+    "syntax_and_data",
+    "dependencies",
+    "official_interface",
+    "evaluate",
+    "output_format",
+    "rescore",
+    "diagnostics"
+  ],
+  "cases": [
+    {
+      "test_id": 0,
+      "block_count": 21,
+      "is_feasible": true,
+      "cost": 1.5315566580299746,
+      "runtime_seconds": 6.032341480255127,
+      "rescore_consistent": true,
+      "overlap_violations": 0,
+      "area_violations": 0,
+      "dimension_violations": 0
+    },
+    {
+      "test_id": 49,
+      "block_count": 70,
+      "is_feasible": true,
+      "cost": 2.4748094997536394,
+      "runtime_seconds": 8.766921043395996,
+      "rescore_consistent": true,
+      "overlap_violations": 0,
+      "area_violations": 0,
+      "dimension_violations": 0
+    },
+    {
+      "test_id": 99,
+      "block_count": 120,
+      "is_feasible": true,
+      "cost": 4.014388765851645,
+      "runtime_seconds": 14.064431190490723,
+      "rescore_consistent": true,
+      "overlap_violations": 0,
+      "area_violations": 0,
+      "dimension_violations": 0
+    }
+  ],
+  "exit_code": 0,
+  "stage": "complete",
+  "checkpoint_sha256": "eecbd8dfdb058a2c744fb41dcdc1cb9a360fa687ebc30623d50135badacc307a",
+  "checkpoint_sha256_by_role": {
+    "refinement": "8b91138141e8f84bc55f8524cc20c22bf21a727b3c49e48dadc9511a9edea092",
+    "references": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f"
+  },
+  "optimizer_sha256": "ea40c0a5b6ec785a72c767e338ad6018833499a55283e608189401fa7e62ab8a",
+  "packages": {
+    "torch": "2.6.0+cpu",
+    "numpy": "1.23.5",
+    "shapely": "2.1.2",
+    "matplotlib": "3.8.4",
+    "tqdm": "4.70.1",
+    "requests": "2.34.2"
+  },
+  "comparison_key": "1bb7f29c1abb8b882dbbb9e0c1498709206e16d0fb14a400f30987584c0352d9",
+  "total_score": 3.990251224222441,
+  "finished_at": "2026-11-23T18:54:10.911284+08:00",
+  "wall_seconds": 40.89684609998949
+}

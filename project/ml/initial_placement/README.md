@@ -21,6 +21,21 @@
 | [CHECKPOINTS.json（v029）](experiments/versions/v029_guided_topology/CHECKPOINTS.json) | 与 v028 相同的冻结 Actor 文件，便于比较推理分配 |
 | [DESIGN.md（v029）](experiments/versions/v029_guided_topology/DESIGN.md) | v4 搜索预算、来源与统一验收命令 |
 | [RESULTS.md（v029）](experiments/versions/v029_guided_topology/RESULTS.md) | 公开基本验收 3/3 合法；内部加权回退使本版保留为实验入口 |
+| [my_optimizer.py（v030）](experiments/versions/v030_calibrated_quality/my_optimizer.py) | GroupFlow 与统一质量目标的集成入口；关闭未通过布局对照的回归预测 |
+| [CHECKPOINTS.json（v030）](experiments/versions/v030_calibrated_quality/CHECKPOINTS.json) | 冻结 Actor 与参考尺度模型的位置 |
+| [DESIGN.md（v030）](experiments/versions/v030_calibrated_quality/DESIGN.md) | 预测参考、统一评价链、监督边界及公开验收命令 |
+| [RESULTS.md（v030）](experiments/versions/v030_calibrated_quality/RESULTS.md) | 统一目标的内部证据与公开基本验收 |
+| [my_optimizer.py（v031）](experiments/versions/v031_bounded_quality/my_optimizer.py) | 校准目标与有界优化后质量预测的官方入口 |
+| [CHECKPOINTS.json（v031）](experiments/versions/v031_bounded_quality/CHECKPOINTS.json) | Actor、原参考模型与有界树模型的本地位置 |
+| [DESIGN.md（v031）](experiments/versions/v031_bounded_quality/DESIGN.md) | 仅替换质量先验，保留统一目标及预算 |
+| [RESULTS.md（v031）](experiments/versions/v031_bounded_quality/RESULTS.md) | 内部回退及公开基本合法性，未采用为推荐 |
+| [my_optimizer.py（v032）](experiments/versions/v032_deferred_quality/my_optimizer.py) | 原始评分构图后批量预测入围，优先精评原始最优 |
+| [CHECKPOINTS.json（v032）](experiments/versions/v032_deferred_quality/CHECKPOINTS.json) | 复用冻结 Actor、参考模型和树模型，无新增拟合 |
+| [DESIGN.md（v032）](experiments/versions/v032_deferred_quality/DESIGN.md) | 避免预测改变候选分布及统一公开验收 |
+| [RESULTS.md（v032）](experiments/versions/v032_deferred_quality/RESULTS.md) | 公开前固定的后置预测采用证据及 3/3 合法验收 |
+| `experiments/versions/v032_deferred_quality/runs/` | 本版统一验收生成的配置、摘要、诊断与本地完整输出 |
+| `experiments/versions/v031_bounded_quality/runs/` | 本版统一验收的配置、摘要、诊断及本地坐标/日志 |
+| `experiments/versions/v030_calibrated_quality/runs/` | 统一入口生成的配置、摘要、诊断与本地完整坐标/日志 |
 | `experiments/versions/v029_guided_topology/runs/` | 统一验收生成的 `config.json`、`summary.json`、`diagnostics.json` 及本地坐标/日志 |
 | `experiments/versions/v028_soft_observation_ppo/runs/` | 统一验收生成的本地坐标、日志与逐例摘要 |
 | [RL_HANDOFF_V2.md](../../docs/RL_HANDOFF_V2.md) | 合法初值、固定 room 位置 LP 及 RL 输入输出共同约定 |

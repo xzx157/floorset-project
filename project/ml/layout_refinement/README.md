@@ -18,6 +18,12 @@ v011/v012 将推理改为“64 候选结构化生成与 Actor 先验 → 去重�
 
 v012 在 12 题 × 两个种子的对照中取得 15 胜 / 7 平 / 2 负，但加权 Cost 回退 0.3843%，保留为实验入口。平均约 674 个新编码获得快评分，当前代理与官方归一化仍有偏差，Actor 未按新搜索图重训。[实际质量与计数](../../docs/GUIDED_TOPOLOGY_EVALUATION_20261123.md)
 
+v013/v030 统一原始尺寸筛选、几何候选、尺寸候选和最终选择的官方 gap 形式，参考线长/面积只由允许输入预测。另用真实尺寸评价结果监督优化后质量，供拓扑前沿和入围排序使用。原 Actor 仍是冻结先验。[质量目标协议](../../docs/RL_QUALITY_TARGET_V1.md) · [设计](experiments/versions/v013_calibrated_quality/DESIGN.md)
+
+首轮完整对照中，统一目标 Cost 为 4.485326，同轮 v012 为 4.606764；原优化后回归器因外推乐观回退到 4.682104，所以 v030 固定关闭它。v014/v031 用有界树集成复用同一训练监督，独立评测预测误差和完整布局收益。[完整结果](../../docs/QUALITY_TARGET_ALIGNMENT_20261123.md)
+
+当前 PPO 研究入口采用 **v015/v032**：原始校准分构图，只在搜索后预测最多 24 个不同候选，优先精评原始最好候选。固定拓扑缓存及 448 次 LP 的四题对照为 2 胜 / 2 平、Cost 改善 0.246%；限时结果与固定算量分开报告。模型、源码和采用决定均在公开验收前冻结。
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -41,6 +47,18 @@ from project.ml.layout_refinement.search import GuidedTopologyRefiner, GuidedSea
 refiner = GuidedTopologyRefiner.from_checkpoint(checkpoint_path)
 result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 ```
+
+统一质量目标和优化后预测使用独立接口，不能将返回的预测参考成本当成读取真实参考后的官方分：
+
+```python
+from project.ml.layout_refinement.search import CalibratedTopologyRefiner, CalibratedSearchConfig, GuidedSearchBudget
+
+refiner = CalibratedTopologyRefiner.from_checkpoints(
+    actor_path, reference_model_path, config=CalibratedSearchConfig(use_prediction=False))
+result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
+```
+
+搜索后才预测入围候选时，显式使用 `DeferredQualityRefiner.from_checkpoints(actor_path, reference_model_path, forest_model_path)`。原始前沿与初始保底保持，预测不进入原始状态观测或最终实际评分。
 
 正式训练用 FloorSet-Lite 参考布局继续预训练，再用 GroupFlow 初值微调。[运行命令](experiments/versions/v005_groupflow_training/DESIGN.md) · [训练和内部验证结果](experiments/versions/v005_groupflow_training/RESULTS.md)
 
@@ -66,6 +84,46 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [plot_soft_observation.py](../../scripts/plot_soft_observation.py) | 从本地配对结果导出最大改善、最大回退和大规模布局图 |
 | [SOFT_OBSERVATION_EVALUATION_20261123.md](../../docs/SOFT_OBSERVATION_EVALUATION_20261123.md) | 24 题双种子实测、软约束差异、计时边界与图片复现 |
 | [RL_SEARCH_V4.md](../../docs/RL_SEARCH_V4.md) | 拓扑图快筛、规范解码、独立预算和延迟精评协议 |
+| [RL_QUALITY_TARGET_V1.md](../../docs/RL_QUALITY_TARGET_V1.md) | 官方 gap 形式、固定预测参考、优化后监督和训练/验证边界 |
+| [features.py（v013）](experiments/versions/v013_calibrated_quality/features.py) | 允许输入的参考特征与精评前候选观测；不接收候选优化结果 |
+| [models.py（v013）](experiments/versions/v013_calibrated_quality/models.py) | CPU 岭回归/随机特征模型、严格权重模式与分组训练 |
+| [objective.py（v013）](experiments/versions/v013_calibrated_quality/objective.py) | 单题固定参考的官方 gap、软违反惩罚与合法成本封顶 |
+| [environment.py（v013）](experiments/versions/v013_calibrated_quality/environment.py) | 保留 Actor 原观测，单独计算校准及优化后预测排序分 |
+| [geometry.py（v013）](experiments/versions/v013_calibrated_quality/geometry.py) | 固定 room LP 传入统一目标，比较实际 warm/LP 布局 |
+| [greedy.py（v013）](experiments/versions/v013_calibrated_quality/greedy.py)、[sizing.py（v013）](experiments/versions/v013_calibrated_quality/sizing.py) | 保留尺寸生成机制，统一贪心/退火/LP 评价目标 |
+| [search.py（v013）](experiments/versions/v013_calibrated_quality/search.py) | 预测引导拓扑搜索，最终重新评价实际硬合法布局 |
+| [DESIGN.md（v013）](experiments/versions/v013_calibrated_quality/DESIGN.md) | 两类偏差、来源、数据选择与预测局限 |
+| [MODEL.json（v013）](experiments/versions/v013_calibrated_quality/MODEL.json) | 两个模型的训练、选择、误差和源码/权重指纹；完整记录留在本地 |
+| [RESULTS.md（v013）](experiments/versions/v013_calibrated_quality/RESULTS.md)、[VALIDATION.json（v013）](experiments/versions/v013_calibrated_quality/VALIDATION.json) | 统一目标改善、原回归器闭环回退、73 项检查及 v030 验收 |
+| [models.py（v014）](experiments/versions/v014_bounded_quality/models.py) | bootstrap 随机阈值树，预测组件变化不超出训练目标范围 |
+| [environment.py（v014）](experiments/versions/v014_bounded_quality/environment.py) | 逐树潜在质量均值、树间分歧与实际评分分离 |
+| [search.py（v014）](experiments/versions/v014_bounded_quality/search.py) | 有界质量前沿，保持 v013 的实际尺寸/几何目标 |
+| [DESIGN.md（v014）](experiments/versions/v014_bounded_quality/DESIGN.md)、[MODEL.json（v014）](experiments/versions/v014_bounded_quality/MODEL.json) | 回归器外推问题、树模型选择、来源与局限 |
+| [RESULTS.md（v014）](experiments/versions/v014_bounded_quality/RESULTS.md)、[VALIDATION.json（v014）](experiments/versions/v014_bounded_quality/VALIDATION.json) | 组件误差与闭环质量分离、77 项检查、保留失败原型 |
+| [search.py（v015）](experiments/versions/v015_deferred_quality/search.py)、[DESIGN.md（v015）](experiments/versions/v015_deferred_quality/DESIGN.md) | 原始前沿搜索、有限窗口预测入围与原始最好候选保护 |
+| [RESULTS.md（v015）](experiments/versions/v015_deferred_quality/RESULTS.md)、[VALIDATION.json（v015）](experiments/versions/v015_deferred_quality/VALIDATION.json)、[SELECTION.json](experiments/versions/v015_deferred_quality/SELECTION.json) | 81 项检查、固定算量复核、来源指纹及公开前采用决定 |
+| [QUALITY_TARGET_ALIGNMENT_20261123.md](../../docs/QUALITY_TARGET_ALIGNMENT_20261123.md) | 评分链修正、独立候选排序、历史选择复核和完整布局效果 |
+| [fit_layout_quality_references.py](../../scripts/fit_layout_quality_references.py) | 4000 内部训练输入拟合参考尺度，384 内部验证例只计算误差 |
+| [collect_post_sizing_quality.py](../../scripts/collect_post_sizing_quality.py) | 采集不同拓扑的原始观测与真实完整尺寸评价结果 |
+| [fit_post_sizing_quality.py](../../scripts/fit_post_sizing_quality.py) | 按完整训练题分组，以加权入围遗憾选择优化后模型 |
+| [fit_bounded_post_quality.py](../../scripts/fit_bounded_post_quality.py) | 复用原监督，按训练整题留出选择树深、叶子、混合与分歧惩罚 |
+| [audit_calibrated_selection.py](../../scripts/audit_calibrated_selection.py) | 在历史冻结布局上隔离检验最终选择错序，不重跑搜索 |
+| [benchmark_calibrated_quality.py](../../scripts/benchmark_calibrated_quality.py) | 对照原 8 候选、v012、统一目标与优化后预测的完整内部求解 |
+| [benchmark_bounded_quality.py](../../scripts/benchmark_bounded_quality.py) | 相同初值与默认预算下比较校准原始快分与有界优化后预测 |
+| [benchmark_deferred_quality.py](../../scripts/benchmark_deferred_quality.py) | 相同原始前沿、默认预算下检验搜索后质量排序 |
+| [ablate_deferred_quality.py](../../scripts/ablate_deferred_quality.py) | 逐题验证拓扑缓存相同，固定七次精评/112 LP 排除算量差异 |
+| [test_calibrated_quality.py](../../tests/test_calibrated_quality.py) | 官方公式一致性、错序回归、标签隔离、模型及搜索合同 |
+| [test_bounded_quality.py](../../tests/test_bounded_quality.py) | 极端外推保持训练目标范围、格式隔离与实际最终评分 |
+| [test_deferred_quality.py](../../tests/test_deferred_quality.py) | 原始缓存分不变、仅一次后置预测、原始最好候选及零预算 |
+| [my_optimizer.py（v030）](../initial_placement/experiments/versions/v030_calibrated_quality/my_optimizer.py) | GroupFlow 与统一校准目标的官方入口；默认关闭效果较差的回归预测 |
+| [my_optimizer.py（v031）](../initial_placement/experiments/versions/v031_bounded_quality/my_optimizer.py) | GroupFlow、统一校准目标与有界树质量先验的官方入口 |
+| [my_optimizer.py（v032）](../initial_placement/experiments/versions/v032_deferred_quality/my_optimizer.py) | GroupFlow 与搜索后预测入围的官方入口 |
+| `experiments/versions/v013_calibrated_quality/checkpoints/references_20261123.npz`、`post_sizing_20261123.npz` | 本地参考尺度与优化后组件模型，不提交 Git |
+| `experiments/benchmarks/calibrated-quality-references-20261123/report.json` | 本地完整训练选择、分组超参数与参考误差报告 |
+| `experiments/versions/v014_bounded_quality/checkpoints/post_sizing_forest_20261123.npz` | 本地冻结树集成权重，仅来自原 288 个训练候选 |
+| `experiments/benchmarks/bounded-quality-fit-20261123/report.json`、`bounded-quality-validation-20261123/summary.json` | 本地树模型选择、独立候选误差与完整布局对照 |
+| `experiments/benchmarks/deferred-quality-validation-20261123/summary.json`、`deferred-quality-fixed-work-20261123/summary.json` | 本地限时对照与完全相同拓扑缓存/精评量的隔离复核；各目录记录坐标和逐例诊断 |
+| `experiments/benchmarks/post-sizing-quality-training-r2-20261123/`、`post-sizing-quality-validation-20261123/` | 本地 `config.json`、`records.jsonl`、`layouts.jsonl` 和 `summary.json`，保留候选及真实优化结果 |
 | [screening.py（v011）](experiments/versions/v011_guided_topology/screening.py) | 与 InputObjective 一致的向量化快分与 13 维特征 |
 | [environment.py（v011）](experiments/versions/v011_guided_topology/environment.py) | 动作分层、定向非相邻交换、缓存与 36 维候选 |
 | [search.py（v011）](experiments/versions/v011_guided_topology/search.py) | 策略/质量双通道搜索前沿和完整精评时间预留原型 |
