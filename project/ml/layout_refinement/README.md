@@ -12,6 +12,8 @@ v008 优先用完整尺寸评价优化初始拓扑，再按实测耗时预留下
 
 外层状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
+现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
+
 ## 运行与结果
 
 正式训练用 FloorSet-Lite 参考布局继续预训练，再用 GroupFlow 初值微调。[运行命令](experiments/versions/v005_groupflow_training/DESIGN.md) · [训练和内部验证结果](experiments/versions/v005_groupflow_training/RESULTS.md)
@@ -33,6 +35,8 @@ v008 优先用完整尺寸评价优化初始拓扑，再按实测耗时预留下
 | 文件 | 职责 |
 |---|---|
 | [run_ppo.py](../../scripts/run_ppo.py) | 一条命令运行本机演示或 FloorSet-Lite 两阶段训练，输出终端结果表 |
+| [audit_ppo.py](../../scripts/audit_ppo.py) | 冻结策略的训练记录、全参数梯度、动作分布与等几何预算随机对照；完整输出保存在本地 `experiments/benchmarks/ppo-audit-*/` |
+| [PPO_DIAGNOSIS_20261123.md](../../docs/PPO_DIAGNOSIS_20261123.md) | 现有 PPO 的实测限制、原因证据与改进实验顺序 |
 | [DESIGN.md（v004）](experiments/versions/v004_floorset_training/DESIGN.md) | 官方训练分片、参考扰动、PPO 权重继承和验证范围 |
 | [cases.py（v004）](experiments/versions/v004_floorset_training/cases.py) | 读取训练分片参考矩形、掩码已知输入、生成合法 ECBL 扰动初值 |
 | [train.py（v004）](experiments/versions/v004_floorset_training/train.py) | 预训练、微调、重抽及权重来源记录 |

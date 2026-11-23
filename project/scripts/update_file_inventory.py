@@ -75,6 +75,8 @@ DESCRIPTIONS = {
     'fit_reference_proxy.py': '固定Transformer及训练数据的岭回归代理研究',
     'select_checkpoint.py': '干净内部验证集上的检查点复核',
     'audit_data_split.py': '原始样本级重复/共享几何及公开重合审计',
+    'audit_ppo.py': '冻结策略、梯度、动作分布与等预算随机对照的内部审计',
+    'PPO_DIAGNOSIS_20261123.md': '现有PPO瓶颈、配对诊断与下一轮消融计划',
     'train_transformer.py': '单GPU训练、内部验证和恢复',
     'transformer_dataset.py': '原始分片、审计绑定、允许几何和干净划分',
     'fetch_transformer_data.py': '固定原始分片下载和SHA校验',

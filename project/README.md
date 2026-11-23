@@ -37,6 +37,7 @@ project/
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   └── alpha_median_runtimes.csv  具名实验或官方参考的逐例表
 │   ├── DATA_PROTOCOL.md  该主题的协议、来源、实施及复现说明
+│   ├── PPO_DIAGNOSIS_20261123.md  现有PPO瓶颈、配对诊断与下一轮消融计划
 │   ├── QUALITY_RESEARCH.md  该主题的协议、来源、实施及复现说明
 │   ├── RL_HANDOFF.md  该主题的协议、来源、实施及复现说明
 │   ├── RL_HANDOFF_V2.md  该主题的协议、来源、实施及复现说明
@@ -650,6 +651,7 @@ project/
 │   └── README.md  目录入口、文件级介绍与修改位置
 ├── scripts/
 │   ├── audit_data_split.py  原始样本级重复/共享几何及公开重合审计
+│   ├── audit_ppo.py  冻结策略、梯度、动作分布与等预算随机对照的内部审计
 │   ├── benchmark_holdout.py  干净内部原始任务与显式变体的完整求解比较
 │   ├── benchmark_postprocess.py  固定内部布局成对精修；计时不冒充完整solve
 │   ├── experiment_store.py  归档指纹、不可变版本和结果索引
