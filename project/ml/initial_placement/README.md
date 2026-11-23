@@ -12,6 +12,10 @@
 
 | 文件 | 职责 |
 |---|---|
+| [my_optimizer.py（v033）](experiments/versions/v033_budgeted_quality/my_optimizer.py)、[DESIGN.md（v033）](experiments/versions/v033_budgeted_quality/DESIGN.md) | 限制初值精评并按计划 LP 档位预测、选择不同拓扑的独立实验入口 |
+| [CHECKPOINTS.json（v033）](experiments/versions/v033_budgeted_quality/CHECKPOINTS.json) | 冻结 Actor、参考模型和新增预算条件树的本地路径 |
+| [RESULTS.md（v033）](experiments/versions/v033_budgeted_quality/RESULTS.md) | 保留实验入口的内部证据、公开合法性和完整 solve 计时 |
+| `experiments/versions/v033_budgeted_quality/runs/` | 统一公开最终验收的配置、摘要、诊断和本地完整坐标 |
 | [README.md](README.md) | 当前接口、源码、产物及修改位置 |
 | [my_optimizer.py（v023）](experiments/versions/v023_topology_ppo/my_optimizer.py) | v020 合法初值与 ECBL PPO 轮末评价的两阶段入口 |
 | [my_optimizer.py（v028）](experiments/versions/v028_soft_observation_ppo/my_optimizer.py) | GroupFlow 合法初值与 13/36 维软约束观测 PPO 的集成入口 |

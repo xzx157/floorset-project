@@ -24,6 +24,8 @@ v013/v030 统一原始尺寸筛选、几何候选、尺寸候选和最终选择�
 
 当前 PPO 研究入口采用 **v015/v032**：原始校准分构图，只在搜索后预测最多 24 个不同候选，优先精评原始最好候选。固定拓扑缓存及 448 次 LP 的四题对照为 2 胜 / 2 平、Cost 改善 0.246%；限时结果与固定算量分开报告。模型、源码和采用决定均在公开验收前冻结。
 
+v016/v033 新增固定 LP 工作量三方法对照、1/2/4/8/16 LP 前缀监督及初值限额、后续按计划预算预测。12 题双种子的等实际工作量比较支持拓扑搜索，但未证明现有 Actor 的额外收益。预算模型修正了监督预算口径，尚未改善独立验证排序，保留为实验入口。[结果与复现](experiments/versions/v016_work_control/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -78,6 +80,17 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 
 | 文件 | 职责 |
 |---|---|
+| [DESIGN.md（v016）](experiments/versions/v016_work_control/DESIGN.md)、[engine.py](experiments/versions/v016_work_control/engine.py) | 固定 LP 工作量的三方法对照，以及初值限额和逐候选计划 LP 调度 |
+| [greedy.py（v016）](experiments/versions/v016_work_control/greedy.py)、[sizing.py（v016）](experiments/versions/v016_work_control/sizing.py) | 显式 observer 记录实际完成的 LP 前缀，不修改历史尺寸算法 |
+| [model.py（v016）](experiments/versions/v016_work_control/model.py)、[RL_QUALITY_BUDGET_V2.md](../../docs/RL_QUALITY_BUDGET_V2.md) | 62 维预算条件模型加载校验、监督及计数协议 |
+| [RESULTS.md（v016）](experiments/versions/v016_work_control/RESULTS.md)、[FIXED_WORK.json](experiments/versions/v016_work_control/FIXED_WORK.json)、[MODEL.json（v016）](experiments/versions/v016_work_control/MODEL.json) | 等 LP 对照、整题聚类统计、预算前缀模型的训练与独立误差 |
+| [TIMED_WORK.json](experiments/versions/v016_work_control/TIMED_WORK.json)、[SELECTION.json（v016）](experiments/versions/v016_work_control/SELECTION.json)、[VALIDATION.json（v016）](experiments/versions/v016_work_control/VALIDATION.json) | 限时对照、公开前冻结的实验状态、单元回归与验收指纹 |
+| [my_optimizer.py（v033）](../initial_placement/experiments/versions/v033_budgeted_quality/my_optimizer.py) | 新控制器和预算条件模型的官方实验入口 |
+| [benchmark_work_control.py](../../scripts/benchmark_work_control.py)、[analyze_work_control.py](../../scripts/analyze_work_control.py) | 固定拓扑、无 Actor/有 Actor 搜索的相同 LP 数对照和整题聚类统计 |
+| [collect_budgeted_quality.py](../../scripts/collect_budgeted_quality.py)、[fit_budgeted_quality.py](../../scripts/fit_budgeted_quality.py) | 采集 1/2/4/8/16 LP 前缀，训练组内选择预算模型并独立验证 |
+| [benchmark_budgeted_quality.py](../../scripts/benchmark_budgeted_quality.py)、[test_work_control.py](../../tests/test_work_control.py) | 旧版/预算调度/预算预测限时比较及前缀、格式、超时合同检查 |
+| `benchmarks/work_control_fixed_20261123/`、`budget_quality_training_20261123/`、`budget_quality_validation_20261123/`、`budget_quality_timed_20261123/` | 本地配置、完整逐题记录、原始几何、拓扑编码、LP 前缀和摘要；原始结果不提交 Git |
+| `experiments/versions/v016_work_control/checkpoints/budgeted_quality_20261123.npz` | 本地预算条件树模型，Actor 权重仍沿用 v010 |
 | [run_ppo.py](../../scripts/run_ppo.py) | 一条命令运行本机演示或 FloorSet-Lite 两阶段训练，输出终端结果表 |
 | [audit_ppo.py](../../scripts/audit_ppo.py) | 冻结策略的训练记录、全参数梯度、动作分布与等几何预算随机对照；完整输出保存在本地 `experiments/benchmarks/ppo-audit-*/` |
 | [benchmark_soft_observation.py](../../scripts/benchmark_soft_observation.py) | 复用内部初值、配置和种子比较旧/新 PPO 与固定拓扑，输出本地逐例指标和坐标 |

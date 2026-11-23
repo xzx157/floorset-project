@@ -1,0 +1,68 @@
+{
+  "aggregate": {
+    "v032": {
+      "cost": 3.403568066730309,
+      "runs": 24,
+      "feasible": 24,
+      "lp_calls": 2181,
+      "mean_seconds": 8.419209654164055
+    },
+    "allocated_raw": {
+      "cost": 3.4444151777636396,
+      "runs": 24,
+      "feasible": 24,
+      "lp_calls": 2187,
+      "mean_seconds": 5.757109358341647
+    },
+    "allocated_budget": {
+      "cost": 3.445252592680537,
+      "runs": 24,
+      "feasible": 24,
+      "lp_calls": 2118,
+      "mean_seconds": 5.978754633336696
+    }
+  },
+  "pairs": [
+    {
+      "baseline": "v032",
+      "candidate": "allocated_raw",
+      "relative_percent": 1.2001261685526288,
+      "wins": 2,
+      "ties": 1,
+      "losses": 21,
+      "problem_clusters": 6,
+      "bootstrap95_relative_percent": [
+        0.21444332686821888,
+        2.40170943868967
+      ]
+    },
+    {
+      "baseline": "v032",
+      "candidate": "allocated_budget",
+      "relative_percent": 1.2247301988079329,
+      "wins": 2,
+      "ties": 1,
+      "losses": 21,
+      "problem_clusters": 6,
+      "bootstrap95_relative_percent": [
+        0.2268045411552677,
+        2.6055791290825474
+      ]
+    },
+    {
+      "baseline": "allocated_raw",
+      "candidate": "allocated_budget",
+      "relative_percent": 0.024312252550284796,
+      "wins": 2,
+      "ties": 18,
+      "losses": 4,
+      "problem_clusters": 6,
+      "bootstrap95_relative_percent": [
+        -4.791222466549172e-05,
+        0.2018041259121972
+      ]
+    }
+  ],
+  "source_summary_sha256": "ef009e3b6bfa9a2808018101c78bda046e4137166aef99aed96781a1cd5f5048",
+  "analyzer_sha256": "2cf5958235ea443033d76eec24df4be1270b108086ee59f287ef3a93b7342b5c"
+}

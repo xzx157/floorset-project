@@ -41,3 +41,9 @@
 /scripts/benchmark_deferred_quality.py -text -whitespace
 /scripts/ablate_deferred_quality.py -text -whitespace
 /ml/layout_refinement/experiments/versions/*/SELECTION.json -text -whitespace
+/scripts/benchmark_work_control.py -text -whitespace
+/scripts/collect_budgeted_quality.py -text -whitespace
+/scripts/fit_budgeted_quality.py -text -whitespace
+/scripts/benchmark_budgeted_quality.py -text -whitespace
+/scripts/analyze_work_control.py -text -whitespace
+/ml/layout_refinement/experiments/versions/v016_work_control/*.json -text -whitespace

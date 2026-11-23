@@ -1,0 +1,230 @@
+{
+  "version": "v016_work_control",
+  "entry": "v033_budgeted_quality",
+  "status": "complete_experimental",
+  "unit_tests": {
+    "passed": 87,
+    "new": 6,
+    "existing": 81,
+    "command": [
+      "project/.venv/Scripts/python.exe",
+      "-B",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "project.tests.test_work_control",
+      "project.tests.test_ecbl_ppo",
+      "project.tests.test_floorset_ppo_training",
+      "project.tests.test_annealed_sizing",
+      "project.tests.test_sizing_first",
+      "project.tests.test_soft_observation",
+      "project.tests.test_guided_topology",
+      "project.tests.test_budgeted_guided",
+      "project.tests.test_calibrated_quality",
+      "project.tests.test_bounded_quality",
+      "project.tests.test_deferred_quality",
+      "-v"
+    ]
+  },
+  "prefix_data_audit": {
+    "training": {
+      "problems": 24,
+      "candidates": 96,
+      "rows": 480,
+      "censored": 0,
+      "all_cost_prefixes_monotone": true,
+      "records_sha256": "3947ffc96b5536988ee4e3a30af80bbaa112e8ac013889015022b852e15e9a77"
+    },
+    "validation": {
+      "problems": 12,
+      "candidates": 48,
+      "rows": 240,
+      "censored": 0,
+      "all_cost_prefixes_monotone": true,
+      "records_sha256": "9f529296971523ecf0c940a8bc509f678260a4455903e7bfc5b40644860d279c"
+    }
+  },
+  "fixed_work": {
+    "summary_path": "project\\ml\\layout_refinement\\benchmarks\\work_control_fixed_20261123\\summary.json",
+    "same_objective_all_pairs": true,
+    "aggregate": {
+      "fixed": {
+        "cost": 3.966373902984563,
+        "feasible": 24,
+        "runs": 24,
+        "lp_calls": 2688,
+        "size_trials": 86856,
+        "fixed_complete": 24,
+        "wall_seconds": 151.35439929994754,
+        "cpu_seconds": 165.171875
+      },
+      "heuristic": {
+        "cost": 3.7862460096947665,
+        "feasible": 24,
+        "runs": 24,
+        "lp_calls": 2688,
+        "size_trials": 86856,
+        "fixed_complete": 24,
+        "wall_seconds": 168.97080810001353,
+        "cpu_seconds": 183.53125
+      },
+      "actor": {
+        "cost": 3.801584175165408,
+        "feasible": 24,
+        "runs": 24,
+        "lp_calls": 2688,
+        "size_trials": 86856,
+        "fixed_complete": 24,
+        "wall_seconds": 172.55660390015692,
+        "cpu_seconds": 186.203125
+      }
+    }
+  },
+  "timed_work": {
+    "summary_path": "project\\ml\\layout_refinement\\benchmarks\\budget_quality_timed_20261123\\summary.json",
+    "aggregate": {
+      "v032": {
+        "cost": 3.403568066730309,
+        "runs": 24,
+        "feasible": 24,
+        "lp_calls": 2181,
+        "mean_seconds": 8.419209654164055
+      },
+      "allocated_raw": {
+        "cost": 3.4444151777636396,
+        "runs": 24,
+        "feasible": 24,
+        "lp_calls": 2187,
+        "mean_seconds": 5.757109358341647
+      },
+      "allocated_budget": {
+        "cost": 3.445252592680537,
+        "runs": 24,
+        "feasible": 24,
+        "lp_calls": 2118,
+        "mean_seconds": 5.978754633336696
+      }
+    },
+    "phases": {
+      "v032": {
+        "initial_seconds_mean": 1.0690649666721583,
+        "initial_seconds_max": 3.109948199999053,
+        "initial_lp_counts": [
+          16
+        ],
+        "planned_caps": {},
+        "censored_passes": 0,
+        "max_seconds": 10.059424000035506,
+        "cpu_seconds": 211.453125,
+        "fast_scores": 60636
+      },
+      "allocated_raw": {
+        "initial_seconds_mean": 0.1871607333329545,
+        "initial_seconds_max": 0.5844519999809563,
+        "initial_lp_counts": [
+          4
+        ],
+        "planned_caps": {
+          "4": 32,
+          "16": 126,
+          "8": 4,
+          "2": 5,
+          "1": 1
+        },
+        "censored_passes": 0,
+        "max_seconds": 9.721995499974582,
+        "cpu_seconds": 148.625,
+        "fast_scores": 12036
+      },
+      "allocated_budget": {
+        "initial_seconds_mean": 0.16080080000150096,
+        "initial_seconds_max": 0.5004276999970898,
+        "initial_lp_counts": [
+          4
+        ],
+        "planned_caps": {
+          "4": 32,
+          "16": 123,
+          "2": 6,
+          "8": 1,
+          "1": 3
+        },
+        "censored_passes": 1,
+        "max_seconds": 10.019812300044578,
+        "cpu_seconds": 154.15625,
+        "fast_scores": 12288
+      },
+      "same_new_cache_pairs": 22
+    },
+    "limitations": "same 10-second ceiling, not equal actual work; 512 raw scores versus archived maximum 4096; system CPU load/frequency unavailable (psutil absent and native CIM query access denied)"
+  },
+  "public_acceptance": {
+    "summary_path": "project\\ml\\initial_placement\\experiments\\versions\\v033_budgeted_quality\\runs\\v033_budgeted_quality__my_optimizer__cases_0-49-99__20261123_235851_125938_seed20261011\\summary.json",
+    "case_ids": [
+      0,
+      49,
+      99
+    ],
+    "feasible": 3,
+    "rescore_consistent": 3,
+    "total_score": 3.698850787328493,
+    "runtime_factor": 1.0,
+    "cases": [
+      {
+        "test_id": 0,
+        "block_count": 21,
+        "is_feasible": true,
+        "cost": 1.415988953078815,
+        "runtime_seconds": 2.279977321624756,
+        "rescore_consistent": true,
+        "overlap_violations": 0,
+        "area_violations": 0,
+        "dimension_violations": 0
+      },
+      {
+        "test_id": 49,
+        "block_count": 70,
+        "is_feasible": true,
+        "cost": 2.493573853458958,
+        "runtime_seconds": 5.1933019161224365,
+        "rescore_consistent": true,
+        "overlap_violations": 0,
+        "area_violations": 0,
+        "dimension_violations": 0
+      },
+      {
+        "test_id": 99,
+        "block_count": 120,
+        "is_feasible": true,
+        "cost": 3.7181336416468036,
+        "runtime_seconds": 13.387838363647461,
+        "rescore_consistent": true,
+        "overlap_violations": 0,
+        "area_violations": 0,
+        "dimension_violations": 0
+      }
+    ],
+    "used_for_training_or_selection": false
+  },
+  "source_sha256": {
+    "project\\ml\\layout_refinement\\experiments\\versions\\v016_work_control\\engine.py": "9ca238742e28e98f81d43a21852d14050239d9b742176db9f4c9081af1017d92",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v016_work_control\\greedy.py": "bcee250d8cbef17f04d08e9d0a721cf16297e42bf5cabae33312393d5e303f3b",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v016_work_control\\model.py": "d719d54084cb6db7e9dc67a45032bd56361d5407e43c39058484e110ce1039dc",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v016_work_control\\sizing.py": "642e20f689e4d9fe535d9249abdf8c20a025c419fae7524faeaa2172fae2d02d",
+    "project\\ml\\initial_placement\\experiments\\versions\\v033_budgeted_quality\\my_optimizer.py": "7a30f9c02109a6532746780a1e6aa28f95c1e4d3b3f516907298477f697352d2"
+  },
+  "script_sha256": {
+    "benchmark_work_control.py": "cf5bb2d7a4a60fed8300ce0915525a626350f80bcbd1e40d3386943d86e5558d",
+    "collect_budgeted_quality.py": "bab920d2ec6cdd9f205e962cf46049a88f5bd5dec5d4c5ce87f4dc673c778378",
+    "fit_budgeted_quality.py": "631791ecc6af5397a0bd770defb0f77212ce410795e073fef2d52088321d6ffe",
+    "benchmark_budgeted_quality.py": "d57e2de3f15684c0dd7954f71a9f5b861d1a8392049994c0d2aa17a5f7bd3934",
+    "analyze_work_control.py": "2cf5958235ea443033d76eec24df4be1270b108086ee59f287ef3a93b7342b5c"
+  },
+  "checkpoint_sha256": {
+    "actor": "8b91138141e8f84bc55f8524cc20c22bf21a727b3c49e48dadc9511a9edea092",
+    "references": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "budget_model": "a01621c04c790c5414549b552d73f5444b8cfe26a8351137d6b9869270c73060"
+  },
+  "selection_sha256": "75ef498f17e4103607c2d55706be81b9c657a81b740ce9d311e1b1fadd2cefcb"
+}

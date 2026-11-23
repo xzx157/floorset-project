@@ -92,6 +92,15 @@ DESCRIPTIONS = {
     'fit_bounded_post_quality.py': '训练整题留出选择有界树预测及分歧惩罚',
     'benchmark_bounded_quality.py': '校准原始评分与有界质量预测的配对内部对照',
     'benchmark_deferred_quality.py': '原始前沿搜索后预测入围的配对内部对照',
+    'engine.py': '固定工作量搜索、LP前缀及限时预算调度',
+    'benchmark_work_control.py': '固定拓扑、无Actor和Actor搜索的等实际LP多题对照',
+    'collect_budgeted_quality.py': '完整拓扑、原始几何及1/2/4/8/16次LP前缀采集',
+    'fit_budgeted_quality.py': '按完整训练题选择预算条件树模型并独立验证',
+    'benchmark_budgeted_quality.py': '旧入口、预算调度及预算预测的重复限时比较',
+    'analyze_work_control.py': '多种子配对成本与按原始题聚类的bootstrap统计',
+    'RL_QUALITY_BUDGET_V2.md': '计划LP数条件输入、前缀目标和实际工作量计数协议',
+    'FIXED_WORK.json': '三方法等实际LP量对照、聚类区间和完整性审计',
+    'TIMED_WORK.json': '独立限时对照、实际LP量及配对聚类统计',
     'ablate_deferred_quality.py': '相同拓扑缓存与固定LP/尺寸次数的质量预测隔离复核',
     'features.py': '允许输入与精评前原始拓扑的显式质量特征',
     'models.py': '质量回归/树集成模型及严格权重模式',
@@ -109,6 +118,8 @@ DESCRIPTIONS = {
 
 
 def describe(path):
+    if 'v016_work_control' in path.parts and path.name == 'model.py':
+        return '计划LP预算条件树模型的角色与目标加载校验'
     if path.name in DESCRIPTIONS: return DESCRIPTIONS[path.name]
     if path.name.startswith('test_'): return '对应算法与接口的自动检查'
     if path.suffix == '.json': return '具名实验、审计或性能证据与指纹'
