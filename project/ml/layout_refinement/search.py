@@ -6,6 +6,10 @@ from .experiments.versions.v003_topology_ppo.search import (
 )
 from .experiments.versions.v010_soft_observation.inference import SoftObservationRefiner
 from .experiments.versions.v010_soft_observation.policy import Policy as SoftObservationPolicy
+from .experiments.versions.v012_budgeted_guided.search import (
+    GuidedSearchBudget, GuidedSearchConfig, GuidedSearchResult, GuidedTopologyRefiner,
+)
 
 __all__ = ["ECBL", "InitialPlacement", "SearchBudget", "SearchConfig",
-           "SearchResult", "TopologyRefiner", "SoftObservationRefiner", "SoftObservationPolicy"]
+           "SearchResult", "TopologyRefiner", "SoftObservationRefiner", "SoftObservationPolicy",
+           "GuidedSearchBudget", "GuidedSearchConfig", "GuidedSearchResult", "GuidedTopologyRefiner"]

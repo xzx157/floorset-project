@@ -25,3 +25,5 @@
 /tests/test_fixed_rooms.py -text -whitespace
 /tests/test_ecbl_ppo.py -text -whitespace
 /ml/layout_refinement/search.py -text -whitespace
+# Preserve the benchmark source fingerprint attached to guided topology runs.
+/scripts/benchmark_guided_topology.py -text -whitespace

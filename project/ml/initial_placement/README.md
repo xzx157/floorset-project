@@ -17,6 +17,11 @@
 | [my_optimizer.py（v028）](experiments/versions/v028_soft_observation_ppo/my_optimizer.py) | GroupFlow 合法初值与 13/36 维软约束观测 PPO 的集成入口 |
 | [CHECKPOINTS.json（v028）](experiments/versions/v028_soft_observation_ppo/CHECKPOINTS.json) | v010 本地 v2 策略文件位置 |
 | [DESIGN.md（v028）](experiments/versions/v028_soft_observation_ppo/DESIGN.md) | 观测升级、10 秒第二阶段预算及短训练验收边界 |
+| [my_optimizer.py（v029）](experiments/versions/v029_guided_topology/my_optimizer.py) | GroupFlow 与大候选池、延迟尺寸精评的拓扑搜索入口 |
+| [CHECKPOINTS.json（v029）](experiments/versions/v029_guided_topology/CHECKPOINTS.json) | 与 v028 相同的冻结 Actor 文件，便于比较推理分配 |
+| [DESIGN.md（v029）](experiments/versions/v029_guided_topology/DESIGN.md) | v4 搜索预算、来源与统一验收命令 |
+| [RESULTS.md（v029）](experiments/versions/v029_guided_topology/RESULTS.md) | 公开基本验收 3/3 合法；内部加权回退使本版保留为实验入口 |
+| `experiments/versions/v029_guided_topology/runs/` | 统一验收生成的 `config.json`、`summary.json`、`diagnostics.json` 及本地坐标/日志 |
 | `experiments/versions/v028_soft_observation_ppo/runs/` | 统一验收生成的本地坐标、日志与逐例摘要 |
 | [RL_HANDOFF_V2.md](../../docs/RL_HANDOFF_V2.md) | 合法初值、固定 room 位置 LP 及 RL 输入输出共同约定 |
 | [fetch_transformer_data.py](fetch_transformer_data.py) | 固定原始分片下载、来源和SHA |

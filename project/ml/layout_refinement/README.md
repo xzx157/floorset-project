@@ -14,7 +14,11 @@ v010 补入三类软约束违反统计、总 V_rel 与候选变化。Critic 为 
 
 当前短训练权重的 24 题 × 2 搜索种子配对测试：新/旧 PPO Cost 为 4.241397/4.242200，下降 0.01894%，3 胜 44 平 1 负；大规模结果仍相同。[布局效果与对照图](../../docs/SOFT_OBSERVATION_EVALUATION_20261123.md)
 
-外层状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
+v011/v012 将推理改为“64 候选结构化生成与 Actor 先验 → 去重拓扑快筛 → 少量入围者尺寸精评”，最多 4096 个新编码快分。v011 保留完整精评时间预留原型；v012/v029 允许剩余时间内的最后精评，避免大例筛完却没有入围精评。现有 Critic 不作绝对质量分，使用输入代理 J 快评。[v4 协议](../../docs/RL_SEARCH_V4.md) · [原型](experiments/versions/v011_guided_topology/DESIGN.md) · [预算修正](experiments/versions/v012_budgeted_guided/DESIGN.md)
+
+v012 在 12 题 × 两个种子的对照中取得 15 胜 / 7 平 / 2 负，但加权 Cost 回退 0.3843%，保留为实验入口。平均约 674 个新编码获得快评分，当前代理与官方归一化仍有偏差，Actor 未按新搜索图重训。[实际质量与计数](../../docs/GUIDED_TOPOLOGY_EVALUATION_20261123.md)
+
+原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
 
@@ -27,6 +31,15 @@ from project.ml.layout_refinement.search import SoftObservationRefiner
 
 refiner = SoftObservationRefiner.from_checkpoint(checkpoint_path)
 result = refiner.refine(problem, initial, budget)
+```
+
+使用新拓扑快筛时，显式采用 v4 预算与接口；其计数与原单路径 SearchBudget 不混用：
+
+```python
+from project.ml.layout_refinement.search import GuidedTopologyRefiner, GuidedSearchBudget
+
+refiner = GuidedTopologyRefiner.from_checkpoint(checkpoint_path)
+result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 ```
 
 正式训练用 FloorSet-Lite 参考布局继续预训练，再用 GroupFlow 初值微调。[运行命令](experiments/versions/v005_groupflow_training/DESIGN.md) · [训练和内部验证结果](experiments/versions/v005_groupflow_training/RESULTS.md)
@@ -52,6 +65,20 @@ result = refiner.refine(problem, initial, budget)
 | [benchmark_soft_observation.py](../../scripts/benchmark_soft_observation.py) | 复用内部初值、配置和种子比较旧/新 PPO 与固定拓扑，输出本地逐例指标和坐标 |
 | [plot_soft_observation.py](../../scripts/plot_soft_observation.py) | 从本地配对结果导出最大改善、最大回退和大规模布局图 |
 | [SOFT_OBSERVATION_EVALUATION_20261123.md](../../docs/SOFT_OBSERVATION_EVALUATION_20261123.md) | 24 题双种子实测、软约束差异、计时边界与图片复现 |
+| [RL_SEARCH_V4.md](../../docs/RL_SEARCH_V4.md) | 拓扑图快筛、规范解码、独立预算和延迟精评协议 |
+| [screening.py（v011）](experiments/versions/v011_guided_topology/screening.py) | 与 InputObjective 一致的向量化快分与 13 维特征 |
+| [environment.py（v011）](experiments/versions/v011_guided_topology/environment.py) | 动作分层、定向非相邻交换、缓存与 36 维候选 |
+| [search.py（v011）](experiments/versions/v011_guided_topology/search.py) | 策略/质量双通道搜索前沿和完整精评时间预留原型 |
+| [search.py（v012）](experiments/versions/v012_budgeted_guided/search.py) | 延迟精评循环，允许实际余时内的入围候选尝试 |
+| [DESIGN.md（v011）](experiments/versions/v011_guided_topology/DESIGN.md)、[DESIGN.md（v012）](experiments/versions/v012_budgeted_guided/DESIGN.md) | 建议判断、版本来源、默认配置及局限 |
+| [RESULTS.md（v011）](experiments/versions/v011_guided_topology/RESULTS.md)、[VALIDATION.json（v011）](experiments/versions/v011_guided_topology/VALIDATION.json) | 训练划分开发结果、精评预留问题及冻结原型指纹 |
+| [RESULTS.md（v012）](experiments/versions/v012_budgeted_guided/RESULTS.md)、[VALIDATION.json（v012）](experiments/versions/v012_budgeted_guided/VALIDATION.json) | 内部质量回退、61 项检查、来源指纹与官方基本验收 |
+| [GUIDED_TOPOLOGY_EVALUATION_20261123.md](../../docs/GUIDED_TOPOLOGY_EVALUATION_20261123.md) | 建议判断、完整消融、逐规模质量、真实搜索量及代理错序诊断 |
+| [benchmark_guided_topology.py](../../scripts/benchmark_guided_topology.py) | 同预算比较原 8/64 候选和新级联搜索，原始指标/坐标留在本地 benchmarks/ |
+| [test_guided_topology.py](../../tests/test_guided_topology.py)、[test_budgeted_guided.py](../../tests/test_budgeted_guided.py) | 快分口径、候选覆盖、缓存、预算、推迟 LP 和限时精评检查 |
+| [my_optimizer.py（v029）](../initial_placement/experiments/versions/v029_guided_topology/my_optimizer.py) | GroupFlow 与 v012 的官方七参数入口 |
+| `experiments/benchmarks/guided-topology-validation-20261123/config.json`、`records.jsonl`、`layouts.jsonl`、`summary.json` | 本机三组对照配置、逐运行搜索与评分诊断、坐标和汇总，不提交 Git |
+| `experiments/benchmarks/guided-topology-development-20261123/benchmark_source.py` | 本机保留 v011 开发时的基准脚本，与开发汇总内指纹一致 |
 | `experiments/benchmarks/soft-observation-effect-20261123/summary.json`、`records.jsonl`、`layouts.jsonl` | 本机完整配对汇总、逐运行指标和原始布局，不提交 Git |
 | `experiments/benchmarks/soft-observation-effect-20261123/layout_comparison.png`、`plot_selection.json` | 本机图片及按规则选择的对照样例 |
 | [PPO_DIAGNOSIS_20261123.md](../../docs/PPO_DIAGNOSIS_20261123.md) | 现有 PPO 的实测限制、原因证据与改进实验顺序 |
