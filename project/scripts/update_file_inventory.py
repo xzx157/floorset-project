@@ -76,6 +76,7 @@ DESCRIPTIONS = {
     'select_checkpoint.py': '干净内部验证集上的检查点复核',
     'audit_data_split.py': '原始样本级重复/共享几何及公开重合审计',
     'audit_ppo.py': '冻结策略、梯度、动作分布与等预算随机对照的内部审计',
+    'audit_p0.py': '无GroupFlow参考初值的候选oracle、动作收益和多搜索种子P0审计',
     'benchmark_soft_observation.py': '旧新PPO同初值、预算和种子的内部布局效果对照',
     'plot_soft_observation.py': '配对布局的最大改善、最大回退与大规模图示',
     'SOFT_OBSERVATION_EVALUATION_20261123.md': '新版PPO双种子质量、软约束、时间与布局对照结果',

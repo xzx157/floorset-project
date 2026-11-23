@@ -34,6 +34,8 @@ PPO 后续入口 **v032_deferred_quality**：统一官方 gap 形式并预测参
 
 v016/v033 完成等实际 LP 工作量对照与计划 LP 数条件监督。12 题双种子中，无 Actor 拓扑搜索比固定拓扑 Cost 降低 4.541%，加入当前 Actor 后反而上升 0.405%，尚无额外收益证据。新增 480 个训练前缀、240 个独立验证前缀及初值限额/后续预算调度；预算预测尚未改善排序，v033 保留为实验入口，PPO 仍沿用 v010 权重。[对照、模型和局限](ml/layout_refinement/experiments/versions/v016_work_control/RESULTS.md)
 
+新增 reference-only 图 PPO 开发入口：从目标参考布局的合法扰动训练，Actor 由纯 reference v004 权重迁移，不使用 GroupFlow 初值、缓存或后置质量树。三更新预训练的 P0B 中 Actor 比无 Actor 回退 0.348%，当前检查点不继续扩训；P0 已定位到入围覆盖问题。[设计](ml/layout_refinement/experiments/versions/v020_reference_graph_ppo/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v020_reference_graph_ppo/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -828,14 +830,25 @@ project/
 │   │   │       │   ├── inference.py  原GuidedTopologyRefiner与新奖励权重元数据的严格加载
 │   │   │       │   ├── rollout.py  完整候选随机排序、原拓扑搜索规则与真实末端尺寸评价
 │   │   │       │   └── train.py  保留拓扑Actor职责、对齐实际搜索及最终尺寸评价的PPO训练
-│   │   │       └── v019_graph_advantage/
+│   │   │       ├── v019_graph_advantage/
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── EVALUATION.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   └── train.py  保留拓扑Actor职责、对齐实际搜索及最终尺寸评价的PPO训练
+│   │   │       └── v020_reference_graph_ppo/
+│   │   │           ├── runs/
+│   │   │           │   └── 20261126_p0_dev/
+│   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │           ├── EVALUATION.json  具名实验、审计或性能证据与指纹
-│   │   │           ├── MODEL.json  源码/校准/权重指纹及冻结状态
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │           ├── SELECTION.json  具名实验、审计或性能证据与指纹
 │   │   │           ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │           └── train.py  保留拓扑Actor职责、对齐实际搜索及最终尺寸评价的PPO训练
+│   │   │           ├── audit_p0.py  无GroupFlow参考初值的候选oracle、动作收益和多搜索种子P0审计
+│   │   │           ├── cases.py  合成输入和内部训练初值适配
+│   │   │           ├── runtime.py  该模块对应的数据、模型或几何实现
+│   │   │           └── train.py  该模块对应的数据、模型或几何实现
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -902,6 +915,7 @@ project/
 │   ├── test_guarded_polish.py  对应算法与接口的自动检查
 │   ├── test_guided_topology.py  对应算法与接口的自动检查
 │   ├── test_physics.py  对应算法与接口的自动检查
+│   ├── test_reference_graph_ppo.py  对应算法与接口的自动检查
 │   ├── test_rl_geometry.py  对应算法与接口的自动检查
 │   ├── test_selection_ppo.py  对应算法与接口的自动检查
 │   ├── test_shape_neighborhood.py  对应算法与接口的自动检查

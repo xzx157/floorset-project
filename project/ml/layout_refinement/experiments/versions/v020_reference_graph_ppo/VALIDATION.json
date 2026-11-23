@@ -1,0 +1,30 @@
+{
+  "status": "passed_with_legacy_dependency_caveat",
+  "checks": {
+    "reference_graph_contracts": {
+      "passed": 5,
+      "failed": 0
+    },
+    "graph_ppo_ecbl_regression": {
+      "passed": 28,
+      "failed": 0
+    },
+    "all_non_osqp_regression": {
+      "run": 195,
+      "passed": 193,
+      "import_errors": 2,
+      "reason": "legacy v003/v008 tests import osqp, which is absent from the current virtual environment"
+    }
+  },
+  "contracts": {
+    "initial_source": "reference",
+    "groupflow_used": false,
+    "post_quality_model_used": false,
+    "actor_parent": "v004_reference",
+    "p0b_status": "not_accepted"
+  },
+  "artifacts": {
+    "training_summary": "runs/20261126_p0_dev/summary.json",
+    "results": "RESULTS.md"
+  }
+}
