@@ -44,6 +44,8 @@ v023 用真实 post-sizing 候选成本训练 pairwise/listwise Actor。pairwise
 
 v024 把监督单位扩展为同题跨菜单候选，离线加权 top-1 regret 降到 0.005903、pairwise accuracy 约 79%；但 P0F 的独立跨菜单名额退化为 raw，混合名额退化为局部 pairwise，说明现有标签只覆盖每题两个菜单，尚不能泛化到完整搜索缓存。[设计](ml/layout_refinement/experiments/versions/v024_cross_menu_ranker/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v024_cross_menu_ranker/RESULTS.md)
 
+v025 对 PPO 熵正则做 0/0.001/0.01/0.03 消融。四档设置均破坏监督排序并在 P0E 中退化为 raw，entropy=0 也没有保住局部收益，因此根因是零末端奖励下的 PPO 微调而非熵系数。[设计](ml/layout_refinement/experiments/versions/v025_entropy_ablation/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v025_entropy_ablation/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -890,18 +892,26 @@ project/
 │   │   │       │   ├── labels.py  参考扰动菜单的候选分层选择和真实post-sizing标签
 │   │   │       │   ├── ranking.py  pairwise/listwise Actor梯度、更新和排序验证指标
 │   │   │       │   └── train_ranker.py  按内部验证菜单选择post-sizing排序监督检查点
-│   │   │       └── v024_cross_menu_ranker/
+│   │   │       ├── v024_cross_menu_ranker/
+│   │   │       │   ├── runs/
+│   │   │       │   │   └── 20261124_cross_menu_dev/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   ├── audit_p0f.py  固定LP比较raw、局部Actor、跨菜单1/2名额和混合入围的P0F审计
+│   │   │       │   ├── cross_ranking.py  同题跨菜单候选标签、训练和排序验证指标
+│   │   │       │   ├── environment.py  拓扑候选、原始布局与策略观测提取
+│   │   │       │   ├── guide.py  该模块对应的数据、模型或几何实现
+│   │   │       │   └── train_cross.py  跨菜单pairwise/listwise Actor训练和检查点选择
+│   │   │       └── v025_entropy_ablation/
 │   │   │           ├── runs/
-│   │   │           │   └── 20261124_cross_menu_dev/
+│   │   │           │   └── 20261124_entropy_ablation/
 │   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │           ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │           ├── audit_p0f.py  固定LP比较raw、局部Actor、跨菜单1/2名额和混合入围的P0F审计
-│   │   │           ├── cross_ranking.py  同题跨菜单候选标签、训练和排序验证指标
-│   │   │           ├── environment.py  拓扑候选、原始布局与策略观测提取
-│   │   │           ├── guide.py  该模块对应的数据、模型或几何实现
-│   │   │           └── train_cross.py  跨菜单pairwise/listwise Actor训练和检查点选择
+│   │   │           └── audit_entropy.py  不同PPO熵系数的排序、策略熵和固定LP最终布局审计
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -960,6 +970,7 @@ project/
 │   ├── test_data_split.py  对应算法与接口的自动检查
 │   ├── test_deferred_quality.py  对应算法与接口的自动检查
 │   ├── test_ecbl_ppo.py  对应算法与接口的自动检查
+│   ├── test_entropy_ablation.py  对应算法与接口的自动检查
 │   ├── test_experiment_store.py  对应算法与接口的自动检查
 │   ├── test_fast_kernels.py  对应算法与接口的自动检查
 │   ├── test_fixed_rooms.py  对应算法与接口的自动检查

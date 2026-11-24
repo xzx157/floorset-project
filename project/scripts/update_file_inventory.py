@@ -81,6 +81,7 @@ DESCRIPTIONS = {
     'audit_p0d.py': '固定LP比较raw、旧Actor和结构观测新Actor的P0D审计',
     'audit_p0e.py': '固定LP比较raw、旧Actor、排序监督Actor和监督后PPO的P0E审计',
     'audit_p0f.py': '固定LP比较raw、局部Actor、跨菜单1/2名额和混合入围的P0F审计',
+    'audit_entropy.py': '不同PPO熵系数的排序、策略熵和固定LP最终布局审计',
     'coverage.py': '多样几何入围窗口和可配置强Actor图搜索控制',
     'observation.py': 'v3菜单结构Actor观测、v2迁移和raw边际奖励',
     'labels.py': '参考扰动菜单的候选分层选择和真实post-sizing标签',
