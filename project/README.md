@@ -68,6 +68,8 @@ v035 从GroupFlow合法初值执行无目标随机ECBL游走，构造16步和64�
 
 v036 按 GoodFloorplan/Hybrid RL+GA 的交互形式实现长程单路径 accept/reject。24例中 raw 长游走为4.375104，Q安全门为4.429459；扩到48例后 raw/Q 门为4.665097/4.664852，旧256快评分beam为4.880946。但同为1024快评分的 beam 为4.669277，与长游走基本持平；同为256快评分的64×4长游走反而回退1.47%。因此本版确认论文式接受/拒绝链路可运行但未超过等预算beam，不替换默认入口；1024快评分beam保留为下一项待验收的预算改进。[设计](ml/layout_refinement/experiments/versions/v036_local_walk/DESIGN.md) · [P0Q 结果](ml/layout_refinement/experiments/versions/v036_local_walk/RESULTS.md)
 
+v037 在独立种子、24个纯reference-perturbation validation初值上比较256/512/1024快评分raw beam，全程不导入GroupFlow。256/512/1024的加权Cost为1.698888/1.655249/1.649633，1024相对256改善2.899%，逐例14胜/9平/1负；三组均实际使用28 LP。与v036的48例GroupFlow对照共同支持扩大快候选覆盖，但本版没有直接改动公开optimizer的10秒预算，部署时限验证仍是下一步。[设计](ml/layout_refinement/experiments/versions/v037_fast_budget/DESIGN.md) · [P0R 结果](ml/layout_refinement/experiments/versions/v037_fast_budget/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -1039,16 +1041,24 @@ project/
 │   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
 │   │   │       │   ├── audit_p0p.py  GroupFlow、参考搜索和16/64步随机起点等LP对照
 │   │   │       │   └── random_start.py  无目标硬合法ECBL随机游走起点生成
-│   │   │       └── v036_local_walk/
+│   │   │       ├── v036_local_walk/
+│   │   │       │   ├── runs/
+│   │   │       │   │   └── 20261124_local_walk/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── REFERENCE_NOTES.md  该主题的协议、来源、实施及复现说明
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   ├── audit_p0q.py  该模块对应的数据、模型或几何实现
+│   │   │       │   └── walk.py  该模块对应的数据、模型或几何实现
+│   │   │       └── v037_fast_budget/
 │   │   │           ├── runs/
-│   │   │           │   └── 20261124_local_walk/
+│   │   │           │   └── 20261124_fast_budget/
 │   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │           ├── REFERENCE_NOTES.md  该主题的协议、来源、实施及复现说明
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │           ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │           ├── audit_p0q.py  该模块对应的数据、模型或几何实现
-│   │   │           └── walk.py  该模块对应的数据、模型或几何实现
+│   │   │           └── audit_p0r.py  该模块对应的数据、模型或几何实现
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -1114,6 +1124,7 @@ project/
 │   ├── test_ecbl_ppo.py  对应算法与接口的自动检查
 │   ├── test_entropy_ablation.py  对应算法与接口的自动检查
 │   ├── test_experiment_store.py  对应算法与接口的自动检查
+│   ├── test_fast_budget.py  对应算法与接口的自动检查
 │   ├── test_fast_kernels.py  对应算法与接口的自动检查
 │   ├── test_fixed_rooms.py  对应算法与接口的自动检查
 │   ├── test_floorset_ppo_training.py  对应算法与接口的自动检查
