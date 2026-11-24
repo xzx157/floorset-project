@@ -106,6 +106,8 @@ DESCRIPTIONS = {
     'q_model.py': '候选Q网络、replay、目标网络和Bellman训练',
     'audit_p0n.py': 'raw、Q最终名额与Q控制图搜索固定LP审计',
     'audit_p0o.py': 'GroupFlow初值、固定尺寸及拓扑/Q搜索的等LP放大对照',
+    'random_start.py': '无目标硬合法ECBL随机游走起点生成',
+    'audit_p0p.py': 'GroupFlow、参考搜索和16/64步随机起点等LP对照',
     'observation.py': 'v3菜单结构Actor观测、v2迁移和raw边际奖励',
     'labels.py': '参考扰动菜单的候选分层选择和真实post-sizing标签',
     'ranking.py': 'pairwise/listwise Actor梯度、更新和排序验证指标',

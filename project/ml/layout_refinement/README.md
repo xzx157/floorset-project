@@ -56,6 +56,8 @@ v033 实现论文式连续局部搜索轨迹与 replay candidate-Q。初版训�
 
 v034 在与旧GroupFlow报告相同的24个内部验证初值上做同集同种子比较。GroupFlow基线复现为5.082787；固定拓扑28LP为4.812173，raw拓扑搜索28LP为4.609808，受限Q为4.609812。拓扑搜索相对GroupFlow降低9.306%，23胜1负，24/24硬合法。入口支持`--per-scale 8`扩大到48例。[设计](experiments/versions/v034_groupflow_scale/DESIGN.md) · [P0O 结果](experiments/versions/v034_groupflow_scale/RESULTS.md)
 
+v035 从GroupFlow合法初值做无目标随机合法ECBL游走。16步随机起点搜索后Cost为5.333637，64步为6.651185，均差于GroupFlow起点搜索4.609808；但搜索相对随机自身初值分别改善24/24和23/24。完全从零均匀随机布局受固定锚点和ECBL可表示性限制，因此本版测的是远离参考盆地的随机合法局部起点。[设计](experiments/versions/v035_random_start/DESIGN.md) · [P0P 结果](experiments/versions/v035_random_start/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -206,6 +208,11 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [audit_p0o.py（GroupFlow scale）](experiments/versions/v034_groupflow_scale/audit_p0o.py) | GroupFlow、固定尺寸、raw拓扑和受限Q比较 |
 | [RESULTS.md（GroupFlow scale）](experiments/versions/v034_groupflow_scale/RESULTS.md) | 24例GroupFlow基线复现和9.306%改善 |
 | [VALIDATION.json（GroupFlow scale）](experiments/versions/v034_groupflow_scale/VALIDATION.json) | 同集抽样、LP、合法性和聚合结果 |
+| [DESIGN.md（random start）](experiments/versions/v035_random_start/DESIGN.md) | 随机合法ECBL游走和24例同题协议 |
+| [random_start.py（random start）](experiments/versions/v035_random_start/random_start.py) | 无目标合法拓扑随机游走 |
+| [audit_p0p.py（random start）](experiments/versions/v035_random_start/audit_p0p.py) | GroupFlow、参考搜索和16/64步随机起点对照 |
+| [RESULTS.md（random start）](experiments/versions/v035_random_start/RESULTS.md) | 随机起点可改善但无法恢复强起点质量 |
+| [VALIDATION.json（random start）](experiments/versions/v035_random_start/VALIDATION.json) | 随机定义、24例结果和未采用状态 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

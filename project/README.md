@@ -64,6 +64,8 @@ v033 完成连续局部搜索轨迹和 replay candidate-Q。初版12条轨迹/48
 
 v034 在24个GroupFlow初值上与旧实验同集同种子比较。GroupFlow加权Cost完整复现为5.082787；固定拓扑28 LP为4.812173，raw拓扑搜索28 LP为4.609808，受限Q为4.609812。当前拓扑搜索相对GroupFlow降低9.306%，23胜1负且24/24硬合法，确认低成本参考扰动结果并不是评分口径问题。[设计](ml/layout_refinement/experiments/versions/v034_groupflow_scale/DESIGN.md) · [P0O 结果](ml/layout_refinement/experiments/versions/v034_groupflow_scale/RESULTS.md)
 
+v035 从GroupFlow合法初值执行无目标随机ECBL游走，构造16步和64步随机起点，并在24例上与GroupFlow起点比较。16步随机初值/搜索为6.971/5.334，64步为8.815/6.651；搜索能改善几乎所有随机起点，但仍明显劣于GroupFlow起点搜索4.610。完全均匀随机布局受锚定和ECBL可表示性限制，本版明确使用“远离参考盆地的随机合法局部起点”定义。[设计](ml/layout_refinement/experiments/versions/v035_random_start/DESIGN.md) · [P0P 结果](ml/layout_refinement/experiments/versions/v035_random_start/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -1018,14 +1020,23 @@ project/
 │   │   │       │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
 │   │   │       │   ├── train.py  该模块对应的数据、模型或几何实现
 │   │   │       │   └── trajectory.py  连续局部搜索邻居精评、即时奖励和状态转移
-│   │   │       └── v034_groupflow_scale/
+│   │   │       ├── v034_groupflow_scale/
+│   │   │       │   ├── runs/
+│   │   │       │   │   └── 20261124_groupflow_scale/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   └── audit_p0o.py  GroupFlow初值、固定尺寸及拓扑/Q搜索的等LP放大对照
+│   │   │       └── v035_random_start/
 │   │   │           ├── runs/
-│   │   │           │   └── 20261124_groupflow_scale/
+│   │   │           │   └── 20261124_random_start/
 │   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │           ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │           └── audit_p0o.py  GroupFlow初值、固定尺寸及拓扑/Q搜索的等LP放大对照
+│   │   │           ├── audit_p0p.py  GroupFlow、参考搜索和16/64步随机起点等LP对照
+│   │   │           └── random_start.py  无目标硬合法ECBL随机游走起点生成
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -1102,6 +1113,7 @@ project/
 │   ├── test_guided_topology.py  对应算法与接口的自动检查
 │   ├── test_local_multislot_actor.py  对应算法与接口的自动检查
 │   ├── test_physics.py  对应算法与接口的自动检查
+│   ├── test_random_start.py  对应算法与接口的自动检查
 │   ├── test_rank_supervised_actor_ppo.py  对应算法与接口的自动检查
 │   ├── test_reference_graph_ppo.py  对应算法与接口的自动检查
 │   ├── test_replay_q.py  对应算法与接口的自动检查
