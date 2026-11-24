@@ -62,6 +62,8 @@ v036 按 GoodFloorplan/Hybrid RL+GA 实现长程单路径 accept/reject，并提
 
 v037 在独立种子、24个reference-perturbation validation初值上比较256/512/1024快评分raw beam，全程不使用GroupFlow。三组加权Cost为1.698888/1.655249/1.649633，1024相对256改善2.899%，14胜/9平/1负，且每例实际LP均为28。结果支持扩大快候选覆盖；公开入口的实际10秒时限仍需单独审计，因此本版只固定预算曲线，不直接改默认预算。[设计](experiments/versions/v037_fast_budget/DESIGN.md) · [P0R 结果](experiments/versions/v037_fast_budget/RESULTS.md)
 
+v038 使用最新图PPO和数据质量模型的公开refiner，在真实10秒预算下比较512/1024/4096 fast cap。两个独立种子共48例，24/24可行；主种子加权Cost为1.538391/1.495607/1.542405，4096未优于512。合并512/1024为1.563732/1.541882，但普通平均1.477252/1.478394、逐例2胜/40平/6负，收益由少数大规模题主导。因此保持公开默认cap不变，下一步优先调整screening与sizing时间分配。[设计](experiments/versions/v038_time_budget/DESIGN.md) · [P0S 结果](experiments/versions/v038_time_budget/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -227,6 +229,10 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [audit_p0r.py（fast budget）](experiments/versions/v037_fast_budget/audit_p0r.py) | 同一初值、proposal、LP种子下的raw beam预算审计 |
 | [RESULTS.md（fast budget）](experiments/versions/v037_fast_budget/RESULTS.md) | 1024快评分改善2.899%的分尺寸结果 |
 | [VALIDATION.json（fast budget）](experiments/versions/v037_fast_budget/VALIDATION.json) | 24例P0R、无跳过案例、28LP和源指纹 |
+| [DESIGN.md（time budget）](experiments/versions/v038_time_budget/DESIGN.md) | 当前公开refiner的10秒时限与512/1024/4096 cap协议 |
+| [audit_p0s.py（time budget）](experiments/versions/v038_time_budget/audit_p0s.py) | 实际耗时、fast/LP、停止原因和官方Cost审计 |
+| [RESULTS.md（time budget）](experiments/versions/v038_time_budget/RESULTS.md) | 两个种子48例的时间受限结果与不切换决定 |
+| [VALIDATION.json（time budget）](experiments/versions/v038_time_budget/VALIDATION.json) | 公开模型指纹、48例聚合和回归结果 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

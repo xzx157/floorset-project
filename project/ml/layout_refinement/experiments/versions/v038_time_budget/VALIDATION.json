@@ -1,0 +1,157 @@
+{
+  "status": "public_fast_cap_not_changed",
+  "groupflow_used": false,
+  "source": {
+    "version": "floorset_lite_reference_perturbed",
+    "split": "validation",
+    "perturb_steps": [
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "max_seconds": 10,
+  "actual_lp_limit": 112,
+  "runs": {
+    "seed_20261261": {
+      "cases": 24,
+      "per_scale": 4,
+      "skip_count": 0,
+      "aggregate": {
+        "timed_512": {
+          "weighted_official": 1.5383912117,
+          "mean_official": 1.4383270277,
+          "wins_ties_losses_vs_512": [
+            0,
+            24,
+            0
+          ],
+          "mean_fast_scores": 421.75,
+          "mean_lp": 81.5833333333,
+          "completed_full_sizing": 14,
+          "stop_reasons": {
+            "completed": 10,
+            "max_seconds": 14
+          }
+        },
+        "timed_1024": {
+          "weighted_official": 1.4956068567,
+          "mean_official": 1.4336726339,
+          "wins_ties_losses_vs_512": [
+            1,
+            20,
+            3
+          ],
+          "mean_fast_scores": 744.9166666667,
+          "mean_lp": 75.8333333333,
+          "completed_full_sizing": 10,
+          "stop_reasons": {
+            "completed": 10,
+            "insufficient_sizing_time": 1,
+            "max_seconds": 13
+          }
+        },
+        "timed_4096": {
+          "weighted_official": 1.5424054911,
+          "mean_official": 1.4451238565,
+          "wins_ties_losses_vs_512": [
+            1,
+            19,
+            4
+          ],
+          "mean_fast_scores": 1572.4583333333,
+          "mean_lp": 75.1666666667,
+          "completed_full_sizing": 10,
+          "stop_reasons": {
+            "completed": 10,
+            "max_seconds": 14
+          }
+        }
+      }
+    },
+    "seed_20261262": {
+      "cases": 24,
+      "per_scale": 4,
+      "skip_count": 0,
+      "aggregate": {
+        "timed_512": {
+          "weighted_official": 1.5890726776,
+          "mean_official": 1.5161777333,
+          "mean_fast_scores": 389.875,
+          "mean_lp": 57.6666666667,
+          "completed_full_sizing": 3,
+          "stop_reasons": {
+            "max_seconds": 24
+          }
+        },
+        "timed_1024": {
+          "weighted_official": 1.5881572356,
+          "mean_official": 1.5231162368,
+          "wins_ties_losses_vs_512": [
+            1,
+            20,
+            3
+          ],
+          "mean_fast_scores": 546.7916666667,
+          "mean_lp": 51.875,
+          "completed_full_sizing": 1,
+          "stop_reasons": {
+            "completed": 1,
+            "max_seconds": 23
+          }
+        }
+      }
+    },
+    "combined_48": {
+      "cases": 48,
+      "aggregate": {
+        "timed_512": {
+          "weighted_official": 1.5637317125,
+          "mean_official": 1.4772523805
+        },
+        "timed_1024": {
+          "weighted_official": 1.5418818156,
+          "mean_official": 1.4783944353,
+          "wins_ties_losses_vs_512": [
+            2,
+            40,
+            6
+          ]
+        }
+      }
+    }
+  },
+  "fingerprints": {
+    "actor_sha256": "03115578e96b73a590eedf8066fe90b72bc44340515845fc7e553e4679eb53c3",
+    "reference_model_sha256": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "post_model_sha256": "b7f1069b1fae8ed70d6dfb0d25bf00aa79f9bf19610b99d28ab573532548c23a",
+    "p0s_report_sha256": "4b0f440dea984fe1de399ef17c1724504f4d998404c48706522881053e2c25c4",
+    "config_sha256": "a65b1ff3c04ae62b431b98dc454beec8d9352bf71b4ea2c3c69a67339329894c",
+    "p0s_report_s2_sha256": "55bc1ec04f61ef6b6c1f1303a0f90e4efdb67ace1941e10319ff96ccddbed79f",
+    "config_s2_sha256": "9b443689695165b03691d29644d1acc11f4b962af90643347fb7bb172e9a4e8b",
+    "audit_source_sha256": "d59a2243f0e0052d49ef726d5d18b3284eb66a198fcd87f9d871e316fef788c3",
+    "test_source_sha256": "98390a2159bed919743a3a1ad36492e3eb31fbb10e467e460ad1fdd3528c27e4"
+  },
+  "checks": {
+    "targeted_time_budget": {
+      "passed": 2,
+      "failed": 0
+    },
+    "regression_excluding_legacy_osqp_modules": {
+      "passed": 249,
+      "failed": 0,
+      "excluded": [
+        "test_fast_kernels.py",
+        "test_guarded_polish.py",
+        "test_shape_neighborhood.py",
+        "test_transformer.py"
+      ]
+    }
+  },
+  "artifacts": {
+    "design": "DESIGN.md",
+    "results": "RESULTS.md",
+    "summary": "runs/20261124_time_budget/summary.json"
+  }
+}
