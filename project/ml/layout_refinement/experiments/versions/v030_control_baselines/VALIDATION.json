@@ -1,0 +1,35 @@
+{
+  "status": "priority_topology_control_supported",
+  "groupflow_used": false,
+  "equal_actual_lp": 28,
+  "cases": 6,
+  "random_topology_trials": 30,
+  "aggregate": {
+    "priority_raw": 1.8241282940,
+    "priority_actor": 1.8741025179,
+    "random_topology": 2.0104826184,
+    "sizing_only": 2.2142150386
+  },
+  "arguments": {
+    "fast_scores": 256,
+    "candidate_pool": 64,
+    "children_per_expansion": 8,
+    "frontier_limit": 128,
+    "finalists": 6,
+    "random_seeds": [101, 202, 303, 404, 505]
+  },
+  "checks": {
+    "control_baseline_contracts": {
+      "passed": 2,
+      "failed": 0
+    },
+    "full_regression_excluding_legacy_osqp_imports": {
+      "passed": 228,
+      "failed": 0
+    }
+  },
+  "artifacts": {
+    "results": "RESULTS.md",
+    "summary": "runs/20261124_equal_lp_controls/summary.json"
+  }
+}
