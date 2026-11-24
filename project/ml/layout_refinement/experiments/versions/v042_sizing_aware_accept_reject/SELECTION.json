@@ -1,0 +1,7 @@
+{
+  "adopt_as_default": false,
+  "default_unchanged": "v032_deferred_quality",
+  "reason": "Sizing-aware accept/reject RL was implemented and produced real positive/negative terminal rewards, but neither threshold 0.5 nor threshold 0 changed any final best layout versus GA raw on six internal validation cases.",
+  "public_data_used_for_selection": false,
+  "policy": "checkpoints/sizing_aware_policy_v4_20261125.pt"
+}

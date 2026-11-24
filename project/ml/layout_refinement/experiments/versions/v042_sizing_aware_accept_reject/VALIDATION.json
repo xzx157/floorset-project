@@ -1,0 +1,52 @@
+{
+  "status": "experimental_not_adopted",
+  "public_data_used": false,
+  "tests": {
+    "passed": 136,
+    "new_modules": ["test_sizing_aware_accept_reject"]
+  },
+  "training": {
+    "cases": 6,
+    "ga_children": 24,
+    "episodes": 24,
+    "steps_per_episode": 5,
+    "warmstart_examples": 60,
+    "ppo_updates": 8,
+    "terminal_rewards": {
+      "positive": 5,
+      "zero": 11,
+      "negative": 8,
+      "mean": -1.0099775972
+    }
+  },
+  "checkpoint": {
+    "path": "checkpoints/sizing_aware_policy_v4_20261125.pt",
+    "sha256": "15bfa6008b8644a8a9b029753c37637f5386653b56b07159f41000e3d77c02c0"
+  },
+  "p0v": {
+    "cases_per_run": 6,
+    "lp_cap": 28,
+    "threshold_0_5": {
+      "stock_weighted": 2.3290748275,
+      "ga_raw_weighted": 2.3339009138,
+      "ga_rl_weighted": 2.3339009138,
+      "wins_ties_losses_vs_ga_raw": [0, 6, 0]
+    },
+    "threshold_0": {
+      "stock_weighted": 2.3290748275,
+      "ga_raw_weighted": 2.3339009138,
+      "ga_rl_weighted": 2.3339009138,
+      "wins_ties_losses_vs_ga_raw": [0, 6, 0]
+    },
+    "run_sha256": {
+      "threshold_0_5": "819fd8822da9af230c3d4572bab5f3f24c1fb706d7f0139a11af2d62c24c651b",
+      "threshold_0": "e2dcddf130e7b63e5749a731f169de07c049c61984999edecac851515c5a6e75"
+    }
+  },
+  "artifacts": {
+    "design": "DESIGN.md",
+    "results": "RESULTS.md",
+    "reference_notes": "REFERENCE_NOTES.md",
+    "selection": "SELECTION.json"
+  }
+}

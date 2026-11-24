@@ -1,0 +1,54 @@
+{
+  "phase": "P0U",
+  "groupflow_used": false,
+  "source": {
+    "version": "floorset_lite_reference_perturbed",
+    "split": "validation",
+    "perturb_steps": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d",
+    "dataset_manifest_sha256": "ba49d19b72d93bf0ca5e89b889c02772f1211e087e4b4e7e71c544b43d79068a",
+    "groupflow_used": false
+  },
+  "policy_sha256": "15bfa6008b8644a8a9b029753c37637f5386653b56b07159f41000e3d77c02c0",
+  "reference_model_sha256": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+  "arguments": {
+    "data": "D:\\LiChade\\PKU\\major\\\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316\u4e0e\u667a\u80fd\u4f18\u5316\\course_project\\floorset-project\\project\\ml\\initial_placement\\data\\transformer",
+    "reference_model": "D:\\LiChade\\PKU\\major\\\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316\u4e0e\u667a\u80fd\u4f18\u5316\\course_project\\floorset-project\\project\\ml\\layout_refinement\\experiments\\versions\\v013_calibrated_quality\\checkpoints\\references_20261123.npz",
+    "policy": "project\\ml\\layout_refinement\\experiments\\versions\\v042_sizing_aware_accept_reject\\checkpoints\\sizing_aware_policy_v3_20261125.pt",
+    "split": "validation",
+    "blocks": [
+      21,
+      40,
+      60,
+      80,
+      101,
+      120
+    ],
+    "per_scale": 1,
+    "raw_evaluations": 256,
+    "seed_fast_scores": 128,
+    "stock_fast_scores": 512,
+    "generations": 12,
+    "population": 10,
+    "rl_children": 1,
+    "rl_steps": 3,
+    "accept_steps": 3,
+    "proposal_pool": 8,
+    "accept_threshold": 0.5,
+    "rl_population_archive": false,
+    "rl_raw_window": 5,
+    "rl_every": 2,
+    "candidate_pool": 12,
+    "proposals": 32,
+    "lp_trials": 4,
+    "search_seconds": 120.0,
+    "per_lp_seconds": 0.25,
+    "seed": 20261292,
+    "output_dir": "project\\ml\\layout_refinement\\experiments\\versions\\v042_sizing_aware_accept_reject\\runs\\p0v_population_pilot_20261125"
+  }
+}

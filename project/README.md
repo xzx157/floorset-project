@@ -78,6 +78,8 @@ v040 按该方向实现完整实验链路：block/net/Grouping/MIB 超图、两�
 
 v041 将 ECBL crossover 升级为完整 `(block,L,T)` record 重组并修复 permutation，同时从v040策略扩展到12个内部训练题、96条episode、6步PPO。semantic crossover使GA raw加权Cost从2.246332降到2.229101，约0.77%；但扩训策略只取得1胜/11平，低于父策略2胜/10平。因此保留semantic crossover，不采用扩训权重；GA+RL整体仍未超过stock raw。[设计](ml/layout_refinement/experiments/versions/v041_semantic_ga_ppo/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v041_semantic_ga_ppo/RESULTS.md)
 
+v042 进一步把RL动作改为论文式二元accept/reject，并把真实4-LP sizing后成本作为GA-child episode终局奖励。训练得到5正/11零/8负的真实奖励，但P0V阈值0.5和0均与GA raw六题全平，没有产生新的最终赢家；该版保留为动作/奖励对齐基线，不替换默认入口。[设计](ml/layout_refinement/experiments/versions/v042_sizing_aware_accept_reject/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v042_sizing_aware_accept_reject/RESULTS.md) · [论文差异](ml/layout_refinement/experiments/versions/v042_sizing_aware_accept_reject/REFERENCE_NOTES.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
