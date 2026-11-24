@@ -48,6 +48,10 @@ v029 从完整 raw 缓存采集分位尾部标签，保留全缓存 raw 排名�
 
 v030 在每例实际 28 LP 下比较 raw 优先图搜索、reference Actor 控制、随机拓扑搜索和纯尺寸优化。raw 优先图搜索加权 Cost 为 1.824128；Actor 为 1.874103，随机拓扑为 2.010483，纯尺寸为 2.214215。随机拓扑保留相同候选生成器和最终 raw 前六规则，仍然显著回退，说明当前 raw 优先级搜索控制有效；Actor 和纯尺寸都不应替代该控制。[设计](experiments/versions/v030_control_baselines/DESIGN.md) · [P0K 结果](experiments/versions/v030_control_baselines/RESULTS.md)
 
+v031 保持 28 LP 和 256 快评分，比较多父节点扩展与 `8x1-LP + 4x4-LP` 粗筛精评。多父节点为 3 胜 / 3 平 / 12 负，粗筛为 0 胜 / 12 平 / 6 负，均不采用。论文式局部搜索需要可靠候选价值来选择邻居；均匀拆分支会削弱当前 raw beam。[设计](experiments/versions/v031_balanced_search/DESIGN.md) · [P0L 结果](experiments/versions/v031_balanced_search/RESULTS.md)
+
+v032 参考 GoodFloorplan 类局部搜索与 Generalizable CBL floorplanner，使用 full-cache raw 排名、Actor 分数、搜索上下文及交互特征训练上下文神经候选排序器。离线 top-6 recall 从45.83%升到58.33%；两个神经名额在原验证取得6胜/9平/3负、加权 Cost 1.819160，但新36配对仍有3次回退。保留为候选恢复研究入口，不替换 raw。[设计](experiments/versions/v032_context_ranker/DESIGN.md) · [论文映射](experiments/versions/v032_context_ranker/REFERENCE_NOTES.md) · [P0M 结果](experiments/versions/v032_context_ranker/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -171,6 +175,19 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [audit_p0k.py（control baselines）](experiments/versions/v030_control_baselines/audit_p0k.py) | 28 LP优先图搜索、随机拓扑和固定拓扑尺寸对照 |
 | [RESULTS.md（control baselines）](experiments/versions/v030_control_baselines/RESULTS.md) | 优先搜索有效及Actor/纯尺寸/随机控制结果 |
 | [VALIDATION.json（control baselines）](experiments/versions/v030_control_baselines/VALIDATION.json) | 等LP配置、控制组结果和源码状态 |
+| [DESIGN.md（balanced search）](experiments/versions/v031_balanced_search/DESIGN.md) | 等预算多父节点与粗筛精评协议 |
+| [search.py（balanced search）](experiments/versions/v031_balanced_search/search.py) | 父/子结构代表、多父节点rollout和分层候选 |
+| [audit_p0l.py（balanced search）](experiments/versions/v031_balanced_search/audit_p0l.py) | current、diverse和粗筛精评固定28LP审计 |
+| [RESULTS.md（balanced search）](experiments/versions/v031_balanced_search/RESULTS.md) | 多分支和粗筛均未超过raw |
+| [VALIDATION.json（balanced search）](experiments/versions/v031_balanced_search/VALIDATION.json) | P0L指标、LP和未采用状态 |
+| [DESIGN.md（context ranker）](experiments/versions/v032_context_ranker/DESIGN.md) | 上下文神经候选排序、单/双名额和P0M协议 |
+| [REFERENCE_NOTES.md（context ranker）](experiments/versions/v032_context_ranker/REFERENCE_NOTES.md) | GoodFloorplan与Generalizable CBL方法的RL设计映射 |
+| [ranker.py（context ranker）](experiments/versions/v032_context_ranker/ranker.py) | 64-32-1上下文MLP、pairwise/listwise训练和指标 |
+| [train.py（context ranker）](experiments/versions/v032_context_ranker/train.py) | 混合深浅/尾部标签的神经排序训练入口 |
+| [guide.py（context ranker）](experiments/versions/v032_context_ranker/guide.py) | raw保护的单/双神经候选入围 |
+| [audit_p0m.py（context ranker）](experiments/versions/v032_context_ranker/audit_p0m.py) | raw、Actor、线性和神经候选恢复对照 |
+| [RESULTS.md（context ranker）](experiments/versions/v032_context_ranker/RESULTS.md) | 尾部覆盖提升、正收益和不稳定回退 |
+| [VALIDATION.json（context ranker）](experiments/versions/v032_context_ranker/VALIDATION.json) | 离线指标、P0M、权重指纹和未采用状态 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

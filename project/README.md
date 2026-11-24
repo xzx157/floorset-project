@@ -56,6 +56,10 @@ v029 采集完整 raw 缓存的分位尾部标签，并试验硬负样本 pairwi
 
 v030 补做每例实际 28 LP 的随机拓扑搜索与纯尺寸优化对照。当前 raw 优先拓扑搜索加权 Cost 为 1.824128；随机拓扑为 2.010483（+10.216%），纯尺寸为 2.214215（+21.385%），reference Actor 控制为 1.874103（+2.740%）。因此当前搜索收益主要来自 raw 代理优先的拓扑路径，而不是拓扑变化或额外尺寸优化本身。[设计](ml/layout_refinement/experiments/versions/v030_control_baselines/DESIGN.md) · [P0K 结果](ml/layout_refinement/experiments/versions/v030_control_baselines/RESULTS.md)
 
+v031 在相同 28 LP 和 256 快评分下比较多父节点扩展与 `8x1 + 4x4` 粗筛精评。多父节点为 3 胜 / 3 平 / 12 负，粗筛为 0 胜 / 12 平 / 6 负，均不采用；说明在没有可靠候选价值模型时，强行增加分支会削弱最强 raw 路径。[设计](ml/layout_refinement/experiments/versions/v031_balanced_search/DESIGN.md) · [P0L 结果](ml/layout_refinement/experiments/versions/v031_balanced_search/RESULTS.md)
+
+v032 参考 GoodFloorplan 类局部搜索和 Generalizable CBL floorplanner，加入 full-cache raw 排名、Actor 分数、搜索上下文与交互特征训练神经候选排序器。离线 top-6 recall 从45.83%升到58.33%；原验证采样两个神经名额取得 6胜 / 9平 / 3负并把加权 Cost 降到1.819160，但新36配对仍有3次回退。保留为候选恢复研究入口，不替换 raw。[设计](ml/layout_refinement/experiments/versions/v032_context_ranker/DESIGN.md) · [论文映射](ml/layout_refinement/experiments/versions/v032_context_ranker/REFERENCE_NOTES.md) · [P0M 结果](ml/layout_refinement/experiments/versions/v032_context_ranker/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -967,14 +971,35 @@ project/
 │   │   │       │   ├── train_tail.py  尾部硬负样本Actor训练和验证选择
 │   │   │       │   ├── train_tail_classifier.py  尾部恢复概率训练与阈值校准
 │   │   │       │   └── train_tail_value.py  尾部恢复评分拟合和独立验证
-│   │   │       └── v030_control_baselines/
+│   │   │       ├── v030_control_baselines/
+│   │   │       │   ├── runs/
+│   │   │       │   │   └── 20261124_equal_lp_controls/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   └── audit_p0k.py  等实际LP的raw优先、随机拓扑与纯尺寸控制审计
+│   │   │       ├── v031_balanced_search/
+│   │   │       │   ├── runs/
+│   │   │       │   │   └── 20261124_balanced_search/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   ├── audit_p0l.py  等28LP的多父节点扩展与粗筛精评对照
+│   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       └── v032_context_ranker/
 │   │   │           ├── runs/
-│   │   │           │   └── 20261124_equal_lp_controls/
+│   │   │           │   └── 20261124_context_ranker/
 │   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │           ├── REFERENCE_NOTES.md  该主题的协议、来源、实施及复现说明
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │           ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │           └── audit_p0k.py  等实际LP的raw优先、随机拓扑与纯尺寸控制审计
+│   │   │           ├── audit_p0m.py  raw、Actor、线性和上下文神经候选恢复对照
+│   │   │           ├── guide.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── ranker.py  候选上下文神经MLP、排序训练和验证指标
+│   │   │           └── train.py  该模块对应的数据、模型或几何实现
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -1023,12 +1048,14 @@ project/
 │   └── update_file_inventory.py  根据Git维护README的每文件目录树
 ├── tests/
 │   ├── test_annealed_sizing.py  对应算法与接口的自动检查
+│   ├── test_balanced_search.py  对应算法与接口的自动检查
 │   ├── test_bounded_quality.py  对应算法与接口的自动检查
 │   ├── test_budget_proxy.py  对应算法与接口的自动检查
 │   ├── test_budgeted_guided.py  对应算法与接口的自动检查
 │   ├── test_cache_oracle.py  对应算法与接口的自动检查
 │   ├── test_calibrated_quality.py  对应算法与接口的自动检查
 │   ├── test_constraint_polish.py  对应算法与接口的自动检查
+│   ├── test_context_ranker.py  对应算法与接口的自动检查
 │   ├── test_control_baselines.py  对应算法与接口的自动检查
 │   ├── test_coverage_graph_ppo.py  对应算法与接口的自动检查
 │   ├── test_cross_menu_ranker.py  对应算法与接口的自动检查

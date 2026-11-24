@@ -1,0 +1,41 @@
+{
+  "status": "context_ranker_not_adopted",
+  "groupflow_used": false,
+  "offline": {
+    "deep_weighted_top1_regret": 0.0373570342,
+    "deep_pairwise_accuracy": 0.8045957447,
+    "deep_top6_recall": 0.4583333333,
+    "context_weighted_top1_regret": 0.0378591638,
+    "context_pairwise_accuracy": 0.8132765957,
+    "context_top6_recall": 0.5833333333
+  },
+  "p0m_primary": {
+    "pairs": 18,
+    "current": 1.8241282940,
+    "context1": 1.8227056950,
+    "context2": 1.8191595694,
+    "context2_wins_ties_losses": [6, 9, 3]
+  },
+  "p0m_fresh": {
+    "pairs": 36,
+    "current": 1.6124327333,
+    "context2": 1.6123442589,
+    "context2_wins_ties_losses": [3, 30, 3]
+  },
+  "checkpoint_sha256": "ff736e98e3f30e1ab7dbe64d33859d6e8b5d556a9b912c546d56847bd109833b",
+  "checks": {
+    "context_ranker_contracts": {
+      "passed": 2,
+      "failed": 0
+    },
+    "full_regression_excluding_legacy_osqp_imports": {
+      "passed": 234,
+      "failed": 0
+    }
+  },
+  "artifacts": {
+    "results": "RESULTS.md",
+    "references": "REFERENCE_NOTES.md",
+    "summary": "runs/20261124_context_ranker/summary.json"
+  }
+}
