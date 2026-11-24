@@ -52,7 +52,7 @@ v031 保持 28 LP 和 256 快评分，比较多父节点扩展与 `8x1-LP + 4x4-
 
 v032 参考 GoodFloorplan 类局部搜索与 Generalizable CBL floorplanner，使用 full-cache raw 排名、Actor 分数、搜索上下文及交互特征训练上下文神经候选排序器。离线 top-6 recall 从45.83%升到58.33%；两个神经名额在原验证取得6胜/9平/3负、加权 Cost 1.819160，但新36配对仍有3次回退。保留为候选恢复研究入口，不替换 raw。[设计](experiments/versions/v032_context_ranker/DESIGN.md) · [论文映射](experiments/versions/v032_context_ranker/REFERENCE_NOTES.md) · [P0M 结果](experiments/versions/v032_context_ranker/RESULTS.md)
 
-v033 实现论文式连续局部搜索轨迹与 replay candidate-Q。训练12条轨迹、48个转移，每步精评8个邻居，奖励为即时 post-sizing 对数改进；Q 使用 replay、目标网络、Bellman target 和扩展 raw 排名上下文。独立轨迹上 Q 平均奖励为2.739，高于行为策略1.460、低于oracle4.426；P0N 中 Q 最终名额无变化，Q 接管孩子/frontier 后为0胜/9平/9负并回退2.744%，因此不采用。[设计](experiments/versions/v033_replay_q/DESIGN.md) · [P0N 结果](experiments/versions/v033_replay_q/RESULTS.md)
+v033 实现论文式连续局部搜索轨迹与 replay candidate-Q。初版训练12条轨迹/48个转移；扩展版加入每题3个参考扰动和16候选菜单，合并训练120个转移、验证72个转移。Q 平均即时奖励从行为策略2.834提升到3.795，低于oracle5.819；P0N 中 Q 最终名额和受限Q均为0胜/18平/0负，Q自动接管孩子/frontier仍有9次回退。受限Q保持raw安全边界但尚未产生增益。[设计](experiments/versions/v033_replay_q/DESIGN.md) · [P0N 结果](experiments/versions/v033_replay_q/RESULTS.md)
 
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 

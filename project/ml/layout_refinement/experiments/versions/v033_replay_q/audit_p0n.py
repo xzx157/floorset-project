@@ -160,11 +160,29 @@ def run_case(case, policy, reference_model, q_model, args, *, proposal_seed):
     q_case.cache.clear()
     q_records = _evaluate(q_case, env, q_guide, q_selected, args)
     q_full_cost = _best(baseline2, q_records)
+
+    limited_case = replace(case, cache={})
+    env, baseline3, limited_initial = _prepare(limited_case, q_guide, args)
+    limited_graph = q_rollout(
+        env,
+        q_guide,
+        q_model,
+        args.fast_scores,
+        proposal_seed=proposal_seed,
+        steps=args.steps,
+        q_children=1,
+        q_parent_every=8,
+        q_frontier_slots=4,
+    )
+    limited_selected = q_finalists(env, 6, q_slots=1)
+    limited_records = _evaluate(limited_case, env, q_guide, limited_selected, args)
+    limited_cost = _best(baseline3, limited_records)
     lp_calls = {
         "raw": int(initial["new_lp_calls"]) + sum(record["new_lp_calls"] for record in raw_records),
         "q_final": int(initial["new_lp_calls"]) + sum(record["new_lp_calls"] for record in q_final_records),
         "q_search": int(q_initial["new_lp_calls"]) + sum(record["new_lp_calls"] for record in q_raw_records),
         "q_full": int(q_initial["new_lp_calls"]) + sum(record["new_lp_calls"] for record in q_records),
+        "q_limited": int(limited_initial["new_lp_calls"]) + sum(record["new_lp_calls"] for record in limited_records),
     }
     return dict(
         group=case.group,
@@ -175,6 +193,7 @@ def run_case(case, policy, reference_model, q_model, args, *, proposal_seed):
         q_final=q_final_cost,
         q_search=q_search_cost,
         q_full=q_full_cost,
+        q_limited=limited_cost,
         graph_changed=raw_graph["cache_sha256"] != q_graph.get("cache_sha256", ""),
         lp_calls=lp_calls,
         raw_graph=raw_graph,
@@ -271,11 +290,11 @@ def main(argv=None):
         pairs=len(rows),
         skipped=skipped,
         elapsed_seconds=time.perf_counter() - started,
-        aggregate=aggregate(rows, ("raw", "q_final", "q_search", "q_full")),
+        aggregate=aggregate(rows, ("raw", "q_final", "q_search", "q_full", "q_limited")),
         graph_changed=sum(row["graph_changed"] for row in rows),
         lp_calls={
             name: sorted({row["lp_calls"][name] for row in rows})
-            for name in ("raw", "q_final", "q_search", "q_full")
+            for name in ("raw", "q_final", "q_search", "q_full", "q_limited")
         },
         rows=rows,
     )

@@ -14,8 +14,8 @@ from .q_model import CandidateQ, evaluate_q, load_transitions
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--training", type=Path, required=True)
-    parser.add_argument("--validation", type=Path, required=True)
+    parser.add_argument("--training", type=Path, nargs="+", required=True)
+    parser.add_argument("--validation", type=Path, nargs="+", required=True)
     parser.add_argument("--hidden", type=int, default=64)
     parser.add_argument("--epochs", type=int, default=80)
     parser.add_argument("--learning-rate", type=float, default=1e-3)
@@ -30,8 +30,16 @@ def main(argv=None):
         parser.error("choose a new output path inside project/")
     if args.hidden < 4 or args.epochs < 1 or args.batch_size < 1:
         parser.error("invalid candidate Q configuration")
-    training = load_transitions(args.training)
-    validation = load_transitions(args.validation)
+    training = [
+        row
+        for path in args.training
+        for row in load_transitions(path)
+    ]
+    validation = [
+        row
+        for path in args.validation
+        for row in load_transitions(path)
+    ]
     model = CandidateQ.fit(
         training,
         validation,
@@ -44,8 +52,8 @@ def main(argv=None):
         seed=args.seed,
     )
     model.metadata.update(
-        training_sha256=sha256(args.training),
-        validation_sha256=sha256(args.validation),
+        training_sha256=[sha256(path) for path in args.training],
+        validation_sha256=[sha256(path) for path in args.validation],
         training_transitions=len(training),
         validation_transitions=len(validation),
         hidden=args.hidden,

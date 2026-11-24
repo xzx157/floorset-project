@@ -77,7 +77,18 @@ def raw_q_rollout(env, guide, q_model, fast_limit, *, proposal_seed, steps=4):
     )
 
 
-def q_rollout(env, guide, q_model, fast_limit, *, proposal_seed, steps=4):
+def q_rollout(
+    env,
+    guide,
+    q_model,
+    fast_limit,
+    *,
+    proposal_seed,
+    steps=4,
+    q_children=2,
+    q_parent_every=4,
+    q_frontier_slots=16,
+):
     frontier = {env.root.topology: env.root}
     proposals = np.random.default_rng(proposal_seed)
     rng = np.random.default_rng(proposal_seed + 7919)
@@ -88,7 +99,7 @@ def q_rollout(env, guide, q_model, fast_limit, *, proposal_seed, steps=4):
         and env.counts["fast_scores"] < fast_limit
         and env.counts["topology_trials"] < 16384
     ):
-        if expansions % guide.config.policy_expand_every == guide.config.policy_expand_every - 1:
+        if q_parent_every > 0 and expansions % q_parent_every == q_parent_every - 1:
             parent = min(
                 frontier.values(),
                 key=lambda node: (-getattr(node, "q_score", -np.inf), node.raw_cost),
@@ -126,15 +137,18 @@ def q_rollout(env, guide, q_model, fast_limit, *, proposal_seed, steps=4):
             node.q_features.setflags(write=False)
             node.q_score = float(score)
         best_raw = min(best_raw, min(node.raw_cost for node in nodes))
-        chosen = _q_children(nodes, guide.config.children_per_expansion, 2)
+        chosen = _q_children(nodes, guide.config.children_per_expansion, q_children)
         frontier.update((node.topology, node) for node in chosen)
         if len(frontier) > guide.config.frontier_limit:
             ordered = sorted(frontier.values(), key=lambda node: node.raw_cost)
-            keep = ordered[: guide.config.frontier_limit - 16]
+            q_frontier_slots = max(0, min(q_frontier_slots, guide.config.frontier_limit))
+            keep = ordered[: guide.config.frontier_limit - q_frontier_slots]
             for node in sorted(
                 frontier.values(),
                 key=lambda node: -getattr(node, "q_score", -np.inf),
             ):
+                if not q_frontier_slots:
+                    break
                 if len(keep) == guide.config.frontier_limit:
                     break
                 if node not in keep:

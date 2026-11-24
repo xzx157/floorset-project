@@ -46,6 +46,7 @@ def main(argv=None):
     parser.add_argument("--split", choices=("training", "validation"), required=True)
     parser.add_argument("--blocks", type=int, nargs="+", default=[21, 40, 60, 80, 101, 120])
     parser.add_argument("--per-scale", type=int, default=2)
+    parser.add_argument("--episodes-per-case", type=int, default=1)
     parser.add_argument("--steps", type=int, default=4)
     parser.add_argument("--menu-size", type=int, default=8)
     parser.add_argument("--guided-swaps", type=int, default=8)
@@ -63,7 +64,14 @@ def main(argv=None):
     if output.exists() or not output.is_relative_to(PROJECT):
         parser.error("choose a new output directory inside project/")
     if (
-        min(args.per_scale, args.steps, args.menu_size, args.guided_swaps, args.proposals) < 1
+        min(
+            args.per_scale,
+            args.episodes_per_case,
+            args.steps,
+            args.menu_size,
+            args.guided_swaps,
+            args.proposals,
+        ) < 1
         or not 0 <= args.epsilon <= 1
     ):
         parser.error("invalid trajectory collection configuration")
@@ -93,22 +101,25 @@ def main(argv=None):
     )
     rows, episodes, skipped = [], [], {}
     started = time.perf_counter()
-    for position in range(len(cases)):
-        try:
-            case = cases.case_at(position, np.random.default_rng(args.seed + position))
-        except RejectedCase as exc:
-            skipped[type(exc).__name__] = skipped.get(type(exc).__name__, 0) + 1
-            continue
-        transitions, episode = collect_episode(
-            case,
-            policy,
-            args._guide.reference_model,
-            args,
-            seed=args.seed + position,
-        )
-        rows.extend(transitions)
-        episodes.append(episode)
-        print(json.dumps(episode, allow_nan=False), flush=True)
+    for repeat in range(args.episodes_per_case):
+        for position in range(len(cases)):
+            episode_seed = args.seed + repeat * 10007 + position
+            try:
+                case = cases.case_at(position, np.random.default_rng(episode_seed))
+            except RejectedCase as exc:
+                skipped[type(exc).__name__] = skipped.get(type(exc).__name__, 0) + 1
+                continue
+            transitions, episode = collect_episode(
+                case,
+                policy,
+                args._guide.reference_model,
+                args,
+                seed=episode_seed,
+            )
+            episode["episode_seed"] = episode_seed
+            rows.extend(transitions)
+            episodes.append(episode)
+            print(json.dumps(episode, allow_nan=False), flush=True)
     if not rows:
         raise RuntimeError("no trajectory transitions collected")
     with (output / "transitions.jsonl").open("w", encoding="utf-8") as stream:
