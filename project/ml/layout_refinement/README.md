@@ -66,6 +66,8 @@ v038 使用最新图PPO和数据质量模型的公开refiner，在真实10秒预
 
 v039 按 Learn-to-Floorplan/GoodFloorplan/Generalizable CBL/Hybrid RL+GA 的线索重建 RL 角色：加入全局 ECBL swap/relocate、67维关系动作特征、3模型 ensemble Q、future-raw 与真实 post-sizing 两种标签，并提供 stock raw 保底 portfolio。三轮独立内部验证共36例、每例40 LP；`stock + global/Q` 相对 stock raw 为3胜/30平/3负，加权Cost 1.347888→1.347497、普通均值1.512986→1.510709，但使用768而非512 fast score，收益集中在少数60/80模块题。未达到采用门槛，保留为研究入口。[设计](experiments/versions/v039_relational_lookahead/DESIGN.md) · [论文映射](experiments/versions/v039_relational_lookahead/REFERENCE_NOTES.md) · [P0T 结果](experiments/versions/v039_relational_lookahead/RESULTS.md)
 
+v040 实现 HyperGCN + seeded ECBL GA + 多步 clipped PPO：block/net/Grouping/MIB 构造超图，GA 做 crossover/mutation/aging，GNN Actor-Critic 在 raw 前五邻居内做多步精修，并把 RL 结果作为独立 archive 注入。两套独立内部验证共12例，GA+RL 相对 GA raw 为3胜/9平/0负，说明 RL 局部精修已有可归因增量；但 GA+RL 相对 stock raw 仍为4胜/5平/3负，整体未替换默认入口。[设计](experiments/versions/v040_hypergraph_ga_rl/DESIGN.md) · [论文映射](experiments/versions/v040_hypergraph_ga_rl/REFERENCE_NOTES.md) · [P0U 结果](experiments/versions/v040_hypergraph_ga_rl/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -250,6 +252,16 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [RESULTS.md（relational lookahead）](experiments/versions/v039_relational_lookahead/RESULTS.md) | 36例分种子结果、回退和未采用决定 |
 | [VALIDATION.json（relational lookahead）](experiments/versions/v039_relational_lookahead/VALIDATION.json) | 129项回归、权重/运行指纹与P0T聚合 |
 | [SELECTION.json（relational lookahead）](experiments/versions/v039_relational_lookahead/SELECTION.json) | 公开前冻结的未采用决定与默认入口 |
+| [DESIGN.md（hypergraph GA+RL）](experiments/versions/v040_hypergraph_ga_rl/DESIGN.md) | HyperGCN、seeded ECBL GA、多步PPO和raw保底协议 |
+| [REFERENCE_NOTES.md（hypergraph GA+RL）](experiments/versions/v040_hypergraph_ga_rl/REFERENCE_NOTES.md) | GoodFloorplan、Generalizable CBL和Hybrid RL+GA的映射与缺口 |
+| [hypergraph.py（hypergraph GA+RL）](experiments/versions/v040_hypergraph_ga_rl/hypergraph.py) | block/net/Grouping/MIB超边、节点特征和HyperGCN Actor-Critic |
+| [genome.py（hypergraph GA+RL）](experiments/versions/v040_hypergraph_ga_rl/genome.py) | ECBL结构crossover、global/local mutation和Individual aging |
+| [search.py（hypergraph GA+RL）](experiments/versions/v040_hypergraph_ga_rl/search.py) | beam-seeded GA population与RL archive精修 |
+| [train.py（hypergraph GA+RL）](experiments/versions/v040_hypergraph_ga_rl/train.py) | warmstart与多步clipped PPO训练 |
+| [audit_p0u.py（hypergraph GA+RL）](experiments/versions/v040_hypergraph_ga_rl/audit_p0u.py) | stock/GA/GA+RL的等题内部对照 |
+| [RESULTS.md（hypergraph GA+RL）](experiments/versions/v040_hypergraph_ga_rl/RESULTS.md) | 12例P0U、训练设置与未采用决定 |
+| [VALIDATION.json（hypergraph GA+RL）](experiments/versions/v040_hypergraph_ga_rl/VALIDATION.json) | 132项回归、权重指纹和P0U聚合 |
+| [SELECTION.json（hypergraph GA+RL）](experiments/versions/v040_hypergraph_ga_rl/SELECTION.json) | v040未采用决定 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

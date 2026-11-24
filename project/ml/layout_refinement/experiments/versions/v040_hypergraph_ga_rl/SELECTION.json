@@ -1,0 +1,7 @@
+{
+  "adopt_as_default": false,
+  "default_unchanged": "v032_deferred_quality",
+  "reason": "HyperGCN + seeded GA + PPO is executable and RL archive improves GA raw by 3 wins, 9 ties and 0 losses on 12 internal cases, but the hybrid search remains worse than stock raw overall.",
+  "public_data_used_for_selection": false,
+  "policy": "checkpoints/hypergraph_ppo_20261125.pt"
+}

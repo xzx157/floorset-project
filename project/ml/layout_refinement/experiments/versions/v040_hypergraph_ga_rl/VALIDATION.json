@@ -1,0 +1,53 @@
+{
+  "status": "experimental_not_adopted",
+  "public_data_used": false,
+  "training": {
+    "training_cases": 6,
+    "episodes": 36,
+    "steps_per_episode": 5,
+    "warmstart_menus": 60,
+    "ppo_updates": 12,
+    "hidden": 48,
+    "hypergraph_layers": 2
+  },
+  "checkpoint": {
+    "path": "checkpoints/hypergraph_ppo_20261125.pt",
+    "sha256": "ff8570aeb297f19c4c6e22fca1d4cea58592ed29c5c9af43a4a61077589e4fac"
+  },
+  "tests": {
+    "passed": 132,
+    "new_modules": ["test_hypergraph_ga_rl"]
+  },
+  "p0u": {
+    "cases": 12,
+    "seeds": [20261272, 20261273],
+    "all_feasible": true,
+    "lp_cap": 28,
+    "aggregate": {
+      "stock": {
+        "weighted_official": 2.052494526,
+        "mean_official": 1.597214226
+      },
+      "ga_raw": {
+        "weighted_official": 2.246331963,
+        "mean_official": 1.670729881
+      },
+      "ga_rl": {
+        "weighted_official": 2.242986872,
+        "mean_official": 1.643106821,
+        "wins_ties_losses_vs_ga_raw": [3, 9, 0],
+        "wins_ties_losses_vs_stock": [4, 5, 3]
+      }
+    },
+    "run_sha256": {
+      "seed_20261272": "55b3e292e5d21f4e083b87abfe29f8b54c80c958733994fbe0317975fd3d1a23",
+      "seed_20261273": "9e710a1ad7c3bb2c621c39d0b9891d38659096df0f5507fc613933ee4c5e70f7"
+    }
+  },
+  "artifacts": {
+    "design": "DESIGN.md",
+    "results": "RESULTS.md",
+    "reference_notes": "REFERENCE_NOTES.md",
+    "selection": "SELECTION.json"
+  }
+}
