@@ -76,6 +76,8 @@ v039 重新探索 RL 在布局改进中的作用：加入全局 ECBL swap/reloca
 
 v040 按该方向实现完整实验链路：block/net/Grouping/MIB 超图、两层 HyperGCN、ECBL GA crossover/mutation/aging、多步 clipped PPO 局部精修，并以独立 archive 注入 GA。两套独立内部验证共12例，GA+RL 相对 GA raw 为3胜/9平/0负，说明 RL 局部精修已有可归因增量；但 GA+RL 相对 stock raw 仍为4胜/5平/3负，整体未达采用门槛。[设计](ml/layout_refinement/experiments/versions/v040_hypergraph_ga_rl/DESIGN.md) · [论文映射](ml/layout_refinement/experiments/versions/v040_hypergraph_ga_rl/REFERENCE_NOTES.md) · [P0U 结果](ml/layout_refinement/experiments/versions/v040_hypergraph_ga_rl/RESULTS.md)
 
+v041 将 ECBL crossover 升级为完整 `(block,L,T)` record 重组并修复 permutation，同时从v040策略扩展到12个内部训练题、96条episode、6步PPO。semantic crossover使GA raw加权Cost从2.246332降到2.229101，约0.77%；但扩训策略只取得1胜/11平，低于父策略2胜/10平。因此保留semantic crossover，不采用扩训权重；GA+RL整体仍未超过stock raw。[设计](ml/layout_refinement/experiments/versions/v041_semantic_ga_ppo/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v041_semantic_ga_ppo/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)

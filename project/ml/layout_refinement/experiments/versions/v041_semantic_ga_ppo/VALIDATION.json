@@ -1,0 +1,63 @@
+{
+  "status": "semantic_crossover_retained_training_not_adopted",
+  "public_data_used": false,
+  "tests": {
+    "passed": 134,
+    "new_modules": ["test_semantic_ga_ppo"]
+  },
+  "checkpoints": {
+    "parent_policy": {
+      "path": "../v040_hypergraph_ga_rl/checkpoints/hypergraph_ppo_20261125.pt",
+      "sha256": "ff8570aeb297f19c4c6e22fca1d4cea58592ed29c5c9af43a4a61077589e4fac"
+    },
+    "expanded_policy": {
+      "path": "checkpoints/hypergraph_ppo_20261125.pt",
+      "sha256": "96f62a1cd730a72f2b0dc2fee2ee9d1b39a8ee70d6dfccabf93e0011511734a6"
+    }
+  },
+  "expanded_training": {
+    "training_cases": 12,
+    "episodes": 96,
+    "steps_per_episode": 6,
+    "warmstart_menus": 216,
+    "ppo_updates": 24,
+    "elapsed_seconds": 293.669
+  },
+  "p0u": {
+    "cases": 12,
+    "seeds": [20261272, 20261273],
+    "all_feasible": true,
+    "lp_cap": 28,
+    "semantic_ga_raw": {
+      "weighted_official": 2.229101325,
+      "mean_official": 1.620350768,
+      "v040_weighted_official": 2.246331963
+    },
+    "parent_policy_rl": {
+      "weighted_official": 2.228866318,
+      "mean_official": 1.61834849,
+      "wins_ties_losses_vs_ga_raw": [2, 10, 0]
+    },
+    "expanded_policy_rl": {
+      "weighted_official": 2.229088637,
+      "mean_official": 1.619958685,
+      "wins_ties_losses_vs_ga_raw": [1, 11, 0]
+    },
+    "stock": {
+      "weighted_official": 2.052494526,
+      "mean_official": 1.597214226
+    },
+    "run_sha256": {
+      "parent_seed_20261272": "54eb9e62abde02d50a21fa1647994631c9873d306ba2d7d872a3f22f8d347890",
+      "parent_seed_20261273": "e19f75b70603dfd3d244ec1546c6ce0b4dc20e838a713501a3b84f7485790ae6",
+      "expanded_seed_20261272": "d12a71d9caca4681912ebd437b2bbadeea19a5efc4fbe59438c49d95d422b202",
+      "expanded_seed_20261273": "f984605f3bdc3a8387f78cab281f93484531eec20bbbaa54e93c5c4ea32debd5"
+    }
+  },
+  "artifacts": {
+    "design": "DESIGN.md",
+    "results": "RESULTS.md",
+    "reference_notes": "REFERENCE_NOTES.md",
+    "selection": "SELECTION.json"
+  }
+}

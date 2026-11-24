@@ -1,0 +1,9 @@
+{
+  "status": "semantic_crossover_retained_training_not_adopted",
+  "default_unchanged": "v032_deferred_quality",
+  "semantic_crossover": "retained_for_research",
+  "selected_policy": "experiments/versions/v040_hypergraph_ga_rl/checkpoints/hypergraph_ppo_20261125.pt",
+  "expanded_policy": "checkpoints/hypergraph_ppo_20261125.pt",
+  "expanded_policy_adopted": false,
+  "reason": "Record-aware crossover improves GA raw by about 0.77%, but expanded PPO reduces RL archive wins from 2 to 1 on 12 internal cases and the hybrid remains worse than stock raw."
+}

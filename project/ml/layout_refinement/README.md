@@ -68,6 +68,8 @@ v039 按 Learn-to-Floorplan/GoodFloorplan/Generalizable CBL/Hybrid RL+GA 的线�
 
 v040 实现 HyperGCN + seeded ECBL GA + 多步 clipped PPO：block/net/Grouping/MIB 构造超图，GA 做 crossover/mutation/aging，GNN Actor-Critic 在 raw 前五邻居内做多步精修，并把 RL 结果作为独立 archive 注入。两套独立内部验证共12例，GA+RL 相对 GA raw 为3胜/9平/0负，说明 RL 局部精修已有可归因增量；但 GA+RL 相对 stock raw 仍为4胜/5平/3负，整体未替换默认入口。[设计](experiments/versions/v040_hypergraph_ga_rl/DESIGN.md) · [论文映射](experiments/versions/v040_hypergraph_ga_rl/REFERENCE_NOTES.md) · [P0U 结果](experiments/versions/v040_hypergraph_ga_rl/RESULTS.md)
 
+v041 将 ECBL crossover 从“只重组S”升级为完整 `(block,L,T)` record 重组和缺失/重复 block 修复，并从v040策略继续扩大PPO训练到12题、96条episode。semantic crossover使GA raw加权Cost从2.246332降到2.229101（约0.77%）；但扩训策略的RL archive只有1胜/11平，低于父策略的2胜/10平，故semantic crossover保留、扩训权重不采用。GA+RL整体仍落后stock raw。[设计](experiments/versions/v041_semantic_ga_ppo/DESIGN.md) · [结果](experiments/versions/v041_semantic_ga_ppo/RESULTS.md) · [VALIDATION](experiments/versions/v041_semantic_ga_ppo/VALIDATION.json)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -262,6 +264,13 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [RESULTS.md（hypergraph GA+RL）](experiments/versions/v040_hypergraph_ga_rl/RESULTS.md) | 12例P0U、训练设置与未采用决定 |
 | [VALIDATION.json（hypergraph GA+RL）](experiments/versions/v040_hypergraph_ga_rl/VALIDATION.json) | 132项回归、权重指纹和P0U聚合 |
 | [SELECTION.json（hypergraph GA+RL）](experiments/versions/v040_hypergraph_ga_rl/SELECTION.json) | v040未采用决定 |
+| [DESIGN.md（semantic GA+PPO）](experiments/versions/v041_semantic_ga_ppo/DESIGN.md) | 完整ECBL record crossover与扩展PPO训练协议 |
+| [genome.py（semantic GA+PPO）](experiments/versions/v041_semantic_ga_ppo/genome.py) | block/L/T联合重组、permutation修复与Decoder合法性过滤 |
+| [train.py（semantic GA+PPO）](experiments/versions/v041_semantic_ga_ppo/train.py) | 从v040权重出发的12题扩展clipped PPO训练 |
+| [audit_p0u.py（semantic GA+PPO）](experiments/versions/v041_semantic_ga_ppo/audit_p0u.py) | semantic GA与父/扩训策略的P0U消融 |
+| [RESULTS.md（semantic GA+PPO）](experiments/versions/v041_semantic_ga_ppo/RESULTS.md) | crossover正向结果与扩训未采用决定 |
+| [VALIDATION.json（semantic GA+PPO）](experiments/versions/v041_semantic_ga_ppo/VALIDATION.json) | 134项回归、权重与P0U指纹 |
+| [SELECTION.json（semantic GA+PPO）](experiments/versions/v041_semantic_ga_ppo/SELECTION.json) | semantic crossover保留、扩训权重不采用 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

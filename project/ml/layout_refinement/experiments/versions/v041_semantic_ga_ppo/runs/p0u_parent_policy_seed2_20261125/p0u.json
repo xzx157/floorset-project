@@ -1,0 +1,268 @@
+{
+  "cases": 6,
+  "skip_count": 0,
+  "skipped": {},
+  "elapsed_seconds": 274.241624499904,
+  "aggregate": {
+    "stock": {
+      "weighted_official": 2.1268199578368483,
+      "mean_official": 1.5399045684259587,
+      "wins_vs_ga_raw": 0,
+      "ties_vs_ga_raw": 3,
+      "losses_vs_ga_raw": 3,
+      "feasible": 6,
+      "min_lp": 10,
+      "max_lp": 28,
+      "mean_raw_evaluations": 512.0,
+      "mean_seconds": 7.189762749980825
+    },
+    "ga_raw": {
+      "weighted_official": 2.120927889735532,
+      "mean_official": 1.495703499015648,
+      "wins_vs_ga_raw": 0,
+      "ties_vs_ga_raw": 6,
+      "losses_vs_ga_raw": 0,
+      "feasible": 6,
+      "min_lp": 12,
+      "max_lp": 28,
+      "mean_raw_evaluations": 225.0,
+      "mean_seconds": 18.210715633351356
+    },
+    "ga_rl": {
+      "weighted_official": 2.120927889735532,
+      "mean_official": 1.495703499015648,
+      "wins_vs_ga_raw": 0,
+      "ties_vs_ga_raw": 6,
+      "losses_vs_ga_raw": 0,
+      "feasible": 6,
+      "min_lp": 18,
+      "max_lp": 28,
+      "mean_raw_evaluations": 333.0,
+      "mean_seconds": 19.40309774999817
+    }
+  },
+  "rows": [
+    {
+      "group": "e360103701ec50b1:102",
+      "blocks": 101,
+      "stock": {
+        "official_cost": 1.1841368196615996,
+        "feasible": true,
+        "raw_cost": 1.1841368167898545,
+        "raw_evaluations": 512,
+        "lp_calls": 28,
+        "sizing_evaluations": 7,
+        "generations": 0,
+        "archive_size": 0,
+        "elapsed_seconds": 9.210314699914306
+      },
+      "ga_raw": {
+        "official_cost": 1.1512740936755868,
+        "feasible": true,
+        "raw_cost": 1.1512462720687588,
+        "raw_evaluations": 225,
+        "lp_calls": 28,
+        "sizing_evaluations": 7,
+        "generations": 12,
+        "archive_size": 189,
+        "elapsed_seconds": 28.125746999983676
+      },
+      "ga_rl": {
+        "official_cost": 1.1512740936755868,
+        "feasible": true,
+        "raw_cost": 1.1512462720687588,
+        "raw_evaluations": 333,
+        "lp_calls": 28,
+        "sizing_evaluations": 7,
+        "generations": 12,
+        "archive_size": 194,
+        "elapsed_seconds": 28.270000800024718
+      }
+    },
+    {
+      "group": "e2e9e6812e55752a:67",
+      "blocks": 21,
+      "stock": {
+        "official_cost": 1.5872624955401573,
+        "feasible": true,
+        "raw_cost": 1.5899036384206366,
+        "raw_evaluations": 512,
+        "lp_calls": 28,
+        "sizing_evaluations": 7,
+        "generations": 0,
+        "archive_size": 0,
+        "elapsed_seconds": 2.892287699971348
+      },
+      "ga_raw": {
+        "official_cost": 1.5872624955401573,
+        "feasible": true,
+        "raw_cost": 1.5899036384206366,
+        "raw_evaluations": 225,
+        "lp_calls": 28,
+        "sizing_evaluations": 7,
+        "generations": 12,
+        "archive_size": 182,
+        "elapsed_seconds": 5.961600400041789
+      },
+      "ga_rl": {
+        "official_cost": 1.5872624955401573,
+        "feasible": true,
+        "raw_cost": 1.5899036384206366,
+        "raw_evaluations": 333,
+        "lp_calls": 28,
+        "sizing_evaluations": 7,
+        "generations": 12,
+        "archive_size": 187,
+        "elapsed_seconds": 6.280634699971415
+      }
+    },
+    {
+      "group": "d17208012afe4417:91",
+      "blocks": 80,
+      "stock": {
+        "official_cost": 1.1993961020353858,
+        "feasible": true,
+        "raw_cost": 1.2126060290710867,
+        "raw_evaluations": 512,
+        "lp_calls": 28,
+        "sizing_evaluations": 7,
+        "generations": 0,
+        "archive_size": 0,
+        "elapsed_seconds": 6.269480400020257
+      },
+      "ga_raw": {
+        "official_cost": 1.1993961020353858,
+        "feasible": true,
+        "raw_cost": 1.2120036652535018,
+        "raw_evaluations": 225,
+        "lp_calls": 28,
+        "sizing_evaluations": 7,
+        "generations": 12,
+        "archive_size": 194,
+        "elapsed_seconds": 15.821890600025654
+      },
+      "ga_rl": {
+        "official_cost": 1.1993961020353858,
+        "feasible": true,
+        "raw_cost": 1.2120036652535018,
+        "raw_evaluations": 333,
+        "lp_calls": 28,
+        "sizing_evaluations": 7,
+        "generations": 12,
+        "archive_size": 197,
+        "elapsed_seconds": 16.852484999923036
+      }
+    },
+    {
+      "group": "a37e4e8a03ad3025:61",
+      "blocks": 60,
+      "stock": {
+        "official_cost": 1.3808431013456823,
+        "feasible": true,
+        "raw_cost": 1.3746261705388516,
+        "raw_evaluations": 512,
+        "lp_calls": 28,
+        "sizing_evaluations": 7,
+        "generations": 0,
+        "archive_size": 0,
+        "elapsed_seconds": 6.518585399957374
+      },
+      "ga_raw": {
+        "official_cost": 1.3225638457976185,
+        "feasible": true,
+        "raw_cost": 1.3135419572539493,
+        "raw_evaluations": 225,
+        "lp_calls": 28,
+        "sizing_evaluations": 7,
+        "generations": 12,
+        "archive_size": 180,
+        "elapsed_seconds": 15.809422199963592
+      },
+      "ga_rl": {
+        "official_cost": 1.3225638457976185,
+        "feasible": true,
+        "raw_cost": 1.3135419572539493,
+        "raw_evaluations": 333,
+        "lp_calls": 28,
+        "sizing_evaluations": 7,
+        "generations": 12,
+        "archive_size": 185,
+        "elapsed_seconds": 17.21996510005556
+      }
+    },
+    {
+      "group": "f4481a3f3dd4177c:22",
+      "blocks": 120,
+      "stock": {
+        "official_cost": 2.359356814109273,
+        "feasible": true,
+        "raw_cost": 2.3441628308478193,
+        "raw_evaluations": 512,
+        "lp_calls": 10,
+        "sizing_evaluations": 7,
+        "generations": 0,
+        "archive_size": 0,
+        "elapsed_seconds": 13.655124700046144
+      },
+      "ga_raw": {
+        "official_cost": 2.359356814109273,
+        "feasible": true,
+        "raw_cost": 2.3441628308478193,
+        "raw_evaluations": 225,
+        "lp_calls": 12,
+        "sizing_evaluations": 7,
+        "generations": 12,
+        "archive_size": 176,
+        "elapsed_seconds": 31.87388660002034
+      },
+      "ga_rl": {
+        "official_cost": 2.359356814109273,
+        "feasible": true,
+        "raw_cost": 2.3441628308478193,
+        "raw_evaluations": 333,
+        "lp_calls": 18,
+        "sizing_evaluations": 7,
+        "generations": 12,
+        "archive_size": 182,
+        "elapsed_seconds": 35.666809499962255
+      }
+    },
+    {
+      "group": "f64ebdc632280dbf:44",
+      "blocks": 40,
+      "stock": {
+        "official_cost": 1.5284320778636546,
+        "feasible": true,
+        "raw_cost": 1.5562691094990238,
+        "raw_evaluations": 512,
+        "lp_calls": 28,
+        "sizing_evaluations": 7,
+        "generations": 0,
+        "archive_size": 0,
+        "elapsed_seconds": 4.592783599975519
+      },
+      "ga_raw": {
+        "official_cost": 1.3543676429358653,
+        "feasible": true,
+        "raw_cost": 1.380329563773735,
+        "raw_evaluations": 225,
+        "lp_calls": 28,
+        "sizing_evaluations": 7,
+        "generations": 12,
+        "archive_size": 174,
+        "elapsed_seconds": 11.671747000073083
+      },
+      "ga_rl": {
+        "official_cost": 1.3543676429358653,
+        "feasible": true,
+        "raw_cost": 1.380329563773735,
+        "raw_evaluations": 333,
+        "lp_calls": 28,
+        "sizing_evaluations": 7,
+        "generations": 12,
+        "archive_size": 183,
+        "elapsed_seconds": 12.128691400052048
+      }
+    }
+  ]
+}
