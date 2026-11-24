@@ -1,0 +1,36 @@
+{
+  "status": "multi_slot_not_adopted",
+  "groupflow_used": false,
+  "p0g": {
+    "pairs": 18,
+    "raw": 1.8241282940,
+    "slot_1": 1.8240060612,
+    "slot_2": 1.8240060612,
+    "slot_3": 1.8288435339
+  },
+  "fixed_work": {
+    "candidate_lp": 24,
+    "initial_lp": 4,
+    "total_lp": 28
+  },
+  "checks": {
+    "multi_slot_contracts": {
+      "passed": 2,
+      "failed": 0
+    },
+    "all_non_osqp_regression": {
+      "passed": 215,
+      "failed": 0,
+      "excluded_legacy_osqp_modules": [
+        "test_transformer.py",
+        "test_shape_neighborhood.py",
+        "test_fast_kernels.py",
+        "test_guarded_polish.py"
+      ]
+    }
+  },
+  "artifacts": {
+    "results": "RESULTS.md",
+    "summary": "runs/20261124_multislot/summary.json"
+  }
+}

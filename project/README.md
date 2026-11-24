@@ -46,6 +46,8 @@ v024 把监督单位扩展为同题跨菜单候选，离线加权 top-1 regret �
 
 v025 对 PPO 熵正则做 0/0.001/0.01/0.03 消融。四档设置均破坏监督排序并在 P0E 中退化为 raw，entropy=0 也没有保住局部收益，因此根因是零末端奖励下的 PPO 微调而非熵系数。[设计](ml/layout_refinement/experiments/versions/v025_entropy_ablation/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v025_entropy_ablation/RESULTS.md)
 
+v026 比较局部 pairwise Actor 的 1/2/3 个入围名额。1 与 2 个名额完全相同，3 个名额在 80 模块题回退，说明当前收益不是被 Actor 名额数量截断。[设计](ml/layout_refinement/experiments/versions/v026_local_multislot_actor/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v026_local_multislot_actor/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -904,14 +906,23 @@ project/
 │   │   │       │   ├── environment.py  拓扑候选、原始布局与策略观测提取
 │   │   │       │   ├── guide.py  该模块对应的数据、模型或几何实现
 │   │   │       │   └── train_cross.py  跨菜单pairwise/listwise Actor训练和检查点选择
-│   │   │       └── v025_entropy_ablation/
+│   │   │       ├── v025_entropy_ablation/
+│   │   │       │   ├── runs/
+│   │   │       │   │   └── 20261124_entropy_ablation/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   └── audit_entropy.py  不同PPO熵系数的排序、策略熵和固定LP最终布局审计
+│   │   │       └── v026_local_multislot_actor/
 │   │   │           ├── runs/
-│   │   │           │   └── 20261124_entropy_ablation/
+│   │   │           │   └── 20261124_multislot/
 │   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │           ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │           └── audit_entropy.py  不同PPO熵系数的排序、策略熵和固定LP最终布局审计
+│   │   │           ├── audit_p0g.py  同一局部Actor的1/2/3个最终入围名额固定LP审计
+│   │   │           └── guide.py  该模块对应的数据、模型或几何实现
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -980,6 +991,7 @@ project/
 │   ├── test_groupflow.py  对应算法与接口的自动检查
 │   ├── test_guarded_polish.py  对应算法与接口的自动检查
 │   ├── test_guided_topology.py  对应算法与接口的自动检查
+│   ├── test_local_multislot_actor.py  对应算法与接口的自动检查
 │   ├── test_physics.py  对应算法与接口的自动检查
 │   ├── test_rank_supervised_actor_ppo.py  对应算法与接口的自动检查
 │   ├── test_reference_graph_ppo.py  对应算法与接口的自动检查

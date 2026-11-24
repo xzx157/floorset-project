@@ -38,6 +38,8 @@ v024 将监督单位扩展为同一原始题的全部已评价候选。跨菜单
 
 v025 对 PPO 熵正则做 0/0.001/0.01/0.03 消融。四种设置都轻微降低监督排序指标，并在 P0E 中完全退化为 raw；entropy=0 同样回退，说明问题不是熵强度，而是零末端奖励下的 PPO 微调本身破坏监督策略。当前不再在该监督 Actor 上执行末端 PPO。[设计](experiments/versions/v025_entropy_ablation/DESIGN.md) · [结果](experiments/versions/v025_entropy_ablation/RESULTS.md)
 
+v026 比较局部 pairwise Actor 的 1/2/3 个最终入围名额。1 和 2 个名额在18个配对中完全相同，3个名额在80模块题回退并把加权成本升到1.828844；说明收益不是被单个入围名额截断，继续增加 Actor 名额无益。[设计](experiments/versions/v026_local_multislot_actor/DESIGN.md) · [P0G 结果](experiments/versions/v026_local_multislot_actor/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -132,6 +134,11 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [audit_entropy.py（entropy ablation）](experiments/versions/v025_entropy_ablation/audit_entropy.py) | 菜单排序、策略熵和最终布局的联合审计 |
 | [RESULTS.md（entropy ablation）](experiments/versions/v025_entropy_ablation/RESULTS.md) | entropy=0仍回退及PPO微调破坏监督策略 |
 | [VALIDATION.json（entropy ablation）](experiments/versions/v025_entropy_ablation/VALIDATION.json) | 四档熵、训练统计和P0E采用状态 |
+| [DESIGN.md（multi-slot Actor）](experiments/versions/v026_local_multislot_actor/DESIGN.md) | 1/2/3个Actor最终入围名额的固定LP协议 |
+| [guide.py（multi-slot Actor）](experiments/versions/v026_local_multislot_actor/guide.py) | raw/Actor精评名额重分配 |
+| [audit_p0g.py（multi-slot Actor）](experiments/versions/v026_local_multislot_actor/audit_p0g.py) | raw与1/2/3 Actor名额对照 |
+| [RESULTS.md（multi-slot Actor）](experiments/versions/v026_local_multislot_actor/RESULTS.md) | 2名额冗余和3名额回退 |
+| [VALIDATION.json（multi-slot Actor）](experiments/versions/v026_local_multislot_actor/VALIDATION.json) | 固定工作量、P0G和未采用状态 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |
