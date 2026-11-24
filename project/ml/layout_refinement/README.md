@@ -52,6 +52,8 @@ v031 保持 28 LP 和 256 快评分，比较多父节点扩展与 `8x1-LP + 4x4-
 
 v032 参考 GoodFloorplan 类局部搜索与 Generalizable CBL floorplanner，使用 full-cache raw 排名、Actor 分数、搜索上下文及交互特征训练上下文神经候选排序器。离线 top-6 recall 从45.83%升到58.33%；两个神经名额在原验证取得6胜/9平/3负、加权 Cost 1.819160，但新36配对仍有3次回退。保留为候选恢复研究入口，不替换 raw。[设计](experiments/versions/v032_context_ranker/DESIGN.md) · [论文映射](experiments/versions/v032_context_ranker/REFERENCE_NOTES.md) · [P0M 结果](experiments/versions/v032_context_ranker/RESULTS.md)
 
+v033 实现论文式连续局部搜索轨迹与 replay candidate-Q。训练12条轨迹、48个转移，每步精评8个邻居，奖励为即时 post-sizing 对数改进；Q 使用 replay、目标网络、Bellman target 和扩展 raw 排名上下文。独立轨迹上 Q 平均奖励为2.739，高于行为策略1.460、低于oracle4.426；P0N 中 Q 最终名额无变化，Q 接管孩子/frontier 后为0胜/9平/9负并回退2.744%，因此不采用。[设计](experiments/versions/v033_replay_q/DESIGN.md) · [P0N 结果](experiments/versions/v033_replay_q/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -188,6 +190,16 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [audit_p0m.py（context ranker）](experiments/versions/v032_context_ranker/audit_p0m.py) | raw、Actor、线性和神经候选恢复对照 |
 | [RESULTS.md（context ranker）](experiments/versions/v032_context_ranker/RESULTS.md) | 尾部覆盖提升、正收益和不稳定回退 |
 | [VALIDATION.json（context ranker）](experiments/versions/v032_context_ranker/VALIDATION.json) | 离线指标、P0M、权重指纹和未采用状态 |
+| [DESIGN.md（replay Q）](experiments/versions/v033_replay_q/DESIGN.md) | 连续局部搜索轨迹、即时奖励和Bellman训练协议 |
+| [features.py（replay Q）](experiments/versions/v033_replay_q/features.py) | current/neighbor/best/progress候选状态特征 |
+| [trajectory.py（replay Q）](experiments/versions/v033_replay_q/trajectory.py) | 每步8邻居真实精评和连续状态转移 |
+| [collect.py（replay Q）](experiments/versions/v033_replay_q/collect.py) | 训练/验证局部搜索轨迹采集入口 |
+| [q_model.py（replay Q）](experiments/versions/v033_replay_q/q_model.py) | 候选Q网络、replay、目标网络和Bellman更新 |
+| [train.py（replay Q）](experiments/versions/v033_replay_q/train.py) | 轨迹Q训练和独立验证选择 |
+| [search.py（replay Q）](experiments/versions/v033_replay_q/search.py) | raw图Q标注及raw/Q配额控制的图搜索 |
+| [audit_p0n.py（replay Q）](experiments/versions/v033_replay_q/audit_p0n.py) | raw、Q最终名额和Q控制图的固定LP审计 |
+| [RESULTS.md（replay Q）](experiments/versions/v033_replay_q/RESULTS.md) | 轨迹学习和P0N回退结果 |
+| [VALIDATION.json（replay Q）](experiments/versions/v033_replay_q/VALIDATION.json) | 轨迹、Q、P0N、指纹和未采用状态 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

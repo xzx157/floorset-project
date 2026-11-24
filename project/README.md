@@ -60,6 +60,8 @@ v031 在相同 28 LP 和 256 快评分下比较多父节点扩展与 `8x1 + 4x4`
 
 v032 参考 GoodFloorplan 类局部搜索和 Generalizable CBL floorplanner，加入 full-cache raw 排名、Actor 分数、搜索上下文与交互特征训练神经候选排序器。离线 top-6 recall 从45.83%升到58.33%；原验证采样两个神经名额取得 6胜 / 9平 / 3负并把加权 Cost 降到1.819160，但新36配对仍有3次回退。保留为候选恢复研究入口，不替换 raw。[设计](ml/layout_refinement/experiments/versions/v032_context_ranker/DESIGN.md) · [论文映射](ml/layout_refinement/experiments/versions/v032_context_ranker/REFERENCE_NOTES.md) · [P0M 结果](ml/layout_refinement/experiments/versions/v032_context_ranker/RESULTS.md)
 
+v033 完成连续局部搜索轨迹和 replay candidate-Q：训练12条轨迹/48个转移，每步真实精评8个邻居并使用即时 post-sizing 奖励、目标网络和 Bellman target。Q 在独立轨迹上把平均奖励从1.460提高到2.739，但完整 P0N 中仅最终 Q 名额无变化，Q 接管孩子/frontier 后相对 raw 为0胜 / 9平 / 9负并回退2.744%。replay-Q 保留为数据与训练入口，不替换默认搜索。[设计](ml/layout_refinement/experiments/versions/v033_replay_q/DESIGN.md) · [P0N 结果](ml/layout_refinement/experiments/versions/v033_replay_q/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -988,18 +990,32 @@ project/
 │   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
 │   │   │       │   ├── audit_p0l.py  等28LP的多父节点扩展与粗筛精评对照
 │   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
-│   │   │       └── v032_context_ranker/
+│   │   │       ├── v032_context_ranker/
+│   │   │       │   ├── runs/
+│   │   │       │   │   └── 20261124_context_ranker/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── REFERENCE_NOTES.md  该主题的协议、来源、实施及复现说明
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   ├── audit_p0m.py  raw、Actor、线性和上下文神经候选恢复对照
+│   │   │       │   ├── guide.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── ranker.py  候选上下文神经MLP、排序训练和验证指标
+│   │   │       │   └── train.py  该模块对应的数据、模型或几何实现
+│   │   │       └── v033_replay_q/
 │   │   │           ├── runs/
-│   │   │           │   └── 20261124_context_ranker/
+│   │   │           │   └── 20261124_replay_q/
 │   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │           ├── REFERENCE_NOTES.md  该主题的协议、来源、实施及复现说明
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │           ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │           ├── audit_p0m.py  raw、Actor、线性和上下文神经候选恢复对照
-│   │   │           ├── guide.py  该模块对应的数据、模型或几何实现
-│   │   │           ├── ranker.py  候选上下文神经MLP、排序训练和验证指标
-│   │   │           └── train.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── audit_p0n.py  raw、Q最终名额与Q控制图搜索固定LP审计
+│   │   │           ├── collect.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── features.py  允许输入与精评前原始拓扑的显式质量特征
+│   │   │           ├── q_model.py  候选Q网络、replay、目标网络和Bellman训练
+│   │   │           ├── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │           ├── train.py  该模块对应的数据、模型或几何实现
+│   │   │           └── trajectory.py  连续局部搜索邻居精评、即时奖励和状态转移
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -1077,6 +1093,7 @@ project/
 │   ├── test_physics.py  对应算法与接口的自动检查
 │   ├── test_rank_supervised_actor_ppo.py  对应算法与接口的自动检查
 │   ├── test_reference_graph_ppo.py  对应算法与接口的自动检查
+│   ├── test_replay_q.py  对应算法与接口的自动检查
 │   ├── test_rl_geometry.py  对应算法与接口的自动检查
 │   ├── test_selection_ppo.py  对应算法与接口的自动检查
 │   ├── test_shape_neighborhood.py  对应算法与接口的自动检查

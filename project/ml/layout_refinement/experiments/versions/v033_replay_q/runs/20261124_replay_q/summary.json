@@ -1,0 +1,25 @@
+{
+  "status": "replay_q_not_adopted",
+  "groupflow_used": false,
+  "trajectory_data": {
+    "training_episodes": 12,
+    "training_transitions": 48,
+    "validation_episodes": 6,
+    "validation_transitions": 24
+  },
+  "q_validation": {
+    "behavior_mean_reward": 1.46,
+    "q_mean_reward": 2.739477037127017,
+    "q_positive_fraction": 0.7083333333333334,
+    "oracle_mean_reward": 4.426
+  },
+  "p0n": {
+    "pairs": 18,
+    "raw": 1.8241282940196852,
+    "q_final": 1.8241282940196852,
+    "q_search": 1.8741845488444433,
+    "q_full": 1.8741845488444433,
+    "graph_changed": 18,
+    "actual_lp_per_case": 28
+  }
+}
