@@ -1,0 +1,39 @@
+{
+  "status": "groupflow_scale_comparison_complete",
+  "groupflow_used": true,
+  "groupflow_role": "initial_placement_comparator_only",
+  "cases": 24,
+  "per_scale": 4,
+  "sample_seed": 20261125,
+  "aggregate": {
+    "groupflow": {
+      "weighted_official": 5.082786793824858,
+      "wins_vs_groupflow": 0,
+      "ties_vs_groupflow": 24,
+      "losses_vs_groupflow": 0
+    },
+    "fixed_sizing": {
+      "weighted_official": 4.812172510172826,
+      "wins_vs_groupflow": 15,
+      "ties_vs_groupflow": 9,
+      "losses_vs_groupflow": 0
+    },
+    "topology_raw": {
+      "weighted_official": 4.609807765334837,
+      "wins_vs_groupflow": 23,
+      "ties_vs_groupflow": 0,
+      "losses_vs_groupflow": 1
+    },
+    "q_limited": {
+      "weighted_official": 4.609811823605155,
+      "wins_vs_groupflow": 23,
+      "ties_vs_groupflow": 0,
+      "losses_vs_groupflow": 1
+    }
+  },
+  "relative_to_groupflow_percent": {
+    "fixed_sizing": -5.3241321076,
+    "topology_raw": -9.3055059690,
+    "q_limited": -9.3054261256
+  }
+}

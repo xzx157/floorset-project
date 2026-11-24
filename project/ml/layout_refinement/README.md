@@ -54,6 +54,8 @@ v032 参考 GoodFloorplan 类局部搜索与 Generalizable CBL floorplanner，�
 
 v033 实现论文式连续局部搜索轨迹与 replay candidate-Q。初版训练12条轨迹/48个转移；扩展版加入每题3个参考扰动和16候选菜单，合并训练120个转移、验证72个转移。Q 平均即时奖励从行为策略2.834提升到3.795，低于oracle5.819；P0N 中 Q 最终名额和受限Q均为0胜/18平/0负，Q自动接管孩子/frontier仍有9次回退。受限Q保持raw安全边界但尚未产生增益。[设计](experiments/versions/v033_replay_q/DESIGN.md) · [P0N 结果](experiments/versions/v033_replay_q/RESULTS.md)
 
+v034 在与旧GroupFlow报告相同的24个内部验证初值上做同集同种子比较。GroupFlow基线复现为5.082787；固定拓扑28LP为4.812173，raw拓扑搜索28LP为4.609808，受限Q为4.609812。拓扑搜索相对GroupFlow降低9.306%，23胜1负，24/24硬合法。入口支持`--per-scale 8`扩大到48例。[设计](experiments/versions/v034_groupflow_scale/DESIGN.md) · [P0O 结果](experiments/versions/v034_groupflow_scale/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -200,6 +202,10 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [audit_p0n.py（replay Q）](experiments/versions/v033_replay_q/audit_p0n.py) | raw、Q最终名额和Q控制图的固定LP审计 |
 | [RESULTS.md（replay Q）](experiments/versions/v033_replay_q/RESULTS.md) | 轨迹学习和P0N回退结果 |
 | [VALIDATION.json（replay Q）](experiments/versions/v033_replay_q/VALIDATION.json) | 轨迹、Q、P0N、指纹和未采用状态 |
+| [DESIGN.md（GroupFlow scale）](experiments/versions/v034_groupflow_scale/DESIGN.md) | 24/48例GroupFlow同起点和等LP对照协议 |
+| [audit_p0o.py（GroupFlow scale）](experiments/versions/v034_groupflow_scale/audit_p0o.py) | GroupFlow、固定尺寸、raw拓扑和受限Q比较 |
+| [RESULTS.md（GroupFlow scale）](experiments/versions/v034_groupflow_scale/RESULTS.md) | 24例GroupFlow基线复现和9.306%改善 |
+| [VALIDATION.json（GroupFlow scale）](experiments/versions/v034_groupflow_scale/VALIDATION.json) | 同集抽样、LP、合法性和聚合结果 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |
