@@ -40,6 +40,12 @@ v025 对 PPO 熵正则做 0/0.001/0.01/0.03 消融。四种设置都轻微降低
 
 v026 比较局部 pairwise Actor 的 1/2/3 个最终入围名额。1 和 2 个名额在18个配对中完全相同，3个名额在80模块题回退并把加权成本升到1.828844；说明收益不是被单个入围名额截断，继续增加 Actor 名额无益。[设计](experiments/versions/v026_local_multislot_actor/DESIGN.md) · [P0G 结果](experiments/versions/v026_local_multislot_actor/RESULTS.md)
 
+v027 将监督覆盖扩到每题六个跨深度父菜单，并与浅层标签合并训练。离线 top-1 regret 降到 0.014993、pairwise accuracy 达到 81.29%，但 P0H 中深层跨菜单模型仍与 raw 完全相同；因此当前瓶颈不是继续增加同类排序标签。[设计](experiments/versions/v027_deep_rank_supervision/DESIGN.md) · [P0H 结果](experiments/versions/v027_deep_rank_supervision/RESULTS.md)
+
+v028 固定 raw 搜索图，对 32 个 raw/Actor/深度/分位混合候选做实际精评。18 个配对中只有 2 个题存在 raw 前六之外的赢家，均为 60 模块题的同一类第 49 位候选；sampled oracle 加权 Cost 为 1.823868，raw 为 1.824128，说明覆盖缺口存在但很稀疏。[设计](experiments/versions/v028_cache_oracle/DESIGN.md) · [P0I 结果](experiments/versions/v028_cache_oracle/RESULTS.md)
+
+v029 从完整 raw 缓存采集分位尾部标签，保留全缓存 raw 排名，并比较硬负样本 pairwise、显式恢复评分、双尾部门额及校准门控。原验证采样中显式恢复评分取得 3 胜 / 15 平 / 0 负和 0.0780% 加权改善，但换种子及新 36 配对不能稳定复现，门控也未保留真正收益。尾部监督保留为研究入口，不替换 raw。[设计](experiments/versions/v029_tail_supervision/DESIGN.md) · [P0J 结果](experiments/versions/v029_tail_supervision/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -139,6 +145,26 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [audit_p0g.py（multi-slot Actor）](experiments/versions/v026_local_multislot_actor/audit_p0g.py) | raw与1/2/3 Actor名额对照 |
 | [RESULTS.md（multi-slot Actor）](experiments/versions/v026_local_multislot_actor/RESULTS.md) | 2名额冗余和3名额回退 |
 | [VALIDATION.json（multi-slot Actor）](experiments/versions/v026_local_multislot_actor/VALIDATION.json) | 固定工作量、P0G和未采用状态 |
+| [DESIGN.md（deep rank）](experiments/versions/v027_deep_rank_supervision/DESIGN.md) | 六个跨深度父菜单、标签合并和P0H协议 |
+| [deep_labels.py（deep rank）](experiments/versions/v027_deep_rank_supervision/deep_labels.py) | 多父节点选择、深度/来源覆盖和真实精评 |
+| [collect_deep.py（deep rank）](experiments/versions/v027_deep_rank_supervision/collect_deep.py) | 训练/验证深层跨菜单标签采集 |
+| [train_deep.py（deep rank）](experiments/versions/v027_deep_rank_supervision/train_deep.py) | 浅层与深层标签合并的跨菜单排序训练 |
+| [audit_p0h.py（deep rank）](experiments/versions/v027_deep_rank_supervision/audit_p0h.py) | raw、局部、浅层跨菜单、深层跨菜单及混合入围 |
+| [DESIGN.md（cache oracle）](experiments/versions/v028_cache_oracle/DESIGN.md) | 完整搜索缓存的混合采样覆盖协议 |
+| [basket.py（cache oracle）](experiments/versions/v028_cache_oracle/basket.py) | raw/Actor/来源/深度/分位确定性入篮 |
+| [audit_p0i.py（cache oracle）](experiments/versions/v028_cache_oracle/audit_p0i.py) | 固定搜索图的32候选sampled oracle审计 |
+| [DESIGN.md（tail supervision）](experiments/versions/v029_tail_supervision/DESIGN.md) | 全缓存尾部分位、硬负样本、恢复评分和门控协议 |
+| [tail_data.py（tail supervision）](experiments/versions/v029_tail_supervision/tail_data.py) | 完整raw缓存候选与真实post-sizing标签 |
+| [collect_tail.py（tail supervision）](experiments/versions/v029_tail_supervision/collect_tail.py) | 训练/验证尾部监督采集入口 |
+| [tail_ranking.py（tail supervision）](experiments/versions/v029_tail_supervision/tail_ranking.py) | 全缓存raw排名保留、硬负样本pairwise和指标 |
+| [train_tail.py（tail supervision）](experiments/versions/v029_tail_supervision/train_tail.py) | 硬负样本Actor训练与检查点选择 |
+| [tail_value.py（tail supervision）](experiments/versions/v029_tail_supervision/tail_value.py) | 显式raw排名恢复评分与校准分类器 |
+| [train_tail_value.py（tail supervision）](experiments/versions/v029_tail_supervision/train_tail_value.py) | 尾部恢复评分训练和验证 |
+| [train_tail_classifier.py（tail supervision）](experiments/versions/v029_tail_supervision/train_tail_classifier.py) | 恢复概率分类及阈值校准 |
+| [guide.py（tail supervision）](experiments/versions/v029_tail_supervision/guide.py) | 尾部Actor、恢复评分、双部门与门控入围 |
+| [audit_p0j.py（tail supervision）](experiments/versions/v029_tail_supervision/audit_p0j.py) | raw、直接Actor及四种尾部恢复固定LP审计 |
+| [RESULTS.md（tail supervision）](experiments/versions/v029_tail_supervision/RESULTS.md) | 原验证正收益、换种子和新采样不可复现 |
+| [VALIDATION.json（tail supervision）](experiments/versions/v029_tail_supervision/VALIDATION.json) | 数据、离线指标、P0J和未采用状态 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

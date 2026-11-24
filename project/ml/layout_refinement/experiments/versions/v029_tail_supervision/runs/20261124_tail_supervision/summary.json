@@ -1,0 +1,28 @@
+{
+  "status": "tail_recovery_not_adopted",
+  "groupflow_used": false,
+  "data": {
+    "training_groups": 18,
+    "training_labels": 576,
+    "validation_groups": 12,
+    "validation_labels": 384
+  },
+  "p0j_primary": {
+    "pairs": 18,
+    "raw": 1.8241282940196852,
+    "direct_actor": 1.8241282940196852,
+    "tail_actor": 1.8241282940196852,
+    "tail_value": 1.822705695012786,
+    "portfolio": 1.8227692714365245,
+    "gated": 1.8241282940196852
+  },
+  "p0j_fresh": {
+    "pairs": 36,
+    "raw": 1.6124322112310505,
+    "direct_actor": 1.6124327332672233,
+    "tail_actor": 1.6124327332672233,
+    "tail_value": 1.6124327332672233,
+    "portfolio": 1.612481319929724,
+    "gated": 1.6124327332672233
+  }
+}
