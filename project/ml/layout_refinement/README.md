@@ -64,6 +64,8 @@ v037 在独立种子、24个reference-perturbation validation初值上比较256/
 
 v038 使用最新图PPO和数据质量模型的公开refiner，在真实10秒预算下比较512/1024/4096 fast cap。两个独立种子共48例，24/24可行；主种子加权Cost为1.538391/1.495607/1.542405，4096未优于512。合并512/1024为1.563732/1.541882，但普通平均1.477252/1.478394、逐例2胜/40平/6负，收益由少数大规模题主导。因此保持公开默认cap不变，下一步优先调整screening与sizing时间分配。[设计](experiments/versions/v038_time_budget/DESIGN.md) · [P0S 结果](experiments/versions/v038_time_budget/RESULTS.md)
 
+v039 按 Learn-to-Floorplan/GoodFloorplan/Generalizable CBL/Hybrid RL+GA 的线索重建 RL 角色：加入全局 ECBL swap/relocate、67维关系动作特征、3模型 ensemble Q、future-raw 与真实 post-sizing 两种标签，并提供 stock raw 保底 portfolio。三轮独立内部验证共36例、每例40 LP；`stock + global/Q` 相对 stock raw 为3胜/30平/3负，加权Cost 1.347888→1.347497、普通均值1.512986→1.510709，但使用768而非512 fast score，收益集中在少数60/80模块题。未达到采用门槛，保留为研究入口。[设计](experiments/versions/v039_relational_lookahead/DESIGN.md) · [论文映射](experiments/versions/v039_relational_lookahead/REFERENCE_NOTES.md) · [P0T 结果](experiments/versions/v039_relational_lookahead/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -233,6 +235,21 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [audit_p0s.py（time budget）](experiments/versions/v038_time_budget/audit_p0s.py) | 实际耗时、fast/LP、停止原因和官方Cost审计 |
 | [RESULTS.md（time budget）](experiments/versions/v038_time_budget/RESULTS.md) | 两个种子48例的时间受限结果与不切换决定 |
 | [VALIDATION.json（time budget）](experiments/versions/v038_time_budget/VALIDATION.json) | 公开模型指纹、48例聚合和回归结果 |
+| [DESIGN.md（relational lookahead）](experiments/versions/v039_relational_lookahead/DESIGN.md) | 全局ECBL动作、关系特征、future-raw/post-sizing Q与raw保底协议 |
+| [REFERENCE_NOTES.md（relational lookahead）](experiments/versions/v039_relational_lookahead/REFERENCE_NOTES.md) | 四篇floorplan RL/CBL/GA论文与本版实现的映射和缺口 |
+| [operators.py（relational lookahead）](experiments/versions/v039_relational_lookahead/operators.py) | 原ECBL编辑与全局 relocate |
+| [environment.py（relational lookahead）](experiments/versions/v039_relational_lookahead/environment.py) | 结构引导global swap/relocate及67维关系动作特征 |
+| [features.py（relational lookahead）](experiments/versions/v039_relational_lookahead/features.py) | 菜单raw排名、Actor prior、历史最优和关系动作的Q输入schema |
+| [collect.py（relational lookahead）](experiments/versions/v039_relational_lookahead/collect.py) | 候选短程future-raw rollout与MC标签 |
+| [collect_actual.py（relational lookahead）](experiments/versions/v039_relational_lookahead/collect_actual.py) | 内部训练状态的真实4-LP post-sizing Q标签 |
+| [q_model.py（relational lookahead）](experiments/versions/v039_relational_lookahead/q_model.py) | 3模型ensemble、归一化、pairwise ranking和推理不确定性 |
+| [train.py（relational lookahead）](experiments/versions/v039_relational_lookahead/train.py) | future-raw/post-sizing绝对目标及gain-over-raw目标训练入口 |
+| [search.py（relational lookahead）](experiments/versions/v039_relational_lookahead/search.py) | Q-controlled图扩展与raw-protected直接对照入口 |
+| [portfolio.py（relational lookahead）](experiments/versions/v039_relational_lookahead/portfolio.py) | 原stock raw beam与global/Q探索的候选合并和共享sizing |
+| [audit_p0t.py（relational lookahead）](experiments/versions/v039_relational_lookahead/audit_p0t.py) | 三个独立种子的等LP、非等fast-score P0T审计 |
+| [RESULTS.md（relational lookahead）](experiments/versions/v039_relational_lookahead/RESULTS.md) | 36例分种子结果、回退和未采用决定 |
+| [VALIDATION.json（relational lookahead）](experiments/versions/v039_relational_lookahead/VALIDATION.json) | 129项回归、权重/运行指纹与P0T聚合 |
+| [SELECTION.json（relational lookahead）](experiments/versions/v039_relational_lookahead/SELECTION.json) | 公开前冻结的未采用决定与默认入口 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

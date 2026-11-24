@@ -1,0 +1,27 @@
+{
+  "phase": "P0T",
+  "groupflow_used": false,
+  "data_source": {
+    "version": "floorset_lite_reference_perturbed",
+    "split": "validation",
+    "perturb_steps": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d",
+    "dataset_manifest_sha256": "ba49d19b72d93bf0ca5e89b889c02772f1211e087e4b4e7e71c544b43d79068a",
+    "groupflow_used": false
+  },
+  "actor_sha256": "c518fd62ea8ee6ac7f49f2b4240dff648649b0842c3a8e4ca00483a321a91031",
+  "reference_model_sha256": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+  "post_model_sha256": "b7f1069b1fae8ed70d6dfb0d25bf00aa79f9bf19610b99d28ab573532548c23a",
+  "q_model_sha256": "6435c4130283f15af1df2ce1a304c0488135ba11dc78721b8e30e0c13f2799b7",
+  "fast_scores": 512,
+  "target_lp": 40,
+  "proposals": 32,
+  "search_seconds": 90.0,
+  "per_lp_seconds": 0.5,
+  "seed": 20261254
+}

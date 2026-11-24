@@ -1,0 +1,8 @@
+{
+  "adopt_as_default": false,
+  "default_unchanged": "v032_deferred_quality",
+  "reason": "Three independent 12-case internal audits produced only 3 wins, 30 ties and 3 losses versus stock raw while requiring 768 instead of 512 fast scores; gains were concentrated and not robust enough to replace the raw-protected entry.",
+  "public_data_used_for_selection": false,
+  "future_raw_q": "checkpoints/relational_q_fixed_20261125.pt",
+  "post_sizing_q": "checkpoints/relational_post_q_20261125_v2.pt"
+}
