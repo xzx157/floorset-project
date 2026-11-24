@@ -72,6 +72,8 @@ v041 将 ECBL crossover 从“只重组S”升级为完整 `(block,L,T)` record 
 
 v042 按论文动作和奖励重做 RL：state来自GA child，动作为二元accept/reject，episode终局奖励来自真实4-LP sizing后成本，RL精修child可进入GA population。训练得到5正/11零/8负真实终局奖励，但P0V中阈值0.5和0均与GA raw六题全平，未发现新的最终赢家。该版保留为论文式动作/奖励基线和负结果，不替换默认入口。[设计](experiments/versions/v042_sizing_aware_accept_reject/DESIGN.md) · [结果](experiments/versions/v042_sizing_aware_accept_reject/RESULTS.md) · [论文差异](experiments/versions/v042_sizing_aware_accept_reject/REFERENCE_NOTES.md)
 
+v043 补齐 refinement 路线剩下的状态、动作和 GA 接入差异：每个真实 block 加入 CBL 顺序/方向/覆盖/墙/虚假房间特征，对当前完整合法 ECBL 邻域做有界 query-key attention，并把真实 4-LP sizing 终局奖励与 raw listwise 辅助损失结合。训练得到6正/16零/2负；P0W 的 GA+RL 相对 GA raw 为1胜/4平/1负，但在相同 raw 预算下 matched GA 在3题更好，因此只保留为研究实现，不替换默认入口。本版明确不做逐块顺序构造，因为输入始终是完整合法布局。[设计](experiments/versions/v043_action_attention_refinement/DESIGN.md) · [结果](experiments/versions/v043_action_attention_refinement/RESULTS.md) · [论文差异](experiments/versions/v043_action_attention_refinement/REFERENCE_NOTES.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -281,6 +283,15 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [RESULTS.md（sizing-aware RL）](experiments/versions/v042_sizing_aware_accept_reject/RESULTS.md) | 真实终局奖励分布、阈值消融与未采用决定 |
 | [VALIDATION.json（sizing-aware RL）](experiments/versions/v042_sizing_aware_accept_reject/VALIDATION.json) | 136项回归、权重与P0V指纹 |
 | [SELECTION.json（sizing-aware RL）](experiments/versions/v042_sizing_aware_accept_reject/SELECTION.json) | v042未采用决定 |
+| [DESIGN.md（action-attention RL）](experiments/versions/v043_action_attention_refinement/DESIGN.md) | 完整 ECBL 布局上的 CBL 状态、全动作 attention 和真实 sizing 奖励协议 |
+| [cbl.py（action-attention RL）](experiments/versions/v043_action_attention_refinement/cbl.py) | block 级 CBL 拓扑特征与受影响真/假房间端点特征 |
+| [policy.py（action-attention RL）](experiments/versions/v043_action_attention_refinement/policy.py) | HyperGCN + CBL、归一化 query-key actor 和 critic |
+| [train.py（action-attention RL）](experiments/versions/v043_action_attention_refinement/train.py) | GA child 菜单采样、listwise warm-start、PPO 和真实 sizing 终止奖励 |
+| [search.py（action-attention RL）](experiments/versions/v043_action_attention_refinement/search.py) | improvement-only 全动作精修及 RL child 的 GA/archive 接入 |
+| [audit_p0w.py（action-attention RL）](experiments/versions/v043_action_attention_refinement/audit_p0w.py) | stock/GA/GA+RL 与等 raw matched GA 的 P0W 对照 |
+| [RESULTS.md（action-attention RL）](experiments/versions/v043_action_attention_refinement/RESULTS.md) | 训练奖励、P0W 消融和未采用依据 |
+| [VALIDATION.json（action-attention RL）](experiments/versions/v043_action_attention_refinement/VALIDATION.json) | 回归测试、权重和 P0W 指纹 |
+| [SELECTION.json（action-attention RL）](experiments/versions/v043_action_attention_refinement/SELECTION.json) | v043 未采用决定 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

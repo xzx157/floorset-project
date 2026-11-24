@@ -80,6 +80,8 @@ v041 将 ECBL crossover 升级为完整 `(block,L,T)` record 重组并修复 per
 
 v042 进一步把RL动作改为论文式二元accept/reject，并把真实4-LP sizing后成本作为GA-child episode终局奖励。训练得到5正/11零/8负的真实奖励，但P0V阈值0.5和0均与GA raw六题全平，没有产生新的最终赢家；该版保留为动作/奖励对齐基线，不替换默认入口。[设计](ml/layout_refinement/experiments/versions/v042_sizing_aware_accept_reject/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v042_sizing_aware_accept_reject/RESULTS.md) · [论文差异](ml/layout_refinement/experiments/versions/v042_sizing_aware_accept_reject/REFERENCE_NOTES.md)
 
+v043 在完整合法布局精修上补齐 CBL 状态和全动作集 attention：block 级顺序/方向/覆盖/墙/虚假房间特征、受影响端点特征、归一化 query-key 打分、真实4-LP sizing 终止奖励以及 GA child 注入。训练得到6正/16零/2负；P0W 的 GA+RL 为1胜/4平/1负，但 matched GA 仍更好，因此保留为研究实现，不替换默认入口。[设计](ml/layout_refinement/experiments/versions/v043_action_attention_refinement/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v043_action_attention_refinement/RESULTS.md) · [论文差异](ml/layout_refinement/experiments/versions/v043_action_attention_refinement/REFERENCE_NOTES.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -1069,14 +1071,122 @@ project/
 │   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
 │   │   │       │   └── audit_p0r.py  该模块对应的数据、模型或几何实现
-│   │   │       └── v038_time_budget/
-│   │   │           ├── runs/
-│   │   │           │   └── 20261124_time_budget/
-│   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       ├── v038_time_budget/
+│   │   │       │   ├── runs/
+│   │   │       │   │   └── 20261124_time_budget/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   └── audit_p0s.py  该模块对应的数据、模型或几何实现
+│   │   │       ├── v039_relational_lookahead/
+│   │   │       │   ├── runs/
+│   │   │       │   │   ├── p0t_full_20261125/
+│   │   │       │   │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │       │   │   │   └── p0t.json  具名实验、审计或性能证据与指纹
+│   │   │       │   │   ├── p0t_full_secondseed_20261125/
+│   │   │       │   │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │       │   │   │   └── p0t.json  具名实验、审计或性能证据与指纹
+│   │   │       │   │   └── p0t_full_thirdseed_20261125/
+│   │   │       │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │       │   │       └── p0t.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── .gitignore  数据、权重和完整输出的忽略规则
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── REFERENCE_NOTES.md  该主题的协议、来源、实施及复现说明
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   ├── __init__.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── audit_p0t.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── collect.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── collect_actual.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── environment.py  拓扑候选、原始布局与策略观测提取
+│   │   │       │   ├── features.py  允许输入与精评前原始拓扑的显式质量特征
+│   │   │       │   ├── operators.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── portfolio.py  残余软约束候选组合的内部研究
+│   │   │       │   ├── q_model.py  候选Q网络、replay、目标网络和Bellman训练
+│   │   │       │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       │   └── train.py  该模块对应的数据、模型或几何实现
+│   │   │       ├── v040_hypergraph_ga_rl/
+│   │   │       │   ├── runs/
+│   │   │       │   │   ├── p0u_final_pilot_20261125/
+│   │   │       │   │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │       │   │   │   └── p0u.json  具名实验、审计或性能证据与指纹
+│   │   │       │   │   └── p0u_final_secondseed_20261125/
+│   │   │       │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │       │   │       └── p0u.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── .gitignore  数据、权重和完整输出的忽略规则
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── REFERENCE_NOTES.md  该主题的协议、来源、实施及复现说明
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   ├── __init__.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── audit_p0u.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── genome.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── hypergraph.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       │   └── train.py  该模块对应的数据、模型或几何实现
+│   │   │       ├── v041_semantic_ga_ppo/
+│   │   │       │   ├── runs/
+│   │   │       │   │   ├── p0u_final_pilot_20261125/
+│   │   │       │   │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │       │   │   │   └── p0u.json  具名实验、审计或性能证据与指纹
+│   │   │       │   │   ├── p0u_final_secondseed_20261125/
+│   │   │       │   │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │       │   │   │   └── p0u.json  具名实验、审计或性能证据与指纹
+│   │   │       │   │   ├── p0u_parent_policy_seed1_20261125/
+│   │   │       │   │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │       │   │   │   └── p0u.json  具名实验、审计或性能证据与指纹
+│   │   │       │   │   └── p0u_parent_policy_seed2_20261125/
+│   │   │       │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │       │   │       └── p0u.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── .gitignore  数据、权重和完整输出的忽略规则
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── REFERENCE_NOTES.md  该主题的协议、来源、实施及复现说明
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   ├── __init__.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── audit_p0u.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── genome.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── hypergraph.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       │   └── train.py  该模块对应的数据、模型或几何实现
+│   │   │       ├── v042_sizing_aware_accept_reject/
+│   │   │       │   ├── runs/
+│   │   │       │   │   ├── p0v_population_pilot_20261125/
+│   │   │       │   │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │       │   │   │   └── p0u.json  具名实验、审计或性能证据与指纹
+│   │   │       │   │   └── p0v_population_threshold0_20261125/
+│   │   │       │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │       │   │       └── p0u.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── .gitignore  数据、权重和完整输出的忽略规则
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── REFERENCE_NOTES.md  该主题的协议、来源、实施及复现说明
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   ├── __init__.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── audit_p0u.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── genome.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── hypergraph.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── policy.py  CPU策略、观测版本与旧权重迁移
+│   │   │       │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       │   └── train.py  该模块对应的数据、模型或几何实现
+│   │   │       └── v043_action_attention_refinement/
+│   │   │           ├── .gitignore  数据、权重和完整输出的忽略规则
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │           ├── REFERENCE_NOTES.md  该主题的协议、来源、实施及复现说明
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │           ├── SELECTION.json  具名实验、审计或性能证据与指纹
 │   │   │           ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │           └── audit_p0s.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── __init__.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── audit_p0w.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── cbl.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── policy.py  CPU策略、观测版本与旧权重迁移
+│   │   │           ├── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │           └── train.py  该模块对应的数据、模型或几何实现
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -1124,6 +1234,7 @@ project/
 │   ├── test_optimizer.py  统一官方输入、完整solve计时和坐标重评分
 │   └── update_file_inventory.py  根据Git维护README的每文件目录树
 ├── tests/
+│   ├── test_action_attention_refinement.py  对应算法与接口的自动检查
 │   ├── test_annealed_sizing.py  对应算法与接口的自动检查
 │   ├── test_balanced_search.py  对应算法与接口的自动检查
 │   ├── test_bounded_quality.py  对应算法与接口的自动检查
@@ -1152,16 +1263,20 @@ project/
 │   ├── test_groupflow_scale.py  对应算法与接口的自动检查
 │   ├── test_guarded_polish.py  对应算法与接口的自动检查
 │   ├── test_guided_topology.py  对应算法与接口的自动检查
+│   ├── test_hypergraph_ga_rl.py  对应算法与接口的自动检查
 │   ├── test_local_multislot_actor.py  对应算法与接口的自动检查
 │   ├── test_local_walk.py  对应算法与接口的自动检查
 │   ├── test_physics.py  对应算法与接口的自动检查
 │   ├── test_random_start.py  对应算法与接口的自动检查
 │   ├── test_rank_supervised_actor_ppo.py  对应算法与接口的自动检查
 │   ├── test_reference_graph_ppo.py  对应算法与接口的自动检查
+│   ├── test_relational_lookahead.py  对应算法与接口的自动检查
 │   ├── test_replay_q.py  对应算法与接口的自动检查
 │   ├── test_rl_geometry.py  对应算法与接口的自动检查
 │   ├── test_selection_ppo.py  对应算法与接口的自动检查
+│   ├── test_semantic_ga_ppo.py  对应算法与接口的自动检查
 │   ├── test_shape_neighborhood.py  对应算法与接口的自动检查
+│   ├── test_sizing_aware_accept_reject.py  对应算法与接口的自动检查
 │   ├── test_sizing_first.py  对应算法与接口的自动检查
 │   ├── test_soft_observation.py  对应算法与接口的自动检查
 │   ├── test_structural_actor_ppo.py  对应算法与接口的自动检查
