@@ -34,6 +34,8 @@ v022 将 Actor 输入扩为 45 维，增加菜单 raw 排名、相对成本、�
 
 v023 用真实 post-sizing 候选成本训练 pairwise/listwise Actor。pairwise 在内部菜单验证达到 75% pairwise accuracy，P0E 相对 raw 为 3 胜 / 15 平 / 0 负，但改善全部来自一道 40 模块题，官方加权仅改善 0.0067%；listwise 在大规模题回退，PPO 微调奖励全为零。pairwise 保留为研究候选，不替换默认 raw。[设计](experiments/versions/v023_rank_supervised_actor_ppo/DESIGN.md) · [P0E 结果](experiments/versions/v023_rank_supervised_actor_ppo/RESULTS.md)
 
+v024 将监督单位扩展为同一原始题的全部已评价候选。跨菜单排序在同题24候选上把加权 top-1 regret 从0.010536降到0.005903，并达到约79% pairwise accuracy；但 P0F 中独立跨菜单入围退化为 raw，混合入围退化为局部 pairwise，说明当前每题两个菜单的标签没有泛化到完整搜索缓存。[设计](experiments/versions/v024_cross_menu_ranker/DESIGN.md) · [P0F 结果](experiments/versions/v024_cross_menu_ranker/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -116,6 +118,14 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [audit_p0e.py（rank-supervised Actor）](experiments/versions/v023_rank_supervised_actor_ppo/audit_p0e.py) | raw、旧Actor、监督Actor和监督后PPO固定LP对照 |
 | [RESULTS.md（rank-supervised Actor）](experiments/versions/v023_rank_supervised_actor_ppo/RESULTS.md) | 排序验证、P0E小规模收益和大规模回退 |
 | [VALIDATION.json（rank-supervised Actor）](experiments/versions/v023_rank_supervised_actor_ppo/VALIDATION.json) | 标签规模、排序指标和pairwise研究候选状态 |
+| [DESIGN.md（cross-menu ranker）](experiments/versions/v024_cross_menu_ranker/DESIGN.md) | 同题跨菜单质量排序、全局入围和P0F协议 |
+| [cross_ranking.py（cross-menu ranker）](experiments/versions/v024_cross_menu_ranker/cross_ranking.py) | 跨菜单标签合并、训练和排序指标 |
+| [train_cross.py（cross-menu ranker）](experiments/versions/v024_cross_menu_ranker/train_cross.py) | 跨菜单pairwise/listwise训练入口 |
+| [environment.py（cross-menu ranker）](experiments/versions/v024_cross_menu_ranker/environment.py) | 为搜索节点绑定45维候选特征 |
+| [guide.py（cross-menu ranker）](experiments/versions/v024_cross_menu_ranker/guide.py) | 全局Actor score入围和raw/local/cross混合选择 |
+| [audit_p0f.py（cross-menu ranker）](experiments/versions/v024_cross_menu_ranker/audit_p0f.py) | raw、局部、跨菜单1/2名额及混合入围固定LP对照 |
+| [RESULTS.md（cross-menu ranker）](experiments/versions/v024_cross_menu_ranker/RESULTS.md) | 离线排序改善和P0F无闭环收益 |
+| [VALIDATION.json（cross-menu ranker）](experiments/versions/v024_cross_menu_ranker/VALIDATION.json) | 跨菜单指标、P0F和未采用状态 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

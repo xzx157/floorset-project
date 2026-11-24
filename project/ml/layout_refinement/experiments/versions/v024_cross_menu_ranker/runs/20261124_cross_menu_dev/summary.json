@@ -1,0 +1,21 @@
+{
+  "status": "cross_menu_not_adopted",
+  "scope": "reference-only internal development audit",
+  "groupflow_used": false,
+  "validation_groups": 12,
+  "candidates_per_group": 24,
+  "cross_menu_ranking": {
+    "uniform_pairwise_regret": 0.0059087519,
+    "uniform_pairwise_accuracy": 0.7846,
+    "uniform_both_regret": 0.0059029308,
+    "uniform_both_accuracy": 0.7899
+  },
+  "p0f": {
+    "pairs": 18,
+    "raw": 1.8241282940,
+    "local_pairwise": 1.8240060612,
+    "cross_actor_1": 1.8241282940,
+    "cross_actor_2": 1.8241282940,
+    "hybrid": 1.8240060612
+  }
+}
