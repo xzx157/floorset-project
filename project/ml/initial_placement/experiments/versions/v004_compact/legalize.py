@@ -131,7 +131,7 @@ def project(rectangles, flags, directions, contacts, strict, alternative=False, 
     solver = osqp.OSQP()
     solver.setup(P=sparse.csc_matrix(np.triu(matrix)), q=linear, A=constraint_matrix,
                  l=np.array(lower), u=np.array(upper), verbose=False, eps_abs=1e-9, eps_rel=1e-9,
-                 max_iter=6000, polishing=True, time_limit=2.0)
+                 max_iter=6000, polish=True, time_limit=2.0)
     solver.warm_start(x=np.concatenate((rectangles[:, :2].T.reshape(-1), [rectangles[:, 0].min(), (rectangles[:, 0]+widths).max(),
                                                  rectangles[:, 1].min(), (rectangles[:, 1]+heights).max()])))
     solution = solver.solve()

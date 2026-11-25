@@ -125,7 +125,7 @@ def polish(rectangles,areas,flags,known,b2b,p2b,pins,budget):
         if remaining<=.001:break
         a=sparse.csc_matrix((values,(rows,cols)),shape=(len(lower),size))
         solver=osqp.OSQP();solver.setup(P=sparse.csc_matrix(np.triu(matrix)),q=linear,A=a,l=np.array(lower),u=np.array(upper),
-            verbose=False,eps_abs=1e-9,eps_rel=1e-9,max_iter=3000,polishing=True,time_limit=max(.001,remaining),check_termination=10)
+            verbose=False,eps_abs=1e-9,eps_rel=1e-9,max_iter=3000,polish=True,time_limit=max(.001,remaining),check_termination=10)
         solver.warm_start(x=initial);solution=solver.solve()
         if solution.x is None or not np.isfinite(solution.x).all():break
         candidate=best.copy();candidate[:,:2]=np.maximum(0.,np.round(solution.x[:2*n].reshape(2,n).T*scale/(2.**-24))*(2.**-24))

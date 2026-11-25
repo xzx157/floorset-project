@@ -736,6 +736,7 @@ project/
 │   │   │   └── INDEX.md  全部正式运行及结果索引
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── fetch_transformer_data.py  固定原始分片下载和SHA校验
+│   │   ├── requirements-test.txt  OSQP 0.6 compatibility dependency for legacy initial-placement tests
 │   │   ├── train_transformer.py  单GPU训练、内部验证和恢复
 │   │   └── transformer_dataset.py  原始分片、审计绑定、允许几何和干净划分
 │   ├── layout_refinement/

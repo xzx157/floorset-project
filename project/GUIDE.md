@@ -15,6 +15,7 @@ python -m venv .venv
 $python = '.\.venv\Scripts\python.exe'
 & $python -m pip install torch==2.14.1+cpu --index-url https://download.pytorch.org/whl/cpu
 & $python -m pip install -r project/docs/environment-windows-cpu.txt
+& $python -m pip install -r project/ml/initial_placement/requirements-test.txt
 & $python -m pip check
 ```
 

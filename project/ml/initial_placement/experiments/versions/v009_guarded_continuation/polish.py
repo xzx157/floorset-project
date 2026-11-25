@@ -126,7 +126,7 @@ def polish(rectangles,areas,flags,known,b2b,p2b,pins,budget,attempts=4,determini
         if remaining<=.001:break
         a=sparse.csc_matrix((values,(rows,cols)),shape=(len(lower),size))
         settings=dict(verbose=False,eps_abs=1e-9,eps_rel=1e-9,max_iter=1000 if deterministic else 3000,
-                      polishing=True,time_limit=5. if deterministic else max(.001,remaining),check_termination=10)
+                      polish=True,time_limit=5. if deterministic else max(.001,remaining),check_termination=10)
         if deterministic:settings['adaptive_rho_interval']=25
         solver=osqp.OSQP();solver.setup(P=sparse.csc_matrix(np.triu(matrix)),q=linear,A=a,l=np.array(lower),u=np.array(upper),**settings)
         solver.warm_start(x=initial);solution=solver.solve()

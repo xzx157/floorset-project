@@ -2,6 +2,16 @@
 
 当前推荐 **v020_refined_reference**：官方约束 → Transformer → 连续/面积锥候选 → 高精度QP → 共享形状与位置联合精修 → 原编号(x,y,w,h)。v023 实验入口在 v020 之后执行 ECBL 拓扑 PPO 搜索。
 
+## 测试依赖
+
+旧初始布局测试使用 OSQP 0.6 API。若全量测试在导入 `osqp` 时失败，从仓库根目录执行：
+
+```powershell
+& .\project\.venv\Scripts\python.exe -m pip install -r project/ml/initial_placement/requirements-test.txt
+```
+
+历史 QP 代码统一使用 OSQP 参数名 `polish`，不再使用不存在的 `polishing`。
+
 向第二阶段交接时遵循[交接协议 v2](../../docs/RL_HANDOFF_V2.md)：现有 `solve` 的合法矩形仍由适配器包装，并记录来源版本和权重指纹；固定 room 和 block 映射由 RL 阶段在拓扑/尺寸确定后解码，第一阶段接口不变。
 
 公开100例全部硬合法、非负且坐标重评分一致。**Alpha官方历史逐例时间参考0.739267，本地R=1分1.042542，完整solve95.56秒**；参考估分不是榜单。相对v008有98例改善、2例持平；0.7尚未达到。[完整公式项、计时和审计](experiments/versions/v020_refined_reference/RESULTS.md)
@@ -27,6 +37,7 @@
 | [RESULTS.md（v033）](experiments/versions/v033_budgeted_quality/RESULTS.md) | 保留实验入口的内部证据、公开合法性和完整 solve 计时 |
 | `experiments/versions/v033_budgeted_quality/runs/` | 统一公开最终验收的配置、摘要、诊断和本地完整坐标 |
 | [README.md](README.md) | 当前接口、源码、产物及修改位置 |
+| [requirements-test.txt](requirements-test.txt) | 旧初始布局测试的 OSQP 0.6 兼容依赖 |
 | [my_optimizer.py（v023）](experiments/versions/v023_topology_ppo/my_optimizer.py) | v020 合法初值与 ECBL PPO 轮末评价的两阶段入口 |
 | [my_optimizer.py（v028）](experiments/versions/v028_soft_observation_ppo/my_optimizer.py) | GroupFlow 合法初值与 13/36 维软约束观测 PPO 的集成入口 |
 | [CHECKPOINTS.json（v028）](experiments/versions/v028_soft_observation_ppo/CHECKPOINTS.json) | v010 本地 v2 策略文件位置 |

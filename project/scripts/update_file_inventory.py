@@ -172,6 +172,8 @@ DESCRIPTIONS = {
 
 
 def describe(path):
+    if path.name == 'requirements-test.txt':
+        return 'OSQP 0.6 compatibility dependency for legacy initial-placement tests'
     if 'v018_graph_ppo' in path.parts or 'v019_graph_advantage' in path.parts:
         roles={'train.py':'保留拓扑Actor职责、对齐实际搜索及最终尺寸评价的PPO训练',
             'inference.py':'原GuidedTopologyRefiner与新奖励权重元数据的严格加载',

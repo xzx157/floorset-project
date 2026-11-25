@@ -137,7 +137,7 @@ def flexible_projection(rectangles, flags, directions, tree, contact_hard=True, 
         a = sparse.csc_matrix((values, (rows, columns)), shape=(len(lower), size))
         solver = osqp.OSQP()
         solver.setup(P=sparse.csc_matrix(np.triu(matrix)), q=linear, A=a, l=np.array(lower), u=np.array(upper),
-                     verbose=False, eps_abs=1e-9, eps_rel=1e-9, max_iter=8000, polishing=True, time_limit=1.5)
+                     verbose=False, eps_abs=1e-9, eps_rel=1e-9, max_iter=8000, polish=True, time_limit=1.5)
         solved = solver.solve()
         if solved.x is None or solved.info.status_val not in (1, 2):
             return best

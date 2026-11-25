@@ -108,7 +108,7 @@ def compact(rectangles, flags, quality, valid, emit, rounds=12):
         solver = osqp.OSQP()
         solver.setup(P=sparse.csc_matrix(np.triu(matrix)), q=linear, A=constraint,
                      l=lower, u=upper, verbose=False, eps_abs=1e-9, eps_rel=1e-9,
-                     max_iter=6000, polishing=True, time_limit=.5)
+                     max_iter=6000, polish=True, time_limit=.5)
         solver.warm_start(x=initial)
         result = solver.solve()
         if result.x is None or result.info.status_val not in (1, 2):
