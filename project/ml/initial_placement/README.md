@@ -8,7 +8,7 @@ v020 的原始权重可从 [GitHub Release](https://github.com/xzx157/floorset-p
 
 实验入口 v040 接在 v039 后修复残余贴边与分组。两组内部同初值实测相对 v039 加权 Cost 分别降低 0.518% 和 0.589%。官方公开百题两次均全数合法，R=1 Cost 分别为 1.035522 和 1.034453，同机 v039 为 1.034087。[v040 结果](experiments/versions/v040_v020_contacts/RESULTS.md)
 
-实验入口 v041 在 Transformer 合法化后调用 v055 拓扑调度，最后对原布局和候选运行同一 v020 几何器 A。官方 0、49、99 三题全部合法且坐标重评分一致。[流程设计](experiments/versions/v041_topology_a_q/DESIGN.md) · [验收](experiments/versions/v041_topology_a_q/RESULTS.md)
+实验入口 v041 在 Transformer 合法化后调用 v055 拓扑调度，最后对原布局和候选运行同一 v020 几何器 A。官方百题加权 Cost 为 1.041878，匹配预算的 v042 raw 为 1.041567。v043 采用 v056 的终局回报与分支切换校准，校准后的固定检查点执行 raw，百题 Cost 为 1.041825。三版均 100/100 硬合法。[旧 Q 验收](experiments/versions/v041_topology_a_q/RESULTS.md) · [raw 对照](experiments/versions/v042_topology_a_raw/RESULTS.md) · [新版与完整几何对照](experiments/versions/v043_topology_rollout_q/RESULTS.md)
 
 ## 测试依赖
 
@@ -30,6 +30,9 @@ v020 的原始权重可从 [GitHub Release](https://github.com/xzx157/floorset-p
 
 | 文件 | 职责 |
 |---|---|
+| [my_optimizer.py（v043）](experiments/versions/v043_topology_rollout_q/my_optimizer.py)、[DESIGN.md（v043）](experiments/versions/v043_topology_rollout_q/DESIGN.md) | 接入按终局回报训练并校准的拓扑调度器 |
+| [CHECKPOINTS.json（v043）](experiments/versions/v043_topology_rollout_q/CHECKPOINTS.json)、[SELECTION.json（v043）](experiments/versions/v043_topology_rollout_q/SELECTION.json)、[RESULTS.md（v043）](experiments/versions/v043_topology_rollout_q/RESULTS.md) | 终局 Q 的权重路径、冻结记录与多方法官方百题对照 |
+| [my_optimizer.py（v042）](experiments/versions/v042_topology_a_raw/my_optimizer.py)、[DESIGN.md（v042）](experiments/versions/v042_topology_a_raw/DESIGN.md)、[CHECKPOINTS.json（v042）](experiments/versions/v042_topology_a_raw/CHECKPOINTS.json)、[RESULTS.md（v042）](experiments/versions/v042_topology_a_raw/RESULTS.md) | 同预算 raw 入口、权重和官方百题对照 |
 | [my_optimizer.py（v041）](experiments/versions/v041_topology_a_q/my_optimizer.py)、[DESIGN.md（v041）](experiments/versions/v041_topology_a_q/DESIGN.md) | 合法化、拓扑 Q、最终几何 A 的实验入口和阶段计时 |
 | [CHECKPOINTS.json（v041）](experiments/versions/v041_topology_a_q/CHECKPOINTS.json)、[SELECTION.json（v041）](experiments/versions/v041_topology_a_q/SELECTION.json)、[RESULTS.md（v041）](experiments/versions/v041_topology_a_q/RESULTS.md) | 权重路径、冻结指纹与公开验收 |
 | [my_optimizer.py（v040）](experiments/versions/v040_v020_contacts/my_optimizer.py)、[DESIGN.md（v040）](experiments/versions/v040_v020_contacts/DESIGN.md) | v020、算子 Q 和接触修复的官方入口与分阶段计时 |

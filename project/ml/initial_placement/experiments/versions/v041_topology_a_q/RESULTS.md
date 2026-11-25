@@ -8,6 +8,8 @@
 
 冻结后在 CPU 两线程运行 0、49、99 号用例。全部 3/3 硬合法且坐标重评分一致，R=1 加权 Cost 为 **1.036568915**，完整 solve 合计 **11.455 秒**。0 和 49 号各完成 112 次拓扑快评和四次 A，最后保留原布局 A。99 号出现预放置锚点编码冲突，直接执行原布局 A。三题验收覆盖完整工作流与编码回退。仓库 321 项回归测试全部通过。[官方验收摘要](runs/v041_topology_a_q__my_optimizer__cases_0-49-99__20261126_013120_715934_seed20261011/summary.json)
 
+改进调度前用冻结 v041 补测全部 100 题，R=1 加权 Cost 为 **1.041878252**，100/100 硬合法且重评分一致，完整 solve 合计 **330.174 秒**。同预算 raw 的 Cost 为 **1.041566908**，旧 Q 高 0.0299%。两组各调用 A 358 次。[v041 官方 100 题摘要](runs/v041_topology_a_q__my_optimizer__cases_all100__20261126_014520_085618_seed20261011/summary.json) · [raw 对照](../v042_topology_a_raw/RESULTS.md)
+
 ```powershell
 $env:FLOORSET_DEVICE = 'cpu'
 $env:OPENBLAS_NUM_THREADS = '2'

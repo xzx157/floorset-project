@@ -96,6 +96,8 @@ v054 改为完整复用 v032 `ContextRanker`、45 维 Actor 上下文、raw 冲�
 
 v055 从冻结 Transformer 的合法化输出采集真实拓扑展开转移。学习动作决定下一类前沿节点，奖励来自部署规则选出的 A 后布局。训练 48 题、223 条转移，实际覆盖 raw 优先和浅层优先。[协议 v7](../../docs/RL_SEARCH_V7.md) · [设计](experiments/versions/v055_topology_a_q/DESIGN.md) · [结果](experiments/versions/v055_topology_a_q/RESULTS.md)
 
+v056 在 96 道合法化起点上离线穷尽两个动作的四步路径，以实际 A 后 Cost 训练浅层相对 raw 的终局优势。事后看完两类路径在训练题上的最好加权收益为 0.0025%。独立 48 题上，新版解除门槛也与 raw 全平，旧 Q 输两题。部署校准选择全程 raw。[设计](experiments/versions/v056_topology_rollout_q/DESIGN.md) · [结果](experiments/versions/v056_topology_rollout_q/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -374,6 +376,8 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [cases.py（v055）](experiments/versions/v055_topology_a_q/cases.py)、[search.py（v055）](experiments/versions/v055_topology_a_q/search.py) | 冻结 Transformer 合法化起点、前沿扩展与 A 后布局验收 |
 | [policy.py（v055）](experiments/versions/v055_topology_a_q/policy.py)、[train.py（v055）](experiments/versions/v055_topology_a_q/train.py) | 已覆盖动作掩码、反事实 A 奖励与拟合多步 Q |
 | [audit.py（v055）](experiments/versions/v055_topology_a_q/audit.py)、[RESULTS.md（v055）](experiments/versions/v055_topology_a_q/RESULTS.md) | 同合法化初值及同预算的 raw、自适应、一步和多步调度对照 |
+| [policy.py（v056）](experiments/versions/v056_topology_rollout_q/policy.py)、[train.py（v056）](experiments/versions/v056_topology_rollout_q/train.py) | 配对父节点特征、终局 Cost 回传及内部整题门槛校准 |
+| [audit.py（v056）](experiments/versions/v056_topology_rollout_q/audit.py)、[DESIGN.md（v056）](experiments/versions/v056_topology_rollout_q/DESIGN.md)、[RESULTS.md（v056）](experiments/versions/v056_topology_rollout_q/RESULTS.md) | 同预算对照、保留与解除门槛的效果 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

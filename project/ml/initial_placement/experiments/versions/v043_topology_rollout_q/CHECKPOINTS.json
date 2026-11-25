@@ -1,0 +1,11 @@
+{
+  "stage_one": {
+    "path": "../v020_refined_reference/checkpoints/model.pt"
+  },
+  "reference": {
+    "path": "../../../../layout_refinement/experiments/versions/v013_calibrated_quality/checkpoints/references_20261123.npz"
+  },
+  "topology_q": {
+    "path": "../../../../layout_refinement/experiments/versions/v056_topology_rollout_q/checkpoints/rollout_q_20261126/q.npz"
+  }
+}
