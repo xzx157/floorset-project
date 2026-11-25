@@ -1,0 +1,73 @@
+{
+  "decision": "experimental acceptance of the fitted topology Q",
+  "rationale": "In two paired internal cohorts, the learned expansion policy ties the one-step model and is slightly worse than matched raw in weighted R=1.",
+  "initial_schema": "transformer_legalize_only/v1",
+  "internal_reports": {
+    "project/ml/layout_refinement/experiments/versions/v055_topology_a_q/runs/20261126_training/summary.json": "9048575e0330e9b3ae5fc2385970b496ab9ad5d7cfa9a454487deb087dc6f75e",
+    "project/ml/layout_refinement/experiments/versions/v055_topology_a_q/runs/20261126_internal_24/summary.json": "3ab15e084f7492dcfb97aaaa6450bb9fe4ea1c2fcb590d6673127344c8fab83d",
+    "project/ml/layout_refinement/experiments/versions/v055_topology_a_q/runs/20261126_unseen_24/summary.json": "b10c804b71b801cb2a513f95426a0a1556fec2a9c1ba2948a4992350ab6be0ef"
+  },
+  "source_sha256": {
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/kernels.py": "197bd80b157e7fd7fc172311df1c93a5fdb50824a9dbfe4737b62b854e4f618f",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/my_optimizer.py": "ead8e6c5686f60fd20f972b6b431e01390cbb5c743769ab95e54af44ba8b24d7",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/neighborhood.py": "805c580c3f5c43dee782193193dafa4bf7b1bf16982b975e60960d2f51e0e583",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/polish.py": "eb8529820de6e541f651a7bb9fb171a74c605681c780eafc5fc01e6c2f18a071",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/proxy.py": "7bd372f015450b224b86aa48f22acad5cfd38b50c4acd24ce12277762373b134",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/PROXY_CALIBRATION.json": "7a72e5ef254d144b9a50d91566996260f4cd4bde2768c9d58609ba3a2f462dea",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/scanline.py": "e82a4694050ac2aee471d330d7d1b0609ceeb978ce3e81c804f561489ff678c5",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17",
+    "project/ml/initial_placement/experiments/versions/v041_topology_a_q/CHECKPOINTS.json": "78a522896100ddc91e452adc7b0549a2cdc1ae10103765be3fbffc80dd2bc0d2",
+    "project/ml/initial_placement/experiments/versions/v041_topology_a_q/my_optimizer.py": "892e0f1b1aa52fa604122e30d192a60eb418cc9d05e6e2c7b76c899f6f496eb7",
+    "project/ml/layout_refinement/experiments/versions/v003_topology_ppo/ecbl.py": "abb97cda5c3f62b31941c0fcbaef0875ce1cd3d9519447ee12c1550011593790",
+    "project/ml/layout_refinement/experiments/versions/v003_topology_ppo/environment.py": "ebae2e830f448a40746fefa51d486459b212c13a25e84d794f4f032a88d94c28",
+    "project/ml/layout_refinement/experiments/versions/v011_guided_topology/environment.py": "1f05315e1c58bf3bb1b7d491f5d33f35e48adc8e6709c402ad0fc235b9e292db",
+    "project/ml/layout_refinement/experiments/versions/v011_guided_topology/screening.py": "fcb0661c3f534358ffafaaf78a66971c1cf668d0720604d83ce64affafb85833",
+    "project/ml/layout_refinement/experiments/versions/v013_calibrated_quality/environment.py": "4780a30eff10bca6799f9514e7b10028c0b2d6e2f264fd59e103c5b2e78a3e7e",
+    "project/ml/layout_refinement/experiments/versions/v013_calibrated_quality/objective.py": "bdd6e1572c76873d2cf437b91c7fecd2c4364fb40c9be716220c3c62f38cd457",
+    "project/ml/layout_refinement/experiments/versions/v052_legalize_topology_geometry_ab/pipeline.py": "b40ec5e513e5dcec30ac7ddae9770d9d681e039518625e58f8142f4b0954e8d6",
+    "project/ml/layout_refinement/experiments/versions/v055_topology_a_q/audit.py": "4dd2a6aac57d80f906ac8eecbe9199877da3b65e2716fdfab8bc508a0147cc28",
+    "project/ml/layout_refinement/experiments/versions/v055_topology_a_q/cases.py": "085651259d16d4fe03ce9c45fec1d24cd0aaccd061dab4373072cf84459ac95d",
+    "project/ml/layout_refinement/experiments/versions/v055_topology_a_q/policy.py": "d4b5bba814d2069ce1f716ce57c44f7a7960463950aadec50039dfaa1b6a29f9",
+    "project/ml/layout_refinement/experiments/versions/v055_topology_a_q/search.py": "78926cef08e7b47213142538cd85ac00d2297921d0e0b297643ffd6b4e678524",
+    "project/ml/layout_refinement/experiments/versions/v055_topology_a_q/train.py": "d74b26da2c66970967eabe5bf4ecdc9ce723f922cdc8bfd0bff31306658698e5"
+  },
+  "supported_actions": {
+    "raw": true,
+    "contacts": false,
+    "breadth": true
+  },
+  "search_budget": {
+    "expansions": 4,
+    "candidates_per_expansion": 28,
+    "trials_per_expansion": 112,
+    "finalists": 3,
+    "polish_factor": 0.0004,
+    "shape_factor": 0.0015
+  },
+  "official_public_used_for_training_or_selection": false,
+  "official_acceptance": {
+    "case_ids": [
+      0,
+      49,
+      99
+    ],
+    "device": "cpu",
+    "threads": 2,
+    "seed": 20261011
+  },
+  "checkpoint_sha256": "d6b3aa8ace6671a92bfef083a9988a029a6f17b138773e3f898e158e2bb7862e",
+  "checkpoint_sha256_by_role": {
+    "stage_one": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+    "reference": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "topology_q": "361f6df1669c302679ba3dd97e704089f075657cd45eb52d8ac2cf1ec992b1ab"
+  }
+}

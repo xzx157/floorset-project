@@ -102,6 +102,8 @@ v052 按“合法化 → 拓扑 → 最终几何二选一”实现受控对照�
 
 v053 的自建拓扑 MLP 在冻结 holdout 上强制 top-1 仍回退约 0.50%，保留为负对照。v054 改回完整复用 v032 ContextRanker、45 维 Actor 上下文、raw 安全槽及原文训练目标，只把标签替换为 A 最终 Cost；拓扑预算采用预 v020 固定工作量最佳的 1024 fast-score raw beam，最终选 `raw4 + context2`。冻结 holdout 为 12 胜 / 9 平 / 0 负，加权 Cost `1.206616 → 1.202222`，改善约 0.364%，优于 context1 并接近 oracle。[复用设计](ml/layout_refinement/experiments/versions/v054_context_a_ranker/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v054_context_a_ranker/RESULTS.md)
 
+v055 从 Transformer 合法化后的矩形学习拓扑扩展调度，48 道内部训练题采集 223 条真实 A 回报转移。48 道内部验证题上，多步 Q 与一步模型同为 1.288351，raw 为 1.286948。实验入口 v041 在官方 0、49、99 三题 3/3 合法。[训练与内部对照](ml/layout_refinement/experiments/versions/v055_topology_a_q/RESULTS.md) · [完整入口验收](ml/initial_placement/experiments/versions/v041_topology_a_q/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -131,6 +133,7 @@ project/
 │   ├── RL_SEARCH_V4.md  拓扑候选图、规范解码、快筛预算与延迟尺寸精评协议
 │   ├── RL_SEARCH_V5.md  实际矩形邻域、固定 room 初始 LP 和算子 Q 预算协议
 │   ├── RL_SEARCH_V6.md  v020 残余贴边、分组、单轴精修及质量守卫
+│   ├── RL_SEARCH_V7.md  Transformer 合法化、拓扑调度和终局几何 A 的交接协议
 │   ├── RL_SELECTION_PPO_V1.md  精评选择Actor/Critic、历史最优奖励及缓存交互计数协议
 │   ├── SOFT_OBSERVATION_EVALUATION_20261123.md  新版PPO双种子质量、软约束、时间与布局对照结果
 │   ├── TIMING_AND_SCORING.md  该主题的协议、来源、实施及复现说明
@@ -796,17 +799,28 @@ project/
 │   │   │   │   │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
 │   │   │   │   │   ├── audit.py  该模块对应的数据、模型或几何实现
 │   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   └── v040_v020_contacts/
+│   │   │   │   ├── v040_v020_contacts/
+│   │   │   │   │   ├── runs/
+│   │   │   │   │   │   ├── v040_v020_contacts__my_optimizer__cases_0-49-99__20261125_223620_241530_seed20261011/
+│   │   │   │   │   │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   │   ├── v040_v020_contacts__my_optimizer__cases_all100__20261125_223715_882010_seed20261011/
+│   │   │   │   │   │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   │   └── v040_v020_contacts__my_optimizer__cases_all100__20261125_224643_241601_seed20261011/
+│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │   │   │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   └── v041_topology_a_q/
 │   │   │   │       ├── runs/
-│   │   │   │       │   ├── v040_v020_contacts__my_optimizer__cases_0-49-99__20261125_223620_241530_seed20261011/
-│   │   │   │       │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │       │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │       │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │       │   ├── v040_v020_contacts__my_optimizer__cases_all100__20261125_223715_882010_seed20261011/
-│   │   │   │       │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │       │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │       │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │       │   └── v040_v020_contacts__my_optimizer__cases_all100__20261125_224643_241601_seed20261011/
+│   │   │   │       │   └── v041_topology_a_q__my_optimizer__cases_0-49-99__20261126_013120_715934_seed20261011/
 │   │   │   │       │       ├── config.json  原始命令、数据/源码/权重及环境指纹
 │   │   │   │       │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
 │   │   │   │       │       └── summary.json  逐例本地成本、solve时间与验收状态
@@ -1422,25 +1436,40 @@ project/
 │   │   │       │   ├── evaluate.py  自建排序器的新训练分片 holdout 评价
 │   │   │       │   ├── ranker.py  未复用已有 RL 的残差 MLP、线性模型和根安全门失败基线
 │   │   │       │   └── train.py  自建拓扑 A-Cost 排序器训练与冻结验证
-│   │   │       └── v054_context_a_ranker/
+│   │   │       ├── v054_context_a_ranker/
+│   │   │       │   ├── runs/
+│   │   │       │   │   ├── 20261125_training/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   ├── 20261125_training_holdout_rerun/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   ├── 20261126_holdout_1024/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   └── 20261126_training_1024/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── .gitignore  数据、权重和完整输出的忽略规则
+│   │   │       │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── SELECTION.json  1024 beam + context2 集成候选、复用关系与未公开验收边界
+│   │   │       │   ├── __init__.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── collection.py  复用 CrossMenuEnvironment 与 45 维 Actor 特征，以 A Cost 标注拓扑候选
+│   │   │       │   ├── evaluate.py  冻结 holdout 上的原 ContextRanker 离线与端到端评价
+│   │   │       │   └── train.py  复用 v032 ContextRanker 和 raw 安全槽，在 1024 beam 上训练 A-Cost 排序
+│   │   │       └── v055_topology_a_q/
 │   │   │           ├── runs/
-│   │   │           │   ├── 20261125_training/
+│   │   │           │   ├── 20261126_internal_24/
 │   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │           │   ├── 20261125_training_holdout_rerun/
+│   │   │           │   ├── 20261126_training/
 │   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │           │   ├── 20261126_holdout_1024/
-│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │           │   └── 20261126_training_1024/
+│   │   │           │   └── 20261126_unseen_24/
 │   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │           ├── .gitignore  数据、权重和完整输出的忽略规则
-│   │   │           ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │           ├── SELECTION.json  1024 beam + context2 集成候选、复用关系与未公开验收边界
-│   │   │           ├── __init__.py  该模块对应的数据、模型或几何实现
-│   │   │           ├── collection.py  复用 CrossMenuEnvironment 与 45 维 Actor 特征，以 A Cost 标注拓扑候选
-│   │   │           ├── evaluate.py  冻结 holdout 上的原 ContextRanker 离线与端到端评价
-│   │   │           └── train.py  复用 v032 ContextRanker 和 raw 安全槽，在 1024 beam 上训练 A-Cost 排序
+│   │   │           ├── audit.py  同合法化初值、等预算调度对照和 A 耗时计入
+│   │   │           ├── cases.py  冻结 Transformer 合法化输出及内部数据审计
+│   │   │           ├── policy.py  训练动作支持掩码和有限步拟合 Q
+│   │   │           ├── search.py  ECBL 前沿调度和拓扑候选在 A 后的验收
+│   │   │           └── train.py  反事实拓扑展开和真实 A 回报拟合
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -1543,6 +1572,7 @@ project/
 │   ├── test_structural_actor_ppo.py  对应算法与接口的自动检查
 │   ├── test_tail_supervision.py  对应算法与接口的自动检查
 │   ├── test_time_budget.py  对应算法与接口的自动检查
+│   ├── test_topology_a_q.py  对应算法与接口的自动检查
 │   ├── test_topology_a_ranker.py  对应算法与接口的自动检查
 │   ├── test_transformer.py  对应算法与接口的自动检查
 │   ├── test_v020_operator_q_finetune.py  对应算法与接口的自动检查

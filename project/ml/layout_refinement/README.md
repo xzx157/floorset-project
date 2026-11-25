@@ -94,6 +94,8 @@ v053 自建拓扑 MLP 的对照失败：以 A Cost 为标签后，强制 top-1 �
 
 v054 改为完整复用 v032 `ContextRanker`、45 维 Actor 上下文、raw 冲突加权、pairwise + listwise 和 raw 安全槽，只把标签替换为 A 最终 Cost。拓扑候选采用预 v020 固定工作量最佳的 1024 fast-score raw beam，并选 `raw4 + context2`。冻结 holdout 为 12 胜 / 9 平 / 0 负，加权 Cost `1.206616 → 1.202222`，改善约 0.364%，优于 context1 并接近 oracle。[设计与复用关系](experiments/versions/v054_context_a_ranker/DESIGN.md) · [结果](experiments/versions/v054_context_a_ranker/RESULTS.md)
 
+v055 从冻结 Transformer 的合法化输出采集真实拓扑展开转移。学习动作决定下一类前沿节点，奖励来自部署规则选出的 A 后布局。训练 48 题、223 条转移，实际覆盖 raw 优先和浅层优先。[协议 v7](../../docs/RL_SEARCH_V7.md) · [设计](experiments/versions/v055_topology_a_q/DESIGN.md) · [结果](experiments/versions/v055_topology_a_q/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -369,6 +371,9 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [collection.py（v054）](experiments/versions/v054_context_a_ranker/collection.py)、[train.py（v054）](experiments/versions/v054_context_a_ranker/train.py) | CrossMenuEnvironment、45维 Actor 上下文、A 标签采集及原 ContextRanker 训练 |
 | [evaluate.py（v054）](experiments/versions/v054_context_a_ranker/evaluate.py)、[RESULTS.md（v054）](experiments/versions/v054_context_a_ranker/RESULTS.md) | 复用 ContextRanker 的开发验证与冻结 holdout 端到端结果 |
 | [CHECKPOINTS.json（v054）](experiments/versions/v054_context_a_ranker/CHECKPOINTS.json)、[SELECTION.json（v054）](experiments/versions/v054_context_a_ranker/SELECTION.json) | 原 v032 ranker 格式、A-Cost 权重指纹及 context1 集成决定 |
+| [cases.py（v055）](experiments/versions/v055_topology_a_q/cases.py)、[search.py（v055）](experiments/versions/v055_topology_a_q/search.py) | 冻结 Transformer 合法化起点、前沿扩展与 A 后布局验收 |
+| [policy.py（v055）](experiments/versions/v055_topology_a_q/policy.py)、[train.py（v055）](experiments/versions/v055_topology_a_q/train.py) | 已覆盖动作掩码、反事实 A 奖励与拟合多步 Q |
+| [audit.py（v055）](experiments/versions/v055_topology_a_q/audit.py)、[RESULTS.md（v055）](experiments/versions/v055_topology_a_q/RESULTS.md) | 同合法化初值及同预算的 raw、自适应、一步和多步调度对照 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

@@ -172,6 +172,18 @@ DESCRIPTIONS = {
 
 
 def describe(path):
+    if 'v055_topology_a_q' in path.parts:
+        roles = {
+            'cases.py': '冻结 Transformer 合法化输出及内部数据审计',
+            'search.py': 'ECBL 前沿调度和拓扑候选在 A 后的验收',
+            'policy.py': '训练动作支持掩码和有限步拟合 Q',
+            'train.py': '反事实拓扑展开和真实 A 回报拟合',
+            'audit.py': '同合法化初值、等预算调度对照和 A 耗时计入',
+        }
+        if path.name in roles:
+            return roles[path.name]
+    if path.name == 'RL_SEARCH_V7.md':
+        return 'Transformer 合法化、拓扑调度和终局几何 A 的交接协议'
     if 'v054_context_a_ranker' in path.parts:
         roles = {
             'collection.py': '复用 CrossMenuEnvironment 与 45 维 Actor 特征，以 A Cost 标注拓扑候选',

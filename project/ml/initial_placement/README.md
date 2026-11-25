@@ -8,6 +8,8 @@ v020 的原始权重可从 [GitHub Release](https://github.com/xzx157/floorset-p
 
 实验入口 v040 接在 v039 后修复残余贴边与分组。两组内部同初值实测相对 v039 加权 Cost 分别降低 0.518% 和 0.589%。官方公开百题两次均全数合法，R=1 Cost 分别为 1.035522 和 1.034453，同机 v039 为 1.034087。[v040 结果](experiments/versions/v040_v020_contacts/RESULTS.md)
 
+实验入口 v041 在 Transformer 合法化后调用 v055 拓扑调度，最后对原布局和候选运行同一 v020 几何器 A。官方 0、49、99 三题全部合法且坐标重评分一致。[流程设计](experiments/versions/v041_topology_a_q/DESIGN.md) · [验收](experiments/versions/v041_topology_a_q/RESULTS.md)
+
 ## 测试依赖
 
 旧初始布局测试使用 OSQP 0.6 API。若全量测试在导入 `osqp` 时失败，从仓库根目录执行：
@@ -28,6 +30,8 @@ v020 的原始权重可从 [GitHub Release](https://github.com/xzx157/floorset-p
 
 | 文件 | 职责 |
 |---|---|
+| [my_optimizer.py（v041）](experiments/versions/v041_topology_a_q/my_optimizer.py)、[DESIGN.md（v041）](experiments/versions/v041_topology_a_q/DESIGN.md) | 合法化、拓扑 Q、最终几何 A 的实验入口和阶段计时 |
+| [CHECKPOINTS.json（v041）](experiments/versions/v041_topology_a_q/CHECKPOINTS.json)、[SELECTION.json（v041）](experiments/versions/v041_topology_a_q/SELECTION.json)、[RESULTS.md（v041）](experiments/versions/v041_topology_a_q/RESULTS.md) | 权重路径、冻结指纹与公开验收 |
 | [my_optimizer.py（v040）](experiments/versions/v040_v020_contacts/my_optimizer.py)、[DESIGN.md（v040）](experiments/versions/v040_v020_contacts/DESIGN.md) | v020、算子 Q 和接触修复的官方入口与分阶段计时 |
 | [CHECKPOINTS.json（v040）](experiments/versions/v040_v020_contacts/CHECKPOINTS.json)、[SELECTION.json（v040）](experiments/versions/v040_v020_contacts/SELECTION.json)、[RESULTS.md（v040）](experiments/versions/v040_v020_contacts/RESULTS.md) | 权重路径、冻结指纹、内部对照与官方验收 |
 | [my_optimizer.py（v039）](experiments/versions/v039_v020_operator_q/my_optimizer.py)、[DESIGN.md（v039）](experiments/versions/v039_v020_operator_q/DESIGN.md) | 接入冻结的 v020 权重与 v048 策略，记录两阶段耗时 |
