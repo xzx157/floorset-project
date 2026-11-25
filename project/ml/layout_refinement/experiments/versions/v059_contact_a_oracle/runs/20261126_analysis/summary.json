@@ -1,0 +1,470 @@
+{
+  "training": {
+    "config_sha256": "42dddc285db58633a58d9d3d547f0b2c52920849e0c581af20dbb5cbbdfdf1aa",
+    "replay_sha256": "9d02f443900dc2b2ec550234349219a84d412ec59e38bfc947064eea14bbbbaa",
+    "cases": 288,
+    "both_families_available": 7,
+    "second_step_beats_direct_without_first_step_gain": 7,
+    "root_only_control": {
+      "cost": 1.2488381772943264,
+      "baseline_cost": 1.2482007657821472,
+      "reduction_percent": -0.05106642534222772,
+      "reduction_ci95_percent": [
+        -0.11387077896050146,
+        -0.0004453307514257422
+      ],
+      "wins_ties_losses": [
+        32,
+        196,
+        60
+      ],
+      "largest_contributions": [
+        {
+          "group": "a6684e6b771bfe8c:102",
+          "blocks": 98,
+          "cost": 1.2994571178176926,
+          "baseline_cost": 1.2229367375557758,
+          "weighted_delta": 0.0003074945755116917
+        },
+        {
+          "group": "6bce56f80d3a1ae1:97",
+          "blocks": 120,
+          "cost": 2.2839902007454986,
+          "baseline_cost": 2.2796415392912346,
+          "weighted_delta": 0.00010930058548987545
+        },
+        {
+          "group": "2be953b3b1c0b3ea:41",
+          "blocks": 107,
+          "cost": 1.119180197604223,
+          "baseline_cost": 1.107231632742102,
+          "weighted_delta": 0.00010164755721164641
+        },
+        {
+          "group": "3bc0ad2022cfa798:34",
+          "blocks": 86,
+          "cost": 1.3201703268249776,
+          "baseline_cost": 1.2594452845800745,
+          "weighted_delta": 8.977050803402563e-05
+        },
+        {
+          "group": "ea54190e8f7a01c7:13",
+          "blocks": 77,
+          "cost": 1.3652448560928558,
+          "baseline_cost": 1.2549187207515795,
+          "weighted_delta": 7.704126431122003e-05
+        }
+      ]
+    },
+    "one_move_or_direct_oracle": {
+      "cost": 1.2464225486509273,
+      "baseline_cost": 1.2482007657821472,
+      "reduction_percent": 0.14246242911938323,
+      "reduction_ci95_percent": [
+        0.026131162234900585,
+        0.2901276678551739
+      ],
+      "wins_ties_losses": [
+        21,
+        267,
+        0
+      ],
+      "largest_contributions": [
+        {
+          "group": "689bc5e143d31ded:30",
+          "blocks": 111,
+          "cost": 2.4253860337645143,
+          "baseline_cost": 2.4896393181958842,
+          "weighted_delta": -0.0007628538815976852
+        },
+        {
+          "group": "12c76901da21cdfa:44",
+          "blocks": 120,
+          "cost": 1.3313455827033005,
+          "baseline_cost": 1.350237287994203,
+          "weighted_delta": -0.0004748298921207423
+        },
+        {
+          "group": "c37f864b5b0727f4:107",
+          "blocks": 98,
+          "cost": 1.1535649948951077,
+          "baseline_cost": 1.1955082736719047,
+          "weighted_delta": -0.00016854765565584354
+        },
+        {
+          "group": "c4dbef82fb077084:56",
+          "blocks": 94,
+          "cost": 1.4494915810762048,
+          "baseline_cost": 1.5043994149545987,
+          "weighted_delta": -0.00015809925485377774
+        },
+        {
+          "group": "5c37f7785bd53488:20",
+          "blocks": 107,
+          "cost": 1.1670544590859295,
+          "baseline_cost": 1.1820938931919338,
+          "weighted_delta": -0.00012794187053937728
+        }
+      ]
+    },
+    "two_moves_or_direct_oracle": {
+      "cost": 1.246146264321506,
+      "baseline_cost": 1.2482007657821472,
+      "reduction_percent": 0.1645970357463944,
+      "reduction_ci95_percent": [
+        0.040269957541324564,
+        0.3192631214741318
+      ],
+      "wins_ties_losses": [
+        28,
+        260,
+        0
+      ],
+      "largest_contributions": [
+        {
+          "group": "689bc5e143d31ded:30",
+          "blocks": 111,
+          "cost": 2.4253860055185967,
+          "baseline_cost": 2.4896393181958842,
+          "weighted_delta": -0.0007628542169503147
+        },
+        {
+          "group": "12c76901da21cdfa:44",
+          "blocks": 120,
+          "cost": 1.3313455827033005,
+          "baseline_cost": 1.350237287994203,
+          "weighted_delta": -0.0004748298921207423
+        },
+        {
+          "group": "5c37f7785bd53488:20",
+          "blocks": 107,
+          "cost": 1.144925756515784,
+          "baseline_cost": 1.1820938931919338,
+          "weighted_delta": -0.00031619281000149673
+        },
+        {
+          "group": "c37f864b5b0727f4:107",
+          "blocks": 98,
+          "cost": 1.1535649948951077,
+          "baseline_cost": 1.1955082736719047,
+          "weighted_delta": -0.00016854765565584354
+        },
+        {
+          "group": "c4dbef82fb077084:56",
+          "blocks": 94,
+          "cost": 1.4494915784517477,
+          "baseline_cost": 1.5043994149545987,
+          "weighted_delta": -0.0001580992624105266
+        }
+      ]
+    },
+    "second_move_value": {
+      "cost": 1.246146264321506,
+      "baseline_cost": 1.2464225486509273,
+      "reduction_percent": 0.022166185112770798,
+      "reduction_ci95_percent": [
+        0.0022759417500387014,
+        0.05482372428173232
+      ],
+      "wins_ties_losses": [
+        14,
+        274,
+        0
+      ],
+      "largest_contributions": [
+        {
+          "group": "5c37f7785bd53488:20",
+          "blocks": 107,
+          "cost": 1.144925756515784,
+          "baseline_cost": 1.1670544590859295,
+          "weighted_delta": -0.00018825093946211948
+        },
+        {
+          "group": "17cc82ed3cc49f55:8",
+          "blocks": 68,
+          "cost": 2.0681598507770667,
+          "baseline_cost": 2.1724484266895097,
+          "weighted_delta": -3.4400192401859645e-05
+        },
+        {
+          "group": "a338551242b3f73e:101",
+          "blocks": 98,
+          "cost": 1.3524271751724573,
+          "baseline_cost": 1.3585850258353158,
+          "weighted_delta": -2.4745115865327946e-05
+        },
+        {
+          "group": "c4dbef82fb077084:46",
+          "blocks": 94,
+          "cost": 1.3061234566192927,
+          "baseline_cost": 1.3130445096804872,
+          "weighted_delta": -1.9928182455743866e-05
+        },
+        {
+          "group": "5c414364953653cb:84",
+          "blocks": 47,
+          "cost": 1.5907023569942558,
+          "baseline_cost": 1.680094772736123,
+          "weighted_delta": -5.124004057790472e-06
+        }
+      ]
+    },
+    "families": {
+      "boundary": {
+        "cases": 38,
+        "wins_ties_losses_vs_menu_stop": [
+          15,
+          14,
+          9
+        ],
+        "mean_cost_wire_gap_area_gap_vrel_delta": [
+          -0.0012536743591647797,
+          0.00034949088782282827,
+          9.070213795564273e-05,
+          -0.0004873294346978557
+        ]
+      },
+      "grouping": {
+        "cases": 16,
+        "wins_ties_losses_vs_menu_stop": [
+          10,
+          2,
+          4
+        ],
+        "mean_cost_wire_gap_area_gap_vrel_delta": [
+          -0.025788984177947546,
+          -0.001813101267410076,
+          -0.01119008593558587,
+          -0.004622268796709094
+        ]
+      }
+    }
+  },
+  "validation": {
+    "config_sha256": "3ba80a1c3c6b307810ea94e5859d894c89768793b44d9917a830233514f72477",
+    "replay_sha256": "35be6c5c6ffddd0f35f5f759310f083f05efc8e121b235da63eb7b2635641fb7",
+    "cases": 96,
+    "both_families_available": 2,
+    "second_step_beats_direct_without_first_step_gain": 1,
+    "root_only_control": {
+      "cost": 1.2167091670511538,
+      "baseline_cost": 1.2161486829926662,
+      "reduction_percent": -0.04608680388555886,
+      "reduction_ci95_percent": [
+        -0.0943745076681951,
+        -0.0011908675212252305
+      ],
+      "wins_ties_losses": [
+        9,
+        70,
+        17
+      ],
+      "largest_contributions": [
+        {
+          "group": "de3b8fb72afda4ba:9",
+          "blocks": 111,
+          "cost": 1.3923255633663572,
+          "baseline_cost": 1.3843256082248507,
+          "weighted_delta": 0.00028494092806216186
+        },
+        {
+          "group": "de3b8fb72afda4ba:21",
+          "blocks": 111,
+          "cost": 1.2518640710575604,
+          "baseline_cost": 1.2450584736304415,
+          "weighted_delta": 0.00024240051507783144
+        },
+        {
+          "group": "ddcf54e145738502:74",
+          "blocks": 116,
+          "cost": 1.1511621296876626,
+          "baseline_cost": 1.1530098944925098,
+          "weighted_delta": -9.983205420402372e-05
+        },
+        {
+          "group": "ff69d111db7353ee:39",
+          "blocks": 77,
+          "cost": 1.3836223156334062,
+          "baseline_cost": 1.335998656413563,
+          "weighted_delta": 9.976748227627055e-05
+        },
+        {
+          "group": "ea6eeb09ef3f11f8:40",
+          "blocks": 90,
+          "cost": 1.12800750997224,
+          "baseline_cost": 1.1257582000834228,
+          "weighted_delta": 1.3921987258830063e-05
+        }
+      ]
+    },
+    "one_move_or_direct_oracle": {
+      "cost": 1.2151667253148342,
+      "baseline_cost": 1.2161486829926662,
+      "reduction_percent": 0.08074322585422955,
+      "reduction_ci95_percent": [
+        0.005267632475345896,
+        0.18752200857099666
+      ],
+      "wins_ties_losses": [
+        7,
+        89,
+        0
+      ],
+      "largest_contributions": [
+        {
+          "group": "c87a3d96685d7e51:54",
+          "blocks": 103,
+          "cost": 1.1069955979265664,
+          "baseline_cost": 1.1426308117957227,
+          "weighted_delta": -0.0006516538984608731
+        },
+        {
+          "group": "de3b8fb72afda4ba:31",
+          "blocks": 111,
+          "cost": 2.0289042631044234,
+          "baseline_cost": 2.03493171140127,
+          "weighted_delta": -0.00021468454274692437
+        },
+        {
+          "group": "f4481a3f3dd4177c:40",
+          "blocks": 120,
+          "cost": 1.1590412946518587,
+          "baseline_cost": 1.160008960299623,
+          "weighted_delta": -7.296481202650104e-05
+        },
+        {
+          "group": "c211db6fa51363f0:107",
+          "blocks": 55,
+          "cost": 1.3252691365318594,
+          "baseline_cost": 1.3860056940363916,
+          "weighted_delta": -2.0342759903750706e-05
+        },
+        {
+          "group": "c33bf28e4aa0e9b4:16",
+          "blocks": 38,
+          "cost": 1.6137616438415923,
+          "baseline_cost": 1.8511705054676688,
+          "weighted_delta": -1.9284399065383254e-05
+        }
+      ]
+    },
+    "two_moves_or_direct_oracle": {
+      "cost": 1.2148338518102948,
+      "baseline_cost": 1.2161486829926662,
+      "reduction_percent": 0.10811434496117434,
+      "reduction_ci95_percent": [
+        0.005428719196139686,
+        0.22706973798813387
+      ],
+      "wins_ties_losses": [
+        8,
+        88,
+        0
+      ],
+      "largest_contributions": [
+        {
+          "group": "c87a3d96685d7e51:54",
+          "blocks": 103,
+          "cost": 1.1069955979265664,
+          "baseline_cost": 1.1426308117957227,
+          "weighted_delta": -0.0006516538984608731
+        },
+        {
+          "group": "de3b8fb72afda4ba:31",
+          "blocks": 111,
+          "cost": 2.0196574729483987,
+          "baseline_cost": 2.03493171140127,
+          "weighted_delta": -0.0005440350105993727
+        },
+        {
+          "group": "f4481a3f3dd4177c:40",
+          "blocks": 120,
+          "cost": 1.159015448892156,
+          "baseline_cost": 1.160008960299623,
+          "weighted_delta": -7.491365768692458e-05
+        },
+        {
+          "group": "c211db6fa51363f0:107",
+          "blocks": 55,
+          "cost": 1.3252691365318594,
+          "baseline_cost": 1.3860056940363916,
+          "weighted_delta": -2.0342759903750706e-05
+        },
+        {
+          "group": "c33bf28e4aa0e9b4:16",
+          "blocks": 38,
+          "cost": 1.6137616438415923,
+          "baseline_cost": 1.8511705054676688,
+          "weighted_delta": -1.9284399065383254e-05
+        }
+      ]
+    },
+    "second_move_value": {
+      "cost": 1.2148338518102948,
+      "baseline_cost": 1.2151667253148342,
+      "reduction_percent": 0.027393237290396222,
+      "reduction_ci95_percent": [
+        0.0,
+        0.07818929047838236
+      ],
+      "wins_ties_losses": [
+        3,
+        93,
+        0
+      ],
+      "largest_contributions": [
+        {
+          "group": "de3b8fb72afda4ba:31",
+          "blocks": 111,
+          "cost": 2.0196574729483987,
+          "baseline_cost": 2.0289042631044234,
+          "weighted_delta": -0.0003293504678524484
+        },
+        {
+          "group": "f4481a3f3dd4177c:40",
+          "blocks": 120,
+          "cost": 1.159015448892156,
+          "baseline_cost": 1.1590412946518587,
+          "weighted_delta": -1.9488456604235367e-06
+        },
+        {
+          "group": "ea6eeb09ef3f11f8:82",
+          "blocks": 90,
+          "cost": 1.7677655744400582,
+          "baseline_cost": 1.7680199090674917,
+          "weighted_delta": -1.5741910264177223e-06
+        }
+      ]
+    },
+    "families": {
+      "boundary": {
+        "cases": 8,
+        "wins_ties_losses_vs_menu_stop": [
+          4,
+          3,
+          1
+        ],
+        "mean_cost_wire_gap_area_gap_vrel_delta": [
+          -0.008429745568390656,
+          -0.0001290155448587424,
+          -0.0006396494805607488,
+          -0.0029069767441860465
+        ]
+      },
+      "grouping": {
+        "cases": 4,
+        "wins_ties_losses_vs_menu_stop": [
+          3,
+          0,
+          1
+        ],
+        "mean_cost_wire_gap_area_gap_vrel_delta": [
+          -0.04252101021485066,
+          0.025782249475698682,
+          -0.017202321169203137,
+          -0.015695488721804512
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "decision": "retain v059 and v060 as internal contact-action and one-step ranking experiments",
+  "calibration_selected": "mlp8_72",
+  "deployment_selected": null,
+  "rationale": "All calibrated checkpoints increase weighted Cost against matched greedy on independent replay. Positive-only ungated intervals include zero and second-step oracle gains are sparse.",
+  "official_public_used_for_training_or_selection": false,
+  "model_sha256": {
+    "ridge_72": "00d79ec77c94fba00039b14dbbcfa51032a8fd84cc428c2cf0542b612db22969",
+    "mlp8_72": "8f5e0fa75ca974806e95513b49b9ae88e24332ab1c3d059c800d7ae34af13f8b",
+    "ridge_144": "7e4b4ce72031b2386d9248a1b2792c90488ac44c44f138669f33a365d6f7d044",
+    "mlp8_144": "4e024cb8404bc72ebb135d3f9790ad29c181126260229c552fd68c7ac82b29cb",
+    "ridge_216": "0133d45558601f65de39d66eb880f26f9de153d57f775638b80e481defeb052d",
+    "mlp8_216": "cb64ce4c0302635d5b96b455d2dfa444ca5e42c4fc8bc06036e529b61a11f860"
+  },
+  "source_sha256": {
+    "project/ml/layout_refinement/experiments/versions/v059_contact_a_oracle/analyze.py": "6b2b0cfeffe69b9922a02f38943e5efdde5b4cf7ade5f6e13f08e2d9735da900",
+    "project/ml/layout_refinement/experiments/versions/v059_contact_a_oracle/collect.py": "ee1f5fdf69ca6bf7384b16b9b1925126535718c27597cb73a14ecfdca1dcb848",
+    "project/ml/layout_refinement/experiments/versions/v059_contact_a_oracle/search.py": "052ffe22c66fe84841a399ab0a47cf71379000a99ee8334383058ababe6be225",
+    "project/ml/layout_refinement/experiments/versions/v060_contact_a_ranker/evaluate.py": "ca3e9c96efa167e91afed691b0456dc8d37eb35a3b825e8b4583e44774ebf025",
+    "project/ml/layout_refinement/experiments/versions/v060_contact_a_ranker/policy.py": "a730c937c7618996c6857e2cb225408b9589d323de9432363de1cfac76609d31",
+    "project/ml/layout_refinement/experiments/versions/v060_contact_a_ranker/train.py": "1269b596ee05b5699aa6a0a320f32f90c410d2757ed631f05ae9ba974b63d644"
+  },
+  "reports_sha256": {
+    "project/ml/layout_refinement/experiments/versions/v059_contact_a_oracle/runs/20261126_pilot_24/summary.json": "b1c4b3beda1679de739e5fab433c157fd8ca9eea2fc005eb15c965ed4b17d834",
+    "project/ml/layout_refinement/experiments/versions/v059_contact_a_oracle/runs/20261126_train_288/summary.json": "a42b795e429271f04d7df7d7022a751d7f30b0b2f08401d0a1a1d5a4ec1a4807",
+    "project/ml/layout_refinement/experiments/versions/v059_contact_a_oracle/runs/20261126_validation_96/summary.json": "d7d577b908bd162d6e220a82cdbee286e5a68fe07a76ba870d105cbe4c6771f6",
+    "project/ml/layout_refinement/experiments/versions/v060_contact_a_ranker/runs/20261126_train_curve/summary.json": "19e2e66a40fa42114b713e55503ada49e6a2d03f7a104476191c5d0ee4635c9c",
+    "project/ml/layout_refinement/experiments/versions/v059_contact_a_oracle/runs/20261126_analysis/summary.json": "47f72b88039fabfeb0766804f3c01df244c84801f1d3065f1d1d7a3a11b48684",
+    "project/ml/layout_refinement/experiments/versions/v060_contact_a_ranker/runs/20261126_validation_96/summary.json": "3f454db19d5ba37dc0d3cfad38a4b714bbdf450574d05043d138e76f7ceb9aac",
+    "project/ml/layout_refinement/experiments/versions/v060_contact_a_ranker/runs/20261126_validation_96/gate_ablation.json": "cd22dbc4464abd1ddb5189fcbb70a82a0095f0672cfdd0f54cc76c4bf6e53f8e"
+  }
+}

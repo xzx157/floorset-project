@@ -100,6 +100,8 @@ v056 在 96 道合法化起点上离线穷尽两个动作的四步路径，以�
 
 v057 在固定时间上限下首次计时，发现晚返回的形状调用丢弃了先前及时完成的改进。修正后的 v058 使用同题完整 A 的实际耗时，逐轮保存几何改进。48 道配对题上，单候选与三候选的加权 Cost 分别比直接完整 A 高 1.29% 和 4.43%。[截止时间诊断](experiments/versions/v057_shared_geometry_budget/RESULTS.md) · [按题匹配实耗](experiments/versions/v058_measured_geometry_budget/RESULTS.md)
 
+v059 在完整 A 的预算内，从合法化起点试贴边和分组接触修复，采集 288 道训练题及 96 道内部验证题。后者 10 题可生成候选，两步相比一步的事后增益为 0.0273%。v060 在三个拟合样本量下比较 23 参数岭回归和 193 参数 MLP，校准后六组在验证集的 Cost 都高于同菜单贪心。[动作上限](experiments/versions/v059_contact_a_oracle/RESULTS.md) · [学习曲线](experiments/versions/v060_contact_a_ranker/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -384,6 +386,10 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [DESIGN.md（v057）](experiments/versions/v057_shared_geometry_budget/DESIGN.md)、[RESULTS.md（v057）](experiments/versions/v057_shared_geometry_budget/RESULTS.md) | 首次预算对照与阶段截止失真分析 |
 | [search.py（v058）](experiments/versions/v058_measured_geometry_budget/search.py)、[audit.py（v058）](experiments/versions/v058_measured_geometry_budget/audit.py) | 完整 A、单候选和三候选的共同实耗记账及逐题配对 |
 | [DESIGN.md（v058）](experiments/versions/v058_measured_geometry_budget/DESIGN.md)、[RESULTS.md（v058）](experiments/versions/v058_measured_geometry_budget/RESULTS.md) | 实测预算规则、回退、置信区间与复现入口 |
+| [search.py（v059）](experiments/versions/v059_contact_a_oracle/search.py)、[collect.py（v059）](experiments/versions/v059_contact_a_oracle/collect.py)、[analyze.py（v059）](experiments/versions/v059_contact_a_oracle/analyze.py) | 两类接触动作和限时 A、可续跑的配对采集、首轮与两轮收益拆解 |
+| [DESIGN.md（v059）](experiments/versions/v059_contact_a_oracle/DESIGN.md)、[RESULTS.md（v059）](experiments/versions/v059_contact_a_oracle/RESULTS.md) | 384 题内部样本、实际候选与事后最优 |
+| [policy.py（v060）](experiments/versions/v060_contact_a_ranker/policy.py)、[train.py（v060）](experiments/versions/v060_contact_a_ranker/train.py)、[evaluate.py（v060）](experiments/versions/v060_contact_a_ranker/evaluate.py) | 两种模型容量、分层训练和门槛校准、留出曲线 |
+| [DESIGN.md（v060）](experiments/versions/v060_contact_a_ranker/DESIGN.md)、[RESULTS.md（v060）](experiments/versions/v060_contact_a_ranker/RESULTS.md)、[SELECTION.json（v060）](experiments/versions/v060_contact_a_ranker/SELECTION.json) | 冻结检查点、容量对照、门槛消融与采用决定 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

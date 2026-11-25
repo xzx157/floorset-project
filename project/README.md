@@ -108,6 +108,8 @@ v055 从 Transformer 合法化后的矩形学习拓扑扩展调度，48 道内�
 
 v058 给每道内部题的两条 raw 路线分配同题完整 A 的实耗。48 题三组拓扑与几何用时均在 27.59–27.68 秒。直接完整 A 加权 Cost 为 1.235440，raw 单候选为 1.251408，raw 三候选为 1.290153。冻结入口 v045 执行完整 A，官方百题加权 Cost 为 1.034170，100/100 硬合法。[实耗对照](ml/layout_refinement/experiments/versions/v058_measured_geometry_budget/RESULTS.md) · [公开验收](ml/initial_placement/experiments/versions/v045_measured_geometry_budget/RESULTS.md)
 
+v059 在 384 道内部题上枚举了合法化后的贴边和分组修复。在独立 96 题上，一步事后最优比同菜单贪心低 0.0539%，第二步再低 0.0273%。v060 使用三档拟合题数比较岭回归和小 MLP，最多 216 题提供 40 个候选对，校准后六组均未超过同菜单贪心。[动作枚举](ml/layout_refinement/experiments/versions/v059_contact_a_oracle/RESULTS.md) · [排序实验与复现](ml/layout_refinement/experiments/versions/v060_contact_a_ranker/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -1541,14 +1543,42 @@ project/
 │   │   │       │   ├── audit.py  该模块对应的数据、模型或几何实现
 │   │   │       │   ├── profile.py  该模块对应的数据、模型或几何实现
 │   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
-│   │   │       └── v058_measured_geometry_budget/
+│   │   │       ├── v058_measured_geometry_budget/
+│   │   │       │   ├── runs/
+│   │   │       │   │   └── 20261126_internal_48/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── audit.py  该模块对应的数据、模型或几何实现
+│   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       ├── v059_contact_a_oracle/
+│   │   │       │   ├── runs/
+│   │   │       │   │   ├── 20261126_analysis/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   ├── 20261126_pilot_24/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   ├── 20261126_train_288/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   └── 20261126_validation_96/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── analyze.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── collect.py  该模块对应的数据、模型或几何实现
+│   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       └── v060_contact_a_ranker/
 │   │   │           ├── runs/
-│   │   │           │   └── 20261126_internal_48/
+│   │   │           │   ├── 20261126_train_curve/
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   └── 20261126_validation_96/
+│   │   │           │       ├── gate_ablation.json  具名实验、审计或性能证据与指纹
 │   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │           ├── audit.py  该模块对应的数据、模型或几何实现
-│   │   │           └── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │           ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │           ├── evaluate.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── policy.py  CPU策略、观测版本与旧权重迁移
+│   │   │           └── train.py  该模块对应的数据、模型或几何实现
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -1606,6 +1636,7 @@ project/
 │   ├── test_cache_oracle.py  对应算法与接口的自动检查
 │   ├── test_calibrated_quality.py  对应算法与接口的自动检查
 │   ├── test_constraint_polish.py  对应算法与接口的自动检查
+│   ├── test_contact_a_oracle.py  对应算法与接口的自动检查
 │   ├── test_context_ranker.py  对应算法与接口的自动检查
 │   ├── test_control_baselines.py  对应算法与接口的自动检查
 │   ├── test_coverage_graph_ppo.py  对应算法与接口的自动检查
