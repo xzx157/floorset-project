@@ -21,7 +21,7 @@
 | v032 旧拓扑与后置预测 | 1.529496 | **2.478911** | **3.684298** | **3.665346** | 27.682 秒 |
 | v038 算子 Q | **1.427505** | 2.887789 | 3.692799 | 3.679929 | **4.874 秒** |
 
-所有版本 3/3 通过硬合法、非负及坐标重评分。v038 相对 v032 的三题加权 Cost 高 0.40%，完整 solve 用时为其约 17.6%。与 v032 的比较限于这三个用例。本机缺少 v020 Transformer 检查点，v048 与 v020 初值的组合尚待实测。[v038 示例摘要](runs/v038_operator_q__my_optimizer__cases_0-49-99__20261125_201348_642330_seed20261011/summary.json) · [v032 同机摘要](../v032_deferred_quality/runs/v032_deferred_quality__my_optimizer__cases_0-49-99__20261125_201411_421633_seed20261011/summary.json) · [v003 示例摘要](../../../../../traditional/experiments/versions/v003_groupflow_sizing/runs/v003_groupflow_sizing__my_optimizer__cases_0-49-99__20261125_201359_072459_seed20261011/summary.json)
+所有版本 3/3 通过硬合法、非负及坐标重评分。v038 相对 v032 的三题加权 Cost 高 0.40%，完整 solve 用时为其约 17.6%。与 v032 的比较限于这三个用例。当时本机缺少 v020 Transformer 检查点，之后从 Release 安装并在 v039 验证迁移。[v038 示例摘要](runs/v038_operator_q__my_optimizer__cases_0-49-99__20261125_201348_642330_seed20261011/summary.json) · [v032 同机摘要](../v032_deferred_quality/runs/v032_deferred_quality__my_optimizer__cases_0-49-99__20261125_201411_421633_seed20261011/summary.json) · [v003 示例摘要](../../../../../traditional/experiments/versions/v003_groupflow_sizing/runs/v003_groupflow_sizing__my_optimizer__cases_0-49-99__20261125_201359_072459_seed20261011/summary.json) · [v039 迁移结果](../v039_v020_operator_q/RESULTS.md)
 
 回归套件通过 308 项，覆盖新算子硬约束、实际几何评分、预算、动作掩码和重标奖励。内部学习消融、训练权重生成及冻结细节见 [v048 内部结果](../../../../layout_refinement/experiments/versions/v048_operator_q/RESULTS.md) 和 [入口冻结记录](SELECTION.json)。
 

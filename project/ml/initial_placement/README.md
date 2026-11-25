@@ -4,6 +4,8 @@
 
 实验入口 v038 将 GroupFlow 初值交给 v048，先尝试固定 room LP，再用多步 Q 调度真实矩形邻域。[内部消融](../layout_refinement/experiments/versions/v048_operator_q/RESULTS.md) · [公开验收](experiments/versions/v038_operator_q/RESULTS.md)
 
+v020 的原始权重可从 [GitHub Release](https://github.com/xzx157/floorset-project/releases/tag/v020-checkpoint) 下载，安装路径和 SHA-256 见下表。v039 将同一 v048 策略接到 v020，12 题同初值内部对照加权 Cost 改善约 0.001%，公开基本样例两版均 3/3 合法且加权分基本一致。[v039 结果](experiments/versions/v039_v020_operator_q/RESULTS.md)
+
 ## 测试依赖
 
 旧初始布局测试使用 OSQP 0.6 API。若全量测试在导入 `osqp` 时失败，从仓库根目录执行：
@@ -24,6 +26,9 @@
 
 | 文件 | 职责 |
 |---|---|
+| [my_optimizer.py（v039）](experiments/versions/v039_v020_operator_q/my_optimizer.py)、[DESIGN.md（v039）](experiments/versions/v039_v020_operator_q/DESIGN.md) | 接入冻结的 v020 权重与 v048 策略，记录两阶段耗时 |
+| [audit.py（v039）](experiments/versions/v039_v020_operator_q/audit.py)、[RESULTS.md（v039）](experiments/versions/v039_v020_operator_q/RESULTS.md) | 用同一份 v020 输入布局做内部配对，记录公开基本验收 |
+| [CHECKPOINTS.json（v039）](experiments/versions/v039_v020_operator_q/CHECKPOINTS.json)、[SELECTION.json（v039）](experiments/versions/v039_v020_operator_q/SELECTION.json) | 三个检查点的路径及公开前冻结指纹 |
 | [my_optimizer.py（v038）](experiments/versions/v038_operator_q/my_optimizer.py)、[DESIGN.md（v038）](experiments/versions/v038_operator_q/DESIGN.md) | GroupFlow 与 v048 算子 Q 的统一评测适配 |
 | [CHECKPOINTS.json（v038）](experiments/versions/v038_operator_q/CHECKPOINTS.json)、[SELECTION.json（v038）](experiments/versions/v038_operator_q/SELECTION.json) | 输入参考模型与训练策略路径、权重和入口冻结指纹 |
 | [RESULTS.md（v038）](experiments/versions/v038_operator_q/RESULTS.md) | 官方公开样例和传统基线比较 |

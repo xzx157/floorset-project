@@ -92,6 +92,8 @@ v047 将action policy改成GA proposal generator：合法ECBL子代直接进入p
 
 v048 把学习决策改为在生成候选前选择实际矩形邻域。72 个内部验证实例上，相对旧 ECBL raw 搜索，加权 Cost 从 4.115936 降到 3.801935。相同邻域下，较一步模型改善 2.33%，较在线自适应调度的加权差仅 0.09%。实验入口 v038 在官方公开验证集上 100/100 合法，相对传统 v003 加权 Cost 降低 3.14%，完整 solve 合计减少 35.61%。[设计和论文映射](ml/layout_refinement/experiments/versions/v048_operator_q/DESIGN.md) · [内部对照](ml/layout_refinement/experiments/versions/v048_operator_q/RESULTS.md) · [官方公开验收](ml/initial_placement/experiments/versions/v038_operator_q/RESULTS.md)
 
+v039 使用已发布且通过 SHA 校验的 v020 权重接入 v048。12 个内部同初值配对加权 Cost 为 1.167300 → 1.167289，0、49、99 号公开用例加权分基本一致。两组均全数合法。[权重 Release](https://github.com/xzx157/floorset-project/releases/tag/v020-checkpoint) · [迁移实验](ml/initial_placement/experiments/versions/v039_v020_operator_q/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -536,6 +538,10 @@ project/
 │   │   │   │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
 │   │   │   │   │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
 │   │   │   │   │   ├── runs/
+│   │   │   │   │   │   ├── v020_refined_reference__my_optimizer__cases_0-49-99__20261125_215239_262672_seed20261011/
+│   │   │   │   │   │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │   │   │   │   └── v020_refined_reference__my_optimizer__cases_all100__20261121_174905_936025_seed20261011/
 │   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
 │   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
@@ -748,13 +754,26 @@ project/
 │   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   └── v038_operator_q/
+│   │   │   │   ├── v038_operator_q/
+│   │   │   │   │   ├── runs/
+│   │   │   │   │   │   ├── v038_operator_q__my_optimizer__cases_0-49-99__20261125_201348_642330_seed20261011/
+│   │   │   │   │   │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   │   └── v038_operator_q__my_optimizer__cases_all100__20261125_201446_200203_seed20261011/
+│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │   │   │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   └── v039_v020_operator_q/
 │   │   │   │       ├── runs/
-│   │   │   │       │   ├── v038_operator_q__my_optimizer__cases_0-49-99__20261125_201348_642330_seed20261011/
-│   │   │   │       │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │       │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │       │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │       │   └── v038_operator_q__my_optimizer__cases_all100__20261125_201446_200203_seed20261011/
+│   │   │   │       │   ├── paired_20261125_215114/
+│   │   │   │       │   │   └── internal_summary.json  具名实验、审计或性能证据与指纹
+│   │   │   │       │   └── v039_v020_operator_q__my_optimizer__cases_0-49-99__20261125_215254_870662_seed20261011/
 │   │   │   │       │       ├── config.json  原始命令、数据/源码/权重及环境指纹
 │   │   │   │       │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
 │   │   │   │       │       └── summary.json  逐例本地成本、solve时间与验收状态
@@ -762,6 +781,7 @@ project/
 │   │   │   │       ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │       ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │   │       ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │   │       ├── audit.py  该模块对应的数据、模型或几何实现
 │   │   │   │       └── my_optimizer.py  本版本官方MyOptimizer接口入口
 │   │   │   └── INDEX.md  全部正式运行及结果索引
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
