@@ -172,6 +172,20 @@ DESCRIPTIONS = {
 
 
 def describe(path):
+    if 'v048_operator_q' in path.parts:
+        roles = {
+            'moves.py': '实际矩形的扫描线落位、交换、线长和软违反评分',
+            'search.py': '固定 room LP 起点、邻域预算、状态转移及调度消融',
+            'policy.py': '掩码算子价值网络及冻结权重加载',
+            'cases.py': '受审计内部原始分片与 GroupFlow 初值',
+            'rewards.py': '用训练分片参考尺度重算已采集的奖励',
+            'train.py': '全可用邻域反事实回放与拟合 Q',
+            'audit.py': '同初值的调度消融与旧 ECBL 搜索对照',
+        }
+        if path.name in roles:
+            return roles[path.name]
+    if path.name == 'RL_SEARCH_V5.md':
+        return '实际矩形邻域、固定 room 初始 LP 和算子 Q 预算协议'
     if path.name == 'requirements-test.txt':
         return 'OSQP 0.6 compatibility dependency for legacy initial-placement tests'
     if 'v018_graph_ppo' in path.parts or 'v019_graph_advantage' in path.parts:

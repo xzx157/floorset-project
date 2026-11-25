@@ -1,0 +1,12 @@
+{
+  "selection_stage": "before official public cases",
+  "algorithm_freeze": "57aee2ed072fdce1ae655e05b041ae9e2f47c6e65a42df98a53a9f56e674e9e8",
+  "entry_sha256": "fea113426a1f78c6e4f0db8ba9d26770742ac907b21ccffccbefbff4c6733bd0",
+  "checkpoint_manifest_sha256": "02f9280efa67c3b67ad84c0c1b9f1b5cf8532d7bd8bedb7e6df230c599044bd6",
+  "reason": "Correct the v037 import path before the first public case is read.",
+  "checkpoint_sha256": "281cf4a2ba6bea556ed594fa0abfa9a9fc48faefc96ce2d6168abd10e1ece30b",
+  "checkpoint_sha256_by_role": {
+    "reference": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "operator_q": "ab446030003d64dea20564f0471a4425192bc7ad80b9582418fcc9a581f946b2"
+  }
+}

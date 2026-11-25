@@ -82,6 +82,8 @@ v046 在 diverse archive 上加入真实4-LP sizing probe，并复用 probe 结�
 
 v047 把 action policy改成 GA offspring proposal generator：RL提出的合法ECBL子代直接参与GA population选择，proposal菜单缓存并摊销到后续子代，raw安全门防止坏提案。P0AA 最新加权Cost为1.370184，matched GA为1.366268，逐例3胜/1平/2负但普通均值更差；因此接入成功但未超过传统GA，不替换v045 archive-only和默认入口。[设计](experiments/versions/v047_rl_proposal_ga/DESIGN.md) · [结果](experiments/versions/v047_rl_proposal_ga/RESULTS.md)
 
+v048 从部署使用的 GroupFlow 合法初值开始，先尝试固定 room LP，再用拟合 Q 决定下一次搜索边界、分组、线长、压紧、形变或交换邻域。72 个内部验证实例上，较旧 raw 搜索改善 7.63%，较同几何的一步模型改善 2.33%。与在线自适应的加权差为 0.09%，两组方向相反。[搜索协议 v5](../../docs/RL_SEARCH_V5.md) · [结果和复现](experiments/versions/v048_operator_q/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -328,6 +330,15 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [RESULTS.md（RL proposal GA）](experiments/versions/v047_rl_proposal_ga/RESULTS.md) | proposal接入成功但聚合未超过GA的结果 |
 | [VALIDATION.json（RL proposal GA）](experiments/versions/v047_rl_proposal_ga/VALIDATION.json) | 回归、预算和P0AA结果 |
 | [SELECTION.json（RL proposal GA）](experiments/versions/v047_rl_proposal_ga/SELECTION.json) | v047未采用决定 |
+| [DESIGN.md（算子 Q）](experiments/versions/v048_operator_q/DESIGN.md) | 原架构瓶颈、论文映射及六种邻域 |
+| [moves.py（算子 Q）](experiments/versions/v048_operator_q/moves.py) | 扫描线落位、交换及实际矩形评分 |
+| [search.py（算子 Q）](experiments/versions/v048_operator_q/search.py) | 初始 LP、动作掩码、邻域预算与调度控制 |
+| [policy.py（算子 Q）](experiments/versions/v048_operator_q/policy.py) | 六动作价值网络及冻结权重 |
+| [cases.py（算子 Q）](experiments/versions/v048_operator_q/cases.py) | 内部原始分片采样与 GroupFlow 初值 |
+| [rewards.py（算子 Q）](experiments/versions/v048_operator_q/rewards.py) | 用训练参考尺度重标回放奖励 |
+| [train.py（算子 Q）](experiments/versions/v048_operator_q/train.py) | 多分支转移采集与拟合 Q |
+| [audit.py（算子 Q）](experiments/versions/v048_operator_q/audit.py) | 同起点、固定预算的控制消融及旧搜索对照 |
+| [RESULTS.md（算子 Q）](experiments/versions/v048_operator_q/RESULTS.md)、[SELECTION.json（算子 Q）](experiments/versions/v048_operator_q/SELECTION.json) | 72 题证据、复现命令、预算及源码和权重指纹 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

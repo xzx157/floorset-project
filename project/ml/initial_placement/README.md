@@ -2,6 +2,8 @@
 
 当前推荐 **v020_refined_reference**：官方约束 → Transformer → 连续/面积锥候选 → 高精度QP → 共享形状与位置联合精修 → 原编号(x,y,w,h)。v023 实验入口在 v020 之后执行 ECBL 拓扑 PPO 搜索。
 
+实验入口 v038 将 GroupFlow 初值交给 v048，先尝试固定 room LP，再用多步 Q 调度真实矩形邻域。[内部消融](../layout_refinement/experiments/versions/v048_operator_q/RESULTS.md) · [公开验收](experiments/versions/v038_operator_q/RESULTS.md)
+
 ## 测试依赖
 
 旧初始布局测试使用 OSQP 0.6 API。若全量测试在导入 `osqp` 时失败，从仓库根目录执行：
@@ -22,6 +24,9 @@
 
 | 文件 | 职责 |
 |---|---|
+| [my_optimizer.py（v038）](experiments/versions/v038_operator_q/my_optimizer.py)、[DESIGN.md（v038）](experiments/versions/v038_operator_q/DESIGN.md) | GroupFlow 与 v048 算子 Q 的统一评测适配 |
+| [CHECKPOINTS.json（v038）](experiments/versions/v038_operator_q/CHECKPOINTS.json)、[SELECTION.json（v038）](experiments/versions/v038_operator_q/SELECTION.json) | 输入参考模型与训练策略路径、权重和入口冻结指纹 |
+| [RESULTS.md（v038）](experiments/versions/v038_operator_q/RESULTS.md) | 官方公开样例和传统基线比较 |
 | [my_optimizer.py（v036）](experiments/versions/v036_graph_advantage/my_optimizer.py)、[DESIGN.md（v036）](experiments/versions/v036_graph_advantage/DESIGN.md) | 原 v032 推理类加载控制变量训练 Actor，基线计算仅在训练时发生 |
 | [CHECKPOINTS.json（v036）](experiments/versions/v036_graph_advantage/CHECKPOINTS.json) | v019 Actor 与原参考、原入围模型的位置 |
 | [RESULTS.md（v036）](experiments/versions/v036_graph_advantage/RESULTS.md)、[RESULTS.md（v035）](experiments/versions/v035_graph_ppo/RESULTS.md) | 内部对照与不采用决定，公开基本合法性及完整 solve 时间 |

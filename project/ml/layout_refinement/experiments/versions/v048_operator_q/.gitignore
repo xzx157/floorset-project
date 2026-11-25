@@ -1,0 +1,2 @@
+# Per-case complete scoring and original reference metrics stay local.
+/runs/*/diagnostics.json
