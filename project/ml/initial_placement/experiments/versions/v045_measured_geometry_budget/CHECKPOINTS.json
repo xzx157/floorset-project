@@ -1,0 +1,5 @@
+{
+  "stage_one": {
+    "path": "../v020_refined_reference/checkpoints/model.pt"
+  }
+}

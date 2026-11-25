@@ -98,6 +98,8 @@ v055 从冻结 Transformer 的合法化输出采集真实拓扑展开转移。�
 
 v056 在 96 道合法化起点上离线穷尽两个动作的四步路径，以实际 A 后 Cost 训练浅层相对 raw 的终局优势。事后看完两类路径在训练题上的最好加权收益为 0.0025%。独立 48 题上，新版解除门槛也与 raw 全平，旧 Q 输两题。部署校准选择全程 raw。[设计](experiments/versions/v056_topology_rollout_q/DESIGN.md) · [结果](experiments/versions/v056_topology_rollout_q/RESULTS.md)
 
+v057 在固定时间上限下首次计时，发现晚返回的形状调用丢弃了先前及时完成的改进。修正后的 v058 使用同题完整 A 的实际耗时，逐轮保存几何改进。48 道配对题上，单候选与三候选的加权 Cost 分别比直接完整 A 高 1.29% 和 4.43%。[截止时间诊断](experiments/versions/v057_shared_geometry_budget/RESULTS.md) · [按题匹配实耗](experiments/versions/v058_measured_geometry_budget/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -378,6 +380,10 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [audit.py（v055）](experiments/versions/v055_topology_a_q/audit.py)、[RESULTS.md（v055）](experiments/versions/v055_topology_a_q/RESULTS.md) | 同合法化初值及同预算的 raw、自适应、一步和多步调度对照 |
 | [policy.py（v056）](experiments/versions/v056_topology_rollout_q/policy.py)、[train.py（v056）](experiments/versions/v056_topology_rollout_q/train.py) | 配对父节点特征、终局 Cost 回传及内部整题门槛校准 |
 | [audit.py（v056）](experiments/versions/v056_topology_rollout_q/audit.py)、[DESIGN.md（v056）](experiments/versions/v056_topology_rollout_q/DESIGN.md)、[RESULTS.md（v056）](experiments/versions/v056_topology_rollout_q/RESULTS.md) | 同预算对照、保留与解除门槛的效果 |
+| [profile.py（v057）](experiments/versions/v057_shared_geometry_budget/profile.py)、[audit.py（v057）](experiments/versions/v057_shared_geometry_budget/audit.py)、[search.py（v057）](experiments/versions/v057_shared_geometry_budget/search.py) | 内部完整 A 墙钟采样、共同上限首测与限时 raw 筛选 |
+| [DESIGN.md（v057）](experiments/versions/v057_shared_geometry_budget/DESIGN.md)、[RESULTS.md（v057）](experiments/versions/v057_shared_geometry_budget/RESULTS.md) | 首次预算对照与阶段截止失真分析 |
+| [search.py（v058）](experiments/versions/v058_measured_geometry_budget/search.py)、[audit.py（v058）](experiments/versions/v058_measured_geometry_budget/audit.py) | 完整 A、单候选和三候选的共同实耗记账及逐题配对 |
+| [DESIGN.md（v058）](experiments/versions/v058_measured_geometry_budget/DESIGN.md)、[RESULTS.md（v058）](experiments/versions/v058_measured_geometry_budget/RESULTS.md) | 实测预算规则、回退、置信区间与复现入口 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

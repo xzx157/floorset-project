@@ -10,6 +10,8 @@ v020 的原始权重可从 [GitHub Release](https://github.com/xzx157/floorset-p
 
 实验入口 v041 在 Transformer 合法化后调用 v055 拓扑调度，最后对原布局和候选运行同一 v020 几何器 A。官方百题加权 Cost 为 1.041878，匹配预算的 v042 raw 为 1.041567。v043 采用 v056 的终局回报与分支切换校准，校准后的固定检查点执行 raw，百题 Cost 为 1.041825。三版均 100/100 硬合法。[旧 Q 验收](experiments/versions/v041_topology_a_q/RESULTS.md) · [raw 对照](experiments/versions/v042_topology_a_raw/RESULTS.md) · [新版与完整几何对照](experiments/versions/v043_topology_rollout_q/RESULTS.md)
 
+v045 用显式合法化交接执行完整 A，官方公开百题加权 Cost 为 1.034170，100/100 硬合法。v058 按同题原版 A 的实耗匹配两种 raw 路线，48 道内部验证题上，直接完整 A、raw 单候选、raw 三候选分别为 1.235440、1.251408、1.290153。[同耗时评测](../layout_refinement/experiments/versions/v058_measured_geometry_budget/RESULTS.md) · [官方验收](experiments/versions/v045_measured_geometry_budget/RESULTS.md)
+
 ## 测试依赖
 
 旧初始布局测试使用 OSQP 0.6 API。若全量测试在导入 `osqp` 时失败，从仓库根目录执行：
@@ -30,6 +32,10 @@ v020 的原始权重可从 [GitHub Release](https://github.com/xzx157/floorset-p
 
 | 文件 | 职责 |
 |---|---|
+| [polish.py（v044）](experiments/versions/v044_shared_geometry_budget/polish.py)、[geometry.py（v044）](experiments/versions/v044_shared_geometry_budget/geometry.py)、[DESIGN.md（v044）](experiments/versions/v044_shared_geometry_budget/DESIGN.md) | 限时位置 QP 与首次整体几何截止实现 |
+| [geometry.py（v045）](experiments/versions/v045_measured_geometry_budget/geometry.py)、[DESIGN.md（v045）](experiments/versions/v045_measured_geometry_budget/DESIGN.md) | 逐轮保留及时通过硬约束与代理验证的形状改进 |
+| [my_optimizer.py（v045）](experiments/versions/v045_measured_geometry_budget/my_optimizer.py)、[CHECKPOINTS.json（v045）](experiments/versions/v045_measured_geometry_budget/CHECKPOINTS.json)、[SELECTION.json（v045）](experiments/versions/v045_measured_geometry_budget/SELECTION.json) | 完整 A 入口、权重和冻结证据 |
+| [RESULTS.md（v045）](experiments/versions/v045_measured_geometry_budget/RESULTS.md) | 内部选择与冻结后的官方百题验收 |
 | [my_optimizer.py（v043）](experiments/versions/v043_topology_rollout_q/my_optimizer.py)、[DESIGN.md（v043）](experiments/versions/v043_topology_rollout_q/DESIGN.md) | 接入按终局回报训练并校准的拓扑调度器 |
 | [CHECKPOINTS.json（v043）](experiments/versions/v043_topology_rollout_q/CHECKPOINTS.json)、[SELECTION.json（v043）](experiments/versions/v043_topology_rollout_q/SELECTION.json)、[RESULTS.md（v043）](experiments/versions/v043_topology_rollout_q/RESULTS.md) | 终局 Q 的权重路径、冻结记录与多方法官方百题对照 |
 | [my_optimizer.py（v042）](experiments/versions/v042_topology_a_raw/my_optimizer.py)、[DESIGN.md（v042）](experiments/versions/v042_topology_a_raw/DESIGN.md)、[CHECKPOINTS.json（v042）](experiments/versions/v042_topology_a_raw/CHECKPOINTS.json)、[RESULTS.md（v042）](experiments/versions/v042_topology_a_raw/RESULTS.md) | 同预算 raw 入口、权重和官方百题对照 |
