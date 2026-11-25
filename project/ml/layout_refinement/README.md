@@ -76,6 +76,8 @@ v043 补齐 refinement 路线剩下的状态、动作和 GA 接入差异：每�
 
 v044 针对 finalist 选择补真实 sizing 监督：24个内部训练题采集336条局部菜单标签和288条 archive 标签，按 raw 前12训练288行；冻结 v043 HyperGCN/CBL backbone，训练 residual sizing correction head，推理保留3个 raw 安全 finalist，再从尚未入选的 raw 前12中补3个。训练集 top-1/top-3 为0.667/0.75，但 P0X 相对 action-only RL 六题全平，相对 matched GA 仍为0胜/2平/4负；扩大标签、窗口对齐和 residual 都没有改变最终赢家，因此保留为研究版本，不替换默认入口。[设计](experiments/versions/v044_finalist_selector/DESIGN.md) · [结果](experiments/versions/v044_finalist_selector/RESULTS.md) · [论文差异](experiments/versions/v044_finalist_selector/REFERENCE_NOTES.md)
 
+v045 直接优化 action RL 产生的 archive 分布：从每个 GA child 生成一条 deterministic raw-improvement 轨迹和一条允许一次 raw 回退的 stochastic 轨迹，所有节点进入 archive，但不改写 GA population。两套内部种子的 archive-only P0Y 相对单路径 action RL 都是1胜/5平/0负；第一种子加权 Cost 1.366465→1.344320。population injection 在第二种子出现负例，因此推荐 archive-only，但不替换默认入口。[设计](experiments/versions/v045_diverse_archive/DESIGN.md) · [结果](experiments/versions/v045_diverse_archive/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -304,6 +306,12 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [RESULTS.md（finalist selector）](experiments/versions/v044_finalist_selector/RESULTS.md) | 269条标签、selector 排名和 P0X 结果 |
 | [VALIDATION.json（finalist selector）](experiments/versions/v044_finalist_selector/VALIDATION.json) | 回归、标签、selector 和 P0X 指纹 |
 | [SELECTION.json（finalist selector）](experiments/versions/v044_finalist_selector/SELECTION.json) | v044 未采用决定 |
+| [DESIGN.md（diverse archive）](experiments/versions/v045_diverse_archive/DESIGN.md) | 多轨迹 archive 分布、有限 raw 回退与 archive-only 协议 |
+| [search.py（diverse archive）](experiments/versions/v045_diverse_archive/search.py) | deterministic + stochastic action-RL archive 轨迹 |
+| [audit_p0y.py（diverse archive）](experiments/versions/v045_diverse_archive/audit_p0y.py) | 单路径/多样 archive 与 matched GA 的两种子对照 |
+| [RESULTS.md（diverse archive）](experiments/versions/v045_diverse_archive/RESULTS.md) | P0Y 正向但未替换默认入口的结果 |
+| [VALIDATION.json（diverse archive）](experiments/versions/v045_diverse_archive/VALIDATION.json) | 回归、预算和 P0Y 指纹 |
+| [SELECTION.json（diverse archive）](experiments/versions/v045_diverse_archive/SELECTION.json) | archive-only 推荐、默认入口不变 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |
