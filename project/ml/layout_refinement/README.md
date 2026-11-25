@@ -88,6 +88,8 @@ v049 从冻结 v020 的合法初值训练单轴动作 Q。36 题内部验证同�
 
 v051 从当前部署使用的 v048 operator-Q 权继续微调，而不是使用早期 `v004_reference.npz`。训练在 24 个 v020 合法起点上采集 3,332 个六邻域转移；两组独立内部验证共 48 题，相对 v048 父模型的加权 Cost 改善 0.0076%，11 胜 / 34 平 / 3 负，48/48 硬合法。收益集中在少数题，尚不替换 v048 + v050 默认入口。[微调设计](experiments/versions/v051_v020_operator_q_finetune/DESIGN.md) · [内部结果](experiments/versions/v051_v020_operator_q_finetune/RESULTS.md)
 
+v052 直接比较“最终几何器”：在 Transformer 合法化后的相同输入上，v020 QP + shape neighborhood（A）对 v048+v050（B）为 20 胜 / 2 平 / 2 负；把 A 预算压到近等时后仍为 20 胜 / 2 平 / 2 负且质量约优 2.4%。快速 ECBL 拓扑筛选后的 A 同样显著优于 B，但 topology+A 相对 direct+A 的收益区间跨零，当前拓扑代理还不能稳定带来增量。[设计](experiments/versions/v052_legalize_topology_geometry_ab/DESIGN.md) · [结果](experiments/versions/v052_legalize_topology_geometry_ab/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -355,6 +357,9 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [train.py（v051）](experiments/versions/v051_v020_operator_q_finetune/train.py)、[DESIGN.md（v051）](experiments/versions/v051_v020_operator_q_finetune/DESIGN.md) | 从 v048 已选 Q 继承权重，在 v020 训练初值上继续拟合六邻域价值 |
 | [audit.py（v051）](experiments/versions/v051_v020_operator_q_finetune/audit.py)、[RESULTS.md（v051）](experiments/versions/v051_v020_operator_q_finetune/RESULTS.md) | v020、父 Q 与微调 Q 的同初值配对，48 题证据及采用状态 |
 | [CHECKPOINTS.json（v051）](experiments/versions/v051_v020_operator_q_finetune/CHECKPOINTS.json)、[SELECTION.json（v051）](experiments/versions/v051_v020_operator_q_finetune/SELECTION.json) | 父权重、参考尺度与微调权重的角色和指纹，以及不替换默认入口的记录 |
+| [pipeline.py（v052）](experiments/versions/v052_legalize_topology_geometry_ab/pipeline.py)、[DESIGN.md（v052）](experiments/versions/v052_legalize_topology_geometry_ab/DESIGN.md) | Transformer 仅合法化、ECBL 快速拓扑筛选及两套最终几何 A/B |
+| [audit.py（v052）](experiments/versions/v052_legalize_topology_geometry_ab/audit.py)、[RESULTS.md（v052）](experiments/versions/v052_legalize_topology_geometry_ab/RESULTS.md) | 同输入 A/B、拓扑后 A/B、近等时预算与采用边界 |
+| [CHECKPOINTS.json（v052）](experiments/versions/v052_legalize_topology_geometry_ab/CHECKPOINTS.json)、[SELECTION.json（v052）](experiments/versions/v052_legalize_topology_geometry_ab/SELECTION.json) | 三模型角色指纹及“最终几何选 A、拓扑集成暂缓”的决定 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

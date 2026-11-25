@@ -172,6 +172,14 @@ DESCRIPTIONS = {
 
 
 def describe(path):
+    if 'v052_legalize_topology_geometry_ab' in path.parts:
+        roles = {
+            'pipeline.py': 'Transformer 仅合法化、ECBL 拓扑筛选及两套最终几何器',
+            'audit.py': '相同合法化/拓扑输入上的 v020 与 v048+v050 几何 A/B',
+            'SELECTION.json': '最终几何选择、近等时预算与暂缓拓扑集成的决定',
+        }
+        if path.name in roles:
+            return roles[path.name]
     if 'v051_v020_operator_q_finetune' in path.parts:
         roles = {
             'train.py': '从 v048 已选 Q 继续训练 v020 六邻域反事实转移',

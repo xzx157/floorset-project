@@ -98,6 +98,8 @@ v040 在 v039 后追加残余接触修复，可重插入单块或同时挪动一
 
 v051 修正了 v020 后续训练从早期 `v004_reference.npz` 起步的问题：父权重改为当前部署的 v048 operator-Q。24 个 v020 训练起点上的微调在两组独立内部验证共 48 题上相对 v048 改善 0.0076%，11 胜 / 34 平 / 3 负，全部硬合法；收益集中且尚不替换 v040 默认入口。[设计](ml/layout_refinement/experiments/versions/v051_v020_operator_q_finetune/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v051_v020_operator_q_finetune/RESULTS.md)
 
+v052 按“合法化 → 拓扑 → 最终几何二选一”实现受控对照。最终几何 A（v020 QP+shape/frame）在 36 题合并样本上对 B（v048+v050）为 32 胜 / 2 平 / 2 负；A 压缩到近等时预算后仍有明显质量优势。快速拓扑筛选后的 A 同样胜 B，但拓扑阶段本身不稳定，topology+A 相对 direct+A 的收益尚不能确认，因此只确定最终几何选 A，拓扑入口暂不替换默认流程。[设计](ml/layout_refinement/experiments/versions/v052_legalize_topology_geometry_ab/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v052_legalize_topology_geometry_ab/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -1362,24 +1364,42 @@ project/
 │   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │       │   ├── audit.py  同 v020 初值下单独修复和 v039 后续修复的配对
 │   │   │       │   └── search.py  贴边与分组接触面的自由区间、单块和双块重插入
-│   │   │       └── v051_v020_operator_q_finetune/
+│   │   │       ├── v051_v020_operator_q_finetune/
+│   │   │       │   ├── runs/
+│   │   │       │   │   ├── 20261125_internal_24/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   ├── 20261125_internal_24_rerun/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   ├── 20261125_training/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   └── 20261125_unseen_24/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── .gitignore  数据、权重和完整输出的忽略规则
+│   │   │       │   ├── CHECKPOINTS.json  v020、父 Q、参考尺度与微调 Q 的角色和指纹
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── SELECTION.json  48 题内部证据与不替换 v040 默认入口的决定
+│   │   │       │   ├── __init__.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── audit.py  v020、v048 父策略与 v051 微调策略的同初值配对
+│   │   │       │   └── train.py  从 v048 已选 Q 继续训练 v020 六邻域反事实转移
+│   │   │       └── v052_legalize_topology_geometry_ab/
 │   │   │           ├── runs/
+│   │   │           │   ├── 20261125_internal_12/
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │           │   ├── 20261125_internal_24/
 │   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │           │   ├── 20261125_internal_24_rerun/
+│   │   │           │   ├── 20261125_internal_24_fastA/
 │   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │           │   ├── 20261125_training/
-│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │           │   └── 20261125_unseen_24/
+│   │   │           │   └── 20261125_smoke/
 │   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │           ├── .gitignore  数据、权重和完整输出的忽略规则
-│   │   │           ├── CHECKPOINTS.json  v020、父 Q、参考尺度与微调 Q 的角色和指纹
+│   │   │           ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │           ├── SELECTION.json  48 题内部证据与不替换 v040 默认入口的决定
+│   │   │           ├── SELECTION.json  最终几何选择、近等时预算与暂缓拓扑集成的决定
 │   │   │           ├── __init__.py  该模块对应的数据、模型或几何实现
-│   │   │           ├── audit.py  v020、v048 父策略与 v051 微调策略的同初值配对
-│   │   │           └── train.py  从 v048 已选 Q 继续训练 v020 六邻域反事实转移
+│   │   │           ├── audit.py  相同合法化/拓扑输入上的 v020 与 v048+v050 几何 A/B
+│   │   │           └── pipeline.py  Transformer 仅合法化、ECBL 拓扑筛选及两套最终几何器
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
