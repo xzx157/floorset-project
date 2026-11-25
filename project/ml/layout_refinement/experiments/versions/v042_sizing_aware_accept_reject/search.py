@@ -192,6 +192,10 @@ class HypergraphGARefiner:
         self.annealing = annealing
         self.use_rl = bool(use_rl)
         self.rng_seed = int(rng_seed)
+        self._extra_sizing_evaluations = 0
+        self._extra_geometry_calls = 0
+        self._extra_lp_calls = 0
+        self._sizing_probe_cache = {}
 
     def _tournament(self, population, rng):
         count = min(self.config.tournament_size, len(population))
@@ -321,6 +325,10 @@ class HypergraphGARefiner:
             raise ValueError("expected InitialPlacement v1")
         if not check_layout(problem, initial.layout).is_feasible:
             raise ValueError("stage-one layout must be hard-legal")
+        self._extra_sizing_evaluations = 0
+        self._extra_geometry_calls = 0
+        self._extra_lp_calls = 0
+        self._sizing_probe_cache = {}
         started = time.perf_counter()
         objective = CalibratedObjective(problem, self.reference_model)
         root_layout = array_copy(initial.layout)
@@ -503,6 +511,9 @@ class HypergraphGARefiner:
             objective.objective_id,
         )
         result.fast_scores = raw_evaluations
+        result.sizing_evaluations = self._extra_sizing_evaluations
+        result.geometry_calls = self._extra_geometry_calls
+        result.lp_calls = self._extra_lp_calls
         result.diagnostics["ga_evaluations"] = ga_evaluations
         result.expansions = generation
         result.unique_topologies = len(archive)
@@ -526,6 +537,16 @@ class HypergraphGARefiner:
         deadline = started + budget.max_seconds
 
         def evaluate(node):
+            cached = self._sizing_probe_cache.get(repr(node.topology))
+            if cached is not None:
+                if (
+                    cached["valid"]
+                    and cached["layout"] is not None
+                    and cached["cost"] < result.best_cost - 1e-12
+                ):
+                    result.best_cost = float(cached["cost"])
+                    result.layout = cached["layout"].copy()
+                return True
             remaining = deadline - time.perf_counter()
             calls = budget.max_geometry_calls - result.geometry_calls
             if remaining <= 0 or calls <= 0:

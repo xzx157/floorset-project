@@ -71,6 +71,7 @@ class DiverseArchiveGARefiner(FinalistSelectorGARefiner):
     ):
         used = 0
         best = individual
+        best_node = None
         best_raw = float(individual.raw_cost)
         transition_count = 0
         regression_count = 0
@@ -188,7 +189,18 @@ class DiverseArchiveGARefiner(FinalistSelectorGARefiner):
                 )
                 if candidate.raw_cost < best.raw_cost - 1e-12:
                     best = candidate_individual
+                    best_node = candidate
                 best_raw = min(best_raw, float(candidate.raw_cost))
+        self._after_trajectories(
+            problem,
+            initial,
+            objective,
+            best,
+            best_node,
+            archive,
+            budget,
+            rng,
+        )
         self._rl_stats.append(
             dict(
                 transitions=transition_count,
@@ -198,6 +210,19 @@ class DiverseArchiveGARefiner(FinalistSelectorGARefiner):
             )
         )
         return best, used
+
+    def _after_trajectories(
+        self,
+        problem,
+        initial,
+        objective,
+        best,
+        best_node,
+        archive,
+        budget,
+        rng,
+    ):
+        """Optional hook for sizing probes after a set of trajectories."""
 
 
 __all__ = ["DiverseArchiveGARefiner"]

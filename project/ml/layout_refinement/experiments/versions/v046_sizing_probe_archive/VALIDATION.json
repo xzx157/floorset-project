@@ -1,0 +1,33 @@
+{
+  "status": "experimental_not_adopted",
+  "public_data_used": false,
+  "tests": {
+    "passed": 272,
+    "errors": 4,
+    "error_note": "Full discovery reaches 276 tests; four unrelated initial-placement tests require optional osqp, which is absent from the project .venv. The v046 focused test passed.",
+    "new_modules": [
+      "test_sizing_probe_archive"
+    ]
+  },
+  "p0z": {
+    "cases": 6,
+    "lp_cap": 28,
+    "probe_budget": 1,
+    "weighted_official": {
+      "stock": 1.3635990751,
+      "ga_raw": 1.3678614551,
+      "action_rl": 1.3664651835,
+      "diverse_archive": 1.3584900120,
+      "sizing_probe": 1.3663918306,
+      "matched_ga": 1.3473253023
+    },
+    "sizing_probe_vs_diverse_archive": [1, 4, 1],
+    "run_sha256": "665dd6332fa0f2ecf3c0bb23067155636201d610abaca14726c9309e54668f62"
+  },
+  "artifacts": {
+    "design": "DESIGN.md",
+    "results": "RESULTS.md",
+    "audit": "audit_p0z.py",
+    "search": "search.py"
+  }
+}
