@@ -1,0 +1,155 @@
+{
+  "version": "v010_soft_observation",
+  "observation_schema": "ecbl_raw_soft/v2",
+  "state_features": [
+    "count",
+    "width",
+    "height",
+    "area",
+    "wire",
+    "boundary_miss",
+    "anchored",
+    "active_fb_per_block",
+    "round_progress",
+    "boundary_violations_relative",
+    "grouping_violations_relative",
+    "mib_violations_relative",
+    "soft_violations_relative"
+  ],
+  "move_features": [
+    "count",
+    "width",
+    "height",
+    "area",
+    "wire",
+    "boundary_miss",
+    "anchored",
+    "active_fb_per_block",
+    "round_progress",
+    "boundary_violations_relative",
+    "grouping_violations_relative",
+    "mib_violations_relative",
+    "soft_violations_relative",
+    "delta_width",
+    "delta_height",
+    "delta_area",
+    "delta_wire",
+    "delta_boundary_miss",
+    "delta_boundary_violations_relative",
+    "delta_grouping_violations_relative",
+    "delta_mib_violations_relative",
+    "delta_soft_violations_relative",
+    "swap",
+    "swap_fb",
+    "turn",
+    "grow",
+    "shrink",
+    "insertion_index",
+    "room_area",
+    "other_room_area",
+    "same_group",
+    "same_mib",
+    "connection",
+    "from_top",
+    "covered_fraction",
+    "delta_active_fb"
+  ],
+  "dimensions": {
+    "critic": 13,
+    "actor_per_candidate": 36,
+    "parameters": 1273
+  },
+  "scope": "Aggregate raw-layout soft statistics and deltas; full relation graphs, per-block boundary requirements and wall paths remain absent.",
+  "unit_tests": {
+    "new_tests": 7,
+    "existing_regressions": 35,
+    "total": 42,
+    "result": "passed"
+  },
+  "source_sha256": {
+    "environment.py": "29152fa7a4236b0623cd09f1310afb5837c578b360982c9fbb01e495629db22d",
+    "inference.py": "781e425c937813bfc0657df5c8e323d51ba4cea5ecffe6c990fc8dd3f068a125",
+    "policy.py": "b2697d4024de8bfc1b6a99b0833c85a4b3e6678642b3a86cd4a197bd7d2aface",
+    "search.py": "cd80ef7aac7cdbe43c952fd41403019b678a741d915901b845a157a3bb9c2fa1",
+    "train.py": "36acc95016e4af9fb334e302e97cfccc451e09fb7ccb3122652f826c55d101c0"
+  },
+  "borrowed_source_sha256": {
+    "v001_lp_geometry/checks.py": "cdd54a3fc6e0bab8c2b7e8c6b0c0118894730c97c1492f4785def6ea93a9e645",
+    "v003_topology_ppo/environment.py": "ebae2e830f448a40746fefa51d486459b212c13a25e84d794f4f032a88d94c28",
+    "v003_topology_ppo/ppo.py": "68c04ef87b15a279442459fd53bf1bac38f2f30e20709abfc12d77e8d7c27801",
+    "v006_annealed_sizing/search.py": "dcfeab138a87a44b1959d4cff3f3b363f84032da3c0e0b1bd3ce187b63d34fc7",
+    "v006_annealed_sizing/sizing.py": "c1e2cb607d51778d65d6b0af9723f696d1d9fac8ad007a67d929afaad56a5ad8",
+    "v007_annealed_reward_ppo/train.py": "b1796f74daa95dd21b8d6de5a5e1b64a5120af23cef85b43fca7218e6d302d43",
+    "v008_sizing_first/search.py": "27d34a04542224ba6b19ce97b6944e432127a538674cebe806c953b8c8bb3caa"
+  },
+  "protocol_sha256": "d1a2f3975ffd3aaed9cbe2319b19fdf9debf15fcb4abd927302eb655d6ed694b",
+  "training": {
+    "stage": "integration_smoke",
+    "updates": 2,
+    "trajectories": 4,
+    "transitions": 32,
+    "lp_calls": 528,
+    "candidate_rows": 256,
+    "candidates_with_soft_changes": 133,
+    "source": {
+      "version": "v002_groupflow",
+      "optimizer_sha256": "e1c8a335059285c8625fc5b2002eaa842a531ac56109ae7769418c0fbecb9f44",
+      "split": "training",
+      "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d",
+      "dataset_manifest_sha256": "ba49d19b72d93bf0ca5e89b889c02772f1211e087e4b4e7e71c544b43d79068a",
+      "training_samples": 56000
+    },
+    "seed": 20261129,
+    "parent_sha256": "2b7f04807cce4809e108fdeb68b64e358c327cc90288cb66f08cfb2c8bdc133c",
+    "checkpoint_sha256": "8b91138141e8f84bc55f8524cc20c22bf21a727b3c49e48dadc9511a9edea092",
+    "checkpoint_path": "project/ml/layout_refinement/experiments/versions/v010_soft_observation/checkpoints/soft_observation_smoke_20261123.npz",
+    "search_config": {
+      "steps_per_episode": 8,
+      "patience": 4,
+      "candidate_limit": 8,
+      "size_trials": 5,
+      "z_step": 0.22314355131420976,
+      "extend_factor": 2.0,
+      "failure_penalty": 1.0
+    },
+    "annealing_config": {
+      "proposals": 512,
+      "lp_trials": 16,
+      "initial_temperature": 1e-09,
+      "final_temperature": 1e-09,
+      "greedy_fraction": 0.3,
+      "screen_fraction": 0.6
+    },
+    "actor_new_feature_weight_norms": {
+      "boundary_violations_relative": 0.014838224816161292,
+      "grouping_violations_relative": 0.014955976563415399,
+      "mib_violations_relative": 0.014588466577971181,
+      "soft_violations_relative": 0.014518076292104345,
+      "delta_boundary_violations_relative": 0.007805482409967642,
+      "delta_grouping_violations_relative": 0.018996440026705353,
+      "delta_mib_violations_relative": 0.0,
+      "delta_soft_violations_relative": 0.007427945747167633
+    },
+    "critic_new_feature_weight_norms": {
+      "boundary_violations_relative": 0.018601579002969486,
+      "grouping_violations_relative": 0.01847621503427922,
+      "mib_violations_relative": 0.01670085102087556,
+      "soft_violations_relative": 0.018235775961977008
+    },
+    "new_actor_input_change": 0.03666628852697956,
+    "new_critic_input_change": 0.03603957842641253
+  },
+  "official_basic_acceptance": {
+    "summary_path": "project/ml/initial_placement/experiments/versions/v028_soft_observation_ppo/runs/v028_soft_observation_ppo__my_optimizer__cases_0-49-99__20261123_150108_842221_seed20261011/summary.json",
+    "case_ids": [
+      0,
+      49,
+      99
+    ],
+    "feasible": 3,
+    "rescore_consistent": 3,
+    "runtime_factor": 1.0,
+    "quality_improvement_claimed": false
+  },
+  "full_training_log": "project/ml/layout_refinement/experiments/versions/v010_soft_observation/runs/integration_20261123/train.log"
+}

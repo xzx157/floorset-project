@@ -157,6 +157,8 @@ def run(args, parser, temporary_root=None):
     }
     if "checkpoint_sha256" in metadata:
         config["checkpoint_sha256"] = metadata["checkpoint_sha256"]
+    if "checkpoint_sha256_by_role" in metadata:
+        config["checkpoint_sha256_by_role"] = metadata["checkpoint_sha256_by_role"]
     archived_run = store.start_run(version_dir, metadata, config) if args.snapshot else None
     output_dir.mkdir(parents=True, exist_ok=True)
     for key in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
@@ -183,6 +185,8 @@ def run(args, parser, temporary_root=None):
     }
     if "checkpoint_sha256" in metadata:
         report["checkpoint_sha256"] = metadata["checkpoint_sha256"]
+    if "checkpoint_sha256_by_role" in metadata:
+        report["checkpoint_sha256_by_role"] = metadata["checkpoint_sha256_by_role"]
     start = time.perf_counter()
     with (output_dir / "run.log").open("w", encoding="utf-8") as logfile, \
             redirect_stdout(Tee(sys.stdout, logfile)), \

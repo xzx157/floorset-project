@@ -1,0 +1,242 @@
+{
+  "version": "v015_deferred_quality",
+  "status": "preferred_ppo_research_entry_v032",
+  "source_sha256": {
+    "search.py": "1543cb3a7324b77ecc76d9822b408bb4556cbdc43eeee7534884cb7004601616"
+  },
+  "parent_validation_sha256": "cddcd71a72861593159c5261d6344162efa34efe33197bb5b4cef59b27866c96",
+  "frozen_internal_selection_sha256": "04c12e602488ee8840498906323ab32a50c87889fef2d2bb97b018cf1610929d",
+  "unit_tests": {
+    "distinct_tests": 81,
+    "result": "passed",
+    "new_tests": 4,
+    "existing_regressions": 77,
+    "modules": [
+      "project.tests.test_ecbl_ppo",
+      "project.tests.test_floorset_ppo_training",
+      "project.tests.test_annealed_sizing",
+      "project.tests.test_sizing_first",
+      "project.tests.test_soft_observation",
+      "project.tests.test_guided_topology",
+      "project.tests.test_budgeted_guided",
+      "project.tests.test_calibrated_quality",
+      "project.tests.test_bounded_quality",
+      "project.tests.test_deferred_quality"
+    ]
+  },
+  "timed_comparison": {
+    "path": "project\\ml\\layout_refinement\\experiments\\benchmarks\\deferred-quality-validation-20261123\\summary.json",
+    "sha256": "8e670778bb80c617b696dec7e67f7c5822bf34b76797583aaf5cf88c0f00de83",
+    "aggregate": {
+      "calibrated": {
+        "cost": 4.825438775543918,
+        "feasible": 24,
+        "runs": 24,
+        "solve_seconds": 264.7831425003242,
+        "phase_seconds": 196.7710909000598,
+        "lp_calls": 2150,
+        "size_trials": 70334,
+        "sizing_evaluations": 141,
+        "actor_candidates": 61170,
+        "actor_menus": 963,
+        "unique_fast_scores": 61170,
+        "boundary_violations": 278,
+        "grouping_violations": 40,
+        "mib_violations": 112,
+        "vs_calibrated": {
+          "better": 0,
+          "equal": 24,
+          "worse": 0
+        }
+      },
+      "deferred": {
+        "cost": 4.757873450802732,
+        "feasible": 24,
+        "runs": 24,
+        "solve_seconds": 264.50803570024436,
+        "phase_seconds": 196.49598409997998,
+        "lp_calls": 2157,
+        "size_trials": 70388,
+        "sizing_evaluations": 140,
+        "actor_candidates": 61625,
+        "actor_menus": 971,
+        "unique_fast_scores": 61625,
+        "boundary_violations": 276,
+        "grouping_violations": 41,
+        "mib_violations": 112,
+        "vs_calibrated": {
+          "better": 6,
+          "equal": 15,
+          "worse": 3
+        }
+      }
+    }
+  },
+  "fixed_work_comparison": {
+    "path": "project\\ml\\layout_refinement\\experiments\\benchmarks\\deferred-quality-fixed-work-20261123\\summary.json",
+    "sha256": "ca334251b37248c1c7fe5749517683fbe9dd318662017e59a567e0aea3c07346",
+    "aggregate": {
+      "calibrated": {
+        "cost": 4.904979023187094,
+        "feasible": 4,
+        "lp_calls": 448,
+        "size_trials": 14476
+      },
+      "deferred": {
+        "cost": 4.892911551431759,
+        "feasible": 4,
+        "lp_calls": 448,
+        "size_trials": 14476
+      }
+    },
+    "rows": [
+      {
+        "blocks": 21,
+        "index": 39,
+        "graph": {
+          "sha256": "60b1c7245fe510db23787ebb5135d4518287f9cabe3dafdb9807553bca3f4700",
+          "fast_scores": 512,
+          "unique_topologies": 513
+        },
+        "calibrated": {
+          "cost": 3.8093553044978807,
+          "lp_calls": 112,
+          "size_trials": 3619,
+          "sizing_evaluations": 7,
+          "feasible": true
+        },
+        "deferred": {
+          "cost": 3.8093553044978807,
+          "lp_calls": 112,
+          "size_trials": 3619,
+          "sizing_evaluations": 7,
+          "feasible": true
+        }
+      },
+      {
+        "blocks": 101,
+        "index": 42,
+        "graph": {
+          "sha256": "80a05cdf791a7de4f9a4a947856277885e75fac27dd7e9d18154180fc22a0d8e",
+          "fast_scores": 512,
+          "unique_topologies": 513
+        },
+        "calibrated": {
+          "cost": 2.2129989756027433,
+          "lp_calls": 112,
+          "size_trials": 3619,
+          "sizing_evaluations": 7,
+          "feasible": true
+        },
+        "deferred": {
+          "cost": 2.187490053031203,
+          "lp_calls": 112,
+          "size_trials": 3619,
+          "sizing_evaluations": 7,
+          "feasible": true
+        }
+      },
+      {
+        "blocks": 120,
+        "index": 87,
+        "graph": {
+          "sha256": "242cec9a63e00e889010c00fe5fd2bbd943d2beccd4f6775dd87b7bba12fe518",
+          "fast_scores": 512,
+          "unique_topologies": 513
+        },
+        "calibrated": {
+          "cost": 6.286996795710972,
+          "lp_calls": 112,
+          "size_trials": 3619,
+          "sizing_evaluations": 7,
+          "feasible": true
+        },
+        "deferred": {
+          "cost": 6.265618090305479,
+          "lp_calls": 112,
+          "size_trials": 3619,
+          "sizing_evaluations": 7,
+          "feasible": true
+        }
+      },
+      {
+        "blocks": 120,
+        "index": 42,
+        "graph": {
+          "sha256": "f81818bac0b3be188ccfa444c6a01cedf4b2bef56ade3bdd693f9e126bb87428",
+          "fast_scores": 512,
+          "unique_topologies": 513
+        },
+        "calibrated": {
+          "cost": 4.0758831539158455,
+          "lp_calls": 112,
+          "size_trials": 3619,
+          "sizing_evaluations": 7,
+          "feasible": true
+        },
+        "deferred": {
+          "cost": 4.0758831539158455,
+          "lp_calls": 112,
+          "size_trials": 3619,
+          "sizing_evaluations": 7,
+          "feasible": true
+        }
+      }
+    ]
+  },
+  "public_acceptance": {
+    "summary": "project\\ml\\initial_placement\\experiments\\versions\\v032_deferred_quality\\runs\\v032_deferred_quality__my_optimizer__cases_0-49-99__20261123_185452_064784_seed20261011\\summary.json",
+    "summary_sha256": "b7e5f7c01f75ee3fca142da0fed447e1187e2704bef211fedfaa5e416845914b",
+    "pipeline_passed": true,
+    "all_feasible": true,
+    "checkpoint_sha256_by_role": {
+      "refinement": "8b91138141e8f84bc55f8524cc20c22bf21a727b3c49e48dadc9511a9edea092",
+      "references": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+      "post_sizing": "b7f1069b1fae8ed70d6dfb0d25bf00aa79f9bf19610b99d28ab573532548c23a"
+    },
+    "optimizer_sha256": "b8da3ce97473b6889826b86cec38628610c18eb6e3c565c34db9353ac3213f2b",
+    "cases": [
+      {
+        "test_id": 0,
+        "block_count": 21,
+        "is_feasible": true,
+        "cost": 1.5294959085408724,
+        "runtime_seconds": 6.883354187011719,
+        "rescore_consistent": true,
+        "overlap_violations": 0,
+        "area_violations": 0,
+        "dimension_violations": 0
+      },
+      {
+        "test_id": 49,
+        "block_count": 70,
+        "is_feasible": true,
+        "cost": 2.4672412346712345,
+        "runtime_seconds": 9.575551509857178,
+        "rescore_consistent": true,
+        "overlap_violations": 0,
+        "area_violations": 0,
+        "dimension_violations": 0
+      },
+      {
+        "test_id": 99,
+        "block_count": 120,
+        "is_feasible": true,
+        "cost": 3.8883075859814396,
+        "runtime_seconds": 15.962405920028687,
+        "rescore_consistent": true,
+        "overlap_violations": 0,
+        "area_violations": 0,
+        "dimension_violations": 0
+      }
+    ],
+    "runtime_factor_1_cost": 3.866010832401365
+  },
+  "source_scope": "No new fitting; bounded tree/ref model/actor reused. Raw frontier and actor observations remain unchanged.",
+  "limitations": [
+    "Four examples and one seed in the fixed-work ablation.",
+    "Wall-clock comparisons are affected by load and partial sizing; report separately.",
+    "Training depth/pool coverage remains limited; deferred use reduces feedback-induced shift, not all distribution shift.",
+    "References and post-sizing quality remain estimates, not a guarantee of universal nonregression."
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "stage_one": {"path": "../v020_refined_reference/checkpoints/model.pt"},
+  "refinement": {"path": "checkpoints/policy.npz", "env": "FLOORSET_RL_CHECKPOINT"}
+}

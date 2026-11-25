@@ -57,3 +57,7 @@ fit_quality_proxies.py固定原Transformer，3000训练例拟合双参考回归�
 | docs/evidence/CLEAN_SELECTION.json | 原检查点复核摘要 |
 
 临时打包、开发基准、过期版本和失效测试已从当前目录清除，历史提交7a446fa仍可追溯研究过程。保存的MODEL/config内历史路径和指纹按验收当时保留，不能将当前文件整理后的提交伪装成历史评测提交。
+
+## 第二阶段环境
+
+第二阶段协作入口及命令见[第二阶段README](ml/layout_refinement/README.md)，其LP后端要求SciPy>=1.11.4，固定依赖见[requirements-geometry.txt](ml/layout_refinement/requirements-geometry.txt)。应独立建环境，不要覆盖第一阶段历史评分所用的SciPy1.8环境。整合后的160项检查使用临时隔离SciPy1.11.4验证，正式旧成绩未重测。

@@ -1,0 +1,150 @@
+"""Update the project README file inventory from tracked and nonignored files."""
+
+from pathlib import Path
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[2]
+PROJECT = ROOT/'project'
+
+DESCRIPTIONS = {
+    'README.md': '目录入口、文件级介绍与修改位置',
+    'AGENTS.md': '版本保护、数据隔离和单GPU工作约定',
+    '.gitignore': '数据、权重和完整输出的忽略规则',
+    '.gitattributes': '归档源、证据、校准和时间表的字节保护',
+    'GUIDE.md': '官方接口、环境和统一验收命令',
+    'input.py': '模块、引脚、约束组token及关系编码',
+    'model.py': '神经网络架构和预测头',
+    'output.py': '面积/共享形状解码和固定几何恢复',
+    'loss.py': '原训练监督、几何和位移目标',
+    'my_optimizer.py': '本版本官方MyOptimizer接口入口',
+    'continuous.py': '中心/共享形状的连续候选优化',
+    'geometry.py': '几何优化、输出与实际硬约束检查',
+    'conic.py': '位置/形状联合面积锥合法化',
+    'topology.py': '分离DAG的提取、验证或传递边约简',
+    'contracts.py': '阶段输入适配、掩码、配置和结果类型',
+    'rooms.py': '固定room分区、给定尺寸和block映射校验',
+    'ecbl.py': 'ECBL三序列、空房间和墙约束图解码',
+    'environment.py': '原始布局上的合法拓扑动作和策略观测',
+    'sizing.py': '固定拓扑的尺寸搜索和逐候选位置LP',
+    'topology_ablation.py': '不限时比较拓扑搜索与等次数尺寸重启',
+    'ppo.py': '分类策略、价值估计、GAE与PPO更新',
+    'search.py': '拓扑搜索入口、跨轮状态和评分调度',
+    'cases.py': '合成输入和内部训练初值适配',
+    'infer.py': '从初值或合成输入执行轮末评价推理',
+    'CHECKPOINTS.json': '多阶段模型的权重位置与角色',
+    'checks.py': '实际矩形硬检查和三类软约束违反统计',
+    'objective.py': '固定输入尺度的搜索代理目标',
+    'requirements-geometry.txt': '独立几何后端和合成检查的固定依赖',
+    'validate.py': '合成验证、运行指标和源码指纹记录',
+    'VALIDATION.json': '组件验证结果、环境和源码指纹',
+    'kernels.py': '缓存质量统计、关系选择与几何内核',
+    'scanline.py': '逐位等价的Numba扫描线候选',
+    'legalize.py': '候选生成、搜索调度及硬合法检查',
+    'contact_repair.py': '保持硬几何的短程分组接触修复',
+    'polish.py': '固定尺寸QP、原始指标与质量保护',
+    'neighborhood.py': '共享形状、可移动外框与线长支撑平面搜索',
+    'discrete.py': '未采用的固定尺寸MILP软约束修复',
+    'neural_conic.py': '方向预测引导的面积锥投影研究',
+    'neural_candidates.py': '神经原始预测候选及独立保护接收',
+    'proxy.py': '输入/原神经输出特征和训练参考成本代理',
+    'portfolio.py': '残余软约束候选组合的内部研究',
+    'alternate.py': '另一参考目标的限时候选生成研究',
+    'alternate_conic.py': '限时面积锥投影研究',
+    'fit_quality_proxies.py': '3000训练例双代理拟合、1024内部例只验证',
+    'multistart.py': '额外起点、接触精修及保护筛选',
+    'DESIGN.md': '本版本算法、约束、来源和局限',
+    'RESULTS.md': '实验结果、选择依据及公开验收状态',
+    'MODEL.json': '源码/校准/权重指纹及冻结状态',
+    'PROXY_CALIBRATION.json': '仅训练数据拟合的输入代理校准',
+    'INTERNAL_EVIDENCE.json': '内部比较、样本与源码指纹',
+    'QUALITY_AUDIT.json': '逐例质量比较及保护条件审计',
+    'config.json': '原始命令、数据/源码/权重及环境指纹',
+    'summary.json': '逐例本地成本、solve时间与验收状态',
+    'diagnostics.json': '官方逐例线长、面积和硬软违反',
+    'score_breakdown.json': '官方公式各项、计时、来源与贡献',
+    'per_case.csv': '逐例绝对指标、参考值、时间与权重',
+    'INDEX.md': '全部正式运行及结果索引',
+    'benchmark_postprocess.py': '固定内部布局成对精修；计时不冒充完整solve',
+    'benchmark_holdout.py': '干净内部原始任务与显式变体的完整求解比较',
+    'update_file_inventory.py': '根据Git维护README的每文件目录树',
+    'test_optimizer.py': '统一官方输入、完整solve计时和坐标重评分',
+    'run_ppo.py': '一键运行PPO演示或两阶段训练并生成结果摘要',
+    'experiment_store.py': '归档指纹、不可变版本和结果索引',
+    'score_report.py': '按固定官方Alpha历史时间表重算各指标',
+    'profile_optimizer.py': '同步阶段与初始化计时审计',
+    'fit_reference_proxy.py': '固定Transformer及训练数据的岭回归代理研究',
+    'select_checkpoint.py': '干净内部验证集上的检查点复核',
+    'audit_data_split.py': '原始样本级重复/共享几何及公开重合审计',
+    'audit_ppo.py': '冻结策略、梯度、动作分布与等预算随机对照的内部审计',
+    'benchmark_soft_observation.py': '旧新PPO同初值、预算和种子的内部布局效果对照',
+    'plot_soft_observation.py': '配对布局的最大改善、最大回退与大规模图示',
+    'SOFT_OBSERVATION_EVALUATION_20261123.md': '新版PPO双种子质量、软约束、时间与布局对照结果',
+    'benchmark_guided_topology.py': '原8/64候选与拓扑快筛的同预算内部对照',
+    'RL_SEARCH_V4.md': '拓扑候选图、规范解码、快筛预算与延迟尺寸精评协议',
+    'GUIDED_TOPOLOGY_EVALUATION_20261123.md': '大候选池与延迟精评的消融、真实搜索量和质量回退诊断',
+    'RL_QUALITY_TARGET_V1.md': '统一官方gap形式、固定预测参考与优化后质量监督协议',
+    'QUALITY_TARGET_ALIGNMENT_20261123.md': '参考校准、优化后预测、选择错序和完整布局质量的分层验证',
+    'fit_layout_quality_references.py': '允许输入的参考尺度拟合与干净内部验证误差',
+    'collect_post_sizing_quality.py': '精评前观测与真实拓扑尺寸优化结果采集',
+    'fit_post_sizing_quality.py': '完整训练题分组的优化后预测和入围遗憾选择',
+    'audit_calibrated_selection.py': '历史冻结布局的最终选择错序复核',
+    'benchmark_calibrated_quality.py': '目标校准与优化后预测的四组同预算内部对照',
+    'fit_bounded_post_quality.py': '训练整题留出选择有界树预测及分歧惩罚',
+    'benchmark_bounded_quality.py': '校准原始评分与有界质量预测的配对内部对照',
+    'benchmark_deferred_quality.py': '原始前沿搜索后预测入围的配对内部对照',
+    'ablate_deferred_quality.py': '相同拓扑缓存与固定LP/尺寸次数的质量预测隔离复核',
+    'features.py': '允许输入与精评前原始拓扑的显式质量特征',
+    'models.py': '质量回归/树集成模型及严格权重模式',
+    'greedy.py': '统一目标下的初始尺寸与局部贪心评价',
+    'screening.py': '输入代理快评分与向量化软约束统计',
+    'PPO_DIAGNOSIS_20261123.md': '现有PPO瓶颈、配对诊断与下一轮消融计划',
+    'RL_OBSERVATION_V2.md': '完整软约束统计、13/36维输入和v2策略权重协议',
+    'environment.py': '拓扑候选、原始布局与策略观测提取',
+    'policy.py': 'CPU策略、观测版本与旧权重迁移',
+    'inference.py': '尺寸优先推理和新版策略观测',
+    'train_transformer.py': '单GPU训练、内部验证和恢复',
+    'transformer_dataset.py': '原始分片、审计绑定、允许几何和干净划分',
+    'fetch_transformer_data.py': '固定原始分片下载和SHA校验',
+}
+
+
+def describe(path):
+    if path.name in DESCRIPTIONS: return DESCRIPTIONS[path.name]
+    if path.name.startswith('test_'): return '对应算法与接口的自动检查'
+    if path.suffix == '.json': return '具名实验、审计或性能证据与指纹'
+    if path.suffix == '.csv': return '具名实验或官方参考的逐例表'
+    if path.name.startswith('environment-'): return '对应运行环境的固定依赖'
+    if path.suffix == '.md': return '该主题的协议、来源、实施及复现说明'
+    if path.suffix == '.py': return '该模块对应的数据、模型或几何实现'
+    raise ValueError(f'Missing description: {path}')
+
+
+def main():
+    raw = subprocess.check_output(['git', '-c', 'core.quotepath=false', 'ls-files', '--cached', '--others',
+                                   '--exclude-standard', '-z', '--', 'project'], cwd=ROOT)
+    paths = sorted({Path(p.decode('utf-8')) for p in raw.split(b'\0') if p})
+    tree = {}
+    for path in paths:
+        if not (ROOT/path).is_file(): continue
+        node = tree
+        for part in path.parts[1:-1]: node = node.setdefault(part, {})
+        node[path.name] = path
+    lines = ['project/']
+
+    def visit(node, prefix):
+        items = sorted(node.items(), key=lambda item: (not isinstance(item[1], dict), item[0]))
+        for i, (name, child) in enumerate(items):
+            last = i == len(items)-1; branch = '└── ' if last else '├── '
+            if isinstance(child, dict):
+                lines.append(prefix+branch+name+'/'); visit(child, prefix+('    ' if last else '│   '))
+            else: lines.append(prefix+branch+name+'  '+describe(child))
+
+    visit(tree, '')
+    readme = PROJECT/'README.md'; content = readme.read_text(encoding='utf-8')
+    start = content.index('```text\n')+len('```text\n'); end = content.index('\n```', start)
+    content = content[:start]+'\n'.join(lines)+content[end:]
+    readme.write_text(content, encoding='utf-8', newline='\n')
+    print(f'Listed {len(paths)} files in project/README.md')
+
+
+if __name__ == '__main__': main()

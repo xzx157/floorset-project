@@ -141,3 +141,14 @@ Nsoft为有边界要求的模块数，加每个Grouping/MIB组成员数减一。
 - [QUALITY_AUDIT.json](../ml/initial_placement/experiments/versions/v020_refined_reference/QUALITY_AUDIT.json)：逐例阶段与旧版比较。
 - [INTERNAL_EVIDENCE.json](../ml/initial_placement/experiments/versions/v020_refined_reference/INTERNAL_EVIDENCE.json)：内部比较和训练代理证据摘要；其中开发报告路径为历史标识，已清理中间文件。
 - [DATA_AUDIT.json](evidence/DATA_AUDIT.json)、[CLEAN_SELECTION.json](evidence/CLEAN_SELECTION.json)：数据审计与权重选择来源。
+
+
+## 第二阶段的后续研究状态
+
+GitHub后续协作实现了ECBL拓扑表示与PPO搜索，并提供v032_deferred_quality研究入口。ECBL把布局表示为可变的相对拓扑；PPO通过布局改善回报学习动作选择，Actor建议交换编码顺序等结构化候选动作，先进行有界几何快筛，再对入围拓扑求位置/尺寸，最终按实际合法布局成本选解。后续模型用允许输入预测参考尺度，并在搜索后对候选作后置排序。
+
+研究链使用GroupFlow初值及冻结Actor；其结果不是v020 Transformer加PPO的完整100例成绩。统一目标的参考模型在4000个内部训练例拟合，384个干净内部验证例仅验证；线长/面积平均绝对相对误差约3.098%/0.428%。后置预测在固定拓扑池和相同448次LP的四题对照中，成本由4.904979降到4.892912，改善0.246%，2胜2平。10秒上限24组配对改善1.400%，但计算量不完全相同，不能把全部收益归因于预测器。
+
+v032仅完成公开0/49/99三例基本验收，均硬合法且坐标重评分一致；三例本地加权成本3.866011，不是完整100例或比赛成绩。因此公开100例推荐仍为v020。第二阶段协作源码、测试和研究证据保持原样；详细结果见[质量目标与后置预测](QUALITY_TARGET_ALIGNMENT_20261123.md)和[第二阶段文件说明](../ml/layout_refinement/README.md)。
+
+整理后，第一阶段保留24项维护检查；合并协作版本后共160项检查在隔离的SciPy1.11.4环境中通过。第二阶段要求SciPy>=1.11.4；第一阶段历史测量仍对应原SciPy1.8环境，不升级原环境来冒充同环境复测。

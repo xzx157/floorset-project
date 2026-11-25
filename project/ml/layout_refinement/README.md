@@ -1,15 +1,360 @@
 # 布局改进网络
 
-布局改进网络为已有合法布局的候选动作预测成本降低量。当前提供轻量 MLP 和独立 CPU 训练入口。后续将加入候选生成、离线打分与多轮求解。
+本阶段的 v003 使用 ECBL 和 PPO 改进第一阶段合法布局。训练逐步调用尺寸搜索获得奖励，推理每轮只在终点调用一次尺寸搜索。每个候选尺寸先重新解码 rooms，再调用 v002 位置 LP 优化块在 room 内的偏移。v023 将这套搜索接到 v020 第一阶段。
+
+v004 增加 FloorSet-Lite 参考布局扰动预训练，以及从已有 PPO 检查点出发、用 v020 初值继续训练的入口。
+
+v006 在固定 ECBL 拓扑下做尺寸退火，最多 512 次新提案并对入围尺寸求位置 LP。v025 用冻结的 GroupFlow 微调权重串起完整推理。还提供固定初始拓扑的低温尺寸搜索入口。[设计与复现](experiments/versions/v006_annealed_sizing/DESIGN.md) · [对照结果](experiments/versions/v006_annealed_sizing/RESULTS.md)
+
+v007 接续 v005 权重，用 v006 的近零温尺寸评价重新训练 PPO。v026 从新检查点读取尺寸配置进行推理。[训练与验证命令](experiments/versions/v007_annealed_reward_ppo/DESIGN.md) · [重训结果](experiments/versions/v007_annealed_reward_ppo/RESULTS.md)
+
+v008 优先用完整尺寸评价优化初始拓扑，再按实测耗时预留下一次轮末评价。v027 在官方入口启用此预算分配。[预算设计与复现](experiments/versions/v008_sizing_first/DESIGN.md) · [对照结果](experiments/versions/v008_sizing_first/RESULTS.md)
+
+v010 补入三类软约束违反统计、总 V_rel 与候选变化。Critic 为 13 维、Actor 为每候选 36 维，训练和推理共享原始布局观测，不新增 LP。v028 对接新的 v2 检查点。[观测协议](../../docs/RL_OBSERVATION_V2.md) · [迁移与训练](experiments/versions/v010_soft_observation/DESIGN.md)。完整接触图、逐模块边界需求和墙路径仍是后续结构特征，不属于此次统计补齐。
+
+当前短训练权重的 24 题 × 2 搜索种子配对测试：新/旧 PPO Cost 为 4.241397/4.242200，下降 0.01894%，3 胜 44 平 1 负；大规模结果仍相同。[布局效果与对照图](../../docs/SOFT_OBSERVATION_EVALUATION_20261123.md)
+
+v011/v012 将推理改为“64 候选结构化生成与 Actor 先验 → 去重拓扑快筛 → 少量入围者尺寸精评”，最多 4096 个新编码快分。v011 保留完整精评时间预留原型；v012/v029 允许剩余时间内的最后精评，避免大例筛完却没有入围精评。现有 Critic 不作绝对质量分，使用输入代理 J 快评。[v4 协议](../../docs/RL_SEARCH_V4.md) · [原型](experiments/versions/v011_guided_topology/DESIGN.md) · [预算修正](experiments/versions/v012_budgeted_guided/DESIGN.md)
+
+v012 在 12 题 × 两个种子的对照中取得 15 胜 / 7 平 / 2 负，但加权 Cost 回退 0.3843%，保留为实验入口。平均约 674 个新编码获得快评分，当前代理与官方归一化仍有偏差，Actor 未按新搜索图重训。[实际质量与计数](../../docs/GUIDED_TOPOLOGY_EVALUATION_20261123.md)
+
+v013/v030 统一原始尺寸筛选、几何候选、尺寸候选和最终选择的官方 gap 形式，参考线长/面积只由允许输入预测。另用真实尺寸评价结果监督优化后质量，供拓扑前沿和入围排序使用。原 Actor 仍是冻结先验。[质量目标协议](../../docs/RL_QUALITY_TARGET_V1.md) · [设计](experiments/versions/v013_calibrated_quality/DESIGN.md)
+
+首轮完整对照中，统一目标 Cost 为 4.485326，同轮 v012 为 4.606764；原优化后回归器因外推乐观回退到 4.682104，所以 v030 固定关闭它。v014/v031 用有界树集成复用同一训练监督，独立评测预测误差和完整布局收益。[完整结果](../../docs/QUALITY_TARGET_ALIGNMENT_20261123.md)
+
+当前 PPO 研究入口采用 **v015/v032**：原始校准分构图，只在搜索后预测最多 24 个不同候选，优先精评原始最好候选。固定拓扑缓存及 448 次 LP 的四题对照为 2 胜 / 2 平、Cost 改善 0.246%；限时结果与固定算量分开报告。模型、源码和采用决定均在公开验收前冻结。
+
+原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
+
+现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
+
+## 运行与结果
+
+使用新版观测时显式导入 `SoftObservationRefiner`，加载 v010 训练得到的 ecbl_ppo/v2 检查点。原 `TopologyRefiner` 保留归档的 v003 行为。
+
+```python
+from project.ml.layout_refinement.search import SoftObservationRefiner
+
+refiner = SoftObservationRefiner.from_checkpoint(checkpoint_path)
+result = refiner.refine(problem, initial, budget)
+```
+
+使用新拓扑快筛时，显式采用 v4 预算与接口；其计数与原单路径 SearchBudget 不混用：
+
+```python
+from project.ml.layout_refinement.search import GuidedTopologyRefiner, GuidedSearchBudget
+
+refiner = GuidedTopologyRefiner.from_checkpoint(checkpoint_path)
+result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
+```
+
+统一质量目标和优化后预测使用独立接口，不能将返回的预测参考成本当成读取真实参考后的官方分：
+
+```python
+from project.ml.layout_refinement.search import CalibratedTopologyRefiner, CalibratedSearchConfig, GuidedSearchBudget
+
+refiner = CalibratedTopologyRefiner.from_checkpoints(
+    actor_path, reference_model_path, config=CalibratedSearchConfig(use_prediction=False))
+result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
+```
+
+搜索后才预测入围候选时，显式使用 `DeferredQualityRefiner.from_checkpoints(actor_path, reference_model_path, forest_model_path)`。原始前沿与初始保底保持，预测不进入原始状态观测或最终实际评分。
+
+正式训练用 FloorSet-Lite 参考布局继续预训练，再用 GroupFlow 初值微调。[运行命令](experiments/versions/v005_groupflow_training/DESIGN.md) · [训练和内部验证结果](experiments/versions/v005_groupflow_training/RESULTS.md)
+
+在 `floorset-project` 根目录的 PowerShell 运行这一行，可用已下载的 FloorSet-Lite 分片完成短预训练和合成布局检查。
+
+```powershell
+& .\project\.venv\Scripts\python.exe -B -X utf8 project/scripts/run_ppo.py pretrain
+```
+
+终端最后一行给出本次的 `summary.md` 路径。结果汇总本机完成的训练步数和三个合成布局的推理检查。先看「布局」是否合法，再看「初值 → 推理代理代价」，右边较低表示改进。「逐步 → 轮末 LP 次数」对比两种评分调度的调用量。每次运行创建一个新的结果目录。
+
+演示时可将 `pretrain` 换为 `demo`，用合成数据跑一遍。需要做 v020 微调时，将 v020 权重放到该版本的 `checkpoints/model.pt`，在具备其运行依赖的本机环境中将 `pretrain` 换为 `floorset`。完整模式会在同一批内部验证样例上对比 v020 与 v020 + PPO 的合法数、成本和求解用时。几何评分需要 SciPy 1.11.4 或更新版。
+
+[环境与分阶段用法](#floorset-lite-预训练与微调)
 
 ## 文件介绍
 
 | 文件 | 职责 |
 |---|---|
+| [run_ppo.py](../../scripts/run_ppo.py) | 一条命令运行本机演示或 FloorSet-Lite 两阶段训练，输出终端结果表 |
+| [audit_ppo.py](../../scripts/audit_ppo.py) | 冻结策略的训练记录、全参数梯度、动作分布与等几何预算随机对照；完整输出保存在本地 `experiments/benchmarks/ppo-audit-*/` |
+| [benchmark_soft_observation.py](../../scripts/benchmark_soft_observation.py) | 复用内部初值、配置和种子比较旧/新 PPO 与固定拓扑，输出本地逐例指标和坐标 |
+| [plot_soft_observation.py](../../scripts/plot_soft_observation.py) | 从本地配对结果导出最大改善、最大回退和大规模布局图 |
+| [SOFT_OBSERVATION_EVALUATION_20261123.md](../../docs/SOFT_OBSERVATION_EVALUATION_20261123.md) | 24 题双种子实测、软约束差异、计时边界与图片复现 |
+| [RL_SEARCH_V4.md](../../docs/RL_SEARCH_V4.md) | 拓扑图快筛、规范解码、独立预算和延迟精评协议 |
+| [RL_QUALITY_TARGET_V1.md](../../docs/RL_QUALITY_TARGET_V1.md) | 官方 gap 形式、固定预测参考、优化后监督和训练/验证边界 |
+| [features.py（v013）](experiments/versions/v013_calibrated_quality/features.py) | 允许输入的参考特征与精评前候选观测；不接收候选优化结果 |
+| [models.py（v013）](experiments/versions/v013_calibrated_quality/models.py) | CPU 岭回归/随机特征模型、严格权重模式与分组训练 |
+| [objective.py（v013）](experiments/versions/v013_calibrated_quality/objective.py) | 单题固定参考的官方 gap、软违反惩罚与合法成本封顶 |
+| [environment.py（v013）](experiments/versions/v013_calibrated_quality/environment.py) | 保留 Actor 原观测，单独计算校准及优化后预测排序分 |
+| [geometry.py（v013）](experiments/versions/v013_calibrated_quality/geometry.py) | 固定 room LP 传入统一目标，比较实际 warm/LP 布局 |
+| [greedy.py（v013）](experiments/versions/v013_calibrated_quality/greedy.py)、[sizing.py（v013）](experiments/versions/v013_calibrated_quality/sizing.py) | 保留尺寸生成机制，统一贪心/退火/LP 评价目标 |
+| [search.py（v013）](experiments/versions/v013_calibrated_quality/search.py) | 预测引导拓扑搜索，最终重新评价实际硬合法布局 |
+| [DESIGN.md（v013）](experiments/versions/v013_calibrated_quality/DESIGN.md) | 两类偏差、来源、数据选择与预测局限 |
+| [MODEL.json（v013）](experiments/versions/v013_calibrated_quality/MODEL.json) | 两个模型的训练、选择、误差和源码/权重指纹；完整记录留在本地 |
+| [RESULTS.md（v013）](experiments/versions/v013_calibrated_quality/RESULTS.md)、[VALIDATION.json（v013）](experiments/versions/v013_calibrated_quality/VALIDATION.json) | 统一目标改善、原回归器闭环回退、73 项检查及 v030 验收 |
+| [models.py（v014）](experiments/versions/v014_bounded_quality/models.py) | bootstrap 随机阈值树，预测组件变化不超出训练目标范围 |
+| [environment.py（v014）](experiments/versions/v014_bounded_quality/environment.py) | 逐树潜在质量均值、树间分歧与实际评分分离 |
+| [search.py（v014）](experiments/versions/v014_bounded_quality/search.py) | 有界质量前沿，保持 v013 的实际尺寸/几何目标 |
+| [DESIGN.md（v014）](experiments/versions/v014_bounded_quality/DESIGN.md)、[MODEL.json（v014）](experiments/versions/v014_bounded_quality/MODEL.json) | 回归器外推问题、树模型选择、来源与局限 |
+| [RESULTS.md（v014）](experiments/versions/v014_bounded_quality/RESULTS.md)、[VALIDATION.json（v014）](experiments/versions/v014_bounded_quality/VALIDATION.json) | 组件误差与闭环质量分离、77 项检查、保留失败原型 |
+| [search.py（v015）](experiments/versions/v015_deferred_quality/search.py)、[DESIGN.md（v015）](experiments/versions/v015_deferred_quality/DESIGN.md) | 原始前沿搜索、有限窗口预测入围与原始最好候选保护 |
+| [RESULTS.md（v015）](experiments/versions/v015_deferred_quality/RESULTS.md)、[VALIDATION.json（v015）](experiments/versions/v015_deferred_quality/VALIDATION.json)、[SELECTION.json](experiments/versions/v015_deferred_quality/SELECTION.json) | 81 项检查、固定算量复核、来源指纹及公开前采用决定 |
+| [QUALITY_TARGET_ALIGNMENT_20261123.md](../../docs/QUALITY_TARGET_ALIGNMENT_20261123.md) | 评分链修正、独立候选排序、历史选择复核和完整布局效果 |
+| [fit_layout_quality_references.py](../../scripts/fit_layout_quality_references.py) | 4000 内部训练输入拟合参考尺度，384 内部验证例只计算误差 |
+| [collect_post_sizing_quality.py](../../scripts/collect_post_sizing_quality.py) | 采集不同拓扑的原始观测与真实完整尺寸评价结果 |
+| [fit_post_sizing_quality.py](../../scripts/fit_post_sizing_quality.py) | 按完整训练题分组，以加权入围遗憾选择优化后模型 |
+| [fit_bounded_post_quality.py](../../scripts/fit_bounded_post_quality.py) | 复用原监督，按训练整题留出选择树深、叶子、混合与分歧惩罚 |
+| [audit_calibrated_selection.py](../../scripts/audit_calibrated_selection.py) | 在历史冻结布局上隔离检验最终选择错序，不重跑搜索 |
+| [benchmark_calibrated_quality.py](../../scripts/benchmark_calibrated_quality.py) | 对照原 8 候选、v012、统一目标与优化后预测的完整内部求解 |
+| [benchmark_bounded_quality.py](../../scripts/benchmark_bounded_quality.py) | 相同初值与默认预算下比较校准原始快分与有界优化后预测 |
+| [benchmark_deferred_quality.py](../../scripts/benchmark_deferred_quality.py) | 相同原始前沿、默认预算下检验搜索后质量排序 |
+| [ablate_deferred_quality.py](../../scripts/ablate_deferred_quality.py) | 逐题验证拓扑缓存相同，固定七次精评/112 LP 排除算量差异 |
+| [test_calibrated_quality.py](../../tests/test_calibrated_quality.py) | 官方公式一致性、错序回归、标签隔离、模型及搜索合同 |
+| [test_bounded_quality.py](../../tests/test_bounded_quality.py) | 极端外推保持训练目标范围、格式隔离与实际最终评分 |
+| [test_deferred_quality.py](../../tests/test_deferred_quality.py) | 原始缓存分不变、仅一次后置预测、原始最好候选及零预算 |
+| [my_optimizer.py（v030）](../initial_placement/experiments/versions/v030_calibrated_quality/my_optimizer.py) | GroupFlow 与统一校准目标的官方入口；默认关闭效果较差的回归预测 |
+| [my_optimizer.py（v031）](../initial_placement/experiments/versions/v031_bounded_quality/my_optimizer.py) | GroupFlow、统一校准目标与有界树质量先验的官方入口 |
+| [my_optimizer.py（v032）](../initial_placement/experiments/versions/v032_deferred_quality/my_optimizer.py) | GroupFlow 与搜索后预测入围的官方入口 |
+| `experiments/versions/v013_calibrated_quality/checkpoints/references_20261123.npz`、`post_sizing_20261123.npz` | 本地参考尺度与优化后组件模型，不提交 Git |
+| `experiments/benchmarks/calibrated-quality-references-20261123/report.json` | 本地完整训练选择、分组超参数与参考误差报告 |
+| `experiments/versions/v014_bounded_quality/checkpoints/post_sizing_forest_20261123.npz` | 本地冻结树集成权重，仅来自原 288 个训练候选 |
+| `experiments/benchmarks/bounded-quality-fit-20261123/report.json`、`bounded-quality-validation-20261123/summary.json` | 本地树模型选择、独立候选误差与完整布局对照 |
+| `experiments/benchmarks/deferred-quality-validation-20261123/summary.json`、`deferred-quality-fixed-work-20261123/summary.json` | 本地限时对照与完全相同拓扑缓存/精评量的隔离复核；各目录记录坐标和逐例诊断 |
+| `experiments/benchmarks/post-sizing-quality-training-r2-20261123/`、`post-sizing-quality-validation-20261123/` | 本地 `config.json`、`records.jsonl`、`layouts.jsonl` 和 `summary.json`，保留候选及真实优化结果 |
+| [screening.py（v011）](experiments/versions/v011_guided_topology/screening.py) | 与 InputObjective 一致的向量化快分与 13 维特征 |
+| [environment.py（v011）](experiments/versions/v011_guided_topology/environment.py) | 动作分层、定向非相邻交换、缓存与 36 维候选 |
+| [search.py（v011）](experiments/versions/v011_guided_topology/search.py) | 策略/质量双通道搜索前沿和完整精评时间预留原型 |
+| [search.py（v012）](experiments/versions/v012_budgeted_guided/search.py) | 延迟精评循环，允许实际余时内的入围候选尝试 |
+| [DESIGN.md（v011）](experiments/versions/v011_guided_topology/DESIGN.md)、[DESIGN.md（v012）](experiments/versions/v012_budgeted_guided/DESIGN.md) | 建议判断、版本来源、默认配置及局限 |
+| [RESULTS.md（v011）](experiments/versions/v011_guided_topology/RESULTS.md)、[VALIDATION.json（v011）](experiments/versions/v011_guided_topology/VALIDATION.json) | 训练划分开发结果、精评预留问题及冻结原型指纹 |
+| [RESULTS.md（v012）](experiments/versions/v012_budgeted_guided/RESULTS.md)、[VALIDATION.json（v012）](experiments/versions/v012_budgeted_guided/VALIDATION.json) | 内部质量回退、61 项检查、来源指纹与官方基本验收 |
+| [GUIDED_TOPOLOGY_EVALUATION_20261123.md](../../docs/GUIDED_TOPOLOGY_EVALUATION_20261123.md) | 建议判断、完整消融、逐规模质量、真实搜索量及代理错序诊断 |
+| [benchmark_guided_topology.py](../../scripts/benchmark_guided_topology.py) | 同预算比较原 8/64 候选和新级联搜索，原始指标/坐标留在本地 benchmarks/ |
+| [test_guided_topology.py](../../tests/test_guided_topology.py)、[test_budgeted_guided.py](../../tests/test_budgeted_guided.py) | 快分口径、候选覆盖、缓存、预算、推迟 LP 和限时精评检查 |
+| [my_optimizer.py（v029）](../initial_placement/experiments/versions/v029_guided_topology/my_optimizer.py) | GroupFlow 与 v012 的官方七参数入口 |
+| `experiments/benchmarks/guided-topology-validation-20261123/config.json`、`records.jsonl`、`layouts.jsonl`、`summary.json` | 本机三组对照配置、逐运行搜索与评分诊断、坐标和汇总，不提交 Git |
+| `experiments/benchmarks/guided-topology-development-20261123/benchmark_source.py` | 本机保留 v011 开发时的基准脚本，与开发汇总内指纹一致 |
+| `experiments/benchmarks/soft-observation-effect-20261123/summary.json`、`records.jsonl`、`layouts.jsonl` | 本机完整配对汇总、逐运行指标和原始布局，不提交 Git |
+| `experiments/benchmarks/soft-observation-effect-20261123/layout_comparison.png`、`plot_selection.json` | 本机图片及按规则选择的对照样例 |
+| [PPO_DIAGNOSIS_20261123.md](../../docs/PPO_DIAGNOSIS_20261123.md) | 现有 PPO 的实测限制、原因证据与改进实验顺序 |
+| [RL_OBSERVATION_V2.md](../../docs/RL_OBSERVATION_V2.md) | 三类软违反的共同分母、13/36 维字段及 v2 检查点语义 |
+| [DESIGN.md（v010）](experiments/versions/v010_soft_observation/DESIGN.md) | 统计观测补齐的范围、来源和训练/推理边界 |
+| [environment.py（v010）](experiments/versions/v010_soft_observation/environment.py) | 保留原候选采样，追加当前软违反统计及候选变化 |
+| [policy.py（v010）](experiments/versions/v010_soft_observation/policy.py) | v2 权重读写、按特征名迁移及原 PPOTrainer |
+| [search.py（v010）](experiments/versions/v010_soft_observation/search.py) | 使用新观测的逐步奖励训练 |
+| [inference.py（v010）](experiments/versions/v010_soft_observation/inference.py) | 使用新观测的初始尺寸优先推理 |
+| [train.py（v010）](experiments/versions/v010_soft_observation/train.py) | 内部训练、观测范围、候选变化及新增权重更新日志 |
+| [VALIDATION.json（v010）](experiments/versions/v010_soft_observation/VALIDATION.json) | 42 项测试、32 步短训练、公开基本合法性与源码/权重指纹 |
+| [RESULTS.md（v010）](experiments/versions/v010_soft_observation/RESULTS.md) | 新输入学习证据、集成验证和仍缺失的结构观测 |
+| [test_soft_observation.py](../../tests/test_soft_observation.py) | 统计语义、迁移兼容性、梯度及训练推理一致性 |
+| [my_optimizer.py（v028）](../initial_placement/experiments/versions/v028_soft_observation_ppo/my_optimizer.py) | GroupFlow 与新观测 PPO 的官方入口 |
+| `experiments/versions/v010_soft_observation/checkpoints/soft_observation_smoke_20261123.npz` | 本机短训练 v2 权重，仅验证集成，不代表质量改进 |
+| `experiments/versions/v010_soft_observation/runs/integration_20261123/train.log` | 本机内部训练来源、观测范围和新增参数更新记录 |
+| [DESIGN.md（v004）](experiments/versions/v004_floorset_training/DESIGN.md) | 官方训练分片、参考扰动、PPO 权重继承和验证范围 |
+| [cases.py（v004）](experiments/versions/v004_floorset_training/cases.py) | 读取训练分片参考矩形、掩码已知输入、生成合法 ECBL 扰动初值 |
+| [train.py（v004）](experiments/versions/v004_floorset_training/train.py) | 预训练、微调、重抽及权重来源记录 |
+| [cases.py（v005）](experiments/versions/v005_groupflow_training/cases.py) | 从审计分片提取输入并生成 GroupFlow 初值 |
+| [train.py（v005）](experiments/versions/v005_groupflow_training/train.py) | GroupFlow 初值微调、逐次更新日志和阶段权重 |
+| [validate.py（v005）](experiments/versions/v005_groupflow_training/validate.py) | 在内部验证集成对比较多份 PPO 权重的官方公式成本 |
+| [RESULTS.md（v005）](experiments/versions/v005_groupflow_training/RESULTS.md) | 本轮交互步、检查点和内部验证集成本 |
+| [sizing.py（v006）](experiments/versions/v006_annealed_sizing/sizing.py) | 全单元提案、快速解码评分、退火接受和位置 LP |
+| [search.py（v006）](experiments/versions/v006_annealed_sizing/search.py) | 初始拓扑、逐步训练及轮末推理的尺寸评价和预算 |
+| [validate.py（v006）](experiments/versions/v006_annealed_sizing/validate.py) | 同一初值下比较固定拓扑搜索和完整推理 |
+| [RESULTS.md（v006）](experiments/versions/v006_annealed_sizing/RESULTS.md) | 尺寸试探、温度对照、位置 LP 基线与公开基本验收 |
+| [cases.py（v007）](experiments/versions/v007_annealed_reward_ppo/cases.py) | 按需读取受审计的分片并生成 GroupFlow 初值 |
+| [train.py（v007）](experiments/versions/v007_annealed_reward_ppo/train.py) | 采集新版逐步奖励、更新 PPO 并保存阶段权重 |
+| [checkpoint.py（v007）](experiments/versions/v007_annealed_reward_ppo/checkpoint.py) | 加载策略及其训练所用的尺寸配置 |
+| [validate.py（v007）](experiments/versions/v007_annealed_reward_ppo/validate.py) | 同初值、同尺寸评价及同限时的旧新策略对照 |
+| [RESULTS.md（v007）](experiments/versions/v007_annealed_reward_ppo/RESULTS.md) | 新奖励训练规模、权重和配对评测结果 |
+| [my_optimizer.py（v026）](../initial_placement/experiments/versions/v026_groupflow_adapted_ppo/my_optimizer.py) | 接上新奖励训练的 PPO 权重 |
+| [search.py（v008）](experiments/versions/v008_sizing_first/search.py) | 初始尺寸优先、短轮和逐次评价计时 |
+| [validate.py（v008）](experiments/versions/v008_sizing_first/validate.py) | 固定拓扑及原、新预算的等限时对照 |
+| [topology_ablation.py（v008）](experiments/versions/v008_sizing_first/topology_ablation.py) | 不限时比较 PPO 搜拓扑与等次数的固定拓扑尺寸搜索 |
+| [RESULTS.md（v008）](experiments/versions/v008_sizing_first/RESULTS.md) | 尺寸试探深度、限时复核和不限时拓扑对照 |
+| [test_sizing_first.py](../../tests/test_sizing_first.py) | 尺寸评价预留、短轮和保底布局的检查 |
+| [my_optimizer.py（v027）](../initial_placement/experiments/versions/v027_groupflow_sizing_first/my_optimizer.py) | 优先尺寸评价的官方求解入口 |
+| [validate.py（v009）](experiments/versions/v009_pretrained_direct/validate.py) | 用本题输入分排构造 ECBL 起点，比较预训练 PPO 和固定拓扑尺寸搜索 |
+| [DESIGN.md（v009）](experiments/versions/v009_pretrained_direct/DESIGN.md) | 无 GroupFlow 初值、检查点和不限时对照的复现命令 |
+| [RESULTS.md（v009）](experiments/versions/v009_pretrained_direct/RESULTS.md) | 分排起点下的拓扑收益和官方 Cost 封顶诊断 |
+| [test_annealed_sizing.py](../../tests/test_annealed_sizing.py) | 尺寸覆盖、预算、回退及训练推理状态隔离 |
+| [my_optimizer.py（v025）](../initial_placement/experiments/versions/v025_groupflow_annealed/my_optimizer.py) | GroupFlow 与尺寸退火版 PPO 的官方入口 |
+| [test_floorset_ppo_training.py](../../tests/test_floorset_ppo_training.py) | 扰动合法性、重抽边界与权重继承验证 |
+| [benchmark_holdout.py](../../scripts/benchmark_holdout.py) | 在去重后的内部验证集上比较 v020 与 v023，记录双检查点指纹 |
+| [search.py](search.py) | 公共接口，加载策略、接收第一阶段合法初值和执行推理 |
+| [DESIGN.md（v003）](experiments/versions/v003_topology_ppo/DESIGN.md) | ECBLλ、逐步奖励、轮末评价及适用范围 |
+| [ecbl.py](experiments/versions/v003_topology_ppo/ecbl.py) | S/L/T 编解码、FB 动作、墙约束图与确定性锚点处理 |
+| [environment.py](experiments/versions/v003_topology_ppo/environment.py) | 未优化状态、合法动作表和策略观测 |
+| [sizing.py](experiments/versions/v003_topology_ppo/sizing.py) | 固定拓扑下枚举尺寸候选，每个候选重新解码并求位置 LP |
+| [search.py（v003）](experiments/versions/v003_topology_ppo/search.py) | 共用一步转移、两种评分频率、预算和最佳输出 |
+| [ppo.py](experiments/versions/v003_topology_ppo/ppo.py) | 随候选集变化的分类策略、价值网络、GAE、clipped PPO 和权重读写 |
+| [cases.py](experiments/versions/v003_topology_ppo/cases.py) | 合成初值和经过审计的内部训练分片与 v020 初值接口 |
+| [train.py（v003）](experiments/versions/v003_topology_ppo/train.py) | 采集在线奖励并训练 PPO，写入新的本地 .npz 权重 |
+| [infer.py](experiments/versions/v003_topology_ppo/infer.py) | 从交接 JSON 或指定的合成样例执行轮末评价搜索 |
+| [validate.py（v003）](experiments/versions/v003_topology_ppo/validate.py) | 三种规模的相同策略轨迹对照、自动检查和源码指纹 |
+| [VALIDATION.json（v003）](experiments/versions/v003_topology_ppo/VALIDATION.json) | 合成 PPO 训练和端点布局对照的实测摘要 |
+| [test_ecbl_ppo.py](../../tests/test_ecbl_ppo.py) | 论文图例、跨轮状态、实际评分频率、PPO 梯度和两阶段接线测试 |
+| [my_optimizer.py（v023）](../initial_placement/experiments/versions/v023_topology_ppo/my_optimizer.py) | 对接 v020 及独立 PPO 检查点的官方七参数入口 |
+| [RESULTS.md（v024）](../initial_placement/experiments/versions/v024_groupflow_ppo/RESULTS.md) | v004_reference 在官方公开验证集上的 GroupFlow 成对成本与用时 |
+| [RL_HANDOFF_V2.md](../../docs/RL_HANDOFF_V2.md) | 当前固定 room 接口、原始输入及预算/回退约定 |
+| [RL_HANDOFF.md](../../docs/RL_HANDOFF.md) | 保留 v1 的分离 DAG 历史方案 |
+| [geometry.py](geometry.py) | 当前 v002 公共入口，导出 FixedRooms 和固定 room 位置 LP |
+| [requirements-geometry.txt](requirements-geometry.txt) | 独立几何后端和合成检查的固定依赖，不包含 PyTorch |
+| [DESIGN.md（v002）](experiments/versions/v002_fixed_rooms/DESIGN.md) | 固定 room 内的偏移 LP、硬检查和实际评价 |
+| [rooms.py](experiments/versions/v002_fixed_rooms/rooms.py) | 只读 room 分区、block→room 映射、给定尺寸和指纹 |
+| [checks.py（v002）](experiments/versions/v002_fixed_rooms/checks.py) | 原硬约束、给定尺寸和 room 内包含关系复核 |
+| [geometry.py（v002）](experiments/versions/v002_fixed_rooms/geometry.py) | 一次限时位置 LP，不改变 room 或尺寸 |
+| [validate.py（v002）](experiments/versions/v002_fixed_rooms/validate.py) | 新模型及历史回归检查、固定 room 合成运行和指纹 |
+| [VALIDATION.json（v002）](experiments/versions/v002_fixed_rooms/VALIDATION.json) | 53 项检查和三个合成规模的实测摘要 |
+| [test_fixed_rooms.py](../../tests/test_fixed_rooms.py) | 固定 room/尺寸、空 room、越界、软计数和 LP 目标回归 |
+| [DESIGN.md（v001）](experiments/versions/v001_lp_geometry/DESIGN.md) | 历史可变外框与 z 搜索模型，已由 v002 替代 |
+| [contracts.py](experiments/versions/v001_lp_geometry/contracts.py) | 官方输入适配、掩码、配置及结果类型 |
+| [topology.py](experiments/versions/v001_lp_geometry/topology.py) | 分离 DAG 的提取、传递约简及非重叠覆盖验证 |
+| [checks.py](experiments/versions/v001_lp_geometry/checks.py) | 实际矩形硬检查与 Boundary/Grouping/MIB 统计 |
+| [objective.py](experiments/versions/v001_lp_geometry/objective.py) | 固定的输入可得代理目标，供几何与 RL 共用 |
+| [geometry.py（v001）](experiments/versions/v001_lp_geometry/geometry.py) | 历史几何算法；v002 仅复用其通用稀疏 LP 求解包装 |
+| [validate.py](experiments/versions/v001_lp_geometry/validate.py) | 运行合成测试及 21/70/120 模块合成检查，记录环境和源码指纹 |
+| [VALIDATION.json](experiments/versions/v001_lp_geometry/VALIDATION.json) | 30 项合成测试及三个合成规模的实测摘要，不是官方分数 |
+| [test_rl_geometry.py](../../tests/test_rl_geometry.py) | 显式导入 v001 的历史 30 项回归，测试逻辑不变 |
 | [model.py](model.py) | 固定特征顺序，逐候选输出一个预期收益 |
 | [train.py](train.py) | 验证候选数据，用 Smooth L1 拟合收益，保存独立权重 |
 | `data/train_candidates.pt` | 候选生成器的预定输出，包含特征和离线收益标签 |
 | `checkpoints/model.pt` | 训练生成的本地权重，附带特征顺序和数据指纹 |
+| `checkpoints/v003_ecbl_synthetic.npz` | 以下合成训练命令生成的功能验证权重 |
+| `experiments/benchmarks/ppo-*/summary.md` | 一键入口生成的结果表，同目录存放检查点、逐例数据和运行日志 |
+| `checkpoints/v004_reference.npz`、`checkpoints/v004_v020.npz` | 手动分阶段命令的本地预训练和微调输出 |
+
+## FloorSet-Lite 预训练与微调
+
+<details>
+<summary>手动分阶段运行和公开验收</summary>
+
+从本机仓库根目录运行。两个阶段都使用 `project/ml/initial_placement/data/transformer` 中已审计的 FloorSet-Lite **训练分片**。目录包含 manifest.json、split_audit.json 和原始分片。预训练需要 PyTorch 来读取数据，以及 requirements-geometry.txt 的几何依赖。[数据协议](../../docs/DATA_PROTOCOL.md)
+
+```powershell
+$rlPython = '.\project\.venv\Scripts\python.exe'
+$rlPackage = 'project.ml.layout_refinement.experiments.versions.v004_floorset_training'
+$rlData = 'project/ml/initial_placement/data/transformer'
+$rlWeights = Join-Path (Get-Location).Path 'project/ml/layout_refinement/checkpoints'
+$env:OMP_NUM_THREADS = '2'
+$env:MKL_NUM_THREADS = '2'
+$env:OPENBLAS_NUM_THREADS = '2'
+```
+
+生成预训练权重时执行以下命令。
+
+```powershell
+& $rlPython -B -X utf8 -m "$rlPackage.train" --internal-data $rlData --initial-source reference --perturb-steps 4 --seed 173 --output "$rlWeights/v004_reference.npz"
+```
+
+已有 `v004_reference.npz` 时可直接进入微调。微调需要 `project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt`，以及本机项目环境中的 Numba 和 Clarabel。Windows Python 3.10 项目环境的补充依赖如下。
+
+```powershell
+& $rlPython -m pip install "numba==0.57.1" "llvmlite==0.40.1" "clarabel==0.9.0"
+```
+
+权重和依赖齐备后，用已有预训练权重继续训练。
+
+```powershell
+& $rlPython -B -X utf8 -m "$rlPackage.train" --internal-data $rlData --initial-source v020 --init-checkpoint "$rlWeights/v004_reference.npz" --learning-rate 0.001 --seed 174 --output "$rlWeights/v004_v020.npz"
+```
+
+上例每阶段使用默认的 4 次 PPO 更新，每次采 2 条轨迹。用 `--updates`、`--cases-per-update` 调整训练量。每次更新至多抽取目标轨迹数乘以 `--attempts-per-case` 个实例，默认倍率为 4。日志和检查点记录实际轨迹数、拒绝理由和几何调用。加载父检查点后，轮长、候选数和尺寸试探等默认继承，优化器和轨迹从本次训练重新建立。重复训练使用新的输出路径。
+
+比较检查点时固定内部验证集，把 `FLOORSET_RL_CHECKPOINT` 指向对应权重，每个检查点写一个新结果。v023 对每个验证样例先用 v020 生成布局，再做 PPO 轮末评价。
+
+```powershell
+$env:FLOORSET_RL_CHECKPOINT = "$rlWeights/v004_v020.npz"
+& $rlPython -B -X utf8 project/scripts/benchmark_holdout.py --versions v020_refined_reference v023_topology_ppo --output project/.tmp-v004-v020-holdout.json
+```
+
+冻结所选权重后，用统一脚本运行公开验收。
+
+```powershell
+$env:FLOORSET_RL_CHECKPOINT = "$rlWeights/v004_v020.npz"
+& $rlPython -B -X utf8 project/scripts/test_optimizer.py --optimizer project/ml/initial_placement/experiments/versions/v023_topology_ppo/my_optimizer.py --case-ids 0 49 99 --threads 2 --require-feasible
+```
+
+</details>
+
+## ECBL 搜索与训练
+
+从仓库根目录使用安装了 requirements-geometry.txt 的 Python。独立 PPO 在 CPU 上运行。下例用 8 模块合成样例训练，保存 3 次 PPO 更新后的权重，然后在新的 21 模块布局上搜索 3 轮，每轮 4 步。训练命令只写新文件，重复训练时选择新的输出路径。
+
+```powershell
+$python = '.\project\.venv\Scripts\python.exe'
+$package = 'project.ml.layout_refinement.experiments.versions.v003_topology_ppo'
+$weights = 'project/ml/layout_refinement/checkpoints/v003_ecbl_synthetic.npz'
+$env:OPENBLAS_NUM_THREADS = '2'
+$env:OMP_NUM_THREADS = '2'
+& $python -B -m "$package.train" --synthetic --blocks 8 --updates 3 --cases-per-update 2 --steps-per-episode 4 --episodes 3 --size-trials 3 --seed 173 --output $weights
+& $python -B -m "$package.infer" --checkpoint $weights --synthetic-blocks 21 --max-steps 12 --max-episodes 3 --seed 19021
+```
+
+使用真实初值时向 infer 传入 `--input handoff.json`，其中 `problem` 是按名称给出的七个 solve 输入，`initial` 包含 `schema_version=1`、原编号的 `layout` 和 `producer`。默认从布局提取 ECBL。也可显式提供 `initial.topology`，填写 `encoding="ecbl/v1"`、S 列表（FB 用字符串 `"FB"`）及 L、T 二进制字符串。指定 `--output` 可保存合法坐标。集成到已有 Python 求解器时使用以下调用。
+
+```python
+from project.ml.layout_refinement.search import InitialPlacement, SearchBudget, TopologyRefiner
+
+refiner = TopologyRefiner.from_checkpoint(checkpoint_path)
+result = refiner.refine(problem, InitialPlacement(stage_one_layout), SearchBudget(max_steps=48))
+positions = result.layout
+```
+
+v003 的 `--internal-data project/ml/initial_placement/data/transformer` 可从 v020 初值直接训练。预训练后微调使用上面的 v004 入口。v023 默认从自己版本目录的 `checkpoints/policy.npz` 加载第二阶段权重，也可通过 `FLOORSET_RL_CHECKPOINT` 指定。第一阶段从 v020 自己的检查点初始化。
+
+几何调用数指逐尺寸的 LP 接口调用。一次拓扑评价可以调用多次。起点评价只在训练时发生一次。尺寸搜索保持参考尺寸、已知固定块及锚点独立，几何失败仍继续当前拓扑。默认每轮 8 步、最多 5 种尺寸，连续 4 个轮末未刷新最佳代价时停止；从检查点加载会恢复训练时的搜索配置。训练每步的奖励只用于更新 PPO。与轮末相关的停止判断只读取轮末评分。
+
+合成验证通过 80 项测试。同一份策略权重在 21、70、120 模块上各走 3 轮、每轮 4 步。逐步评分每例执行 13 次尺寸搜索、39 次 LP，轮末评分每例执行 3 次尺寸搜索、9 次 LP。两种模式逐例返回相同的合法最佳布局。120 模块例的第二阶段用时分别为 0.845 秒和 0.318 秒。训练脚本用独立的 8 模块随机样例做了 72 步交互，这组观测用于验证流程。内部训练与官方成绩需使用 v020 权重和对应数据另行验证。[验证记录](experiments/versions/v003_topology_ppo/VALIDATION.json)
+
+复现该对照可使用 `python -B -m project.ml.layout_refinement.experiments.versions.v003_topology_ppo.validate --checkpoint <上述权重路径> --output <新的验证摘要路径>`。
+
+## 几何优化调用
+
+从仓库根目录使用独立 Python 3.10 环境；当前课程第一阶段清单中的 SciPy 1.8 不支持透传线程限制，本组件单独固定 NumPy 1.23.5 与 SciPy 1.11.4。不会修改第一阶段依赖清单。
+
+```powershell
+python -m venv project/.venv
+& .\project\.venv\Scripts\python.exe -m pip install -r project/ml/layout_refinement/requirements-geometry.txt
+& .\project\.venv\Scripts\python.exe -B -X utf8 -m unittest project.tests.test_fixed_rooms project.tests.test_rl_geometry -v
+```
+
+下面是可直接执行的最小示例。实际集成时，将第一阶段输出作为 `initial`，将官方 `solve` 的七个参数交给 `ProblemInput.from_solve`；再传入上游解码的 rooms、映射和本次给定尺寸。
+
+```python
+import numpy as np
+from project.ml.layout_refinement.geometry import (
+    FixedRooms, ProblemInput, optimize_geometry,
+)
+
+initial = np.array([[0., 0., 1., 1.], [5., 1., 1., 1.]])
+problem = ProblemInput.from_solve(
+    2, [1., 1.], [[0, 1, 1.]], [], [], np.zeros((2, 5)), None,
+)
+rooms = FixedRooms(
+    rooms=[[0., 0., 3., 2.], [3., 0., 3., 2.]],
+    block_to_room=[0, 1],
+    block_sizes=[[1., 1.], [1., 1.]],
+)
+result = optimize_geometry(problem, rooms, initial, max_seconds=1.0, seed=0)
+# 失败时保留外层当前状态；不能把新 room 之外的旧布局当作执行成功。
+layout = result.layout if result.status == "ok" else initial.copy()
+print(result.status, result.cost, layout.tolist())
+```
+
+`rooms` 接受 `FixedRooms` 或协议中的 `fixed_rooms/v1` 字典；明确拒绝纯分离 DAG 和 `None`。Rooms 必须组成不重叠的矩形分区，空房间显式保留且不进入实际 block 输出，一个 room 最多分配一个 block。给定尺寸放不下或预放置在所属 room 外时返回不可行，不修改 room 或尺寸。
+
+每次调用最多求解一个 LP，变量只有实际 block 的横纵偏移和线长/软间隙辅助量；没有外框、尺寸变量或面积系数。`GeometryConfig` 只配置间隙、位移和接触余量；原 `max_shape_trials` 不再适用。尺寸 z 搜索移到上游，改变尺寸后须重新解码全部 rooms。
+
+结果 `schema_version=2`，成功时包含 `cost`、`objective_id` 和 `soft_violations`；超时、不可行和错误返回 `layout=None`。`diagnostics` 记录固定 room 指纹、固定外框、调用数和实际指标。若旧布局满足新 rooms 及尺寸，保留它作为最佳缓存候选；否则不能用它冒充本次成功结果。
+
+软约束仍通过 `evaluate_soft_constraints(problem, layout)` 针对实际 block 统计，不读取标签。LP 的 Boundary 距离参考固定 room 外框，仅作候选引导；最终 Boundary 与面积按实际 block 外接框评价，不能用 room 外框替代。外层奖励仍用同一个 `InputObjective(problem)` 比较实际布局。
+
+本次 v002 的 23 项新检查及 v001 的 30 项回归全部通过；21/70/120 模块固定 room 合成检查均硬合法、room/尺寸不变且代理成本不增加，函数耗时约 0.006/0.015/0.024 秒。记录见 v002 的 `VALIDATION.json`。复现使用 `python -B -m project.ml.layout_refinement.experiments.versions.v002_fixed_rooms.validate --output project/ml/layout_refinement/experiments/versions/v002_fixed_rooms/runs/<新运行>/validation.json`，已有记录不覆盖。
+
+v003 的合成记录单独归档，v001 与 v002 各自保留当时的验证记录。
 
 ## 数据接口
 

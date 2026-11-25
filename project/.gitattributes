@@ -15,3 +15,29 @@
 /ml/initial_placement/experiments/versions/v02[0-9]_*/**/*.csv -text -whitespace
 /ml/initial_placement/experiments/versions/v02[0-9]_*/DESIGN.md -text -whitespace
 /scripts/fit_quality_proxies.py -text -whitespace
+# Preserve the new RL geometry component and its validation fingerprints.
+/ml/layout_refinement/experiments/versions/*/*.py -text -whitespace
+/ml/layout_refinement/experiments/versions/*/DESIGN.md -text -whitespace
+/ml/layout_refinement/experiments/versions/*/VALIDATION.json -text -whitespace
+/ml/layout_refinement/geometry.py -text -whitespace
+/ml/layout_refinement/requirements-geometry.txt -text -whitespace
+/tests/test_rl_geometry.py -text -whitespace
+/tests/test_fixed_rooms.py -text -whitespace
+/tests/test_ecbl_ppo.py -text -whitespace
+/ml/layout_refinement/search.py -text -whitespace
+# Preserve the benchmark source fingerprint attached to guided topology runs.
+/scripts/benchmark_guided_topology.py -text -whitespace
+# Preserve calibration evidence and the new source fingerprints.
+/ml/initial_placement/experiments/versions/v03[0-9]_*/**/*.json -text -whitespace
+/ml/initial_placement/experiments/versions/v03[0-9]_*/DESIGN.md -text -whitespace
+/scripts/fit_layout_quality_references.py -text -whitespace
+/scripts/collect_post_sizing_quality.py -text -whitespace
+/scripts/fit_post_sizing_quality.py -text -whitespace
+/scripts/benchmark_calibrated_quality.py -text -whitespace
+/scripts/audit_calibrated_selection.py -text -whitespace
+/ml/layout_refinement/experiments/versions/*/MODEL.json -text -whitespace
+/scripts/fit_bounded_post_quality.py -text -whitespace
+/scripts/benchmark_bounded_quality.py -text -whitespace
+/scripts/benchmark_deferred_quality.py -text -whitespace
+/scripts/ablate_deferred_quality.py -text -whitespace
+/ml/layout_refinement/experiments/versions/*/SELECTION.json -text -whitespace

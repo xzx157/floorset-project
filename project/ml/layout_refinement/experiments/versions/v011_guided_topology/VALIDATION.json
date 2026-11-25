@@ -1,0 +1,101 @@
+{
+  "version": "v011_guided_topology",
+  "stage": "preserved_training_development_prototype",
+  "source_sha256": {
+    "environment.py": "1f05315e1c58bf3bb1b7d491f5d33f35e48adc8e6709c402ad0fc235b9e292db",
+    "screening.py": "fcb0661c3f534358ffafaaf78a66971c1cf668d0720604d83ce64affafb85833",
+    "search.py": "797882920bc096b2a776d5f77e378e11ece4ab3c15bc7a26b57e98a2e77953b5"
+  },
+  "checkpoint_sha256": "8b91138141e8f84bc55f8524cc20c22bf21a727b3c49e48dadc9511a9edea092",
+  "development_split": "training",
+  "development_summary": "project/ml/layout_refinement/experiments/benchmarks/guided-topology-development-20261123/summary.json",
+  "development_sha256": "116b93624de60677245ebd5497a0a46c0bc87f930b203a28b0e12c731e4e0f29",
+  "preserved_benchmark_source": "project/ml/layout_refinement/experiments/benchmarks/guided-topology-development-20261123/benchmark_source.py",
+  "aggregate": {
+    "periodic8": {
+      "cost": 6.063955175094937,
+      "feasible": 3,
+      "runs": 3,
+      "solve_seconds": 27.64001279999502,
+      "phase_seconds": 18.750509300036356,
+      "lp_calls": 176,
+      "size_trials": 5687,
+      "sizing_evaluations": 11,
+      "actor_candidates": 512,
+      "actor_menus": 64,
+      "unique_fast_scores": 0,
+      "boundary_violations": 53,
+      "grouping_violations": 5,
+      "mib_violations": 15,
+      "vs_periodic8": {
+        "better": 0,
+        "equal": 3,
+        "worse": 0
+      }
+    },
+    "periodic64": {
+      "cost": 6.063955175094937,
+      "feasible": 3,
+      "runs": 3,
+      "solve_seconds": 31.25333439995302,
+      "phase_seconds": 22.363830899994355,
+      "lp_calls": 144,
+      "size_trials": 4653,
+      "sizing_evaluations": 9,
+      "actor_candidates": 3072,
+      "actor_menus": 48,
+      "unique_fast_scores": 0,
+      "boundary_violations": 53,
+      "grouping_violations": 5,
+      "mib_violations": 15,
+      "vs_periodic8": {
+        "better": 0,
+        "equal": 3,
+        "worse": 0
+      }
+    },
+    "guided64": {
+      "cost": 6.057383822562389,
+      "feasible": 3,
+      "runs": 3,
+      "solve_seconds": 33.961452000017744,
+      "phase_seconds": 25.07194850005908,
+      "lp_calls": 176,
+      "size_trials": 5687,
+      "sizing_evaluations": 11,
+      "actor_candidates": 3844,
+      "actor_menus": 61,
+      "unique_fast_scores": 3844,
+      "boundary_violations": 51,
+      "grouping_violations": 5,
+      "mib_violations": 15,
+      "vs_periodic8": {
+        "better": 2,
+        "equal": 1,
+        "worse": 0
+      }
+    },
+    "guided_no_policy": {
+      "cost": 6.057389512973061,
+      "feasible": 3,
+      "runs": 3,
+      "solve_seconds": 35.954834099975415,
+      "phase_seconds": 27.06533060001675,
+      "lp_calls": 192,
+      "size_trials": 6204,
+      "sizing_evaluations": 12,
+      "actor_candidates": 0,
+      "actor_menus": 0,
+      "unique_fast_scores": 3413,
+      "boundary_violations": 51,
+      "grouping_violations": 5,
+      "mib_violations": 15,
+      "vs_periodic8": {
+        "better": 2,
+        "equal": 1,
+        "worse": 0
+      }
+    }
+  },
+  "limitation": "Full-pass reservation skipped all finalists in the 120-block training example; v012 separately changes this rule."
+}

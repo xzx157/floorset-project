@@ -1,0 +1,5 @@
+# Install in a project virtual environment; no model or torch is required.
+numpy==1.23.5
+scipy==1.11.4
+# Only needed by the independent synthetic grouping tests.
+shapely==2.1.2

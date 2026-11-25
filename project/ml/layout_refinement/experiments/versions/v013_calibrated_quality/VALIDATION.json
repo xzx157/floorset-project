@@ -1,0 +1,230 @@
+{
+  "version": "v013_calibrated_quality",
+  "status": "unified_target_adopted_in_v030_linear_prediction_not_adopted",
+  "source_sha256": {
+    "environment.py": "4780a30eff10bca6799f9514e7b10028c0b2d6e2f264fd59e103c5b2e78a3e7e",
+    "features.py": "049519f2aedc49f3ca9b66a229a5b0e3f123d5786ea8a0516c5825384cd17c8b",
+    "geometry.py": "b87f7e5a13d2bb99da2c1e5a5156e62b162f5fe9944b24867b8243f225318042",
+    "greedy.py": "7a2d1ee7518cbe4530b4629646c8a5cb26ab053fba42412470094929c562eb45",
+    "models.py": "5386852f9861e5c9cd5aa1a905c3c01e9caac64092dea937c96c54c9f35ed3be",
+    "objective.py": "bdd6e1572c76873d2cf437b91c7fecd2c4364fb40c9be716220c3c62f38cd457",
+    "search.py": "36f84737d48f24f06bc727c2eb1574acc359f024275d26f4a4e44439d24fc1ab",
+    "sizing.py": "c0b46c3a1023825fb584bae9a4ddfc1e5fe7a894e2907d88dc4101810f2a66cf"
+  },
+  "ancestor_source_sha256": {
+    "project\\ml\\layout_refinement\\experiments\\versions\\v001_lp_geometry\\checks.py": "cdd54a3fc6e0bab8c2b7e8c6b0c0118894730c97c1492f4785def6ea93a9e645",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v001_lp_geometry\\contracts.py": "f0528585f74f302dac328314c52399349f33ce6e05380316677be59dfa28a2c5",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v001_lp_geometry\\geometry.py": "31b2b566a91390243eabcb929c124d34147559bccf7fa015ee6d8525322ccf69",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v001_lp_geometry\\objective.py": "fe3c1951646c6fea6f44e073570d4194e8224e03312da0c232f9d738e4297f92",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v001_lp_geometry\\topology.py": "7b28e470ff2ad1fe2c01f6d36b31758da129f5645d4f1520dbc80d93cd4fca38",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v001_lp_geometry\\validate.py": "29419e39461d99af98d8d1f5d9d3d91c5935e5555bc75d07a779afb187b86f44",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v002_fixed_rooms\\checks.py": "226d472408af7f60c42898fae1a38b97fc339690011750a9200a0075d8282bde",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v002_fixed_rooms\\geometry.py": "52274ad514046372534c70f76cd914c9b36b5c0055cd46cbbd1bbace811fac96",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v002_fixed_rooms\\rooms.py": "a3c97cfb39ce1f78fbb94d2f92c1e3ffeb736861247bfc7e7f9127b3433ce564",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v002_fixed_rooms\\validate.py": "c137ee0de515031e6d3249eee8eb7dff19a39a03bb58d3a6f7da2c08689706f9",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v003_topology_ppo\\cases.py": "29a3f2273648a136e6ef4d383e55cf707d9221510a0f74487e73d5dc3515bf9a",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v003_topology_ppo\\ecbl.py": "abb97cda5c3f62b31941c0fcbaef0875ce1cd3d9519447ee12c1550011593790",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v003_topology_ppo\\environment.py": "ebae2e830f448a40746fefa51d486459b212c13a25e84d794f4f032a88d94c28",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v003_topology_ppo\\infer.py": "55e17aea54a0e968a80752fbe8a0fed477eac26caa8cc9d17b06838414289f75",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v003_topology_ppo\\ppo.py": "68c04ef87b15a279442459fd53bf1bac38f2f30e20709abfc12d77e8d7c27801",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v003_topology_ppo\\search.py": "b0d94656c12ec042c3a3bcc877e913afae38d6a5461580d53a7e3f1400f4e5f9",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v003_topology_ppo\\sizing.py": "10a358b77a4e8d98e51719d2aa9a9cf52fd359a12c0d428a3b84c249b46c8b3e",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v003_topology_ppo\\train.py": "d2edb61a75e13a72bb7e6beeb2f2f4acb693e5e8cbec0af01e82b8ce62e5f24b",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v003_topology_ppo\\validate.py": "9e78e3ce00da7451a366fefab797ddaf5dd34536d5f40b5e7adec68f3d0e2a69",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v006_annealed_sizing\\search.py": "dcfeab138a87a44b1959d4cff3f3b363f84032da3c0e0b1bd3ce187b63d34fc7",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v006_annealed_sizing\\sizing.py": "c1e2cb607d51778d65d6b0af9723f696d1d9fac8ad007a67d929afaad56a5ad8",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v006_annealed_sizing\\validate.py": "9c2860fc3fce4baac82a69e57c8d4e19268c00556f0977ab7bc81e1a72a8512f",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v010_soft_observation\\environment.py": "29152fa7a4236b0623cd09f1310afb5837c578b360982c9fbb01e495629db22d",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v010_soft_observation\\inference.py": "781e425c937813bfc0657df5c8e323d51ba4cea5ecffe6c990fc8dd3f068a125",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v010_soft_observation\\policy.py": "b2697d4024de8bfc1b6a99b0833c85a4b3e6678642b3a86cd4a197bd7d2aface",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v010_soft_observation\\search.py": "cd80ef7aac7cdbe43c952fd41403019b678a741d915901b845a157a3bb9c2fa1",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v010_soft_observation\\train.py": "36acc95016e4af9fb334e302e97cfccc451e09fb7ccb3122652f826c55d101c0",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v011_guided_topology\\environment.py": "1f05315e1c58bf3bb1b7d491f5d33f35e48adc8e6709c402ad0fc235b9e292db",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v011_guided_topology\\screening.py": "fcb0661c3f534358ffafaaf78a66971c1cf668d0720604d83ce64affafb85833",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v011_guided_topology\\search.py": "797882920bc096b2a776d5f77e378e11ece4ab3c15bc7a26b57e98a2e77953b5",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v012_budgeted_guided\\search.py": "b7dd07d71d5f8b7dfd0fc8f05b480434e76d0dabbfa31d27bd0600107ebe78dd"
+  },
+  "model_metadata_sha256": "11482a08b9874551fca256b3b21fe7d6c67b4fa6266d9a0a9e40016864c758b8",
+  "unit_tests": {
+    "distinct_tests": 73,
+    "result": "passed",
+    "new_tests": 12,
+    "existing_regressions": 61
+  },
+  "reference_validation": {
+    "rows": 384,
+    "log_rmse": [
+      0.04149489696409861,
+      0.005447652653952961
+    ],
+    "mean_absolute_relative_error": [
+      0.030983229071963856,
+      0.004276992807886293
+    ],
+    "old_input_reference_log_rmse": [
+      1.1977715042450139,
+      0.0273816253129483
+    ],
+    "constant_training_log_rmse": [
+      0.0905918438919997,
+      0.006473128274671014
+    ]
+  },
+  "final_selection_replay": {
+    "path": "project\\ml\\layout_refinement\\experiments\\benchmarks\\calibrated-selection-replay-20261123\\summary.json",
+    "sha256": "e307bd76a0c9f9b22ffd13b1fdde72ea4228d4034611a3ef2e8c5affa8b54124",
+    "aggregate": {
+      "paired_pools": 24,
+      "candidates_per_pool": 2,
+      "old_misselections": 2,
+      "calibrated_misselections": 0,
+      "old_cost": 4.970210345249674,
+      "calibrated_cost": 4.940652406339529,
+      "oracle_cost": 4.940652406339529,
+      "old_regret": 0.02955793891014522,
+      "calibrated_regret": 0.0
+    }
+  },
+  "primary_internal": {
+    "path": "project\\ml\\layout_refinement\\experiments\\benchmarks\\calibrated-quality-validation-20261123\\summary.json",
+    "sha256": "6814ff99fb9ee03fa362ae837d04c5da900e89b7097bbd0171f8c7940ee4a649",
+    "aggregate": {
+      "periodic8": {
+        "cost": 4.951436150242799,
+        "feasible": 24,
+        "runs": 24,
+        "solve_seconds": 170.2986243001651,
+        "phase_seconds": 137.85517029999755,
+        "lp_calls": 1904,
+        "size_trials": 61523,
+        "sizing_evaluations": 119,
+        "actor_candidates": 6080,
+        "actor_menus": 760,
+        "unique_fast_scores": 0,
+        "boundary_violations": 310,
+        "grouping_violations": 34,
+        "mib_violations": 112,
+        "vs_periodic8": {
+          "better": 0,
+          "equal": 24,
+          "worse": 0
+        }
+      },
+      "guided64": {
+        "cost": 4.6067639384763615,
+        "feasible": 24,
+        "runs": 24,
+        "solve_seconds": 255.00141390011413,
+        "phase_seconds": 222.55795989994658,
+        "lp_calls": 2149,
+        "size_trials": 69867,
+        "sizing_evaluations": 140,
+        "actor_candidates": 50256,
+        "actor_menus": 797,
+        "unique_fast_scores": 50256,
+        "boundary_violations": 276,
+        "grouping_violations": 38,
+        "mib_violations": 112,
+        "vs_periodic8": {
+          "better": 21,
+          "equal": 2,
+          "worse": 1
+        }
+      },
+      "calibrated": {
+        "cost": 4.485326120498036,
+        "feasible": 24,
+        "runs": 24,
+        "solve_seconds": 254.46741200017277,
+        "phase_seconds": 222.02395800000522,
+        "lp_calls": 2086,
+        "size_trials": 67492,
+        "sizing_evaluations": 138,
+        "actor_candidates": 50445,
+        "actor_menus": 798,
+        "unique_fast_scores": 50445,
+        "boundary_violations": 273,
+        "grouping_violations": 41,
+        "mib_violations": 112,
+        "vs_periodic8": {
+          "better": 23,
+          "equal": 1,
+          "worse": 0
+        }
+      },
+      "predicted": {
+        "cost": 4.682104413241111,
+        "feasible": 24,
+        "runs": 24,
+        "solve_seconds": 253.62274170015007,
+        "phase_seconds": 221.17928769998252,
+        "lp_calls": 2065,
+        "size_trials": 67010,
+        "sizing_evaluations": 135,
+        "actor_candidates": 41955,
+        "actor_menus": 668,
+        "unique_fast_scores": 41955,
+        "boundary_violations": 284,
+        "grouping_violations": 36,
+        "mib_violations": 112,
+        "vs_periodic8": {
+          "better": 20,
+          "equal": 4,
+          "worse": 0
+        }
+      }
+    }
+  },
+  "public_acceptance": {
+    "summary": "project\\ml\\initial_placement\\experiments\\versions\\v030_calibrated_quality\\runs\\v030_calibrated_quality__my_optimizer__cases_0-49-99__20261123_185329_784431_seed20261011\\summary.json",
+    "summary_sha256": "fb6e7935f491e0a6283a08fa7c5cab79d202a9e9e574387bdebc90123f8fbf86",
+    "pipeline_passed": true,
+    "all_feasible": true,
+    "checkpoint_sha256_by_role": {
+      "refinement": "8b91138141e8f84bc55f8524cc20c22bf21a727b3c49e48dadc9511a9edea092",
+      "references": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f"
+    },
+    "optimizer_sha256": "ea40c0a5b6ec785a72c767e338ad6018833499a55283e608189401fa7e62ab8a",
+    "cases": [
+      {
+        "test_id": 0,
+        "block_count": 21,
+        "is_feasible": true,
+        "cost": 1.5315566580299746,
+        "runtime_seconds": 6.032341480255127,
+        "rescore_consistent": true,
+        "overlap_violations": 0,
+        "area_violations": 0,
+        "dimension_violations": 0
+      },
+      {
+        "test_id": 49,
+        "block_count": 70,
+        "is_feasible": true,
+        "cost": 2.4748094997536394,
+        "runtime_seconds": 8.766921043395996,
+        "rescore_consistent": true,
+        "overlap_violations": 0,
+        "area_violations": 0,
+        "dimension_violations": 0
+      },
+      {
+        "test_id": 99,
+        "block_count": 120,
+        "is_feasible": true,
+        "cost": 4.014388765851645,
+        "runtime_seconds": 14.064431190490723,
+        "rescore_consistent": true,
+        "overlap_violations": 0,
+        "area_violations": 0,
+        "dimension_violations": 0
+      }
+    ],
+    "runtime_factor_1_cost": 3.990251224222441
+  },
+  "limitations": [
+    "Official formula with predicted baselines; hidden true baselines are unavailable at inference.",
+    "Linear post-sizing predictions reduced weighted finite-pool regret but worsened closed-loop quality.",
+    "Same time caps do not imply same actual LP counts; native solver speed changed materially across rounds."
+  ]
+}

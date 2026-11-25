@@ -1,0 +1,189 @@
+{
+  "schema_version": 3,
+  "scope": "Synthetic only. No official data or v020 weights.",
+  "passed": true,
+  "unit_tests": {
+    "run": 80,
+    "failures": 0,
+    "errors": 0
+  },
+  "python": "3.10.11",
+  "numpy": "1.23.5",
+  "scipy": "1.11.4",
+  "checkpoint_sha256": "a10b59ce05da9fbf6fed2d74db6088640c3fef9c11f18989556ead90d86a4040",
+  "checkpoint_metadata": {
+    "source": {
+      "version": "synthetic_grid/v1",
+      "blocks": 8
+    },
+    "search_config": {
+      "steps_per_episode": 4,
+      "patience": 4,
+      "candidate_limit": 8,
+      "size_trials": 3,
+      "z_step": 0.22314355131420976,
+      "extend_factor": 2.0,
+      "failure_penalty": 1.0
+    },
+    "seed": 173,
+    "episodes": 3,
+    "cases_per_update": 2,
+    "training_seconds_per_case": 60.0,
+    "history": [
+      {
+        "update": 1,
+        "evaluations": 26,
+        "geometry_calls": 78,
+        "transitions": 24,
+        "clipped_fraction": 0.0,
+        "value_mse": 9.067256332019474
+      },
+      {
+        "update": 2,
+        "evaluations": 26,
+        "geometry_calls": 78,
+        "transitions": 24,
+        "clipped_fraction": 0.0,
+        "value_mse": 0.9224316527506521
+      },
+      {
+        "update": 3,
+        "evaluations": 26,
+        "geometry_calls": 78,
+        "transitions": 24,
+        "clipped_fraction": 0.0,
+        "value_mse": 8.821492505805976
+      }
+    ]
+  },
+  "config": {
+    "steps_per_episode": 4,
+    "patience": 4,
+    "candidate_limit": 8,
+    "size_trials": 3,
+    "z_step": 0.22314355131420976,
+    "extend_factor": 2.0,
+    "failure_penalty": 1.0
+  },
+  "cases": [
+    {
+      "blocks": 21,
+      "seed": 19021,
+      "initial_cost": 16.219500561749513,
+      "same_best_layout": true,
+      "passed": true,
+      "dense": {
+        "steps": 12,
+        "episodes": 3,
+        "evaluations": 13,
+        "lp_calls": 39,
+        "geometry_calls": 39,
+        "best_cost": 12.073638272020766,
+        "seconds": 0.2001847000210546,
+        "hard_legal": true,
+        "stop_reason": "max_geometry_calls"
+      },
+      "sparse": {
+        "steps": 12,
+        "episodes": 3,
+        "evaluations": 3,
+        "lp_calls": 9,
+        "geometry_calls": 9,
+        "best_cost": 12.073638272020766,
+        "seconds": 0.07927640003617853,
+        "hard_legal": true,
+        "stop_reason": "max_steps"
+      }
+    },
+    {
+      "blocks": 70,
+      "seed": 19070,
+      "initial_cost": 19.23011405664725,
+      "same_best_layout": true,
+      "passed": true,
+      "dense": {
+        "steps": 12,
+        "episodes": 3,
+        "evaluations": 13,
+        "lp_calls": 39,
+        "geometry_calls": 39,
+        "best_cost": 14.0135644237207,
+        "seconds": 0.4705818999791518,
+        "hard_legal": true,
+        "stop_reason": "max_geometry_calls"
+      },
+      "sparse": {
+        "steps": 12,
+        "episodes": 3,
+        "evaluations": 3,
+        "lp_calls": 9,
+        "geometry_calls": 9,
+        "best_cost": 14.0135644237207,
+        "seconds": 0.20315860002301633,
+        "hard_legal": true,
+        "stop_reason": "max_steps"
+      }
+    },
+    {
+      "blocks": 120,
+      "seed": 19120,
+      "initial_cost": 20.321041254403053,
+      "same_best_layout": true,
+      "passed": true,
+      "dense": {
+        "steps": 12,
+        "episodes": 3,
+        "evaluations": 13,
+        "lp_calls": 39,
+        "geometry_calls": 39,
+        "best_cost": 16.968424685753302,
+        "seconds": 0.8454639999545179,
+        "hard_legal": true,
+        "stop_reason": "max_geometry_calls"
+      },
+      "sparse": {
+        "steps": 12,
+        "episodes": 3,
+        "evaluations": 3,
+        "lp_calls": 9,
+        "geometry_calls": 9,
+        "best_cost": 16.968424685753302,
+        "seconds": 0.31801819999236614,
+        "hard_legal": true,
+        "stop_reason": "max_steps"
+      }
+    }
+  ],
+  "source_newlines": "LF",
+  "source_sha256": {
+    "project/ml/initial_placement/experiments/versions/v023_topology_ppo/CHECKPOINTS.json": "eab321ff4e20fd3634c047fd70e8b6d1156da729e25f22a00568f7fde6acbf40",
+    "project/ml/initial_placement/experiments/versions/v023_topology_ppo/my_optimizer.py": "b2f08e934bb51b84431f43455710e41297f4bb700f17fba066b3984438c3245a",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/checks.py": "cdd54a3fc6e0bab8c2b7e8c6b0c0118894730c97c1492f4785def6ea93a9e645",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/contracts.py": "f0528585f74f302dac328314c52399349f33ce6e05380316677be59dfa28a2c5",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/geometry.py": "31b2b566a91390243eabcb929c124d34147559bccf7fa015ee6d8525322ccf69",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/objective.py": "fe3c1951646c6fea6f44e073570d4194e8224e03312da0c232f9d738e4297f92",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/topology.py": "7b28e470ff2ad1fe2c01f6d36b31758da129f5645d4f1520dbc80d93cd4fca38",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/validate.py": "29419e39461d99af98d8d1f5d9d3d91c5935e5555bc75d07a779afb187b86f44",
+    "project/ml/layout_refinement/experiments/versions/v002_fixed_rooms/checks.py": "226d472408af7f60c42898fae1a38b97fc339690011750a9200a0075d8282bde",
+    "project/ml/layout_refinement/experiments/versions/v002_fixed_rooms/geometry.py": "52274ad514046372534c70f76cd914c9b36b5c0055cd46cbbd1bbace811fac96",
+    "project/ml/layout_refinement/experiments/versions/v002_fixed_rooms/rooms.py": "a3c97cfb39ce1f78fbb94d2f92c1e3ffeb736861247bfc7e7f9127b3433ce564",
+    "project/ml/layout_refinement/experiments/versions/v002_fixed_rooms/validate.py": "c137ee0de515031e6d3249eee8eb7dff19a39a03bb58d3a6f7da2c08689706f9",
+    "project/ml/layout_refinement/experiments/versions/v003_topology_ppo/cases.py": "29a3f2273648a136e6ef4d383e55cf707d9221510a0f74487e73d5dc3515bf9a",
+    "project/ml/layout_refinement/experiments/versions/v003_topology_ppo/DESIGN.md": "7e7a0aa1d23e043d0e0cfdd1a2c7b7f923f122dba3f840ebcf417869e6acb031",
+    "project/ml/layout_refinement/experiments/versions/v003_topology_ppo/ecbl.py": "abb97cda5c3f62b31941c0fcbaef0875ce1cd3d9519447ee12c1550011593790",
+    "project/ml/layout_refinement/experiments/versions/v003_topology_ppo/environment.py": "ebae2e830f448a40746fefa51d486459b212c13a25e84d794f4f032a88d94c28",
+    "project/ml/layout_refinement/experiments/versions/v003_topology_ppo/infer.py": "55e17aea54a0e968a80752fbe8a0fed477eac26caa8cc9d17b06838414289f75",
+    "project/ml/layout_refinement/experiments/versions/v003_topology_ppo/ppo.py": "68c04ef87b15a279442459fd53bf1bac38f2f30e20709abfc12d77e8d7c27801",
+    "project/ml/layout_refinement/experiments/versions/v003_topology_ppo/search.py": "b0d94656c12ec042c3a3bcc877e913afae38d6a5461580d53a7e3f1400f4e5f9",
+    "project/ml/layout_refinement/experiments/versions/v003_topology_ppo/sizing.py": "10a358b77a4e8d98e51719d2aa9a9cf52fd359a12c0d428a3b84c249b46c8b3e",
+    "project/ml/layout_refinement/experiments/versions/v003_topology_ppo/train.py": "d2edb61a75e13a72bb7e6beeb2f2f4acb693e5e8cbec0af01e82b8ce62e5f24b",
+    "project/ml/layout_refinement/experiments/versions/v003_topology_ppo/validate.py": "9e78e3ce00da7451a366fefab797ddaf5dd34536d5f40b5e7adec68f3d0e2a69",
+    "project/ml/layout_refinement/search.py": "aba9b423ee526c1c8b65e35b9cc8aa2dde9785bdc401050797ba57cce10d5771",
+    "project/scripts/experiment_store.py": "5b722b30f6f3dc5e5eace10e5060efe52cdc1172219c190bd84a8b266105ea0e",
+    "project/scripts/test_optimizer.py": "04bc3454184fab977da1389f01c242c361b5a72e7fcb6c6b9d0f645bc84c6624",
+    "project/tests/test_ecbl_ppo.py": "2dd6828e83494cf49afda0c0f8e0482338e5b13e540857fec3ae866fab1c1da2",
+    "project/tests/test_experiment_store.py": "ce24b7ed2ee449e0b19d2b9297ff8e33dd6195bf66e25425163654cbb6cacae7",
+    "project/tests/test_fixed_rooms.py": "aa316051aef6af55d46c27ca81e6be0978b82d095899fd3f1fc2efb12d60aec8",
+    "project/tests/test_rl_geometry.py": "3ef8308c727a2d4aaf5b8ccc10954824dd60a4aa22de2bdb2cbaf48b958373c8"
+  }
+}

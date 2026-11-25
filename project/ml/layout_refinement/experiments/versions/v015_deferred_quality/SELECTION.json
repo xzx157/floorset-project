@@ -1,0 +1,80 @@
+{
+  "version": "v015_deferred_quality",
+  "preferred_ppo_entry": "v032_deferred_quality",
+  "selected_before_public_acceptance": true,
+  "basis": "Unified official gap target plus bounded predictions only after raw graph search; fixed-work improvement on two of four examples with no losses.",
+  "fixed_work": {
+    "path": "project\\ml\\layout_refinement\\experiments\\benchmarks\\deferred-quality-fixed-work-20261123\\summary.json",
+    "sha256": "ca334251b37248c1c7fe5749517683fbe9dd318662017e59a567e0aea3c07346",
+    "aggregate": {
+      "calibrated": {
+        "cost": 4.904979023187094,
+        "feasible": 4,
+        "lp_calls": 448,
+        "size_trials": 14476
+      },
+      "deferred": {
+        "cost": 4.892911551431759,
+        "feasible": 4,
+        "lp_calls": 448,
+        "size_trials": 14476
+      }
+    }
+  },
+  "timed_internal": {
+    "path": "project\\ml\\layout_refinement\\experiments\\benchmarks\\deferred-quality-validation-20261123\\summary.json",
+    "sha256": "8e670778bb80c617b696dec7e67f7c5822bf34b76797583aaf5cf88c0f00de83",
+    "aggregate": {
+      "calibrated": {
+        "cost": 4.825438775543918,
+        "feasible": 24,
+        "runs": 24,
+        "solve_seconds": 264.7831425003242,
+        "phase_seconds": 196.7710909000598,
+        "lp_calls": 2150,
+        "size_trials": 70334,
+        "sizing_evaluations": 141,
+        "actor_candidates": 61170,
+        "actor_menus": 963,
+        "unique_fast_scores": 61170,
+        "boundary_violations": 278,
+        "grouping_violations": 40,
+        "mib_violations": 112,
+        "vs_calibrated": {
+          "better": 0,
+          "equal": 24,
+          "worse": 0
+        }
+      },
+      "deferred": {
+        "cost": 4.757873450802732,
+        "feasible": 24,
+        "runs": 24,
+        "solve_seconds": 264.50803570024436,
+        "phase_seconds": 196.49598409997998,
+        "lp_calls": 2157,
+        "size_trials": 70388,
+        "sizing_evaluations": 140,
+        "actor_candidates": 61625,
+        "actor_menus": 971,
+        "unique_fast_scores": 61625,
+        "boundary_violations": 276,
+        "grouping_violations": 41,
+        "mib_violations": 112,
+        "vs_calibrated": {
+          "better": 6,
+          "equal": 15,
+          "worse": 3
+        }
+      }
+    }
+  },
+  "sources_sha256": {
+    "search.py": "1543cb3a7324b77ecc76d9822b408bb4556cbdc43eeee7534884cb7004601616"
+  },
+  "limitations": [
+    "Fixed-work evidence contains four examples and one search seed only.",
+    "10-second comparison is affected by variable native solver speed and different completed LP counts.",
+    "Reference baselines remain estimates; this does not establish universal improvement."
+  ]
+}
