@@ -8,7 +8,7 @@ from pathlib import Path
 import torch
 from torch.utils.data import Dataset
 
-VERSION_PACKAGE = 'project.ml.initial_placement.experiments.versions.v004_compact'
+VERSION_PACKAGE = 'project.ml.initial_placement.experiments.versions.v020_refined_reference'
 
 
 def allowed_geometry(target,flags):

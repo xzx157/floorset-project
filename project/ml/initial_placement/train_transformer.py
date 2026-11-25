@@ -26,7 +26,7 @@ def worker_init(_):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--version', default='v004_compact')
+    parser.add_argument('--version', default='v020_refined_reference')
     parser.add_argument('--data', type=Path, default=Path(__file__).parent / 'data/transformer')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--epochs', type=int, default=12)

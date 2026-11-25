@@ -1,581 +1,102 @@
-# FloorSet 芯片布局规划
+# Transformer约束芯片布局
 
-基于Intel FloorSet与ICCAD2026 Problem C，研究面积、连线、引脚及放置约束下的矩形布局。传统方法与机器学习并列；第一阶段独立完成官方输入到合法输出，第二阶段由其负责人维护，尚未接入正式求解。
+基于Intel FloorSet与ICCAD2026 Problem C，输入面积、连线、引脚和放置约束，输出原编号矩形布局。第一阶段结合关系Transformer、连续优化、锥合法化、高精度QP和共享形状搜索；第二阶段独立保留，未接入正式结果。
 
-当前推荐 **v020_refined_reference**：原54,829,419参数Transformer给初值，连续/面积锥生成布局，高精度QP消除数值残差，再联合优化位置与共享形状。训练集拟合的两个成本代理允许有余量的线长/面积互换。输入、神经网络、输出和本阶段合法化分文件。
+最终版本 **v020_refined_reference**：公开100例全部硬合法、非负且坐标重评分一致，官方本地R=1分 **1.042542**，官方Alpha历史逐例时间参考 **0.739267**，完整solve合计95.56秒。参考分不是组织方榜单，0.7尚未达到。验证数据不参与神经训练或代理拟合；长期公开选择偏差与代理风险在说明中披露。
 
-| 结果 | 当前实测 |
-|---|---:|
-| 官方Alpha历史逐例时间参考估分 ↓ | **0.739267** |
-| 官方本地R=1分 ↓ | **1.042542** |
-| 公开原始规模 | 100例，21～120模块 |
-| 官方硬检查 / 非负 / 坐标重评分 | **100/100 / 100/100 / 一致** |
-| 相对v008本地成本 | **98例改善，2例持平** |
-| 完整solve / 均值 | **95.56秒 / 0.956秒** |
-| P95 / 最慢 | 2.517秒 / 4.150秒 |
-
-参考估分使用[官方Alpha历史逐例时间](docs/official/README.md)，不是组织方榜单成绩。从旧最佳0.749228降到0.739267，**0.7目标尚未达到**。当前布局所有时间项触底仍为0.729779，主要剩余空间是边界/分组及几何质量。[公式各项与审计](ml/initial_placement/experiments/versions/v020_refined_reference/RESULTS.md)
-
-沿用原第10轮神经权重，无新增神经梯度。两个参考代理仅3000训练例拟合，1024内部例只验证；原训练56,000例，审计后的干净内部验证10,752例。公开不进入拟合，跨版本公开比较仍有长期选择偏差。代理取舍有估计风险，实测无退化不代表普遍保证或全局最优。[数据协议](docs/DATA_PROTOCOL.md)
-
-本次也保留v012公开回退0.767043及所有内部失败/未采用方案。[研究与选择依据](docs/QUALITY_RESEARCH.md)；v008及其他已归档源码、权重未覆盖。第二阶段保持原样。
-
-先读[第一阶段实现和修改方向](ml/initial_placement/README.md)，复现见[训练指南](docs/TRANSFORMER_TRAINING.md)与[评测指南](GUIDE.md)。服务器材料统一位于当前账户`$HOME/芯片设计自动化/`，只占用一张A100。
+先读[最终设计与结果](docs/FINAL_REPORT.md)，再按[运行指南](GUIDE.md)复现；代码入口见[第一阶段文件说明](ml/initial_placement/README.md)。Git只保留核心代码、复现入口、维护测试及必要测评证据；原始数据、权重和完整正式输出留在服务器课程目录。克隆后需要另行取得匹配权重。
 
 ## 文件介绍
 
-以下列出每个Git文件。当前入口为v020；其他版本为可追溯历史、对照或失败原型。
+以下逐个列出当前版本的文件。官方根目录资料保持原样，项目改动限于project/。旧实验可从Git历史7a446fa追溯，当前不分发开发脚本和过期算法副本。
 
 ```text
 project/
 ├── docs/
+│   ├── evidence/
+│   │   ├── CLEAN_SELECTION.json  原检查点复核来源
+│   │   └── DATA_AUDIT.json  数据隔离审计摘要
 │   ├── official/
-│   │   ├── README.md  目录入口、文件级介绍与修改位置
-│   │   └── alpha_median_runtimes.csv  具名实验或官方参考的逐例表
-│   ├── DATA_PROTOCOL.md  该主题的协议、来源、实施及复现说明
-│   ├── QUALITY_RESEARCH.md  该主题的协议、来源、实施及复现说明
-│   ├── TIMING_AND_SCORING.md  该主题的协议、来源、实施及复现说明
-│   ├── TRANSFORMER_TRAINING.md  该主题的协议、来源、实施及复现说明
-│   ├── environment-a100.txt  对应运行环境的固定依赖
-│   └── environment-windows-cpu.txt  对应运行环境的固定依赖
+│   │   ├── README.md  目录入口与文件说明
+│   │   └── alpha_median_runtimes.csv  运行环境、来源或本目录说明
+│   ├── FINAL_REPORT.md  最终设计、训练、约束、评分及局限的完整说明
+│   ├── environment-a100.txt  运行环境、来源或本目录说明
+│   └── environment-windows-cpu.txt  运行环境、来源或本目录说明
 ├── ml/
 │   ├── initial_placement/
 │   │   ├── experiments/
 │   │   │   ├── versions/
-│   │   │   │   ├── v003_transformer/
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   ├── v003_transformer__my_optimizer__cases_all100__20261121_030747_472827_seed20261011/
-│   │   │   │   │   │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   │   └── v003_transformer__my_optimizer__cases_all100__20261121_125948_450716_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── TRAINING.json  具名实验、审计或性能证据与指纹
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── flexible.py  该模块对应的数据、模型或几何实现
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   └── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   ├── v004_compact/
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v004_compact__my_optimizer__cases_all100__20261121_124514_622382_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── CLEAN_SELECTION.json  具名实验、审计或性能证据与指纹
-│   │   │   │   │   ├── DATA_AUDIT.json  具名实验、审计或性能证据与指纹
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── TIMING.json  具名实验、审计或性能证据与指纹
-│   │   │   │   │   ├── compact.py  该模块对应的数据、模型或几何实现
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── flexible.py  该模块对应的数据、模型或几何实现
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   └── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   ├── v005_neural_physics/
-│   │   │   │   │   ├── alpha_reference/
-│   │   │   │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
-│   │   │   │   │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v005_neural_physics__my_optimizer__cases_all100__20261121_142558_119849_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INITIALIZATION.json  具名实验、审计或性能证据与指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   ├── v006_constraint_polish/
-│   │   │   │   │   ├── alpha_reference/
-│   │   │   │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
-│   │   │   │   │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v006_constraint_polish__my_optimizer__cases_all100__20261121_151601_779954_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── OPERATOR_BENCHMARK.json  具名实验、审计或性能证据与指纹
-│   │   │   │   │   ├── PROFILE.json  具名实验、审计或性能证据与指纹
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   ├── v007_budget_proxy/
-│   │   │   │   │   ├── alpha_reference/
-│   │   │   │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
-│   │   │   │   │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v007_budget_proxy__my_optimizer__cases_all100__20261121_154943_687600_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── PROFILE.json  具名实验、审计或性能证据与指纹
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   ├── proxy.py  输入/原神经输出特征和训练参考成本代理
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   ├── v008_guarded_polish/
-│   │   │   │   │   ├── alpha_reference/
-│   │   │   │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
-│   │   │   │   │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v008_guarded_polish__my_optimizer__cases_all100__20261121_162103_504206_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── PROFILE.json  具名实验、审计或性能证据与指纹
-│   │   │   │   │   ├── PROFILE_DETAILED.json  具名实验、审计或性能证据与指纹
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── QUALITY_AUDIT.json  逐例质量比较及保护条件审计
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── SCANLINE_BENCHMARK.json  具名实验、审计或性能证据与指纹
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   ├── v009_guarded_continuation/
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   ├── v010_shape_neighborhood/
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── neighborhood.py  共享形状、可移动外框与线长支撑平面搜索
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   ├── v011_contact_bundle/
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── neighborhood.py  共享形状、可移动外框与线长支撑平面搜索
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   ├── v012_shape_restoration/
-│   │   │   │   │   ├── alpha_reference/
-│   │   │   │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
-│   │   │   │   │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v012_shape_restoration__my_optimizer__cases_all100__20261121_173435_475304_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── QUALITY_AUDIT.json  逐例质量比较及保护条件审计
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── neighborhood.py  共享形状、可移动外框与线长支撑平面搜索
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   ├── v013_discrete_repair/
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── discrete.py  未采用的固定尺寸MILP软约束修复
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── neighborhood.py  共享形状、可移动外框与线长支撑平面搜索
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   ├── v014_neural_portfolio/
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── neighborhood.py  共享形状、可移动外框与线长支撑平面搜索
-│   │   │   │   │   ├── neural_candidates.py  神经原始预测候选及独立保护接收
-│   │   │   │   │   ├── neural_conic.py  方向预测引导的面积锥投影研究
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   ├── v015_selective_constraints/
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── neighborhood.py  共享形状、可移动外框与线长支撑平面搜索
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   ├── v016_guarded_multistart/
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── multistart.py  额外起点、接触精修及保护筛选
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── neighborhood.py  共享形状、可移动外框与线长支撑平面搜索
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   ├── v017_reference_guided/
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── neighborhood.py  共享形状、可移动外框与线长支撑平面搜索
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   ├── proxy.py  输入/原神经输出特征和训练参考成本代理
-│   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   ├── v018_conic_polish/
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── neighborhood.py  共享形状、可移动外框与线长支撑平面搜索
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   ├── v019_accurate_polish/
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── neighborhood.py  共享形状、可移动外框与线长支撑平面搜索
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   ├── v020_refined_reference/
-│   │   │   │   │   ├── alpha_reference/
-│   │   │   │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
-│   │   │   │   │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v020_refined_reference__my_optimizer__cases_all100__20261121_174905_936025_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── PROFILE.json  具名实验、审计或性能证据与指纹
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── QUALITY_AUDIT.json  逐例质量比较及保护条件审计
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── neighborhood.py  共享形状、可移动外框与线长支撑平面搜索
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   ├── proxy.py  输入/原神经输出特征和训练参考成本代理
-│   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   ├── v021_reference_generation/
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │   │   ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │   │   ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │   │   ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │   │   ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │   │   ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │   │   ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │   │   ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │   │   ├── model.py  神经网络架构和预测头
-│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   │   ├── neighborhood.py  共享形状、可移动外框与线长支撑平面搜索
-│   │   │   │   │   ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │   │   ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │   │   ├── proxy.py  输入/原神经输出特征和训练参考成本代理
-│   │   │   │   │   ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │   │   └── topology.py  同轴分离DAG的传递边约简
-│   │   │   │   └── v022_constraint_portfolio/
-│   │   │   │       ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │       ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │       ├── MODEL.json  源码/校准/权重指纹及冻结状态
-│   │   │   │       ├── PROXY_CALIBRATION.json  仅训练数据拟合的输入代理校准
-│   │   │   │       ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │       ├── alternate.py  另一参考目标的限时候选生成研究
-│   │   │   │       ├── alternate_conic.py  限时面积锥投影研究
-│   │   │   │       ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │       ├── contact_repair.py  保持硬几何的短程分组接触修复
-│   │   │   │       ├── continuous.py  中心/共享形状的连续候选优化
-│   │   │   │       ├── geometry.py  共享形状、组树、量化和硬合法检查
-│   │   │   │       ├── input.py  模块、引脚、约束组token及关系编码
-│   │   │   │       ├── kernels.py  缓存质量统计、关系选择与几何内核
-│   │   │   │       ├── legalize.py  候选生成、搜索调度及硬合法检查
-│   │   │   │       ├── loss.py  原训练监督、几何和位移目标
-│   │   │   │       ├── model.py  神经网络架构和预测头
-│   │   │   │       ├── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │       ├── neighborhood.py  共享形状、可移动外框与线长支撑平面搜索
-│   │   │   │       ├── output.py  面积/共享形状解码和固定几何恢复
-│   │   │   │       ├── polish.py  固定尺寸QP、原始指标与质量保护
-│   │   │   │       ├── portfolio.py  残余软约束候选组合的内部研究
-│   │   │   │       ├── proxy.py  输入/原神经输出特征和训练参考成本代理
-│   │   │   │       ├── scanline.py  逐位等价的Numba扫描线候选
-│   │   │   │       └── topology.py  同轴分离DAG的传递边约简
-│   │   │   └── INDEX.md  全部正式运行及结果索引
-│   │   ├── README.md  目录入口、文件级介绍与修改位置
-│   │   ├── fetch_transformer_data.py  固定原始分片下载和SHA校验
-│   │   ├── train_transformer.py  单GPU训练、内部验证和恢复
-│   │   └── transformer_dataset.py  原始分片、审计绑定、允许几何和干净划分
+│   │   │   │   └── v020_refined_reference/
+│   │   │   │       ├── alpha_reference/
+│   │   │   │       │   ├── per_case.csv  100例原始指标、参考和分数
+│   │   │   │       │   └── score_breakdown.json  完整公式项和时间贡献
+│   │   │   │       ├── runs/
+│   │   │   │       │   └── v020_refined_reference__my_optimizer__cases_all100__20261121_174905_936025_seed20261011/
+│   │   │   │       │       ├── config.json  正式配置和指纹
+│   │   │   │       │       ├── diagnostics.json  官方线长/面积和约束诊断
+│   │   │   │       │       └── summary.json  正式逐例成本与完整时间
+│   │   │   │       ├── DESIGN.md  冻结设计原件
+│   │   │   │       ├── INTERNAL_EVIDENCE.json  内部选型和代理训练摘要
+│   │   │   │       ├── MODEL.json  原源码/校准/权重冻结指纹
+│   │   │   │       ├── PROFILE.json  历史初始化/阶段计时
+│   │   │   │       ├── PROXY_CALIBRATION.json  原校准与训练代理参数
+│   │   │   │       ├── QUALITY_AUDIT.json  逐例阶段成本审计
+│   │   │   │       ├── RESULTS.md  最终测量入口
+│   │   │   │       ├── conic.py  位置/尺寸联合面积锥合法化
+│   │   │   │       ├── contact_repair.py  短程分组接触修复
+│   │   │   │       ├── continuous.py  中心/共享形状的连续优化
+│   │   │   │       ├── geometry.py  共享形状、固定几何恢复和硬检查
+│   │   │   │       ├── input.py  官方输入、模块/引脚/组token与关系编码
+│   │   │   │       ├── kernels.py  线长、外框、软违反及关系内核
+│   │   │   │       ├── legalize.py  候选生成、调度、筛选与合法化
+│   │   │   │       ├── loss.py  原监督、几何课程和位移损失
+│   │   │   │       ├── model.py  关系Transformer和预测头
+│   │   │   │       ├── my_optimizer.py  官方MyOptimizer入口与完整第一阶段调度
+│   │   │   │       ├── neighborhood.py  联合形状/位置精修及代理成本取舍
+│   │   │   │       ├── output.py  中心、面积和共享形状解码
+│   │   │   │       ├── polish.py  高精度固定形状QP
+│   │   │   │       ├── proxy.py  输入特征和双参考成本预测
+│   │   │   │       ├── scanline.py  编译扫描线候选
+│   │   │   │       └── topology.py  分离DAG传递约简
+│   │   │   └── INDEX.md  当前正式运行索引
+│   │   ├── README.md  目录入口与文件说明
+│   │   ├── fetch_transformer_data.py  固定原始数据下载和哈希
+│   │   ├── train_transformer.py  单GPU训练和恢复
+│   │   └── transformer_dataset.py  审计绑定及允许几何加载
 │   ├── layout_refinement/
-│   │   ├── README.md  目录入口、文件级介绍与修改位置
-│   │   ├── model.py  神经网络架构和预测头
-│   │   └── train.py  该模块对应的数据、模型或几何实现
-│   └── README.md  目录入口、文件级介绍与修改位置
+│   │   ├── README.md  目录入口与文件说明
+│   │   ├── model.py  关系Transformer和预测头
+│   │   └── train.py  运行环境、来源或本目录说明
+│   └── README.md  目录入口与文件说明
 ├── scripts/
-│   ├── audit_data_split.py  原始样本级重复/共享几何及公开重合审计
-│   ├── benchmark_holdout.py  干净内部原始任务与显式变体的完整求解比较
-│   ├── benchmark_postprocess.py  固定内部布局成对精修；计时不冒充完整solve
-│   ├── experiment_store.py  归档指纹、不可变版本和结果索引
-│   ├── fit_quality_proxies.py  3000训练例双代理拟合、1024内部例只验证
-│   ├── fit_reference_proxy.py  固定Transformer及训练数据的岭回归代理研究
-│   ├── profile_optimizer.py  同步阶段与初始化计时审计
-│   ├── score_report.py  按固定官方Alpha历史时间表重算各指标
-│   ├── select_checkpoint.py  干净内部验证集上的检查点复核
-│   ├── test_optimizer.py  统一官方输入、完整solve计时和坐标重评分
-│   └── update_file_inventory.py  根据Git维护README的每文件目录树
+│   ├── audit_data_split.py  训练/验证共享几何审计
+│   ├── experiment_store.py  冻结指纹、运行保存与索引
+│   ├── fit_quality_proxies.py  仅训练集拟合双参考代理
+│   ├── score_report.py  固定官方Alpha时间逐例重算
+│   └── test_optimizer.py  原官方完整评测和坐标重评分
 ├── tests/
-│   ├── test_budget_proxy.py  对应算法与接口的自动检查
-│   ├── test_constraint_polish.py  对应算法与接口的自动检查
-│   ├── test_data_split.py  对应算法与接口的自动检查
-│   ├── test_experiment_store.py  对应算法与接口的自动检查
-│   ├── test_fast_kernels.py  对应算法与接口的自动检查
-│   ├── test_groupflow.py  对应算法与接口的自动检查
-│   ├── test_guarded_polish.py  对应算法与接口的自动检查
-│   ├── test_physics.py  对应算法与接口的自动检查
-│   ├── test_shape_neighborhood.py  对应算法与接口的自动检查
-│   └── test_transformer.py  对应算法与接口的自动检查
+│   ├── test_data_split.py  对应功能的测试
+│   ├── test_experiment_store.py  对应功能的测试
+│   ├── test_final_geometry.py  对应功能的测试
+│   ├── test_groupflow.py  对应功能的测试
+│   └── test_transformer.py  对应功能的测试
 ├── traditional/
 │   ├── experiments/
 │   │   ├── versions/
 │   │   │   └── v002_groupflow/
 │   │   │       ├── runs/
 │   │   │       │   └── v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/
-│   │   │       │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │       │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │       │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │       ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │       └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   ├── INDEX.md  全部正式运行及结果索引
-│   │   └── README.md  目录入口、文件级介绍与修改位置
-│   └── README.md  目录入口、文件级介绍与修改位置
-├── .gitattributes  归档源、证据、校准和时间表的字节保护
-├── .gitignore  数据、权重和完整输出的忽略规则
-├── AGENTS.md  版本保护、数据隔离和单GPU工作约定
-├── GUIDE.md  官方接口、环境和统一验收命令
-└── README.md  目录入口、文件级介绍与修改位置
+│   │   │       │       ├── config.json  正式配置和指纹
+│   │   │       │       ├── diagnostics.json  官方线长/面积和约束诊断
+│   │   │       │       └── summary.json  正式逐例成本与完整时间
+│   │   │       ├── DESIGN.md  冻结设计原件
+│   │   │       └── my_optimizer.py  官方MyOptimizer入口与完整第一阶段调度
+│   │   ├── INDEX.md  当前正式运行索引
+│   │   └── README.md  目录入口与文件说明
+│   └── README.md  目录入口与文件说明
+├── .gitattributes  冻结源码及证据的原始字节保护
+├── .gitignore  大文件和生成物忽略规则
+├── AGENTS.md  项目协作与不可变版本约定
+├── GUIDE.md  环境、权重、评测与训练复现
+└── README.md  目录入口与文件说明
 ```
-
-大文件仅在服务器：`data/transformer/manifest.json`与原始分片保存来源/哈希，`split_audit.json`保存隔离清单；各版本`checkpoints/model.pt`保存权重；`runs/<运行>/solutions.json/result.json/rescore.json/run.log`保存完整输出；`experiments/benchmarks/<试验>/report.json`保存内部成对布局与原始报告。原训练源码和恢复状态位于课程`artifacts/training-resume/`。具体文件与命令见第一阶段README和训练指南。
-
-后续修改先建新版本：神经表示改input.py/model.py/output.py/loss.py，形状与拓扑改continuous.py/conic.py/neighborhood.py，代理改proxy.py及训练拟合脚本。已归档源码、校准和权重不覆盖。仓库根目录官方源码与公开数据保持原样；全部项目改动限于project/。

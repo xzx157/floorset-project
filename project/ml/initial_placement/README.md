@@ -1,85 +1,42 @@
-# 第一阶段布局生成
+# 第一阶段：约束到合法布局
 
-当前推荐 **v020_refined_reference**：官方约束 → Transformer → 连续/面积锥候选 → 高精度QP → 共享形状与位置联合精修 → 原编号(x,y,w,h)。第二阶段未接入且保持原样。
-
-公开100例全部硬合法、非负且坐标重评分一致。**Alpha官方历史逐例时间参考0.739267，本地R=1分1.042542，完整solve95.56秒**；参考估分不是榜单。相对v008有98例改善、2例持平；0.7尚未达到。[完整公式项、计时和审计](experiments/versions/v020_refined_reference/RESULTS.md)
-
-沿用原54,829,419参数Transformer第10轮权重；新增两个小型岭回归仅在3000训练例拟合，1024个干净内部例只验证。高精度QP避免接受墙钟中断的中间坐标；联合精修在固定/预放置和面积检查下调整MIB共享形状，代理余量允许线长/面积取舍。代理取舍有估计风险，实测无退化不保证所有未知参考下无退化。公开长期选择偏差仍存在。[数据协议](../../docs/DATA_PROTOCOL.md)
+当前保留v020_refined_reference。其输入、神经网络、输出分别位于input.py、model.py、output.py；本阶段同时完成全部合法化与精修。公开100例均硬合法、非负且重评分一致，本地分1.042542，Alpha历史时间参考0.739267。完整原理与限制见[最终说明](../../docs/FINAL_REPORT.md)，命令见[运行指南](../../GUIDE.md)。
 
 ## 文件介绍
 
 | 文件 | 职责 |
 |---|---|
-| [README.md](README.md) | 当前接口、源码、产物及修改位置 |
-| [fetch_transformer_data.py](fetch_transformer_data.py) | 固定原始分片下载、来源和SHA |
-| [transformer_dataset.py](transformer_dataset.py) | 审计绑定、干净划分及按位保留允许几何 |
-| [train_transformer.py](train_transformer.py) | 单GPU训练、内部验证和恢复 |
-| [experiments/INDEX.md](experiments/INDEX.md) | 所有正式运行，包含回退 |
-| [input.py](experiments/versions/v020_refined_reference/input.py) | 输入模块、引脚、约束组token及成对关系 |
-| [model.py](experiments/versions/v020_refined_reference/model.py) | 512维/8头/12编码层/4解码层的关系Transformer |
-| [output.py](experiments/versions/v020_refined_reference/output.py) | 中心和共享形状解码，恢复固定/预放置 |
-| [loss.py](experiments/versions/v020_refined_reference/loss.py) | 原训练监督、几何课程和可微松弛目标 |
-| [my_optimizer.py](experiments/versions/v020_refined_reference/my_optimizer.py) | 原权重加载、官方solve与第一阶段完整调度 |
-| [continuous.py](experiments/versions/v020_refined_reference/continuous.py) | 原L-BFGS-B中心/共享形状候选 |
-| [geometry.py](experiments/versions/v020_refined_reference/geometry.py) | 相容MIB形状、量化与实际硬检查 |
-| [conic.py](experiments/versions/v020_refined_reference/conic.py) | 原候选位置/尺寸联合面积锥合法化 |
-| [topology.py](experiments/versions/v020_refined_reference/topology.py) | 分离DAG的传递边约简 |
-| [kernels.py](experiments/versions/v020_refined_reference/kernels.py) | 缓存线长、外框、软违反与关系选择 |
-| [scanline.py](experiments/versions/v020_refined_reference/scanline.py) | 复用v008逐位等价的编译扫描线 |
-| [legalize.py](experiments/versions/v020_refined_reference/legalize.py) | 原候选生成、最多两路并行搜索及检查 |
-| [contact_repair.py](experiments/versions/v020_refined_reference/contact_repair.py) | 短程分组接触平移修复 |
-| [polish.py](experiments/versions/v020_refined_reference/polish.py) | 高精度Clarabel固定尺寸QP与保护接收 |
-| [neighborhood.py](experiments/versions/v020_refined_reference/neighborhood.py) | 可移动外框、共享形状、线长支撑平面及代理取舍 |
-| [proxy.py](experiments/versions/v020_refined_reference/proxy.py) | 16维输入/原神经输出特征与双参考代理预测 |
-| [DESIGN.md](experiments/versions/v020_refined_reference/DESIGN.md) | 本版原理、预算、代理风险与局限 |
-| [MODEL.json](experiments/versions/v020_refined_reference/MODEL.json) | 公开验收前源码/校准/权重冻结 |
-| [PROXY_CALIBRATION.json](experiments/versions/v020_refined_reference/PROXY_CALIBRATION.json) | 原200例校准与3000训练例双代理参数/误差 |
-| [INTERNAL_EVIDENCE.json](experiments/versions/v020_refined_reference/INTERNAL_EVIDENCE.json) | 完整内部对照与训练代理来源 |
-| [QUALITY_AUDIT.json](experiments/versions/v020_refined_reference/QUALITY_AUDIT.json) | 原生成/QP/最终逐例成本、70次代理风险接收 |
-| [PROFILE.json](experiments/versions/v020_refined_reference/PROFILE.json) | 内部同步阶段及7.63秒初始化 |
-| [RESULTS.md](experiments/versions/v020_refined_reference/RESULTS.md) | 完整公开验收、历史回退及距0.7差距 |
-| [score_breakdown.json](experiments/versions/v020_refined_reference/alpha_reference/score_breakdown.json) | 官方公式指标、时间和贡献 |
-| [per_case.csv](experiments/versions/v020_refined_reference/alpha_reference/per_case.csv) | 100例绝对指标、参考值、R/T和权重 |
-| [config.json](experiments/versions/v020_refined_reference/runs/v020_refined_reference__my_optimizer__cases_all100__20261121_174905_936025_seed20261011/config.json) | 原始命令、环境、数据/源码/权重指纹 |
-| [summary.json](experiments/versions/v020_refined_reference/runs/v020_refined_reference__my_optimizer__cases_all100__20261121_174905_936025_seed20261011/summary.json) | 正式逐例成本、solve时间和状态 |
-| [diagnostics.json](experiments/versions/v020_refined_reference/runs/v020_refined_reference__my_optimizer__cases_all100__20261121_174905_936025_seed20261011/diagnostics.json) | 原官方线长、外框、硬软违反 |
+| fetch_transformer_data.py | 固定原始分片下载及哈希 |
+| transformer_dataset.py | 干净划分、审计绑定与允许几何 |
+| train_transformer.py | 单GPU神经训练和恢复 |
+| experiments/INDEX.md | 当前保留的正式运行索引 |
+| [alpha_reference/per_case.csv](experiments/versions/v020_refined_reference/alpha_reference/per_case.csv) | 100例原始指标、参考和分数 |
+| [alpha_reference/score_breakdown.json](experiments/versions/v020_refined_reference/alpha_reference/score_breakdown.json) | 完整公式项和时间贡献 |
+| [conic.py](experiments/versions/v020_refined_reference/conic.py) | 位置/尺寸联合面积锥合法化 |
+| [contact_repair.py](experiments/versions/v020_refined_reference/contact_repair.py) | 短程分组接触修复 |
+| [continuous.py](experiments/versions/v020_refined_reference/continuous.py) | 中心/共享形状的连续优化 |
+| [DESIGN.md](experiments/versions/v020_refined_reference/DESIGN.md) | 冻结设计原件 |
+| [geometry.py](experiments/versions/v020_refined_reference/geometry.py) | 共享形状、固定几何恢复和硬检查 |
+| [input.py](experiments/versions/v020_refined_reference/input.py) | 官方输入、模块/引脚/组token与关系编码 |
+| [INTERNAL_EVIDENCE.json](experiments/versions/v020_refined_reference/INTERNAL_EVIDENCE.json) | 内部选型和代理训练摘要 |
+| [kernels.py](experiments/versions/v020_refined_reference/kernels.py) | 线长、外框、软违反及关系内核 |
+| [legalize.py](experiments/versions/v020_refined_reference/legalize.py) | 候选生成、调度、筛选与合法化 |
+| [loss.py](experiments/versions/v020_refined_reference/loss.py) | 原监督、几何课程和位移损失 |
+| [MODEL.json](experiments/versions/v020_refined_reference/MODEL.json) | 原源码/校准/权重冻结指纹 |
+| [model.py](experiments/versions/v020_refined_reference/model.py) | 关系Transformer和预测头 |
+| [my_optimizer.py](experiments/versions/v020_refined_reference/my_optimizer.py) | 官方MyOptimizer入口与完整第一阶段调度 |
+| [neighborhood.py](experiments/versions/v020_refined_reference/neighborhood.py) | 联合形状/位置精修及代理成本取舍 |
+| [output.py](experiments/versions/v020_refined_reference/output.py) | 中心、面积和共享形状解码 |
+| [polish.py](experiments/versions/v020_refined_reference/polish.py) | 高精度固定形状QP |
+| [PROFILE.json](experiments/versions/v020_refined_reference/PROFILE.json) | 历史初始化/阶段计时 |
+| [proxy.py](experiments/versions/v020_refined_reference/proxy.py) | 输入特征和双参考成本预测 |
+| [PROXY_CALIBRATION.json](experiments/versions/v020_refined_reference/PROXY_CALIBRATION.json) | 原校准与训练代理参数 |
+| [QUALITY_AUDIT.json](experiments/versions/v020_refined_reference/QUALITY_AUDIT.json) | 逐例阶段成本审计 |
+| [RESULTS.md](experiments/versions/v020_refined_reference/RESULTS.md) | 最终测量入口 |
+| [runs/v020_refined_reference__my_optimizer__cases_all100__20261121_174905_936025_seed20261011/config.json](experiments/versions/v020_refined_reference/runs/v020_refined_reference__my_optimizer__cases_all100__20261121_174905_936025_seed20261011/config.json) | 正式配置和指纹 |
+| [runs/v020_refined_reference__my_optimizer__cases_all100__20261121_174905_936025_seed20261011/diagnostics.json](experiments/versions/v020_refined_reference/runs/v020_refined_reference__my_optimizer__cases_all100__20261121_174905_936025_seed20261011/diagnostics.json) | 官方线长/面积和约束诊断 |
+| [runs/v020_refined_reference__my_optimizer__cases_all100__20261121_174905_936025_seed20261011/summary.json](experiments/versions/v020_refined_reference/runs/v020_refined_reference__my_optimizer__cases_all100__20261121_174905_936025_seed20261011/summary.json) | 正式逐例成本与完整时间 |
+| [scanline.py](experiments/versions/v020_refined_reference/scanline.py) | 编译扫描线候选 |
+| [topology.py](experiments/versions/v020_refined_reference/topology.py) | 分离DAG传递约简 |
 
-训练拟合与比较工具以project/为起点：
-
-| 文件 | 职责 |
-|---|---|
-| [fit_quality_proxies.py](../../scripts/fit_quality_proxies.py) | 固定原Transformer、3000训练例拟合双参考代理，1024例只验证 |
-| [benchmark_postprocess.py](../../scripts/benchmark_postprocess.py) | 保存的干净内部布局成对精修，追加时间不冒充完整solve |
-| [benchmark_holdout.py](../../scripts/benchmark_holdout.py) | 完整输入到输出的内部成对比较，显式记录失败 |
-| [test_optimizer.py](../../scripts/test_optimizer.py) | 原官方公开评测、完整计时与保存坐标重评分 |
-| [score_report.py](../../scripts/score_report.py) | 固定官方Alpha历史时间逐例重算 |
-| [test_shape_neighborhood.py](../../tests/test_shape_neighborhood.py) | 线长平面、面积、固定几何、代理尺度及QP接口回归 |
-| [QUALITY_RESEARCH.md](../../docs/QUALITY_RESEARCH.md) | 各原型和正式回退的选择依据 |
-
-全部历史版本的每个文件见[project文件树](../../README.md)。不覆盖已归档算法/校准/权重；改变算法先新建版本。当前没有把方向头直接候选或残余多起点研究接入正式入口。
-
-仅服务器保存的大文件，相对本阶段：
-
-| 文件 | 内容 |
-|---|---|
-| data/transformer/manifest.json、worker_*/layouts_*.th | 原始600分片、来源及哈希 |
-| data/transformer/split_audit.json | 共享几何排除与公开精确重合审计 |
-| experiments/versions/v020_refined_reference/checkpoints/model.pt | 原第10轮，SHA eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27 |
-| 当前版本runs/<运行>/solutions.json | 原模块编号最终矩形 |
-| 同运行result.json、rescore.json、run.log | 完整结果、重评分与日志 |
-| experiments/benchmarks/<试验>/report.json | 内部逐例输入标识、布局、成本和实际时间 |
-| v004_compact/checkpoints/model.training.json | 原训练完整记录 |
-| 课程artifacts/training-resume/manifest.json、source/.../train_transformer.py、checkpoints/last.pt | 原训练匹配源码和恢复状态 |
-
-## 后续修改位置
-
-| 目标 | 先建新版后修改 |
-|---|---|
-| 消除残余边界/分组 | continuous.py/conic.py/neighborhood.py；需要能改变接触树和全局分离拓扑 |
-| 减少线长/外框正超额 | neighborhood.py与proxy.py，验证代理误差并保留真实硬检查 |
-| 改善神经初值、结构表示 | input.py/model.py/output.py/loss.py；当前方向直接候选收益不足 |
-| 新增训练 | train_transformer.py与transformer_dataset.py，绑定审计并只用训练划分 |
-| 复核官方时间/分数 | test_optimizer.py与score_report.py，不用分阶段时间代替完整solve |
-| 第二阶段接入 | 交由layout_refinement负责人，当前阶段不修改其文件 |
-
-原生成仍有额外原点假设；固定拓扑邻域与代理误差限制改进，未证明全局最优。当前布局即便T全部触底仍为0.729779，后续核心是消除软违反与几何正超额。[单A100复现](../../docs/TRANSFORMER_TRAINING.md)
+服务器额外保留checkpoints/model.pt、原始data/transformer/分片与split_audit.json，以及正式runs目录内solutions.json/result.json/rescore.json/run.log。权重和原始数据不提交Git。内部开发中间报告已清理；原证据摘要中的路径为历史标识。第二阶段未接入本次结果，保持独立。

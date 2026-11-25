@@ -10,7 +10,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-PACKAGE = 'project.ml.initial_placement.experiments.versions.v003_transformer'
+PACKAGE = 'project.ml.initial_placement.experiments.versions.v020_refined_reference'
 inputs = import_module('.input', PACKAGE)
 output = import_module('.output', PACKAGE)
 losses = import_module('.loss', PACKAGE)
@@ -93,72 +93,5 @@ class TransformerTests(unittest.TestCase):
         self.assertTrue(torch.isfinite(value))
         self.assertTrue(all(torch.isfinite(p.grad).all() for p in model.parameters() if p.grad is not None))
 
-    def test_projection_or_recovery_preserves_hard_constraints(self):
-        sample = self.sample()
-        areas = np.array([4., 4., 9.])
-        flags = sample['flags'].numpy()
-        known = (sample['known'] * sample['scale']).numpy()
-        rectangles = np.array([[0., 0., 2., 2.], [0., 0., 2., 2.], [-3., 2., 3., 3.]])
-        result, diagnostics = legal.legalize(rectangles, areas, flags, known, np.zeros((3, 3, 4)),
-                                             np.zeros((3, 3)), np.empty((0, 3)), np.empty((0, 3)), np.empty((0, 2)))
-        self.assertTrue(legal.valid_layout(result, areas, flags, known))
-        self.assertTrue(np.array_equal(result[2], known[2]))
-        self.assertTrue(np.isfinite(diagnostics['mean_normalized_displacement']))
 
-    def test_flexible_projection_keeps_final_output_hard_feasible(self):
-        optimized = import_module('project.ml.initial_placement.experiments.versions.v003_transformer.legalize')
-        sample = self.sample()
-        areas = np.array([4., 4., 9.])
-        flags = sample['flags'].numpy()
-        known = (sample['known'] * sample['scale']).numpy()
-        rectangles = np.array([[0., 0., 2., 2.], [0., 0., 2., 2.], [-3., 2., 3., 3.]])
-        result, _ = optimized.legalize(rectangles, areas, flags, known, np.zeros((3, 3, 4)),
-                                      np.zeros((3, 3)), np.empty((0, 3)), np.empty((0, 3)), np.empty((0, 2)))
-        self.assertTrue(optimized.valid_layout(result, areas, flags, known))
-        self.assertTrue(np.allclose(np.asarray(result)[0, 2:], np.asarray(result)[1, 2:], atol=1e-4))
-
-    def test_touching_preplaced_blocks_do_not_make_projection_infeasible(self):
-        optimized = import_module('project.ml.initial_placement.experiments.versions.v003_transformer.legalize')
-        rectangles = np.array([[0., 0., 1., 1.], [1., 0., 1., 1.], [0.5, 1., 1., 1.]])
-        flags = np.zeros((3, 5))
-        flags[:2, 1] = 1
-        projected = optimized.project(rectangles, flags, np.zeros((3, 3, 4)), np.zeros((3, 3)), False, True)
-        self.assertIsNotNone(projected)
-        self.assertFalse(optimized.collisions(projected))
-        self.assertTrue(np.array_equal(projected[:2], rectangles[:2]))
-
-    def test_conflicting_preplaced_boundary_requirements_remain_soft(self):
-        optimized = import_module('project.ml.initial_placement.experiments.versions.v003_transformer.legalize')
-        rectangles = np.array([[0., 0., 1., 1.], [1., 0., 1., 1.], [0.5, 1., 1., 1.]])
-        flags = np.zeros((3, 5))
-        flags[:2, 1] = 1
-        flags[:2, 4] = 2
-        flags[2, 4] = 8
-        result, diagnostics = optimized.legalize(rectangles, np.ones(3), flags, rectangles.copy(),
-                                                 np.zeros((3, 3, 4)), np.zeros((3, 3)),
-                                                 np.empty((0, 3)), np.empty((0, 3)), np.empty((0, 2)))
-        self.assertTrue(optimized.valid_layout(result, np.ones(3), flags, rectangles))
-        self.assertEqual(diagnostics['unavoidable_preplaced_boundary'], 1)
-
-    def test_contact_repair_joins_groups_without_moving_preplaced_geometry(self):
-        repair = import_module('project.ml.initial_placement.experiments.versions.v003_transformer.contact_repair')
-        from shapely.geometry import box
-        from shapely.ops import unary_union
-        rectangles = np.array([[0., 0., 1., 1.], [1.125, 0., 1., 1.], [4., 4., 1., 1.]])
-        flags = np.zeros((3, 5))
-        flags[:2, 3] = 1
-        flags[2, 1] = 1
-
-        def quality(layout):
-            union = unary_union([box(r[0], r[1], r[0]+r[2], r[1]+r[3]) for r in layout[:2]])
-            return len(union.geoms) if union.geom_type == 'MultiPolygon' else 1
-
-        result, score, count = repair.repair_group_contacts(rectangles, flags, 3., quality)
-        self.assertEqual(score, 1)
-        self.assertGreater(count, 0)
-        self.assertTrue(np.array_equal(result[2], rectangles[2]))
-        self.assertTrue(np.array_equal(result[:, 2:], rectangles[:, 2:]))
-
-
-if __name__ == '__main__':
-    unittest.main()
+if __name__=='__main__':unittest.main()
