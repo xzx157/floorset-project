@@ -90,6 +90,10 @@ v051 从当前部署使用的 v048 operator-Q 权继续微调，而不是使用�
 
 v052 直接比较“最终几何器”：在 Transformer 合法化后的相同输入上，v020 QP + shape neighborhood（A）对 v048+v050（B）为 20 胜 / 2 平 / 2 负；把 A 预算压到近等时后仍为 20 胜 / 2 平 / 2 负且质量约优 2.4%。快速 ECBL 拓扑筛选后的 A 同样显著优于 B，但 topology+A 相对 direct+A 的收益区间跨零，当前拓扑代理还不能稳定带来增量。[设计](experiments/versions/v052_legalize_topology_geometry_ab/DESIGN.md) · [结果](experiments/versions/v052_legalize_topology_geometry_ab/RESULTS.md)
 
+v053 自建拓扑 MLP 的对照失败：以 A Cost 为标签后，强制 top-1 在冻结 holdout 上仍回退约 0.50%，说明小数据下重新定义网络没有必要。[失败结果](experiments/versions/v053_topology_a_ranker/RESULTS.md)
+
+v054 改为完整复用 v032 `ContextRanker`、45 维 Actor 上下文、raw 冲突加权、pairwise + listwise 和 raw 安全槽，只把标签替换为 A 最终 Cost。开发验证 `context1` 相对直接 A 为 11 胜 / 9 平 / 0 负；冻结 holdout 为 15 胜 / 5 平 / 0 负，加权 Cost `1.249238 → 1.215635`，改善约 2.69%，接近 oracle。[设计与复用关系](experiments/versions/v054_context_a_ranker/DESIGN.md) · [结果](experiments/versions/v054_context_a_ranker/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -360,6 +364,11 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [pipeline.py（v052）](experiments/versions/v052_legalize_topology_geometry_ab/pipeline.py)、[DESIGN.md（v052）](experiments/versions/v052_legalize_topology_geometry_ab/DESIGN.md) | Transformer 仅合法化、ECBL 快速拓扑筛选及两套最终几何 A/B |
 | [audit.py（v052）](experiments/versions/v052_legalize_topology_geometry_ab/audit.py)、[RESULTS.md（v052）](experiments/versions/v052_legalize_topology_geometry_ab/RESULTS.md) | 同输入 A/B、拓扑后 A/B、近等时预算与采用边界 |
 | [CHECKPOINTS.json（v052）](experiments/versions/v052_legalize_topology_geometry_ab/CHECKPOINTS.json)、[SELECTION.json（v052）](experiments/versions/v052_legalize_topology_geometry_ab/SELECTION.json) | 三模型角色指纹及“最终几何选 A、拓扑集成暂缓”的决定 |
+| [collection.py（v053）](experiments/versions/v053_topology_a_ranker/collection.py)、[ranker.py（v053）](experiments/versions/v053_topology_a_ranker/ranker.py)、[train.py（v053）](experiments/versions/v053_topology_a_ranker/train.py) | 自建拓扑特征、A-Cost 标签和残差排序器失败基线 |
+| [RESULTS.md（v053）](experiments/versions/v053_topology_a_ranker/RESULTS.md)、[SELECTION.json（v053）](experiments/versions/v053_topology_a_ranker/SELECTION.json) | 自建 MLP 的 top-1 回退、oracle 空间和“不复用导致失败”的记录 |
+| [collection.py（v054）](experiments/versions/v054_context_a_ranker/collection.py)、[train.py（v054）](experiments/versions/v054_context_a_ranker/train.py) | CrossMenuEnvironment、45维 Actor 上下文、A 标签采集及原 ContextRanker 训练 |
+| [evaluate.py（v054）](experiments/versions/v054_context_a_ranker/evaluate.py)、[RESULTS.md（v054）](experiments/versions/v054_context_a_ranker/RESULTS.md) | 复用 ContextRanker 的开发验证与冻结 holdout 端到端结果 |
+| [CHECKPOINTS.json（v054）](experiments/versions/v054_context_a_ranker/CHECKPOINTS.json)、[SELECTION.json（v054）](experiments/versions/v054_context_a_ranker/SELECTION.json) | 原 v032 ranker 格式、A-Cost 权重指纹及 context1 集成决定 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

@@ -1,0 +1,18 @@
+{
+  "decision": "not adopted; retained as custom-ranker failure baseline",
+  "reason": "The new residual MLP generalizes worse than raw and has no value as top-1. Reuse the existing v032 ContextRanker instead; see v054.",
+  "official_public_used_for_training_or_selection": false,
+  "training_groups": 22,
+  "training_candidates": 264,
+  "validation_groups": 19,
+  "validation_candidates": 228,
+  "fresh_holdout": {
+    "groups": 20,
+    "candidates": 240,
+    "direct_weighted_cost": 1.1571449304467558,
+    "raw_best_weighted_cost": 1.1628944936540624,
+    "ranker_top1_weighted_cost": 1.1629304290721305,
+    "root_plus_top4_weighted_cost": 1.1567707406350296,
+    "oracle_weighted_cost": 1.1565279453773778
+  }
+}

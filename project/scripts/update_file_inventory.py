@@ -172,6 +172,26 @@ DESCRIPTIONS = {
 
 
 def describe(path):
+    if 'v054_context_a_ranker' in path.parts:
+        roles = {
+            'collection.py': '复用 CrossMenuEnvironment 与 45 维 Actor 特征，以 A Cost 标注拓扑候选',
+            'train.py': '复用 v032 ContextRanker 和 raw 安全槽并训练 A-Cost 排序',
+            'evaluate.py': '冻结 holdout 上的原 ContextRanker 离线与端到端评价',
+            'SELECTION.json': 'context1 集成候选、复用关系与未公开验收边界',
+        }
+        if path.name in roles:
+            return roles[path.name]
+    if 'v053_topology_a_ranker' in path.parts:
+        roles = {
+            'collection.py': '自建 v011 拓扑候选池与 A 最终 Cost 标签采集',
+            'ranker.py': '未复用已有 RL 的残差 MLP、线性模型和根安全门失败基线',
+            'train.py': '自建拓扑 A-Cost 排序器训练与冻结验证',
+            'evaluate.py': '自建排序器的新训练分片 holdout 评价',
+            'RESULTS.md': '自建 MLP top-1 回退与 oracle 空间分析',
+            'SELECTION.json': '自建排序器不采用并转向 v054 的决定',
+        }
+        if path.name in roles:
+            return roles[path.name]
     if 'v052_legalize_topology_geometry_ab' in path.parts:
         roles = {
             'pipeline.py': 'Transformer 仅合法化、ECBL 拓扑筛选及两套最终几何器',

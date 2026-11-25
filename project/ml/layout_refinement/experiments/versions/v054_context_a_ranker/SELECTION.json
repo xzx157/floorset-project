@@ -1,0 +1,26 @@
+{
+  "decision": "select context1 for integration after separate end-to-end timing and public-free acceptance",
+  "model": "v032 ContextRanker reused unchanged",
+  "labels": "final v020 A official R=1 cost",
+  "slots": "raw 5 + context 1",
+  "official_public_used_for_training_or_selection": false,
+  "development_validation": {
+    "groups": 20,
+    "direct_weighted_cost": 1.161457994214083,
+    "raw_best_weighted_cost": 1.1585080141852708,
+    "context1_weighted_cost": 1.1573910826249245,
+    "oracle_weighted_cost": 1.156750431853717
+  },
+  "frozen_holdout": {
+    "split": "training",
+    "groups": 20,
+    "candidates": 240,
+    "direct_weighted_cost": 1.2492383612385238,
+    "raw_best_weighted_cost": 1.2212162645195692,
+    "context1_weighted_cost": 1.2156353946361185,
+    "context1_wins_ties_losses_vs_direct": [15, 5, 0],
+    "oracle_weighted_cost": 1.2154364411264442,
+    "context1_improvement_percent": 2.6898762994350096
+  },
+  "rationale": "The reused context ranker recovers nearly all oracle gain and has no holdout regressions. Integration still needs a real end-to-end entrypoint, full time accounting and public acceptance before replacing v040."
+}

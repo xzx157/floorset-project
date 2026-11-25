@@ -1,0 +1,18 @@
+{
+  "stage_one": {
+    "path": "../../../../initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt",
+    "sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+  },
+  "reference": {
+    "path": "../v013_calibrated_quality/checkpoints/references_20261123.npz",
+    "sha256": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f"
+  },
+  "reference_actor": {
+    "path": "../../checkpoints/v004_reference.npz",
+    "sha256": "c518fd62ea8ee6ac7f49f2b4240dff648649b0842c3a8e4ca00483a321a91031"
+  },
+  "context_a_ranker": {
+    "path": "checkpoints/formal_20261125/context_a_ranker.pt",
+    "sha256": "3f3ca48be0e2fb0f9660092de4d47052ed80fd35658e7eb4560549806e48b030"
+  }
+}

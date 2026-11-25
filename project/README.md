@@ -100,6 +100,8 @@ v051 修正了 v020 后续训练从早期 `v004_reference.npz` 起步的问题�
 
 v052 按“合法化 → 拓扑 → 最终几何二选一”实现受控对照。最终几何 A（v020 QP+shape/frame）在 36 题合并样本上对 B（v048+v050）为 32 胜 / 2 平 / 2 负；A 压缩到近等时预算后仍有明显质量优势。快速拓扑筛选后的 A 同样胜 B，但拓扑阶段本身不稳定，topology+A 相对 direct+A 的收益尚不能确认，因此只确定最终几何选 A，拓扑入口暂不替换默认流程。[设计](ml/layout_refinement/experiments/versions/v052_legalize_topology_geometry_ab/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v052_legalize_topology_geometry_ab/RESULTS.md)
 
+v053 的自建拓扑 MLP 在冻结 holdout 上强制 top-1 仍回退约 0.50%，保留为负对照。v054 改回完整复用 v032 ContextRanker、45 维 Actor 上下文、raw 安全槽及原文训练目标，只把标签替换为 A 最终 Cost；冻结 holdout 中 `raw 5 + context 1` 相对直接 A 为 15 胜 / 5 平 / 0 负，加权 Cost `1.249238 → 1.215635`，改善约 2.69%，接近 oracle。[复用设计](ml/layout_refinement/experiments/versions/v054_context_a_ranker/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v054_context_a_ranker/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -1382,24 +1384,59 @@ project/
 │   │   │       │   ├── __init__.py  该模块对应的数据、模型或几何实现
 │   │   │       │   ├── audit.py  v020、v048 父策略与 v051 微调策略的同初值配对
 │   │   │       │   └── train.py  从 v048 已选 Q 继续训练 v020 六邻域反事实转移
-│   │   │       └── v052_legalize_topology_geometry_ab/
+│   │   │       ├── v052_legalize_topology_geometry_ab/
+│   │   │       │   ├── runs/
+│   │   │       │   │   ├── 20261125_internal_12/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   ├── 20261125_internal_24/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   ├── 20261125_internal_24_fastA/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   └── 20261125_smoke/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── .gitignore  数据、权重和完整输出的忽略规则
+│   │   │       │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── SELECTION.json  最终几何选择、近等时预算与暂缓拓扑集成的决定
+│   │   │       │   ├── __init__.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── audit.py  相同合法化/拓扑输入上的 v020 与 v048+v050 几何 A/B
+│   │   │       │   └── pipeline.py  Transformer 仅合法化、ECBL 拓扑筛选及两套最终几何器
+│   │   │       ├── v053_topology_a_ranker/
+│   │   │       │   ├── runs/
+│   │   │       │   │   ├── 20261125_fresh_validation/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   ├── 20261125_training_conservative/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   ├── 20261125_training_holdout/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   └── 20261125_training_unanchored_failure/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── .gitignore  数据、权重和完整输出的忽略规则
+│   │   │       │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  自建 MLP top-1 回退与 oracle 空间分析
+│   │   │       │   ├── SELECTION.json  自建排序器不采用并转向 v054 的决定
+│   │   │       │   ├── __init__.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── collection.py  自建 v011 拓扑候选池与 A 最终 Cost 标签采集
+│   │   │       │   ├── evaluate.py  自建排序器的新训练分片 holdout 评价
+│   │   │       │   ├── ranker.py  未复用已有 RL 的残差 MLP、线性模型和根安全门失败基线
+│   │   │       │   └── train.py  自建拓扑 A-Cost 排序器训练与冻结验证
+│   │   │       └── v054_context_a_ranker/
 │   │   │           ├── runs/
-│   │   │           │   ├── 20261125_internal_12/
+│   │   │           │   ├── 20261125_training/
 │   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │           │   ├── 20261125_internal_24/
-│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │           │   ├── 20261125_internal_24_fastA/
-│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │           │   └── 20261125_smoke/
+│   │   │           │   └── 20261125_training_holdout_rerun/
 │   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │           ├── .gitignore  数据、权重和完整输出的忽略规则
 │   │   │           ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │           ├── SELECTION.json  最终几何选择、近等时预算与暂缓拓扑集成的决定
+│   │   │           ├── SELECTION.json  context1 集成候选、复用关系与未公开验收边界
 │   │   │           ├── __init__.py  该模块对应的数据、模型或几何实现
-│   │   │           ├── audit.py  相同合法化/拓扑输入上的 v020 与 v048+v050 几何 A/B
-│   │   │           └── pipeline.py  Transformer 仅合法化、ECBL 拓扑筛选及两套最终几何器
+│   │   │           ├── collection.py  复用 CrossMenuEnvironment 与 45 维 Actor 特征，以 A Cost 标注拓扑候选
+│   │   │           ├── evaluate.py  冻结 holdout 上的原 ContextRanker 离线与端到端评价
+│   │   │           └── train.py  复用 v032 ContextRanker 和 raw 安全槽并训练 A-Cost 排序
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -1502,6 +1539,7 @@ project/
 │   ├── test_structural_actor_ppo.py  对应算法与接口的自动检查
 │   ├── test_tail_supervision.py  对应算法与接口的自动检查
 │   ├── test_time_budget.py  对应算法与接口的自动检查
+│   ├── test_topology_a_ranker.py  对应算法与接口的自动检查
 │   ├── test_transformer.py  对应算法与接口的自动检查
 │   ├── test_v020_operator_q_finetune.py  对应算法与接口的自动检查
 │   └── test_work_control.py  对应算法与接口的自动检查

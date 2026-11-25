@@ -1,0 +1,4 @@
+# Learned weights and large candidate dumps stay local.
+/checkpoints/
+/datasets/
+/runs/*/diagnostics.json
