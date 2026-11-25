@@ -217,6 +217,59 @@ class HypergraphGARefiner:
             if item.topology != initial.topology
         ][: self.config.finalists]
 
+    def _ga_offspring(
+        self,
+        population,
+        problem,
+        objective,
+        sizes,
+        reference_xy,
+        initial,
+        rng,
+        graph,
+    ):
+        """Create one GA offspring; raw candidate accounting is returned."""
+        first = self._tournament(population, rng)
+        if rng.random() < self.config.crossover_probability:
+            second = self._tournament(population, rng)
+            if second is not first:
+                crossed = semantic_crossover_topologies(
+                    problem,
+                    objective,
+                    first.topology,
+                    second.topology,
+                    sizes,
+                    reference_xy,
+                    rng,
+                )
+                if crossed is not None:
+                    topology, cost = crossed
+                    return Individual(
+                        topology,
+                        cost,
+                        lineage="crossover",
+                        evaluated=1,
+                    ), 1
+        mutated = mutate_topology(
+            problem,
+            objective,
+            first.topology,
+            sizes,
+            reference_xy,
+            rng,
+            steps=self.config.mutation_steps,
+            greedy_probability=.35,
+        )
+        if mutated is None:
+            return None, 0
+        topology, cost = mutated
+        return Individual(
+            topology,
+            cost,
+            lineage="mutation",
+            evaluated=1,
+        ), 1
+
     def _rl_refine(
         self,
         problem,
@@ -412,51 +465,21 @@ class HypergraphGARefiner:
             for _ in range(needed):
                 if ga_evaluations >= self.config.max_raw_evaluations:
                     break
-                first = self._tournament(population, ga_rng)
-                child = None
-                if ga_rng.random() < self.config.crossover_probability:
-                    second = self._tournament(population, ga_rng)
-                    if second is not first:
-                        crossed = semantic_crossover_topologies(
-                            problem,
-                            objective,
-                            first.topology,
-                            second.topology,
-                            sizes,
-                            reference_xy,
-                            ga_rng,
-                        )
-                        if crossed is not None:
-                            topology, cost = crossed
-                            child = Individual(
-                                topology,
-                                cost,
-                                lineage="crossover",
-                                evaluated=1,
-                            )
+                child, used = self._ga_offspring(
+                    population,
+                    problem,
+                    objective,
+                    sizes,
+                    reference_xy,
+                    initial,
+                    ga_rng,
+                    graph,
+                )
                 if child is None:
-                    mutated = mutate_topology(
-                        problem,
-                        objective,
-                        first.topology,
-                        sizes,
-                        reference_xy,
-                        ga_rng,
-                        steps=self.config.mutation_steps,
-                        greedy_probability=.35,
-                    )
-                    if mutated is None:
-                        continue
-                    topology, cost = mutated
-                    child = Individual(
-                        topology,
-                        cost,
-                        lineage="mutation",
-                        evaluated=1,
-                    )
+                    continue
                 archive[child.topology] = child
-                raw_evaluations += 1
-                ga_evaluations += 1
+                raw_evaluations += used
+                ga_evaluations += used
                 offspring.append(child)
             if self.use_rl and offspring and generation % self.config.rl_every == 0:
                 for child in sorted(offspring, key=lambda item: item.raw_cost)[: self.config.rl_children]:

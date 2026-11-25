@@ -80,6 +80,8 @@ v045 直接优化 action RL 产生的 archive 分布：从每个 GA child 生成
 
 v046 在 diverse archive 上加入真实4-LP sizing probe，并复用 probe 结果作为 finalist，所有 probe 计入同一28 LP预算。P0Z 中 probe加权Cost为1.366392，diverse archive为1.358490，probe相对diverse为1胜/4平/1负；原因是 probe 只测 raw best，没有改变后续扩展方向，还占用了一个 finalist 名额。因此保留为预算会计和 probe 缓存的实验入口，推荐仍是v045 archive-only。[设计](experiments/versions/v046_sizing_probe_archive/DESIGN.md) · [结果](experiments/versions/v046_sizing_probe_archive/RESULTS.md)
 
+v047 把 action policy改成 GA offspring proposal generator：RL提出的合法ECBL子代直接参与GA population选择，proposal菜单缓存并摊销到后续子代，raw安全门防止坏提案。P0AA 最新加权Cost为1.370184，matched GA为1.366268，逐例3胜/1平/2负但普通均值更差；因此接入成功但未超过传统GA，不替换v045 archive-only和默认入口。[设计](experiments/versions/v047_rl_proposal_ga/DESIGN.md) · [结果](experiments/versions/v047_rl_proposal_ga/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -320,6 +322,12 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [RESULTS.md（sizing-probe archive）](experiments/versions/v046_sizing_probe_archive/RESULTS.md) | probe未获得质量收益的原因与边界 |
 | [VALIDATION.json（sizing-probe archive）](experiments/versions/v046_sizing_probe_archive/VALIDATION.json) | 回归、预算和P0Z结果 |
 | [SELECTION.json（sizing-probe archive）](experiments/versions/v046_sizing_probe_archive/SELECTION.json) | probe未采用决定 |
+| [DESIGN.md（RL proposal GA）](experiments/versions/v047_rl_proposal_ga/DESIGN.md) | action policy作为GA offspring proposal generator的协议 |
+| [search.py（RL proposal GA）](experiments/versions/v047_rl_proposal_ga/search.py) | proposal菜单缓存、raw安全门和GA offspring接入 |
+| [audit_p0aa.py（RL proposal GA）](experiments/versions/v047_rl_proposal_ga/audit_p0aa.py) | proposal GA、GA raw和matched GA的P0AA对照 |
+| [RESULTS.md（RL proposal GA）](experiments/versions/v047_rl_proposal_ga/RESULTS.md) | proposal接入成功但聚合未超过GA的结果 |
+| [VALIDATION.json（RL proposal GA）](experiments/versions/v047_rl_proposal_ga/VALIDATION.json) | 回归、预算和P0AA结果 |
+| [SELECTION.json（RL proposal GA）](experiments/versions/v047_rl_proposal_ga/SELECTION.json) | v047未采用决定 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

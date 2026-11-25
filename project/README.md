@@ -88,6 +88,8 @@ v045 优化 action RL 的 archive 分布：保留确定性改进轨迹，并从�
 
 v046 在 diverse archive 中插入真实 sizing probe，并让 probe 结果进入 finalist；probe使用统一28 LP会计和结果缓存。P0Z 中 probe加权Cost1.366392，diverse archive1.358490，probe相对diverse为1胜/4平/1负；静态 best-raw probe没有改变后续扩展方向，因此不替换v045 archive-only，也不替换默认入口。[设计](ml/layout_refinement/experiments/versions/v046_sizing_probe_archive/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v046_sizing_probe_archive/RESULTS.md)
 
+v047 将action policy改成GA proposal generator：合法ECBL子代直接进入population选择，proposal菜单缓存、raw安全门和matched GA预算对齐。P0AA 加权Cost1.370184，matched GA1.366268，逐例3胜/1平/2负但普通均值更差；RL接入成功但未超过传统GA，默认入口不变。[设计](ml/layout_refinement/experiments/versions/v047_rl_proposal_ga/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v047_rl_proposal_ga/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -1216,14 +1218,23 @@ project/
 │   │   │       │   ├── __init__.py  该模块对应的数据、模型或几何实现
 │   │   │       │   ├── audit_p0y.py  该模块对应的数据、模型或几何实现
 │   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
-│   │   │       └── v046_sizing_probe_archive/
+│   │   │       ├── v046_sizing_probe_archive/
+│   │   │       │   ├── .gitignore  数据、权重和完整输出的忽略规则
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   ├── __init__.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── audit_p0z.py  该模块对应的数据、模型或几何实现
+│   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       └── v047_rl_proposal_ga/
 │   │   │           ├── .gitignore  数据、权重和完整输出的忽略规则
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │           ├── SELECTION.json  具名实验、审计或性能证据与指纹
 │   │   │           ├── VALIDATION.json  组件验证结果、环境和源码指纹
 │   │   │           ├── __init__.py  该模块对应的数据、模型或几何实现
-│   │   │           ├── audit_p0z.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── audit_p0aa.py  该模块对应的数据、模型或几何实现
 │   │   │           └── search.py  拓扑搜索入口、跨轮状态和评分调度
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
@@ -1313,6 +1324,7 @@ project/
 │   ├── test_relational_lookahead.py  对应算法与接口的自动检查
 │   ├── test_replay_q.py  对应算法与接口的自动检查
 │   ├── test_rl_geometry.py  对应算法与接口的自动检查
+│   ├── test_rl_proposal_ga.py  对应算法与接口的自动检查
 │   ├── test_selection_ppo.py  对应算法与接口的自动检查
 │   ├── test_semantic_ga_ppo.py  对应算法与接口的自动检查
 │   ├── test_shape_neighborhood.py  对应算法与接口的自动检查

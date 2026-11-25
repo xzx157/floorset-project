@@ -1,0 +1,7 @@
+{
+  "adopt_as_default": false,
+  "default_unchanged": "v032_deferred_quality",
+  "recommended_rl_archive_variant": false,
+  "reason": "RL proposal generation is implemented and budgeted as GA offspring, but the raw-safe proposal run loses to matched GA on the aggregate mean and has two per-case regressions.",
+  "public_data_used_for_selection": false
+}
