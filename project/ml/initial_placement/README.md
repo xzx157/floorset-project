@@ -2,10 +2,14 @@
 
 当前保留v020_refined_reference。其输入、神经网络、输出分别位于input.py、model.py、output.py；本阶段同时完成全部合法化与精修。公开100例均硬合法、非负且重评分一致，本地分1.042542，Alpha历史时间参考0.739267。完整原理与限制见[最终说明](../../docs/FINAL_REPORT.md)，命令见[运行指南](../../GUIDE.md)。
 
+最终权重下载与校验见[CHECKPOINT.md](experiments/versions/v020_refined_reference/CHECKPOINT.md)。
+
 ## 文件介绍
 
 | 文件 | 职责 |
 |---|---|
+| [CHECKPOINT.md](experiments/versions/v020_refined_reference/CHECKPOINT.md) | Release权重下载、安装及校验 |
+| [CHECKPOINT.json](experiments/versions/v020_refined_reference/CHECKPOINT.json) | 资产URL、字节数和SHA |
 | fetch_transformer_data.py | 固定原始分片下载及哈希 |
 | transformer_dataset.py | 干净划分、审计绑定与允许几何 |
 | train_transformer.py | 单GPU神经训练和恢复 |

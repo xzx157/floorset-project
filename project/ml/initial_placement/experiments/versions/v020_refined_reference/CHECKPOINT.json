@@ -1,0 +1,26 @@
+{
+  "version": "v020_refined_reference",
+  "release_tag": "v020-checkpoint",
+  "asset_name": "model.pt",
+  "download_url": "https://github.com/xzx157/floorset-project/releases/download/v020-checkpoint/model.pt",
+  "release_url": "https://github.com/xzx157/floorset-project/releases/tag/v020-checkpoint",
+  "bytes": 219389084,
+  "sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+  "install_path": "project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt",
+  "parameters": 54829419,
+  "epoch": 10,
+  "architecture": {
+    "width": 512,
+    "heads": 8,
+    "encoder_layers": 12,
+    "decoder_layers": 4,
+    "feedforward": 2048
+  },
+  "format": "torch checkpoint dict: config, model, epoch, internal_validation_loss, source_sha256",
+  "source_manifest": "MODEL.json",
+  "calibration": "PROXY_CALIBRATION.json",
+  "calibration_sha256": "7a72e5ef254d144b9a50d91566996260f4cd4bde2768c9d58609ba3a2f462dea",
+  "official_local_score": 1.0425415648699874,
+  "alpha_historical_time_reference_score": 0.7392665002256983,
+  "score_scope": "Frozen public100 v020; historical alpha estimate, not leaderboard. Does not contain PPO/v032 weights."
+}

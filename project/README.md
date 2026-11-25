@@ -4,7 +4,7 @@
 
 最终版本 **v020_refined_reference**：公开100例全部硬合法、非负且坐标重评分一致，官方本地R=1分 **1.042542**，官方Alpha历史逐例时间参考 **0.739267**，完整solve合计95.56秒。参考分不是组织方榜单，0.7尚未达到。验证数据不参与神经训练或代理拟合；长期公开选择偏差与代理风险在说明中披露。
 
-先读[最终设计与结果](docs/FINAL_REPORT.md)，再按[运行指南](GUIDE.md)复现；代码入口见[第一阶段文件说明](ml/initial_placement/README.md)。Git只保留核心代码、复现入口、维护测试及必要测评证据；原始数据、权重和完整正式输出留在服务器课程目录。克隆后需要另行取得匹配权重。
+先读[最终设计与结果](docs/FINAL_REPORT.md)，再按[运行指南](GUIDE.md)复现；代码入口见[第一阶段文件说明](ml/initial_placement/README.md)。Git只保留核心代码、复现入口、维护测试及必要测评证据；原始数据、权重和完整正式输出留在服务器课程目录。克隆后请从[最终checkpoint Release](https://github.com/xzx157/floorset-project/releases/tag/v020-checkpoint)下载匹配权重，按[安装说明](ml/initial_placement/experiments/versions/v020_refined_reference/CHECKPOINT.md)校验并放置。
 
 第二阶段后续设计和有限样例结果见[最终说明的研究状态](docs/FINAL_REPORT.md#第二阶段的后续研究状态)；其新增协作代码和证据保留。
 
@@ -49,6 +49,8 @@ project/
 │   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
 │   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
 │   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   ├── CHECKPOINT.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── CHECKPOINT.md  该主题的协议、来源、实施及复现说明
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
 │   │   │   │   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态

@@ -6,7 +6,7 @@
 
 最终版本在Linux、Python3.10、单A10080GB、PyTorch2.1+CUDA12.1上验证。依赖见[environment-a100.txt](docs/environment-a100.txt)。Windows CPU清单只用于传统对照，不代表最终版在Windows上的完整验收。
 
-最终权重不提交Git。服务器文件为当前账户课程目录下floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt；SHA-256为eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27。独立运行需将匹配权重放入同一相对位置；只克隆代码不足以直接推理。原训练来源和恢复材料保存在课程reproducibility/training-resume/，不作为Git发行内容。
+最终权重通过[GitHub Release](https://github.com/xzx157/floorset-project/releases/tag/v020-checkpoint)提供，不进入普通Git文件历史，下载和校验见[checkpoint说明](ml/initial_placement/experiments/versions/v020_refined_reference/CHECKPOINT.md)。服务器文件为当前账户课程目录下floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt；SHA-256为eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27。独立运行需将匹配权重放入同一相对位置；只克隆代码不足以直接推理。原训练来源和恢复材料保存在课程reproducibility/training-resume/，不作为Git发行内容。
 
 ```bash
 COURSE_DIR="$HOME/芯片设计自动化"
