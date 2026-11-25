@@ -93,6 +93,24 @@ class FinalistSelectorTests(unittest.TestCase):
         self.assertTrue(torch.isfinite(scores).all())
         self.assertIn("selector_initialization", selector.metadata)
 
+    def test_selector_is_a_raw_baseline_plus_sizing_correction(self):
+        selector = FinalistSelector(len(FEATURE_NAMES), hidden=16, layers=1)
+        with torch.no_grad():
+            selector.quality_head[-1].weight.zero_()
+            selector.quality_head[-1].bias.zero_()
+        scores = selector.score_embeddings(
+            torch.zeros((1, 16)),
+            torch.zeros((2, 16)),
+            [1.0, 2.0],
+            1.0,
+        )
+        self.assertTrue(
+            torch.allclose(
+                scores,
+                torch.tensor([0.0, np.log(2.0)], dtype=torch.float32),
+            )
+        )
+
 
 class FinalistSelectorSearchTests(unittest.TestCase):
     def test_refiner_returns_legal_layout_with_selector(self):

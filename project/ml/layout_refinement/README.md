@@ -74,7 +74,7 @@ v042 按论文动作和奖励重做 RL：state来自GA child，动作为二元ac
 
 v043 补齐 refinement 路线剩下的状态、动作和 GA 接入差异：每个真实 block 加入 CBL 顺序/方向/覆盖/墙/虚假房间特征，对当前完整合法 ECBL 邻域做有界 query-key attention，并把真实 4-LP sizing 终局奖励与 raw listwise 辅助损失结合。训练得到6正/16零/2负；P0W 的 GA+RL 相对 GA raw 为1胜/4平/1负，但在相同 raw 预算下 matched GA 在3题更好，因此只保留为研究实现，不替换默认入口。本版明确不做逐块顺序构造，因为输入始终是完整合法布局。[设计](experiments/versions/v043_action_attention_refinement/DESIGN.md) · [结果](experiments/versions/v043_action_attention_refinement/RESULTS.md) · [论文差异](experiments/versions/v043_action_attention_refinement/REFERENCE_NOTES.md)
 
-v044 针对 finalist 选择补真实 sizing 监督：局部 GA child 菜单采集240条真实4-LP标签，最终 action-RL/GA archive 采集36条并去重到269条；冻结 v043 HyperGCN/CBL backbone，只训练 quality head，推理时保留3个 raw 安全 finalist，再用 selector 在前12个 raw 候选中补3个。训练集 top-1/top-3 为5/6、6/6，但 P0X 相对 action-only RL 六题全平，相对 matched GA 仍为0胜/2平/4负，因此保留为下一阶段监督入口，不替换默认入口。[设计](experiments/versions/v044_finalist_selector/DESIGN.md) · [结果](experiments/versions/v044_finalist_selector/RESULTS.md) · [论文差异](experiments/versions/v044_finalist_selector/REFERENCE_NOTES.md)
+v044 针对 finalist 选择补真实 sizing 监督：24个内部训练题采集336条局部菜单标签和288条 archive 标签，按 raw 前12训练288行；冻结 v043 HyperGCN/CBL backbone，训练 residual sizing correction head，推理保留3个 raw 安全 finalist，再从尚未入选的 raw 前12中补3个。训练集 top-1/top-3 为0.667/0.75，但 P0X 相对 action-only RL 六题全平，相对 matched GA 仍为0胜/2平/4负；扩大标签、窗口对齐和 residual 都没有改变最终赢家，因此保留为研究版本，不替换默认入口。[设计](experiments/versions/v044_finalist_selector/DESIGN.md) · [结果](experiments/versions/v044_finalist_selector/RESULTS.md) · [论文差异](experiments/versions/v044_finalist_selector/REFERENCE_NOTES.md)
 
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 

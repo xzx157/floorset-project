@@ -22,10 +22,11 @@ sized_cost, root_sized_cost, source, step
 
 本版正式训练使用：
 
-- 局部菜单标签：240 条；
-- 最终 archive 标签：36 条；
-- 合并去重后：269 条；
-- 覆盖 6 个内部训练题（21/40/60/80/101/120 模块）。
+- 局部菜单标签：336 条；
+- 最终 archive 标签：288 条；
+- 原始合并去重后：624 条；
+- 对每个题只保留推理同分布的 raw 前 12 名，实际训练行 288 条；
+- 覆盖 24 个内部训练题（六个规模各 4 题）。
 
 公开验证集没有进入采集或训练。
 
@@ -43,13 +44,14 @@ candidate global embedding
 + root raw / candidate raw
 ```
 
-输出预测的相对 sized cost。训练目标为：
+输出由 raw 基线加 sizing correction 组成的相对 sized cost：
 
 ```text
-log(candidate_sized_cost / root_sized_cost)
+score = log(raw / root_raw) + correction
+target = log(candidate_sized_cost / root_sized_cost)
 ```
 
-损失由 MSE 和组内 listwise cross-entropy 组成。selector 的输入不包含 sized cost、参考解或最终布局标签。
+其中 correction head 只学习 raw 到真实 sized cost 的偏差，避免模型把有限的标签全部用于重复拟合 raw 排序。损失由 MSE 和组内 listwise cross-entropy 组成。selector 的输入不包含 sized cost、参考解或最终布局标签。
 
 ## Finalist hook
 
@@ -57,6 +59,7 @@ v042 的基础 refiner 增加了 `_select_finalists(...)` 默认 hook，原实�
 
 - 固定保留 raw 前 `raw_slots=3`；
 - 在 raw 前 `selector_pool=12` 中按 selector 预测补 `selector_slots=3`；
+- selector 强制从尚未被 raw 槽选中的候选中补位，避免 finalist 被 raw 前几名重复占满；
 - 按 topology 去重；
 - selector 缺失或解码失败时回退 raw finalist。
 
@@ -65,7 +68,7 @@ v042 的基础 refiner 增加了 `_select_finalists(...)` 默认 hook，原实�
 ## 边界
 
 - selector backbone 在标签训练时冻结，尚未进行大规模端到端重训。
-- 269 条标签仍远少于论文级数据量。
+- 实际参与训练的 288 个 top-12 候选仍远少于论文级数据量。
 - archive 标签来自内部训练搜索，和验证搜索仍存在分布差。
 - selector 只在 finalist 阶段介入；GA 生成和 action RL 仍沿用 v043。
 

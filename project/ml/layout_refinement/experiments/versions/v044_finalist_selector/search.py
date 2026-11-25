@@ -27,6 +27,7 @@ class FinalistSelectorGARefiner(ActionAttentionGARefiner):
         raw_slots=3,
         selector_slots=3,
         selector_pool=12,
+        selector_explore=True,
         **kwargs,
     ):
         super().__init__(*args, **kwargs)
@@ -34,6 +35,7 @@ class FinalistSelectorGARefiner(ActionAttentionGARefiner):
         self.raw_slots = int(raw_slots)
         self.selector_slots = int(selector_slots)
         self.selector_pool = int(selector_pool)
+        self.selector_explore = bool(selector_explore)
         if self.raw_slots < 0 or self.selector_slots < 0 or self.selector_pool < 1:
             raise ValueError("invalid finalist slot/pool counts")
         self._last_selection_info = {}
@@ -49,6 +51,7 @@ class FinalistSelectorGARefiner(ActionAttentionGARefiner):
             raw_slots=self.raw_slots,
             selector_slots=self.selector_slots,
             selector_pool=self.selector_pool,
+            selector_explore=self.selector_explore,
             finalist_selection=self._last_selection_info,
         )
         return result
@@ -120,7 +123,12 @@ class FinalistSelectorGARefiner(ActionAttentionGARefiner):
         selected = list(raw_top)
         selected_topologies = {item.topology for item in selected}
         selector_count = 0
-        for item in ranked:
+        selector_ranked = (
+            [item for item in ranked if item.topology not in selected_topologies]
+            if self.selector_explore
+            else ranked
+        )
+        for item in selector_ranked:
             if len(selected) >= limit or selector_count >= self.selector_slots:
                 break
             if item.topology not in selected_topologies:

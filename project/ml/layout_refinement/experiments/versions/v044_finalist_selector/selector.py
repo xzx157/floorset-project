@@ -39,6 +39,8 @@ class FinalistSelector(nn.Module):
             nn.SiLU(),
             nn.Linear(self.hidden, 1),
         )
+        nn.init.zeros_(self.quality_head[-1].bias)
+        nn.init.normal_(self.quality_head[-1].weight, std=1e-3)
         self.metadata = {}
 
     @classmethod
@@ -137,7 +139,11 @@ class FinalistSelector(nn.Module):
             ),
             dim=-1,
         )
-        return self.quality_head(features).squeeze(-1)
+        raw_component = torch.as_tensor(
+            raw_features[:, 0],
+            dtype=torch.float32,
+        )
+        return raw_component + self.quality_head(features).squeeze(-1)
 
     def save(self, path):
         path = Path(path)

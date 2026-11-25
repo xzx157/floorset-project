@@ -61,7 +61,7 @@ def _read_labels(paths, groups):
     return list(rows.values())
 
 
-def _case_batches(rows, cases, reference_model, selector):
+def _case_batches(rows, cases, reference_model, selector, candidate_window):
     batches = []
     for case in cases:
         group_rows = [
@@ -69,6 +69,10 @@ def _case_batches(rows, cases, reference_model, selector):
             for row, topology in rows
             if row["group"] == case.group
         ]
+        group_rows = sorted(
+            group_rows,
+            key=lambda pair: float(pair[0]["raw_cost"]),
+        )[:candidate_window]
         if not group_rows:
             continue
         sizes = case.initial.layout[:, 2:]
@@ -184,13 +188,14 @@ def main(argv=None):
     parser.add_argument("--per-scale", type=int, default=1)
     parser.add_argument("--sample-seed", type=int, default=20261310)
     parser.add_argument("--epochs", type=int, default=100)
+    parser.add_argument("--candidate-window", type=int, default=12)
     parser.add_argument("--listwise-weight", type=float, default=.5)
     parser.add_argument("--learning-rate", type=float, default=5e-4)
     parser.add_argument("--seed", type=int, default=20261320)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
-    if args.per_scale < 1 or args.epochs < 1:
-        parser.error("per-scale and epochs must be positive")
+    if args.per_scale < 1 or args.epochs < 1 or args.candidate_window < 1:
+        parser.error("per-scale, epochs and candidate-window must be positive")
     if args.listwise_weight < 0 or args.learning_rate <= 0:
         parser.error("loss and learning-rate values are invalid")
     output = args.output.resolve()
@@ -223,7 +228,13 @@ def main(argv=None):
     groups = {case.group for case in materialized}
     rows = _read_labels(args.labels, groups)
     reference_model = load_reference_model(args.reference_model)
-    batches = _case_batches(rows, materialized, reference_model, selector)
+    batches = _case_batches(
+        rows,
+        materialized,
+        reference_model,
+        selector,
+        args.candidate_window,
+    )
     if not batches:
         raise RuntimeError("no usable finalist labels matched the selected cases")
     optimizer = torch.optim.AdamW(
@@ -269,8 +280,10 @@ def main(argv=None):
         labels_used=sum(len(batch["layouts"]) for batch in batches),
         ranking_metrics=metrics,
         epochs=args.epochs,
+        candidate_window=args.candidate_window,
         listwise_weight=args.listwise_weight,
         backbone_frozen=True,
+        score_parameterization="log_raw_ratio_plus_sizing_correction",
         init_policy_sha256=sha256(args.init_policy),
         source=dict(
             reference_model_sha256=sha256(args.reference_model),

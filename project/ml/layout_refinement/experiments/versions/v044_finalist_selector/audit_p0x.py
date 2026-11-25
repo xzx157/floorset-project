@@ -101,6 +101,7 @@ def main(argv=None):
     parser.add_argument("--rl-every", type=int, default=1)
     parser.add_argument("--candidate-pool", type=int, default=12)
     parser.add_argument("--selector-pool", type=int, default=12)
+    parser.add_argument("--no-selector-explore", action="store_true")
     parser.add_argument("--proposals", type=int, default=32)
     parser.add_argument("--lp-trials", type=int, default=4)
     parser.add_argument("--search-seconds", type=float, default=120.)
@@ -188,6 +189,7 @@ def main(argv=None):
             raw_slots=3,
             selector_slots=3,
             selector_pool=args.selector_pool,
+            selector_explore=not args.no_selector_explore,
             use_rl=True,
             improvement_only=not args.allow_regressions,
             **common,
