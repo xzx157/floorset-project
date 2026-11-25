@@ -1,0 +1,55 @@
+{
+  "status": "experimental_not_adopted",
+  "public_data_used": false,
+  "tests": {
+    "passed": 269,
+    "errors": 4,
+    "error_note": "Full discovery reached 273 tests; four unrelated initial-placement tests require the optional osqp dependency, which is absent from the project .venv. All v044 and related refinement tests passed.",
+    "new_modules": [
+      "test_finalist_selector"
+    ]
+  },
+  "labels": {
+    "local_labels": 240,
+    "archive_labels": 36,
+    "combined_unique": 269,
+    "local_sha256": "c70a82f4b204c9abe0b7fe38294ec828de1a655f7897719f40e08bb30bee2a2f",
+    "archive_sha256": "1170c7996e24f3208d9d49e07021d50f2af3a9687049cf1a5178b543480d5583"
+  },
+  "selector": {
+    "path": "checkpoints/finalist_selector_v4_20261125.pt",
+    "sha256": "5d296d95b6af761c17d4ba8183c14eb09073f619a418e0601e993b11f970026f",
+    "backbone_frozen": true,
+    "ranking_metrics": {
+      "top1": 0.8333333333,
+      "top3": 1.0,
+      "top5": 1.0,
+      "mean_best_rank": 0.1666666667
+    }
+  },
+  "p0x": {
+    "split": "validation",
+    "cases": 6,
+    "lp_cap": 28,
+    "weighted_official": {
+      "stock": 1.3635990751,
+      "ga_raw": 1.3678614551,
+      "action_rl": 1.3901021408,
+      "selector": 1.3901021408,
+      "matched_ga": 1.3473253023
+    },
+    "selector_vs_action_rl": [0, 6, 0],
+    "selector_vs_matched_ga": [0, 2, 4],
+    "run_sha256": "d114fb2617ad2cb122f75bdc5d18e2df97218eb02f37df16e87dd97ec9950682"
+  },
+  "artifacts": {
+    "design": "DESIGN.md",
+    "results": "RESULTS.md",
+    "reference_notes": "REFERENCE_NOTES.md",
+    "selection": "SELECTION.json",
+    "local_collector": "collect.py",
+    "archive_collector": "collect_archive.py",
+    "trainer": "train.py",
+    "audit": "audit_p0x.py"
+  }
+}

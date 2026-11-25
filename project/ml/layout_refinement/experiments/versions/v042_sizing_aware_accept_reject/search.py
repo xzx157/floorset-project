@@ -198,6 +198,21 @@ class HypergraphGARefiner:
         indices = rng.choice(len(population), size=count, replace=False)
         return population[int(min(indices, key=lambda index: population[int(index)].raw_cost))]
 
+    def _select_finalists(
+        self,
+        archive,
+        initial,
+        problem,
+        sizes,
+        reference_xy,
+        objective,
+    ):
+        """Return archive finalists; subclasses may rank with a learned selector."""
+        return [
+            item for item in sorted(archive.values(), key=lambda item: item.raw_cost)
+            if item.topology != initial.topology
+        ][: self.config.finalists]
+
     def _rl_refine(
         self,
         problem,
@@ -499,10 +514,14 @@ class HypergraphGARefiner:
             archive_size=len(archive),
             policy_metadata=dict(self.policy.metadata),
         )
-        finalist_individuals = [
-            item for item in sorted(archive.values(), key=lambda item: item.raw_cost)
-            if item.topology != initial.topology
-        ][: self.config.finalists]
+        finalist_individuals = self._select_finalists(
+            archive,
+            initial,
+            problem,
+            sizes,
+            reference_xy,
+            objective,
+        )
         result.diagnostics["finalist_raw"] = [float(item.raw_cost) for item in finalist_individuals]
         deadline = started + budget.max_seconds
 

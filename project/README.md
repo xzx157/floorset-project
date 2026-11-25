@@ -82,6 +82,8 @@ v042 进一步把RL动作改为论文式二元accept/reject，并把真实4-LP s
 
 v043 在完整合法布局精修上补齐 CBL 状态和全动作集 attention：block 级顺序/方向/覆盖/墙/虚假房间特征、受影响端点特征、归一化 query-key 打分、真实4-LP sizing 终止奖励以及 GA child 注入。训练得到6正/16零/2负；P0W 的 GA+RL 为1胜/4平/1负，但 matched GA 仍更好，因此保留为研究实现，不替换默认入口。[设计](ml/layout_refinement/experiments/versions/v043_action_attention_refinement/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v043_action_attention_refinement/RESULTS.md) · [论文差异](ml/layout_refinement/experiments/versions/v043_action_attention_refinement/REFERENCE_NOTES.md)
 
+v044 把真实 sizing 监督推进到 finalist：局部菜单与最终 archive 共采集269条去重标签，冻结 HyperGCN/CBL backbone，用组内 listwise quality head 在 raw 前12候选里补 finalist；推理保留3个 raw 安全槽。selector 在训练集上的 top-1/top-3 为5/6、6/6，但 P0X 相对 action-only RL 六题全平，matched GA 仍更好，因此不替换默认入口。[设计](ml/layout_refinement/experiments/versions/v044_finalist_selector/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v044_finalist_selector/RESULTS.md) · [论文差异](ml/layout_refinement/experiments/versions/v044_finalist_selector/REFERENCE_NOTES.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -1174,7 +1176,20 @@ project/
 │   │   │       │   ├── policy.py  CPU策略、观测版本与旧权重迁移
 │   │   │       │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
 │   │   │       │   └── train.py  该模块对应的数据、模型或几何实现
-│   │   │       └── v043_action_attention_refinement/
+│   │   │       ├── v043_action_attention_refinement/
+│   │   │       │   ├── .gitignore  数据、权重和完整输出的忽略规则
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── REFERENCE_NOTES.md  该主题的协议、来源、实施及复现说明
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │       │   ├── __init__.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── audit_p0w.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── cbl.py  该模块对应的数据、模型或几何实现
+│   │   │       │   ├── policy.py  CPU策略、观测版本与旧权重迁移
+│   │   │       │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       │   └── train.py  该模块对应的数据、模型或几何实现
+│   │   │       └── v044_finalist_selector/
 │   │   │           ├── .gitignore  数据、权重和完整输出的忽略规则
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── REFERENCE_NOTES.md  该主题的协议、来源、实施及复现说明
@@ -1182,10 +1197,11 @@ project/
 │   │   │           ├── SELECTION.json  具名实验、审计或性能证据与指纹
 │   │   │           ├── VALIDATION.json  组件验证结果、环境和源码指纹
 │   │   │           ├── __init__.py  该模块对应的数据、模型或几何实现
-│   │   │           ├── audit_p0w.py  该模块对应的数据、模型或几何实现
-│   │   │           ├── cbl.py  该模块对应的数据、模型或几何实现
-│   │   │           ├── policy.py  CPU策略、观测版本与旧权重迁移
+│   │   │           ├── audit_p0x.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── collect.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── collect_archive.py  该模块对应的数据、模型或几何实现
 │   │   │           ├── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │           ├── selector.py  该模块对应的数据、模型或几何实现
 │   │   │           └── train.py  该模块对应的数据、模型或几何实现
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
@@ -1255,6 +1271,7 @@ project/
 │   ├── test_experiment_store.py  对应算法与接口的自动检查
 │   ├── test_fast_budget.py  对应算法与接口的自动检查
 │   ├── test_fast_kernels.py  对应算法与接口的自动检查
+│   ├── test_finalist_selector.py  对应算法与接口的自动检查
 │   ├── test_fixed_rooms.py  对应算法与接口的自动检查
 │   ├── test_floorset_ppo_training.py  对应算法与接口的自动检查
 │   ├── test_graph_advantage.py  训练控制变量不改变期望策略梯度的精确枚举检查
