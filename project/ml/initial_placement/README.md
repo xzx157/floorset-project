@@ -6,6 +6,8 @@
 
 v020 的原始权重可从 [GitHub Release](https://github.com/xzx157/floorset-project/releases/tag/v020-checkpoint) 下载，安装路径和 SHA-256 见下表。v039 将同一 v048 策略接到 v020，12 题同初值内部对照加权 Cost 改善约 0.001%，公开基本样例两版均 3/3 合法且加权分基本一致。[v039 结果](experiments/versions/v039_v020_operator_q/RESULTS.md)
 
+实验入口 v040 接在 v039 后修复残余贴边与分组。两组内部同初值实测相对 v039 加权 Cost 分别降低 0.518% 和 0.589%。官方公开百题两次均全数合法，R=1 Cost 分别为 1.035522 和 1.034453，同机 v039 为 1.034087。[v040 结果](experiments/versions/v040_v020_contacts/RESULTS.md)
+
 ## 测试依赖
 
 旧初始布局测试使用 OSQP 0.6 API。若全量测试在导入 `osqp` 时失败，从仓库根目录执行：
@@ -26,6 +28,8 @@ v020 的原始权重可从 [GitHub Release](https://github.com/xzx157/floorset-p
 
 | 文件 | 职责 |
 |---|---|
+| [my_optimizer.py（v040）](experiments/versions/v040_v020_contacts/my_optimizer.py)、[DESIGN.md（v040）](experiments/versions/v040_v020_contacts/DESIGN.md) | v020、算子 Q 和接触修复的官方入口与分阶段计时 |
+| [CHECKPOINTS.json（v040）](experiments/versions/v040_v020_contacts/CHECKPOINTS.json)、[SELECTION.json（v040）](experiments/versions/v040_v020_contacts/SELECTION.json)、[RESULTS.md（v040）](experiments/versions/v040_v020_contacts/RESULTS.md) | 权重路径、冻结指纹、内部对照与官方验收 |
 | [my_optimizer.py（v039）](experiments/versions/v039_v020_operator_q/my_optimizer.py)、[DESIGN.md（v039）](experiments/versions/v039_v020_operator_q/DESIGN.md) | 接入冻结的 v020 权重与 v048 策略，记录两阶段耗时 |
 | [audit.py（v039）](experiments/versions/v039_v020_operator_q/audit.py)、[RESULTS.md（v039）](experiments/versions/v039_v020_operator_q/RESULTS.md) | 用同一份 v020 输入布局做内部配对，记录公开基本验收 |
 | [CHECKPOINTS.json（v039）](experiments/versions/v039_v020_operator_q/CHECKPOINTS.json)、[SELECTION.json（v039）](experiments/versions/v039_v020_operator_q/SELECTION.json) | 三个检查点的路径及公开前冻结指纹 |

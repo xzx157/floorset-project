@@ -172,6 +172,26 @@ DESCRIPTIONS = {
 
 
 def describe(path):
+    if 'v049_axis_slack_q' in path.parts:
+        roles = {
+            'lp.py': '单轴位置、共享尺寸与线长的稀疏 LP',
+            'search.py': '单轴动作掩码、硬约束与参考无关质量验收',
+            'cases.py': '内部审计分片及冻结 v020 合法初值',
+            'policy.py': '横纵轴对称特征和拟合动作价值',
+            'train.py': '真实训练目标的反事实转移与离线拟合 Q',
+            'audit.py': '同初值固定顺序、一步模型及多步 Q 消融',
+        }
+        if path.name in roles:
+            return roles[path.name]
+    if 'v050_residual_contacts' in path.parts:
+        roles = {
+            'search.py': '贴边与分组接触面的自由区间、单块和双块重插入',
+            'audit.py': '同 v020 初值下单独修复和 v039 后续修复的配对',
+        }
+        if path.name in roles:
+            return roles[path.name]
+    if path.name == 'RL_SEARCH_V6.md':
+        return 'v020 残余贴边、分组、单轴精修及质量守卫'
     if 'v048_operator_q' in path.parts:
         roles = {
             'moves.py': '实际矩形的扫描线落位、交换、线长和软违反评分',

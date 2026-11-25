@@ -94,6 +94,8 @@ v048 把学习决策改为在生成候选前选择实际矩形邻域。72 个内
 
 v039 使用已发布且通过 SHA 校验的 v020 权重接入 v048。12 个内部同初值配对加权 Cost 为 1.167300 → 1.167289，0、49、99 号公开用例加权分基本一致。两组均全数合法。[权重 Release](https://github.com/xzx157/floorset-project/releases/tag/v020-checkpoint) · [迁移实验](ml/initial_placement/experiments/versions/v039_v020_operator_q/RESULTS.md)
 
+v040 在 v039 后追加残余接触修复，可重插入单块或同时挪动一块障碍。两组内部同初值对照相对 v039 分别改善 0.518% 和 0.589%，60/60 合法。[入口与结果](ml/initial_placement/experiments/versions/v040_v020_contacts/RESULTS.md) · [v020 初值上的 Q 消融](ml/layout_refinement/experiments/versions/v049_axis_slack_q/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -122,6 +124,7 @@ project/
 │   ├── RL_SEARCH_V3.md  该主题的协议、来源、实施及复现说明
 │   ├── RL_SEARCH_V4.md  拓扑候选图、规范解码、快筛预算与延迟尺寸精评协议
 │   ├── RL_SEARCH_V5.md  实际矩形邻域、固定 room 初始 LP 和算子 Q 预算协议
+│   ├── RL_SEARCH_V6.md  v020 残余贴边、分组、单轴精修及质量守卫
 │   ├── RL_SELECTION_PPO_V1.md  精评选择Actor/Critic、历史最优奖励及缓存交互计数协议
 │   ├── SOFT_OBSERVATION_EVALUATION_20261123.md  新版PPO双种子质量、软约束、时间与布局对照结果
 │   ├── TIMING_AND_SCORING.md  该主题的协议、来源、实施及复现说明
@@ -769,11 +772,35 @@ project/
 │   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │   │   │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
 │   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   └── v039_v020_operator_q/
+│   │   │   │   ├── v039_v020_operator_q/
+│   │   │   │   │   ├── runs/
+│   │   │   │   │   │   ├── paired_20261125_215114/
+│   │   │   │   │   │   │   └── internal_summary.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   │   ├── v039_v020_operator_q__my_optimizer__cases_0-49-99__20261125_215254_870662_seed20261011/
+│   │   │   │   │   │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   │   └── v039_v020_operator_q__my_optimizer__cases_all100__20261125_224259_656745_seed20261011/
+│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │   │   │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── audit.py  该模块对应的数据、模型或几何实现
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   └── v040_v020_contacts/
 │   │   │   │       ├── runs/
-│   │   │   │       │   ├── paired_20261125_215114/
-│   │   │   │       │   │   └── internal_summary.json  具名实验、审计或性能证据与指纹
-│   │   │   │       │   └── v039_v020_operator_q__my_optimizer__cases_0-49-99__20261125_215254_870662_seed20261011/
+│   │   │   │       │   ├── v040_v020_contacts__my_optimizer__cases_0-49-99__20261125_223620_241530_seed20261011/
+│   │   │   │       │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │       │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │       │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │       │   ├── v040_v020_contacts__my_optimizer__cases_all100__20261125_223715_882010_seed20261011/
+│   │   │   │       │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │       │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │       │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │       │   └── v040_v020_contacts__my_optimizer__cases_all100__20261125_224643_241601_seed20261011/
 │   │   │   │       │       ├── config.json  原始命令、数据/源码/权重及环境指纹
 │   │   │   │       │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
 │   │   │   │       │       └── summary.json  逐例本地成本、solve时间与验收状态
@@ -781,7 +808,6 @@ project/
 │   │   │   │       ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │       ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │   │       ├── SELECTION.json  具名实验、审计或性能证据与指纹
-│   │   │   │       ├── audit.py  该模块对应的数据、模型或几何实现
 │   │   │   │       └── my_optimizer.py  本版本官方MyOptimizer接口入口
 │   │   │   └── INDEX.md  全部正式运行及结果索引
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
@@ -1287,29 +1313,53 @@ project/
 │   │   │       │   ├── __init__.py  该模块对应的数据、模型或几何实现
 │   │   │       │   ├── audit_p0aa.py  该模块对应的数据、模型或几何实现
 │   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
-│   │   │       └── v048_operator_q/
+│   │   │       ├── v048_operator_q/
+│   │   │       │   ├── runs/
+│   │   │       │   │   ├── 20261125_internal_36/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   ├── 20261125_relabel/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   ├── 20261125_runtime_recheck/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   ├── 20261125_training/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   └── 20261125_unseen_scales_36/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── .gitignore  数据、权重和完整输出的忽略规则
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── audit.py  同初值的调度消融与旧 ECBL 搜索对照
+│   │   │       │   ├── cases.py  受审计内部原始分片与 GroupFlow 初值
+│   │   │       │   ├── moves.py  实际矩形的扫描线落位、交换、线长和软违反评分
+│   │   │       │   ├── policy.py  掩码算子价值网络及冻结权重加载
+│   │   │       │   ├── rewards.py  用训练分片参考尺度重算已采集的奖励
+│   │   │       │   ├── search.py  固定 room LP 起点、邻域预算、状态转移及调度消融
+│   │   │       │   └── train.py  全可用邻域反事实回放与拟合 Q
+│   │   │       ├── v049_axis_slack_q/
+│   │   │       │   ├── runs/
+│   │   │       │   │   ├── 20261125_internal_36/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   └── 20261125_training/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── audit.py  同初值固定顺序、一步模型及多步 Q 消融
+│   │   │       │   ├── cases.py  内部审计分片及冻结 v020 合法初值
+│   │   │       │   ├── lp.py  单轴位置、共享尺寸与线长的稀疏 LP
+│   │   │       │   ├── policy.py  横纵轴对称特征和拟合动作价值
+│   │   │       │   ├── search.py  单轴动作掩码、硬约束与参考无关质量验收
+│   │   │       │   └── train.py  真实训练目标的反事实转移与离线拟合 Q
+│   │   │       └── v050_residual_contacts/
 │   │   │           ├── runs/
 │   │   │           │   ├── 20261125_internal_36/
 │   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │           │   ├── 20261125_relabel/
-│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │           │   ├── 20261125_runtime_recheck/
-│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │           │   ├── 20261125_training/
-│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │           │   └── 20261125_unseen_scales_36/
+│   │   │           │   └── 20261125_unseen_24/
 │   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │           ├── .gitignore  数据、权重和完整输出的忽略规则
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │           ├── SELECTION.json  具名实验、审计或性能证据与指纹
-│   │   │           ├── audit.py  同初值的调度消融与旧 ECBL 搜索对照
-│   │   │           ├── cases.py  受审计内部原始分片与 GroupFlow 初值
-│   │   │           ├── moves.py  实际矩形的扫描线落位、交换、线长和软违反评分
-│   │   │           ├── policy.py  掩码算子价值网络及冻结权重加载
-│   │   │           ├── rewards.py  用训练分片参考尺度重算已采集的奖励
-│   │   │           ├── search.py  固定 room LP 起点、邻域预算、状态转移及调度消融
-│   │   │           └── train.py  全可用邻域反事实回放与拟合 Q
+│   │   │           ├── audit.py  同 v020 初值下单独修复和 v039 后续修复的配对
+│   │   │           └── search.py  贴边与分组接触面的自由区间、单块和双块重插入
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -1359,6 +1409,7 @@ project/
 ├── tests/
 │   ├── test_action_attention_refinement.py  对应算法与接口的自动检查
 │   ├── test_annealed_sizing.py  对应算法与接口的自动检查
+│   ├── test_axis_slack_q.py  对应算法与接口的自动检查
 │   ├── test_balanced_search.py  对应算法与接口的自动检查
 │   ├── test_bounded_quality.py  对应算法与接口的自动检查
 │   ├── test_budget_proxy.py  对应算法与接口的自动检查
@@ -1398,6 +1449,7 @@ project/
 │   ├── test_reference_graph_ppo.py  对应算法与接口的自动检查
 │   ├── test_relational_lookahead.py  对应算法与接口的自动检查
 │   ├── test_replay_q.py  对应算法与接口的自动检查
+│   ├── test_residual_contacts.py  对应算法与接口的自动检查
 │   ├── test_rl_geometry.py  对应算法与接口的自动检查
 │   ├── test_rl_proposal_ga.py  对应算法与接口的自动检查
 │   ├── test_selection_ppo.py  对应算法与接口的自动检查

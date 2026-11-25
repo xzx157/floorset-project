@@ -84,6 +84,8 @@ v047 把 action policy改成 GA offspring proposal generator：RL提出的合法
 
 v048 从部署使用的 GroupFlow 合法初值开始，先尝试固定 room LP，再用拟合 Q 决定下一次搜索边界、分组、线长、压紧、形变或交换邻域。72 个内部验证实例上，较旧 raw 搜索改善 7.63%，较同几何的一步模型改善 2.33%。与在线自适应的加权差为 0.09%，两组方向相反。[搜索协议 v5](../../docs/RL_SEARCH_V5.md) · [结果和复现](experiments/versions/v048_operator_q/RESULTS.md)
 
+v049 从冻结 v020 的合法初值训练单轴动作 Q。36 题内部验证同初值对照中，四次固定顺序 LP 改善 0.0033%，多步 Q 弱于同预算固定顺序。v050 在物理接触面联合重插入模块，覆盖需要改变相对顺序的贴边与分组残差。接到 v039 后，两组内部验证的加权 Cost 分别降低 0.518% 和 0.589%，合计 60/60 硬合法。[搜索协议 v6](../../docs/RL_SEARCH_V6.md) · [单轴结果](experiments/versions/v049_axis_slack_q/RESULTS.md) · [接触修复结果](experiments/versions/v050_residual_contacts/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -339,6 +341,11 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [train.py（算子 Q）](experiments/versions/v048_operator_q/train.py) | 多分支转移采集与拟合 Q |
 | [audit.py（算子 Q）](experiments/versions/v048_operator_q/audit.py) | 同起点、固定预算的控制消融及旧搜索对照 |
 | [RESULTS.md（算子 Q）](experiments/versions/v048_operator_q/RESULTS.md)、[SELECTION.json（算子 Q）](experiments/versions/v048_operator_q/SELECTION.json) | 72 题证据、复现命令、预算及源码和权重指纹 |
+| [lp.py（v049）](experiments/versions/v049_axis_slack_q/lp.py)、[search.py（v049）](experiments/versions/v049_axis_slack_q/search.py) | 单轴联合尺寸和坐标、真实几何验收与预算 |
+| [cases.py（v049）](experiments/versions/v049_axis_slack_q/cases.py)、[policy.py（v049）](experiments/versions/v049_axis_slack_q/policy.py)、[train.py（v049）](experiments/versions/v049_axis_slack_q/train.py) | 审计分片、v020 起点、轴对称动作价值与反事实训练 |
+| [audit.py（v049）](experiments/versions/v049_axis_slack_q/audit.py)、[RESULTS.md（v049）](experiments/versions/v049_axis_slack_q/RESULTS.md) | 36 题同初值、固定和学习调度的消融及复现命令 |
+| [search.py（v050）](experiments/versions/v050_residual_contacts/search.py)、[DESIGN.md（v050）](experiments/versions/v050_residual_contacts/DESIGN.md) | 接触面空闲区间、单块重插入和双块联合重放 |
+| [audit.py（v050）](experiments/versions/v050_residual_contacts/audit.py)、[RESULTS.md（v050）](experiments/versions/v050_residual_contacts/RESULTS.md) | 60 题同初值、仅接触修复和 v039 后续修复的对照与复现 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |

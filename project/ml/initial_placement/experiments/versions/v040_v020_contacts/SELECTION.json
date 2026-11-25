@@ -1,0 +1,62 @@
+{
+  "decision": "v039 followed by deterministic contact repair",
+  "optimizer": "project/ml/initial_placement/experiments/versions/v040_v020_contacts/my_optimizer.py",
+  "rationale": "The two internal cohorts improve over v039 by 0.518% and 0.589% at R=1, with additional time primarily on residual contacts.",
+  "official_public_used_for_training_or_selection": false,
+  "official_acceptance": {
+    "case_ids": [
+      0,
+      49,
+      99
+    ],
+    "full_case_count": 100,
+    "threads": 2,
+    "seed": 20261011,
+    "device": "cpu"
+  },
+  "internal_reports": {
+    "project/ml/layout_refinement/experiments/versions/v050_residual_contacts/runs/20261125_internal_36/summary.json": "5c0a39e5968debaf33ba849ef2fff9b4b1baf4a1ba764ed983f86ab1a68513a8",
+    "project/ml/layout_refinement/experiments/versions/v050_residual_contacts/runs/20261125_unseen_24/summary.json": "11f1b2111fdf46a9889c3cc5a9b207901f88787f782d591a18050eed2cc63d24"
+  },
+  "contact_config": {
+    "moves": 3,
+    "trials": 768,
+    "max_seconds": 0.16
+  },
+  "source_sha256": {
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/kernels.py": "197bd80b157e7fd7fc172311df1c93a5fdb50824a9dbfe4737b62b854e4f618f",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/my_optimizer.py": "ead8e6c5686f60fd20f972b6b431e01390cbb5c743769ab95e54af44ba8b24d7",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/neighborhood.py": "805c580c3f5c43dee782193193dafa4bf7b1bf16982b975e60960d2f51e0e583",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/polish.py": "eb8529820de6e541f651a7bb9fb171a74c605681c780eafc5fc01e6c2f18a071",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/proxy.py": "7bd372f015450b224b86aa48f22acad5cfd38b50c4acd24ce12277762373b134",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/PROXY_CALIBRATION.json": "7a72e5ef254d144b9a50d91566996260f4cd4bde2768c9d58609ba3a2f462dea",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/scanline.py": "e82a4694050ac2aee471d330d7d1b0609ceeb978ce3e81c804f561489ff678c5",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17",
+    "project/ml/initial_placement/experiments/versions/v039_v020_operator_q/CHECKPOINTS.json": "cc44cef3f7708a13721fbaeea008f184b366923b80f5fdda587f4899a3c16edb",
+    "project/ml/initial_placement/experiments/versions/v039_v020_operator_q/my_optimizer.py": "ab2f2610894a6e5e1a45136f9893fb7ded1f49c54aa2c2f45ba55f8d66b26944",
+    "project/ml/initial_placement/experiments/versions/v040_v020_contacts/CHECKPOINTS.json": "cc44cef3f7708a13721fbaeea008f184b366923b80f5fdda587f4899a3c16edb",
+    "project/ml/initial_placement/experiments/versions/v040_v020_contacts/my_optimizer.py": "0577161006b239d878c743bbe4c5a5b4df2d33500aaca3a191cbb7542f5e67df",
+    "project/ml/layout_refinement/experiments/versions/v048_operator_q/moves.py": "5d96697b227e9551c3078322a176b8f53ae9197d707127d9b16c1d0e3cfe244b",
+    "project/ml/layout_refinement/experiments/versions/v048_operator_q/policy.py": "759d958f38c2826c51c1761adf97e3b8834b526781ad0087be1803a8dbfa567d",
+    "project/ml/layout_refinement/experiments/versions/v048_operator_q/search.py": "fa4ed4cebf1f489ff8d0fc8797feea8bfc7e1f1d6831aaa9436fe2e5dd3c261b",
+    "project/ml/layout_refinement/experiments/versions/v049_axis_slack_q/lp.py": "4925e1480ef1f734bfb6262e164e0eaf3eceff38aabde90ef52352d7f82e77c1",
+    "project/ml/layout_refinement/experiments/versions/v049_axis_slack_q/search.py": "b147b8cb16cf953f1323b474b8b4a065a155449f16fae48c771a6424519670a4",
+    "project/ml/layout_refinement/experiments/versions/v050_residual_contacts/audit.py": "22a5b005ad135b3c2ac0eaba08a29e91b9669490c29d209bb2aa2434636473ad",
+    "project/ml/layout_refinement/experiments/versions/v050_residual_contacts/search.py": "9ce561be1efb9736706dbcf9de3c4fd595373feb000b0c957d826262ab7ed9e7"
+  },
+  "checkpoint_sha256": "ef4a23a6f17f42fda95674bcc48bf1821f09093ccb54426678c356002d8472b7",
+  "checkpoint_sha256_by_role": {
+    "stage_one": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+    "reference": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "operator_q": "ab446030003d64dea20564f0471a4425192bc7ad80b9582418fcc9a581f946b2"
+  }
+}
