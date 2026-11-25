@@ -100,7 +100,7 @@ v051 修正了 v020 后续训练从早期 `v004_reference.npz` 起步的问题�
 
 v052 按“合法化 → 拓扑 → 最终几何二选一”实现受控对照。最终几何 A（v020 QP+shape/frame）在 36 题合并样本上对 B（v048+v050）为 32 胜 / 2 平 / 2 负；A 压缩到近等时预算后仍有明显质量优势。快速拓扑筛选后的 A 同样胜 B，但拓扑阶段本身不稳定，topology+A 相对 direct+A 的收益尚不能确认，因此只确定最终几何选 A，拓扑入口暂不替换默认流程。[设计](ml/layout_refinement/experiments/versions/v052_legalize_topology_geometry_ab/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v052_legalize_topology_geometry_ab/RESULTS.md)
 
-v053 的自建拓扑 MLP 在冻结 holdout 上强制 top-1 仍回退约 0.50%，保留为负对照。v054 改回完整复用 v032 ContextRanker、45 维 Actor 上下文、raw 安全槽及原文训练目标，只把标签替换为 A 最终 Cost；冻结 holdout 中 `raw 5 + context 1` 相对直接 A 为 15 胜 / 5 平 / 0 负，加权 Cost `1.249238 → 1.215635`，改善约 2.69%，接近 oracle。[复用设计](ml/layout_refinement/experiments/versions/v054_context_a_ranker/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v054_context_a_ranker/RESULTS.md)
+v053 的自建拓扑 MLP 在冻结 holdout 上强制 top-1 仍回退约 0.50%，保留为负对照。v054 改回完整复用 v032 ContextRanker、45 维 Actor 上下文、raw 安全槽及原文训练目标，只把标签替换为 A 最终 Cost；拓扑预算采用预 v020 固定工作量最佳的 1024 fast-score raw beam，最终选 `raw4 + context2`。冻结 holdout 为 12 胜 / 9 平 / 0 负，加权 Cost `1.206616 → 1.202222`，改善约 0.364%，优于 context1 并接近 oracle。[复用设计](ml/layout_refinement/experiments/versions/v054_context_a_ranker/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v054_context_a_ranker/RESULTS.md)
 
 ## 文件介绍
 
@@ -1426,17 +1426,21 @@ project/
 │   │   │           ├── runs/
 │   │   │           │   ├── 20261125_training/
 │   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │           │   └── 20261125_training_holdout_rerun/
+│   │   │           │   ├── 20261125_training_holdout_rerun/
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── 20261126_holdout_1024/
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   └── 20261126_training_1024/
 │   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │           ├── .gitignore  数据、权重和完整输出的忽略规则
 │   │   │           ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │           ├── SELECTION.json  context1 集成候选、复用关系与未公开验收边界
+│   │   │           ├── SELECTION.json  1024 beam + context2 集成候选、复用关系与未公开验收边界
 │   │   │           ├── __init__.py  该模块对应的数据、模型或几何实现
 │   │   │           ├── collection.py  复用 CrossMenuEnvironment 与 45 维 Actor 特征，以 A Cost 标注拓扑候选
 │   │   │           ├── evaluate.py  冻结 holdout 上的原 ContextRanker 离线与端到端评价
-│   │   │           └── train.py  复用 v032 ContextRanker 和 raw 安全槽并训练 A-Cost 排序
+│   │   │           └── train.py  复用 v032 ContextRanker 和 raw 安全槽，在 1024 beam 上训练 A-Cost 排序
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头

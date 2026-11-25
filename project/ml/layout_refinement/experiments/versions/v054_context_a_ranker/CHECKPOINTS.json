@@ -12,7 +12,8 @@
     "sha256": "c518fd62ea8ee6ac7f49f2b4240dff648649b0842c3a8e4ca00483a321a91031"
   },
   "context_a_ranker": {
-    "path": "checkpoints/formal_20261125/context_a_ranker.pt",
-    "sha256": "3f3ca48be0e2fb0f9660092de4d47052ed80fd35658e7eb4560549806e48b030"
-  }
+    "path": "checkpoints/formal_1024_20261126/context_a_ranker.pt",
+    "sha256": "858322585f79966ceb03801da28223ed7193bb31c9e609c7219ce3ab6865af92"
+  },
+  "topology_policy": "v037/v038 fixed-work raw beam with fast_score cap 1024"
 }

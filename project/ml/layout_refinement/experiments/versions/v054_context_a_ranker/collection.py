@@ -44,7 +44,7 @@ from project.ml.layout_refinement.experiments.versions.v053_topology_a_ranker.co
 class CollectionConfig:
     basket_size: int = 12
     raw_guard: int = 6
-    fast_scores: int = 256
+    fast_scores: int = 1024
     proposals: int = 32
     geometry_seconds: float = .5
     per_call_seconds: float = .08

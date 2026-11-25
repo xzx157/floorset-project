@@ -175,9 +175,9 @@ def describe(path):
     if 'v054_context_a_ranker' in path.parts:
         roles = {
             'collection.py': '复用 CrossMenuEnvironment 与 45 维 Actor 特征，以 A Cost 标注拓扑候选',
-            'train.py': '复用 v032 ContextRanker 和 raw 安全槽并训练 A-Cost 排序',
+            'train.py': '复用 v032 ContextRanker 和 raw 安全槽，在 1024 beam 上训练 A-Cost 排序',
             'evaluate.py': '冻结 holdout 上的原 ContextRanker 离线与端到端评价',
-            'SELECTION.json': 'context1 集成候选、复用关系与未公开验收边界',
+            'SELECTION.json': '1024 beam + context2 集成候选、复用关系与未公开验收边界',
         }
         if path.name in roles:
             return roles[path.name]

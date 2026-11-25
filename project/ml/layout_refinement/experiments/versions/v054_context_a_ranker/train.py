@@ -75,7 +75,7 @@ def main(argv=None):
     parser.add_argument("--validation-per-scale", type=int, default=2)
     parser.add_argument("--basket-size", type=int, default=12)
     parser.add_argument("--raw-guard", type=int, default=6)
-    parser.add_argument("--fast-scores", type=int, default=256)
+    parser.add_argument("--fast-scores", type=int, default=1024)
     parser.add_argument("--epochs", type=int, default=160)
     parser.add_argument("--learning-rate", type=float, default=1e-3)
     parser.add_argument("--seed", type=int, default=2026112520)

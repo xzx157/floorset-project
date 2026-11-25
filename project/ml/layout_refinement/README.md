@@ -92,7 +92,7 @@ v052 直接比较“最终几何器”：在 Transformer 合法化后的相同�
 
 v053 自建拓扑 MLP 的对照失败：以 A Cost 为标签后，强制 top-1 在冻结 holdout 上仍回退约 0.50%，说明小数据下重新定义网络没有必要。[失败结果](experiments/versions/v053_topology_a_ranker/RESULTS.md)
 
-v054 改为完整复用 v032 `ContextRanker`、45 维 Actor 上下文、raw 冲突加权、pairwise + listwise 和 raw 安全槽，只把标签替换为 A 最终 Cost。开发验证 `context1` 相对直接 A 为 11 胜 / 9 平 / 0 负；冻结 holdout 为 15 胜 / 5 平 / 0 负，加权 Cost `1.249238 → 1.215635`，改善约 2.69%，接近 oracle。[设计与复用关系](experiments/versions/v054_context_a_ranker/DESIGN.md) · [结果](experiments/versions/v054_context_a_ranker/RESULTS.md)
+v054 改为完整复用 v032 `ContextRanker`、45 维 Actor 上下文、raw 冲突加权、pairwise + listwise 和 raw 安全槽，只把标签替换为 A 最终 Cost。拓扑候选采用预 v020 固定工作量最佳的 1024 fast-score raw beam，并选 `raw4 + context2`。冻结 holdout 为 12 胜 / 9 平 / 0 负，加权 Cost `1.206616 → 1.202222`，改善约 0.364%，优于 context1 并接近 oracle。[设计与复用关系](experiments/versions/v054_context_a_ranker/DESIGN.md) · [结果](experiments/versions/v054_context_a_ranker/RESULTS.md)
 
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
