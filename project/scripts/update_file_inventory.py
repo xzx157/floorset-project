@@ -172,6 +172,15 @@ DESCRIPTIONS = {
 
 
 def describe(path):
+    if 'v051_v020_operator_q_finetune' in path.parts:
+        roles = {
+            'train.py': '从 v048 已选 Q 继续训练 v020 六邻域反事实转移',
+            'audit.py': 'v020、v048 父策略与 v051 微调策略的同初值配对',
+            'CHECKPOINTS.json': 'v020、父 Q、参考尺度与微调 Q 的角色和指纹',
+            'SELECTION.json': '48 题内部证据与不替换 v040 默认入口的决定',
+        }
+        if path.name in roles:
+            return roles[path.name]
     if 'v049_axis_slack_q' in path.parts:
         roles = {
             'lp.py': '单轴位置、共享尺寸与线长的稀疏 LP',

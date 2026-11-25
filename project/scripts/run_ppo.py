@@ -14,6 +14,7 @@ REFINEMENT = ROOT / "project/ml/layout_refinement"
 INITIAL = ROOT / "project/ml/initial_placement"
 V003 = "project.ml.layout_refinement.experiments.versions.v003_topology_ppo"
 V004 = "project.ml.layout_refinement.experiments.versions.v004_floorset_training"
+V051 = "project.ml.layout_refinement.experiments.versions.v051_v020_operator_q_finetune"
 
 
 def run_stage(title, args, log, env):
@@ -114,10 +115,54 @@ def run_floorset(folder, log, env, data):
     return "\n".join(lines)
 
 
+def run_operator_q(folder, log, env, data):
+    checkpoint = folder / "checkpoints/v051"
+    report = folder / "internal.json"
+    run_stage("从当前 v048 operator-Q 权重做 v020 分布微调", [
+        "-m", f"{V051}.train", "--data", data,
+        "--per-scale", 2, "--iterations", 3, "--epochs", 20,
+        "--seed", 2026112508, "--output", checkpoint,
+    ], log, env)
+    run_stage("比较 v020、v048 父策略和 v051 微调策略", [
+        "-m", f"{V051}.audit", "--data", data,
+        "--per-scale", 1, "--seed", 2026112509,
+        "--model", checkpoint / "model.pt", "--output", report,
+    ], log, env)
+    results = json.loads(report.read_text(encoding="utf-8"))
+    summary = results["summary"]
+    lines = [
+        "# v020 operator-Q 微调结果",
+        "",
+        f"本组在 {results['cases']} 个固定内部验证任务上比较同一 v020 初值。"
+        "v051 的父权重是当前部署使用的 v048，不是早期 v004_reference。",
+        "",
+        "| 方法 | 加权 Cost ↓ | 合法 |",
+        "|---|---:|---:|",
+    ]
+    for name, label in (("v020", "v020 直出"), ("parent", "v048 父策略"),
+                        ("finetuned", "v051 微调策略")):
+        item = summary[name]
+        lines.append(f"| {label} | {item['weighted']:.9f} | "
+                     f"{item['feasible']}/{results['cases']} |")
+    parent = summary["parent"]["weighted"]
+    finetuned = summary["finetuned"]["weighted"]
+    lines += [
+        "",
+        f"v051 相对父策略的加权改善为 {100*(parent-finetuned)/parent:+.4f}%。",
+        "这是内部验证报告，不是官方公开验证集成绩。",
+        "",
+        "[训练权重](checkpoints/v051/model.pt) · "
+        "[内部验证](internal.json) · [运行日志](run.log)",
+    ]
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description="一条命令训练并评测 PPO，结束后生成 summary.md。")
-    parser.add_argument("mode", nargs="?", choices=("demo", "pretrain", "floorset"), default="demo",
-                        help="demo 用合成数据。pretrain 用本机 FloorSet-Lite 分片。floorset 再用 v020 权重微调。")
+    parser.add_argument("mode", nargs="?", choices=("demo", "pretrain", "floorset", "operator-q"),
+                        default="demo",
+                        help="demo 用合成数据；pretrain 做参考布局预训练；floorset 是旧 ECBL PPO 的 v020 微调；"
+                             "operator-q 从当前 v048 Q 微调到 v020 分布。")
     args = parser.parse_args()
     data = INITIAL / "data/transformer"
     if args.mode != "demo":
@@ -126,7 +171,7 @@ def main():
         if missing:
             parser.error("本机缺少 FloorSet-Lite 训练数据文件\n  " + "\n  ".join(missing))
     v020_weights = INITIAL / "experiments/versions/v020_refined_reference/checkpoints/model.pt"
-    if args.mode == "floorset" and not v020_weights.is_file():
+    if args.mode in ("floorset", "operator-q") and not v020_weights.is_file():
         parser.error(f"微调需要本机的 {v020_weights.relative_to(ROOT)}。可先用 pretrain 模式训练 PPO。")
     try:
         from numpy.lib import NumpyVersion
@@ -147,8 +192,10 @@ def main():
             summary = run_demo(folder, log, env)
         elif args.mode == "pretrain":
             summary = run_pretrain(folder, log, env, data)
-        else:
+        elif args.mode == "floorset":
             summary = run_floorset(folder, log, env, data)
+        else:
+            summary = run_operator_q(folder, log, env, data)
     except subprocess.CalledProcessError as exc:
         print(f"运行在当前步骤退出。错误详情见 {log}", file=sys.stderr)
         return exc.returncode

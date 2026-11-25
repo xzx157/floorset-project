@@ -96,6 +96,8 @@ v039 使用已发布且通过 SHA 校验的 v020 权重接入 v048。12 个内�
 
 v040 在 v039 后追加残余接触修复，可重插入单块或同时挪动一块障碍。两组内部同初值对照相对 v039 分别改善 0.518% 和 0.589%，60/60 合法。[入口与结果](ml/initial_placement/experiments/versions/v040_v020_contacts/RESULTS.md) · [v020 初值上的 Q 消融](ml/layout_refinement/experiments/versions/v049_axis_slack_q/RESULTS.md)
 
+v051 修正了 v020 后续训练从早期 `v004_reference.npz` 起步的问题：父权重改为当前部署的 v048 operator-Q。24 个 v020 训练起点上的微调在两组独立内部验证共 48 题上相对 v048 改善 0.0076%，11 胜 / 34 平 / 3 负，全部硬合法；收益集中且尚不替换 v040 默认入口。[设计](ml/layout_refinement/experiments/versions/v051_v020_operator_q_finetune/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v051_v020_operator_q_finetune/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -1350,16 +1352,34 @@ project/
 │   │   │       │   ├── policy.py  横纵轴对称特征和拟合动作价值
 │   │   │       │   ├── search.py  单轴动作掩码、硬约束与参考无关质量验收
 │   │   │       │   └── train.py  真实训练目标的反事实转移与离线拟合 Q
-│   │   │       └── v050_residual_contacts/
+│   │   │       ├── v050_residual_contacts/
+│   │   │       │   ├── runs/
+│   │   │       │   │   ├── 20261125_internal_36/
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   └── 20261125_unseen_24/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── audit.py  同 v020 初值下单独修复和 v039 后续修复的配对
+│   │   │       │   └── search.py  贴边与分组接触面的自由区间、单块和双块重插入
+│   │   │       └── v051_v020_operator_q_finetune/
 │   │   │           ├── runs/
-│   │   │           │   ├── 20261125_internal_36/
+│   │   │           │   ├── 20261125_internal_24/
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── 20261125_internal_24_rerun/
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── 20261125_training/
 │   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │           │   └── 20261125_unseen_24/
 │   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           ├── .gitignore  数据、权重和完整输出的忽略规则
+│   │   │           ├── CHECKPOINTS.json  v020、父 Q、参考尺度与微调 Q 的角色和指纹
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │           ├── audit.py  同 v020 初值下单独修复和 v039 后续修复的配对
-│   │   │           └── search.py  贴边与分组接触面的自由区间、单块和双块重插入
+│   │   │           ├── SELECTION.json  48 题内部证据与不替换 v040 默认入口的决定
+│   │   │           ├── __init__.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── audit.py  v020、v048 父策略与 v051 微调策略的同初值配对
+│   │   │           └── train.py  从 v048 已选 Q 继续训练 v020 六邻域反事实转移
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -1463,6 +1483,7 @@ project/
 │   ├── test_tail_supervision.py  对应算法与接口的自动检查
 │   ├── test_time_budget.py  对应算法与接口的自动检查
 │   ├── test_transformer.py  对应算法与接口的自动检查
+│   ├── test_v020_operator_q_finetune.py  对应算法与接口的自动检查
 │   └── test_work_control.py  对应算法与接口的自动检查
 ├── traditional/
 │   ├── experiments/

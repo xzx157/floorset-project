@@ -1,0 +1,2596 @@
+{
+  "cases": 24,
+  "source": {
+    "initial": "v020_refined_reference",
+    "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+    "initial_entry_sha256": "ead8e6c5686f60fd20f972b6b431e01390cbb5c743769ab95e54af44ba8b24d7",
+    "split": "validation",
+    "device": "cpu",
+    "manifest_sha256": "ba49d19b72d93bf0ca5e89b889c02772f1211e087e4b4e7e71c544b43d79068a",
+    "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d"
+  },
+  "scales": [
+    21,
+    29,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    101,
+    110,
+    115,
+    120
+  ],
+  "per_scale": 2,
+  "seed": 2026112509,
+  "initialization_seconds": 20.676359199918807,
+  "initial_seconds": 73.78240390017163,
+  "sha256": {
+    "reference": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "parent": "ab446030003d64dea20564f0471a4425192bc7ad80b9582418fcc9a581f946b2",
+    "finetuned": "431150201e9b565ed4ae6c7abb361df5d0761e8b300029fe96dc1f94392b440e"
+  },
+  "operator_config": {
+    "calls": 36,
+    "trials_per_call": 128,
+    "trial_budget": 2400,
+    "targets": 3,
+    "max_seconds": 3.0,
+    "root_lp": 4
+  },
+  "summary": {
+    "v020": {
+      "weighted": 1.17289597376298,
+      "mean": 1.2543272022566887,
+      "feasible": 24,
+      "wins_ties_losses_vs_v020": [
+        0,
+        24,
+        0
+      ],
+      "soft": {
+        "boundary": 9,
+        "grouping": 9,
+        "mib": 95
+      },
+      "refinement_seconds": 0,
+      "operator_calls": {
+        "boundary": 0,
+        "grouping": 0,
+        "wire": 0,
+        "compact": 0,
+        "shape": 0,
+        "swap": 0
+      }
+    },
+    "parent": {
+      "weighted": 1.172893938552867,
+      "mean": 1.2541392602426555,
+      "feasible": 24,
+      "wins_ties_losses_vs_v020": [
+        6,
+        18,
+        0
+      ],
+      "soft": {
+        "boundary": 10,
+        "grouping": 8,
+        "mib": 95
+      },
+      "refinement_seconds": 9.857414100202732,
+      "operator_calls": {
+        "boundary": 2,
+        "grouping": 20,
+        "wire": 164,
+        "compact": 148,
+        "shape": 72,
+        "swap": 458
+      }
+    },
+    "finetuned": {
+      "weighted": 1.1727838854174906,
+      "mean": 1.2540192874348184,
+      "feasible": 24,
+      "wins_ties_losses_vs_v020": [
+        8,
+        16,
+        0
+      ],
+      "soft": {
+        "boundary": 10,
+        "grouping": 8,
+        "mib": 95
+      },
+      "refinement_seconds": 10.019327800022438,
+      "operator_calls": {
+        "boundary": 0,
+        "grouping": 15,
+        "wire": 296,
+        "compact": 90,
+        "shape": 103,
+        "swap": 360
+      }
+    }
+  },
+  "finetuned_vs_parent": [
+    4,
+    19,
+    1
+  ],
+  "rows": [
+    {
+      "group": "e2e9e6812e55752a:28",
+      "blocks": 21,
+      "initial_seconds": 3.75277979997918,
+      "v020": 1.2488488690016821,
+      "metrics": {
+        "v020": {
+          "cost": 1.2488488690016821,
+          "feasible": true,
+          "wire": 15.544689239383413,
+          "area": 5651.44918126663,
+          "wire_gap": -0.0022929006585150624,
+          "area_gap": -0.011984408869470253,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 3
+        },
+        "parent": {
+          "cost": 1.2488488690016821,
+          "feasible": true,
+          "wire": 15.501533034281145,
+          "area": 5651.44918126663,
+          "wire_gap": -0.005062801783465261,
+          "area_gap": -0.011984408869470253,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 3
+        },
+        "finetuned": {
+          "cost": 1.2488488690016821,
+          "feasible": true,
+          "wire": 15.541985667103674,
+          "area": 5651.44918126663,
+          "wire_gap": -0.0024664244398875518,
+          "area_gap": -0.011984408869470253,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 3
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/15e4a9c287b6c1e145ad1de7d2b8f2f16665be3021b412924870c418750c7fa0",
+          "initial_energy": 0.25630848228099323,
+          "after_root_energy": 0.25630848228099323,
+          "best_energy": 0.25488386956967285,
+          "steps": 36,
+          "trials": 1895,
+          "scored": 1698,
+          "accepted": 3,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 6,
+            "compact": 11,
+            "shape": 10,
+            "swap": 9
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 7.589359469462043e-05,
+            "compact": 0.0,
+            "shape": 0.0013487191166257628,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.2538193999789655
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/15e4a9c287b6c1e145ad1de7d2b8f2f16665be3021b412924870c418750c7fa0",
+          "initial_energy": 0.25630848228099323,
+          "after_root_energy": 0.25630848228099323,
+          "best_energy": 0.2562192942259871,
+          "steps": 36,
+          "trials": 1465,
+          "scored": 1182,
+          "accepted": 2,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 18,
+            "compact": 3,
+            "shape": 2,
+            "swap": 13
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 8.918805500612859e-05,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.1986807999201119
+        }
+      },
+      "parent": 1.2488488690016821,
+      "finetuned": 1.2488488690016821
+    },
+    {
+      "group": "e2e9e6812e55752a:49",
+      "blocks": 21,
+      "initial_seconds": 0.6762560999486595,
+      "v020": 1.298058342433417,
+      "metrics": {
+        "v020": {
+          "cost": 1.298058342433417,
+          "feasible": true,
+          "wire": 16.884522606514054,
+          "area": 6327.481179714203,
+          "wire_gap": -0.018662840913315836,
+          "area_gap": -0.0235368549823761,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 3
+        },
+        "parent": {
+          "cost": 1.298058342433417,
+          "feasible": true,
+          "wire": 16.88440412330578,
+          "area": 6327.481179714203,
+          "wire_gap": -0.0186697272184673,
+          "area_gap": -0.0235368549823761,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 3
+        },
+        "finetuned": {
+          "cost": 1.298058342433417,
+          "feasible": true,
+          "wire": 16.88440412330578,
+          "area": 6327.481179714203,
+          "wire_gap": -0.0186697272184673,
+          "area_gap": -0.0235368549823761,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 3
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/446fcb75a9b7f79e5bc0df697b410e34b28c149b1adfc313c65efbc1de313068",
+          "initial_energy": 0.2823849311177826,
+          "after_root_energy": 0.2823849311177826,
+          "best_energy": 0.28238488525956496,
+          "steps": 36,
+          "trials": 1486,
+          "scored": 1188,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 5,
+            "compact": 10,
+            "shape": 7,
+            "swap": 14
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 4.58582176676714e-08,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.22792140010278672
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/446fcb75a9b7f79e5bc0df697b410e34b28c149b1adfc313c65efbc1de313068",
+          "initial_energy": 0.2823849311177826,
+          "after_root_energy": 0.2823849311177826,
+          "best_energy": 0.28238488525956496,
+          "steps": 36,
+          "trials": 1440,
+          "scored": 1142,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 5,
+            "compact": 12,
+            "shape": 5,
+            "swap": 14
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 4.58582176676714e-08,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.22281800000928342
+        }
+      },
+      "parent": 1.298058342433417,
+      "finetuned": 1.298058342433417
+    },
+    {
+      "group": "de7fa580dc8ef8f4:79",
+      "blocks": 29,
+      "initial_seconds": 1.3091285999398679,
+      "v020": 1.7304619863928612,
+      "metrics": {
+        "v020": {
+          "cost": 1.7304619863928612,
+          "feasible": true,
+          "wire": 6.711954613504953,
+          "area": 8352.511333569155,
+          "wire_gap": 0.015204605317470211,
+          "area_gap": 0.050366113376402774,
+          "boundary": 1,
+          "grouping": 1,
+          "mib": 6
+        },
+        "parent": {
+          "cost": 1.7265333810830719,
+          "feasible": true,
+          "wire": 6.680951039792471,
+          "area": 8352.511326757005,
+          "wire_gap": 0.010515215620036697,
+          "area_gap": 0.05036611251974409,
+          "boundary": 1,
+          "grouping": 1,
+          "mib": 6
+        },
+        "finetuned": {
+          "cost": 1.7265333810830719,
+          "feasible": true,
+          "wire": 6.680951039792471,
+          "area": 8352.511326757005,
+          "wire_gap": 0.010515215620036697,
+          "area_gap": 0.05036611251974409,
+          "boundary": 1,
+          "grouping": 1,
+          "mib": 6
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/3e2d24ddcbba130daf9844fdc8a371bcda905527184b8793ebbad26669e48349",
+          "initial_energy": 0.5825383099884901,
+          "after_root_energy": 0.5825383099884901,
+          "best_energy": 0.5802096809983972,
+          "steps": 36,
+          "trials": 2075,
+          "scored": 1885,
+          "accepted": 2,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 3,
+            "wire": 14,
+            "compact": 0,
+            "shape": 11,
+            "swap": 8
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 5.198551589202793e-10,
+            "compact": 0.0,
+            "shape": 0.002328628470237737,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.23475439997855574
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/3e2d24ddcbba130daf9844fdc8a371bcda905527184b8793ebbad26669e48349",
+          "initial_energy": 0.5825383099884901,
+          "after_root_energy": 0.5825383099884901,
+          "best_energy": 0.5802096809983972,
+          "steps": 36,
+          "trials": 2093,
+          "scored": 1926,
+          "accepted": 2,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 3,
+            "wire": 6,
+            "compact": 9,
+            "shape": 11,
+            "swap": 7
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 5.198551589202793e-10,
+            "compact": 0.0,
+            "shape": 0.002328628470237737,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.2131643999600783
+        }
+      },
+      "parent": 1.7265333810830719,
+      "finetuned": 1.7265333810830719
+    },
+    {
+      "group": "de7fa580dc8ef8f4:109",
+      "blocks": 29,
+      "initial_seconds": 1.2018628000514582,
+      "v020": 1.482514168571224,
+      "metrics": {
+        "v020": {
+          "cost": 1.482514168571224,
+          "feasible": true,
+          "wire": 6.2987209037556,
+          "area": 6422.105575813306,
+          "wire_gap": -0.03015186352292667,
+          "area_gap": 0.03783218742942892,
+          "boundary": 0,
+          "grouping": 2,
+          "mib": 4
+        },
+        "parent": {
+          "cost": 1.4825141679155247,
+          "feasible": true,
+          "wire": 6.2953102243508265,
+          "area": 6422.105570235999,
+          "wire_gap": -0.030677024284196084,
+          "area_gap": 0.03783218652811878,
+          "boundary": 1,
+          "grouping": 1,
+          "mib": 4
+        },
+        "finetuned": {
+          "cost": 1.4825141679155247,
+          "feasible": true,
+          "wire": 6.296776459396176,
+          "area": 6422.105570235999,
+          "wire_gap": -0.03045126014126964,
+          "area_gap": 0.03783218652811878,
+          "boundary": 1,
+          "grouping": 1,
+          "mib": 4
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/5f84c076078c7df7f1b92c68faa1206861c259f36341288b63ac34e988b08501",
+          "initial_energy": 0.47400941463104296,
+          "after_root_energy": 0.47400941463104296,
+          "best_energy": 0.4737229374013171,
+          "steps": 36,
+          "trials": 1812,
+          "scored": 1789,
+          "accepted": 6,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 7,
+            "wire": 27,
+            "compact": 1,
+            "shape": 0,
+            "swap": 1
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 3.05355686661124e-05,
+            "wire": 0.00025594166105974425,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.2035860000178218
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/5f84c076078c7df7f1b92c68faa1206861c259f36341288b63ac34e988b08501",
+          "initial_energy": 0.47400941463104296,
+          "after_root_energy": 0.47400941463104296,
+          "best_energy": 0.4738461023140626,
+          "steps": 36,
+          "trials": 1763,
+          "scored": 1717,
+          "accepted": 5,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 6,
+            "wire": 12,
+            "compact": 16,
+            "shape": 0,
+            "swap": 2
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 3.05355686661124e-05,
+            "wire": 0.00013277674831424502,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.21345149993430823
+        }
+      },
+      "parent": 1.4825141679155247,
+      "finetuned": 1.4825141679155247
+    },
+    {
+      "group": "f64ebdc632280dbf:48",
+      "blocks": 40,
+      "initial_seconds": 1.5902843999210745,
+      "v020": 1.416872242229848,
+      "metrics": {
+        "v020": {
+          "cost": 1.416872242229848,
+          "feasible": true,
+          "wire": 9.313436216998802,
+          "area": 10641.327681490235,
+          "wire_gap": 0.03927008192632972,
+          "area_gap": 0.0339416713457282,
+          "boundary": 1,
+          "grouping": 1,
+          "mib": 3
+        },
+        "parent": {
+          "cost": 1.416860610586324,
+          "feasible": true,
+          "wire": 9.313283693916445,
+          "area": 10641.327681490235,
+          "wire_gap": 0.03925306214194462,
+          "area_gap": 0.0339416713457282,
+          "boundary": 1,
+          "grouping": 1,
+          "mib": 3
+        },
+        "finetuned": {
+          "cost": 1.4145126998460507,
+          "feasible": true,
+          "wire": 9.282496077147899,
+          "area": 10641.327681490235,
+          "wire_gap": 0.035817525756033385,
+          "area_gap": 0.0339416713457282,
+          "boundary": 1,
+          "grouping": 1,
+          "mib": 3
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/ca3dff294fee516aa43b652018f38bb26d6728bc0795fb1c83e7334e78b8659d",
+          "initial_energy": 0.4492347617137681,
+          "after_root_energy": 0.4492347617137681,
+          "best_energy": 0.4492258597856864,
+          "steps": 36,
+          "trials": 1755,
+          "scored": 1690,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 2,
+            "wire": 20,
+            "compact": 11,
+            "shape": 0,
+            "swap": 3
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 8.901928081672672e-06,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 4,
+          "stop": "calls",
+          "seconds": 0.2448152001015842
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/ca3dff294fee516aa43b652018f38bb26d6728bc0795fb1c83e7334e78b8659d",
+          "initial_energy": 0.4492347617137681,
+          "after_root_energy": 0.4492347617137681,
+          "best_energy": 0.447427361559637,
+          "steps": 36,
+          "trials": 1925,
+          "scored": 1700,
+          "accepted": 3,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 2,
+            "wire": 13,
+            "compact": 2,
+            "shape": 9,
+            "swap": 10
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0016035230300951442,
+            "compact": 0.0,
+            "shape": 0.00020387712403591163,
+            "swap": 0.0
+          },
+          "lp_calls": 4,
+          "stop": "calls",
+          "seconds": 0.2469905000180006
+        }
+      },
+      "parent": 1.416860610586324,
+      "finetuned": 1.4145126998460507
+    },
+    {
+      "group": "f64ebdc632280dbf:81",
+      "blocks": 40,
+      "initial_seconds": 1.4997601000359282,
+      "v020": 1.2915298823995816,
+      "metrics": {
+        "v020": {
+          "cost": 1.2915298823995816,
+          "feasible": true,
+          "wire": 11.33342603357573,
+          "area": 13642.62572735548,
+          "wire_gap": -0.01097741695969477,
+          "area_gap": 0.01168896754582723,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 4
+        },
+        "parent": {
+          "cost": 1.2915298823995816,
+          "feasible": true,
+          "wire": 11.332465488808191,
+          "area": 13642.62572735548,
+          "wire_gap": -0.011061239844699054,
+          "area_gap": 0.01168896754582723,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 4
+        },
+        "finetuned": {
+          "cost": 1.2915298823995816,
+          "feasible": true,
+          "wire": 11.331047104989812,
+          "area": 13642.62572735548,
+          "wire_gap": -0.011185016505316935,
+          "area_gap": 0.01168896754582723,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 4
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/e28f5f5024129f54b1870e1cc87827ef70456f62bdcd2c5b35cfcdad6411ba9c",
+          "initial_energy": 0.2950495661008091,
+          "after_root_energy": 0.2950495661008091,
+          "best_energy": 0.2950062315371103,
+          "steps": 36,
+          "trials": 1646,
+          "scored": 1305,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 13,
+            "shape": 8,
+            "swap": 15
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 4.333456369881583e-05,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.21187760005705059
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/e28f5f5024129f54b1870e1cc87827ef70456f62bdcd2c5b35cfcdad6411ba9c",
+          "initial_energy": 0.2950495661008091,
+          "after_root_energy": 0.2950495661008091,
+          "best_energy": 0.294942238387965,
+          "steps": 36,
+          "trials": 1259,
+          "scored": 839,
+          "accepted": 2,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 18,
+            "compact": 0,
+            "shape": 0,
+            "swap": 18
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.00010732771284410747,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.19847860001027584
+        }
+      },
+      "parent": 1.2915298823995816,
+      "finetuned": 1.2915298823995816
+    },
+    {
+      "group": "ffbbe76098a7e14a:34",
+      "blocks": 50,
+      "initial_seconds": 1.1456949999555945,
+      "v020": 1.2840254166877414,
+      "metrics": {
+        "v020": {
+          "cost": 1.2840254166877414,
+          "feasible": true,
+          "wire": 51.87751893868342,
+          "area": 13943.08609366417,
+          "wire_gap": -0.008727995585123254,
+          "area_gap": -0.02693236836735506,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 5
+        },
+        "parent": {
+          "cost": 1.2840254166877414,
+          "feasible": true,
+          "wire": 51.87751893868342,
+          "area": 13943.08609366417,
+          "wire_gap": -0.008727995585123254,
+          "area_gap": -0.02693236836735506,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 5
+        },
+        "finetuned": {
+          "cost": 1.2840254166877414,
+          "feasible": true,
+          "wire": 51.87751893868342,
+          "area": 13943.08609366417,
+          "wire_gap": -0.008727995585123254,
+          "area_gap": -0.02693236836735506,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 5
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/0f9ff8446ccad8db86cc3209682501b211500dc04190529be65c00074f90c975",
+          "initial_energy": 0.2717815657473548,
+          "after_root_energy": 0.2717815657473548,
+          "best_energy": 0.2717815657473548,
+          "steps": 36,
+          "trials": 1542,
+          "scored": 1495,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 17,
+            "compact": 17,
+            "shape": 0,
+            "swap": 2
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 4,
+          "stop": "calls",
+          "seconds": 0.4011526999529451
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/0f9ff8446ccad8db86cc3209682501b211500dc04190529be65c00074f90c975",
+          "initial_energy": 0.2717815657473548,
+          "after_root_energy": 0.2717815657473548,
+          "best_energy": 0.2717815657473548,
+          "steps": 36,
+          "trials": 1542,
+          "scored": 1495,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 17,
+            "compact": 17,
+            "shape": 0,
+            "swap": 2
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 4,
+          "stop": "calls",
+          "seconds": 0.39198459999170154
+        }
+      },
+      "parent": 1.2840254166877414,
+      "finetuned": 1.2840254166877414
+    },
+    {
+      "group": "ffbbe76098a7e14a:42",
+      "blocks": 50,
+      "initial_seconds": 2.06692670006305,
+      "v020": 1.4345270918145008,
+      "metrics": {
+        "v020": {
+          "cost": 1.4345270918145008,
+          "feasible": true,
+          "wire": 64.39432804816954,
+          "area": 17135.002178696024,
+          "wire_gap": 0.026892968157378298,
+          "area_gap": 0.012228389573252847,
+          "boundary": 2,
+          "grouping": 0,
+          "mib": 5
+        },
+        "parent": {
+          "cost": 1.434256715379207,
+          "feasible": true,
+          "wire": 64.37022757370518,
+          "area": 17135.002178696024,
+          "wire_gap": 0.026508639156566354,
+          "area_gap": 0.012228389573252847,
+          "boundary": 2,
+          "grouping": 0,
+          "mib": 5
+        },
+        "finetuned": {
+          "cost": 1.434449795859235,
+          "feasible": true,
+          "wire": 64.38743813857346,
+          "area": 17135.002178696024,
+          "wire_gap": 0.02678309513082594,
+          "area_gap": 0.012228389573252847,
+          "boundary": 2,
+          "grouping": 0,
+          "mib": 5
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/002a625b335678fa1e0f7b4d49da3096194da02b1fbfa1177ccbc6cf706ac4e4",
+          "initial_energy": 0.3983685537176284,
+          "after_root_energy": 0.3983685537176284,
+          "best_energy": 0.3981751429971842,
+          "steps": 36,
+          "trials": 2299,
+          "scored": 2204,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 1,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 16,
+            "shape": 15,
+            "swap": 4
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.00019341072044420926,
+            "swap": 0.0
+          },
+          "lp_calls": 0,
+          "stop": "calls",
+          "seconds": 0.13638130004983395
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/002a625b335678fa1e0f7b4d49da3096194da02b1fbfa1177ccbc6cf706ac4e4",
+          "initial_energy": 0.3983685537176284,
+          "after_root_energy": 0.3983685537176284,
+          "best_energy": 0.39831326468278033,
+          "steps": 36,
+          "trials": 1822,
+          "scored": 1751,
+          "accepted": 2,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 28,
+            "compact": 1,
+            "shape": 4,
+            "swap": 3
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 5.5289034848082785e-05,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 0,
+          "stop": "calls",
+          "seconds": 0.13763800007291138
+        }
+      },
+      "parent": 1.434256715379207,
+      "finetuned": 1.434449795859235
+    },
+    {
+      "group": "a37e4e8a03ad3025:28",
+      "blocks": 60,
+      "initial_seconds": 2.0232431000331417,
+      "v020": 1.321759048650404,
+      "metrics": {
+        "v020": {
+          "cost": 1.321759048650404,
+          "feasible": true,
+          "wire": 44.69821949376383,
+          "area": 19476.988885775932,
+          "wire_gap": 0.012511349715289086,
+          "area_gap": -0.0002572176482941982,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 6
+        },
+        "parent": {
+          "cost": 1.3215149195645164,
+          "feasible": true,
+          "wire": 44.681809973115676,
+          "area": 19476.988885775932,
+          "wire_gap": 0.012139638580308401,
+          "area_gap": -0.0002572176482941982,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 6
+        },
+        "finetuned": {
+          "cost": 1.3215149195645164,
+          "feasible": true,
+          "wire": 44.681809973115676,
+          "area": 19476.988885775932,
+          "wire_gap": 0.012139638580308401,
+          "area_gap": -0.0002572176482941982,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 6
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/a7b417d775240fbb066b1b30bdc0c11fe6ec9c6710c3ba730ad705a6178e7b02",
+          "initial_energy": 0.3035849713031375,
+          "after_root_energy": 0.3035849713031375,
+          "best_energy": 0.3033973147718753,
+          "steps": 36,
+          "trials": 2151,
+          "scored": 2060,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 17,
+            "compact": 4,
+            "shape": 11,
+            "swap": 4
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0001876565312621814,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.2979110999731347
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/a7b417d775240fbb066b1b30bdc0c11fe6ec9c6710c3ba730ad705a6178e7b02",
+          "initial_energy": 0.3035849713031375,
+          "after_root_energy": 0.3035849713031375,
+          "best_energy": 0.3033973147718753,
+          "steps": 36,
+          "trials": 1499,
+          "scored": 1292,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 26,
+            "compact": 1,
+            "shape": 0,
+            "swap": 9
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0001876565312621814,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.3159176000626758
+        }
+      },
+      "parent": 1.3215149195645164,
+      "finetuned": 1.3215149195645164
+    },
+    {
+      "group": "a37e4e8a03ad3025:43",
+      "blocks": 60,
+      "initial_seconds": 1.3956910000415519,
+      "v020": 1.3237919003985983,
+      "metrics": {
+        "v020": {
+          "cost": 1.3237919003985983,
+          "feasible": true,
+          "wire": 45.18209160606941,
+          "area": 19001.4337810874,
+          "wire_gap": 0.015531109196789588,
+          "area_gap": 7.546216249465943e-05,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 6
+        },
+        "parent": {
+          "cost": 1.3237918920296823,
+          "feasible": true,
+          "wire": 45.1820909847055,
+          "area": 19001.43380433411,
+          "wire_gap": 0.015531095230761058,
+          "area_gap": 7.546338600571432e-05,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 6
+        },
+        "finetuned": {
+          "cost": 1.3237918920296823,
+          "feasible": true,
+          "wire": 45.1820909847055,
+          "area": 19001.43380433411,
+          "wire_gap": 0.015531095230761058,
+          "area_gap": 7.546338600571432e-05,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 6
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/5b458dfa51caeed6ab53cd3d15eded1c79d911b12580f868fea5c92924be2c79",
+          "initial_energy": 0.2943925930665063,
+          "after_root_energy": 0.29439259298542275,
+          "best_energy": 0.29439259298542275,
+          "steps": 36,
+          "trials": 1647,
+          "scored": 1217,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 7,
+            "shape": 10,
+            "swap": 19
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 1,
+          "stop": "calls",
+          "seconds": 0.191689100000076
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/5b458dfa51caeed6ab53cd3d15eded1c79d911b12580f868fea5c92924be2c79",
+          "initial_energy": 0.2943925930665063,
+          "after_root_energy": 0.29439259298542275,
+          "best_energy": 0.29439259298542275,
+          "steps": 36,
+          "trials": 1292,
+          "scored": 862,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 12,
+            "compact": 3,
+            "shape": 2,
+            "swap": 19
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 1,
+          "stop": "calls",
+          "seconds": 0.18806219997350127
+        }
+      },
+      "parent": 1.3237918920296823,
+      "finetuned": 1.3237918920296823
+    },
+    {
+      "group": "ee57b2e5ab5ed432:40",
+      "blocks": 70,
+      "initial_seconds": 2.0288300999673083,
+      "v020": 1.09601439870027,
+      "metrics": {
+        "v020": {
+          "cost": 1.09601439870027,
+          "feasible": true,
+          "wire": 38.743966732139114,
+          "area": 22072.707388978477,
+          "wire_gap": 0.025281088544516248,
+          "area_gap": 0.0013931307947771053,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 2
+        },
+        "parent": {
+          "cost": 1.09601439870027,
+          "feasible": true,
+          "wire": 38.743966732139114,
+          "area": 22072.707388978477,
+          "wire_gap": 0.025281088544516248,
+          "area_gap": 0.0013931307947771053,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 2
+        },
+        "finetuned": {
+          "cost": 1.09601439870027,
+          "feasible": true,
+          "wire": 38.743966732139114,
+          "area": 22072.707388978477,
+          "wire_gap": 0.025281088544516248,
+          "area_gap": 0.0013931307947771053,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 2
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/2eb26fb6059edb00d6c4512e0b09e0f7ffdc44ff9a76909ff388495df3b2b8fe",
+          "initial_energy": 0.10110906556925887,
+          "after_root_energy": 0.10110906556925887,
+          "best_energy": 0.10110906556925887,
+          "steps": 36,
+          "trials": 1116,
+          "scored": 571,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 13,
+            "shape": 0,
+            "swap": 23
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.35658539994619787
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/2eb26fb6059edb00d6c4512e0b09e0f7ffdc44ff9a76909ff388495df3b2b8fe",
+          "initial_energy": 0.10110906556925887,
+          "after_root_energy": 0.10110906556925887,
+          "best_energy": 0.10110906556925887,
+          "steps": 36,
+          "trials": 1134,
+          "scored": 589,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 13,
+            "compact": 0,
+            "shape": 0,
+            "swap": 23
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.32992069993633777
+        }
+      },
+      "parent": 1.09601439870027,
+      "finetuned": 1.09601439870027
+    },
+    {
+      "group": "ee57b2e5ab5ed432:103",
+      "blocks": 70,
+      "initial_seconds": 2.6447618000674993,
+      "v020": 1.0832870676749586,
+      "metrics": {
+        "v020": {
+          "cost": 1.0832870676749586,
+          "feasible": true,
+          "wire": 38.94938577340955,
+          "area": 21901.48632800064,
+          "wire_gap": -0.0012831353843909808,
+          "area_gap": -0.00102689618679806,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 2
+        },
+        "parent": {
+          "cost": 1.0832870676749586,
+          "feasible": true,
+          "wire": 38.92653057992278,
+          "area": 21901.48632800064,
+          "wire_gap": -0.001869174592097117,
+          "area_gap": -0.00102689618679806,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 2
+        },
+        "finetuned": {
+          "cost": 1.0832870676749586,
+          "feasible": true,
+          "wire": 38.92653057992278,
+          "area": 21901.48632800064,
+          "wire_gap": -0.001869174592097117,
+          "area_gap": -0.00102689618679806,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 2
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/429b4e774b7041ab33c101ca6cbf2783bd52c8fffc5450ff14b97fb2fd4e403a",
+          "initial_energy": 0.1015719567842585,
+          "after_root_energy": 0.1015719567842585,
+          "best_energy": 0.10156817604007796,
+          "steps": 36,
+          "trials": 1024,
+          "scored": 369,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 1,
+            "compact": 7,
+            "shape": 0,
+            "swap": 28
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 3.7807441805315367e-06,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 4,
+          "stop": "calls",
+          "seconds": 0.3586376999737695
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/429b4e774b7041ab33c101ca6cbf2783bd52c8fffc5450ff14b97fb2fd4e403a",
+          "initial_energy": 0.1015719567842585,
+          "after_root_energy": 0.1015719567842585,
+          "best_energy": 0.10156817604007796,
+          "steps": 36,
+          "trials": 962,
+          "scored": 236,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 2,
+            "compact": 3,
+            "shape": 0,
+            "swap": 31
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 3.7807441805315367e-06,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 4,
+          "stop": "calls",
+          "seconds": 0.3583781000925228
+        }
+      },
+      "parent": 1.0832870676749586,
+      "finetuned": 1.0832870676749586
+    },
+    {
+      "group": "d17208012afe4417:67",
+      "blocks": 80,
+      "initial_seconds": 1.992775599937886,
+      "v020": 1.1847023071405185,
+      "metrics": {
+        "v020": {
+          "cost": 1.1847023071405185,
+          "feasible": true,
+          "wire": 137.90420607718696,
+          "area": 26015.125003959634,
+          "wire_gap": -0.009624760112378863,
+          "area_gap": -0.019924464890007747,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 5
+        },
+        "parent": {
+          "cost": 1.1847023071405185,
+          "feasible": true,
+          "wire": 137.90420607718696,
+          "area": 26015.125003959634,
+          "wire_gap": -0.009624760112378863,
+          "area_gap": -0.019924464890007747,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 5
+        },
+        "finetuned": {
+          "cost": 1.1847023071405185,
+          "feasible": true,
+          "wire": 137.886445869194,
+          "area": 26015.125003959634,
+          "wire_gap": -0.00975230713035471,
+          "area_gap": -0.019924464890007747,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 5
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/c5ab6bf11db0cd0f24fd3017e952546684a51be5686e49c3d23f0ef1b4a46de1",
+          "initial_energy": 0.2079626972562134,
+          "after_root_energy": 0.2079626972562134,
+          "best_energy": 0.2079626972562134,
+          "steps": 36,
+          "trials": 1056,
+          "scored": 459,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 10,
+            "shape": 0,
+            "swap": 26
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 2,
+          "stop": "calls",
+          "seconds": 0.4287220999831334
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/c5ab6bf11db0cd0f24fd3017e952546684a51be5686e49c3d23f0ef1b4a46de1",
+          "initial_energy": 0.2079626972562134,
+          "after_root_energy": 0.2079626972562134,
+          "best_energy": 0.20789637869430533,
+          "steps": 36,
+          "trials": 907,
+          "scored": 149,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 2,
+            "compact": 1,
+            "shape": 0,
+            "swap": 33
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 6.631856190808527e-05,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 2,
+          "stop": "calls",
+          "seconds": 0.4008174000773579
+        }
+      },
+      "parent": 1.1847023071405185,
+      "finetuned": 1.1847023071405185
+    },
+    {
+      "group": "d17208012afe4417:107",
+      "blocks": 80,
+      "initial_seconds": 2.0470247000921518,
+      "v020": 1.1720216441981532,
+      "metrics": {
+        "v020": {
+          "cost": 1.1720216441981532,
+          "feasible": true,
+          "wire": 138.01489730150462,
+          "area": 27344.12614289834,
+          "wire_gap": -0.0025366482310623852,
+          "area_gap": -0.007544782850669946,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 5
+        },
+        "parent": {
+          "cost": 1.1720216441981532,
+          "feasible": true,
+          "wire": 138.01489730150462,
+          "area": 27344.12614289834,
+          "wire_gap": -0.0025366482310623852,
+          "area_gap": -0.007544782850669946,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 5
+        },
+        "finetuned": {
+          "cost": 1.1720216441981532,
+          "feasible": true,
+          "wire": 137.9547960364273,
+          "area": 27344.12614289834,
+          "wire_gap": -0.0029710130024146793,
+          "area_gap": -0.007544782850669946,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 5
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/008a069223fc75166c6c7e757c00b0933cb9ac8f9f21d36d142a24d098aed0ea",
+          "initial_energy": 0.18658978507251978,
+          "after_root_energy": 0.18658978507251978,
+          "best_energy": 0.18658978507251978,
+          "steps": 36,
+          "trials": 1045,
+          "scored": 441,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 10,
+            "shape": 0,
+            "swap": 26
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.6057066000066698
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/008a069223fc75166c6c7e757c00b0933cb9ac8f9f21d36d142a24d098aed0ea",
+          "initial_energy": 0.18658978507251978,
+          "after_root_energy": 0.18658978507251978,
+          "best_energy": 0.18636781658165005,
+          "steps": 36,
+          "trials": 1233,
+          "scored": 799,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 16,
+            "compact": 0,
+            "shape": 1,
+            "swap": 19
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0002219684908697228,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.596696799970232
+        }
+      },
+      "parent": 1.1720216441981532,
+      "finetuned": 1.1720216441981532
+    },
+    {
+      "group": "ea6eeb09ef3f11f8:11",
+      "blocks": 90,
+      "initial_seconds": 3.853885499993339,
+      "v020": 1.195993442156235,
+      "metrics": {
+        "v020": {
+          "cost": 1.195993442156235,
+          "feasible": true,
+          "wire": 130.51659140613506,
+          "area": 26344.586567186183,
+          "wire_gap": 0.024439512784367314,
+          "area_gap": 0.013877253971143125,
+          "boundary": 0,
+          "grouping": 1,
+          "mib": 3
+        },
+        "parent": {
+          "cost": 1.1959449945896814,
+          "feasible": true,
+          "wire": 130.5060719267037,
+          "area": 26344.586567186183,
+          "wire_gap": 0.024356944198509294,
+          "area_gap": 0.013877253971143125,
+          "boundary": 0,
+          "grouping": 1,
+          "mib": 3
+        },
+        "finetuned": {
+          "cost": 1.1958888358534312,
+          "feasible": true,
+          "wire": 130.49387811155665,
+          "area": 26344.586567186183,
+          "wire_gap": 0.024261233561925565,
+          "area_gap": 0.013877253971143125,
+          "boundary": 0,
+          "grouping": 1,
+          "mib": 3
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/3cbfdc314593ae386088bc00b59d57cf182a25dd1e75ed19652145eefe99865a",
+          "initial_energy": 0.21311200384359655,
+          "after_root_energy": 0.21311200384359655,
+          "best_energy": 0.2130702545809193,
+          "steps": 36,
+          "trials": 1674,
+          "scored": 1651,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 4,
+            "wire": 27,
+            "compact": 4,
+            "shape": 0,
+            "swap": 1
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 4.1749262677248655e-05,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 0,
+          "stop": "calls",
+          "seconds": 0.21206739998888224
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/3cbfdc314593ae386088bc00b59d57cf182a25dd1e75ed19652145eefe99865a",
+          "initial_energy": 0.21311200384359655,
+          "after_root_energy": 0.21311200384359655,
+          "best_energy": 0.213021858142861,
+          "steps": 36,
+          "trials": 2337,
+          "scored": 2027,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 2,
+            "wire": 0,
+            "compact": 0,
+            "shape": 21,
+            "swap": 13
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 9.014570073553885e-05,
+            "swap": 0.0
+          },
+          "lp_calls": 0,
+          "stop": "calls",
+          "seconds": 0.20413880003616214
+        }
+      },
+      "parent": 1.1959449945896814,
+      "finetuned": 1.1958888358534312
+    },
+    {
+      "group": "ea6eeb09ef3f11f8:104",
+      "blocks": 90,
+      "initial_seconds": 4.239893199992366,
+      "v020": 1.1227953980328933,
+      "metrics": {
+        "v020": {
+          "cost": 1.1227953980328933,
+          "feasible": true,
+          "wire": 143.51674154666426,
+          "area": 26873.13762195227,
+          "wire_gap": 0.03416550068452878,
+          "area_gap": 0.0074278396233279,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 3
+        },
+        "parent": {
+          "cost": 1.1227953980328933,
+          "feasible": true,
+          "wire": 143.51674154666426,
+          "area": 26873.13762195227,
+          "wire_gap": 0.03416550068452878,
+          "area_gap": 0.0074278396233279,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 3
+        },
+        "finetuned": {
+          "cost": 1.1227953980328933,
+          "feasible": true,
+          "wire": 143.51674154666426,
+          "area": 26873.13762195227,
+          "wire_gap": 0.03416550068452878,
+          "area_gap": 0.0074278396233279,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 3
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/fb176fb5c5e78e4f576b002d85ffbee672209b18fe269a453edb3394ba6bed83",
+          "initial_energy": 0.13389729845368842,
+          "after_root_energy": 0.13389729845368842,
+          "best_energy": 0.13389729845368842,
+          "steps": 36,
+          "trials": 1020,
+          "scored": 339,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 7,
+            "shape": 0,
+            "swap": 29
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 1,
+          "stop": "calls",
+          "seconds": 0.2610261000227183
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/fb176fb5c5e78e4f576b002d85ffbee672209b18fe269a453edb3394ba6bed83",
+          "initial_energy": 0.13389729845368842,
+          "after_root_energy": 0.13389729845368842,
+          "best_energy": 0.13389729845368842,
+          "steps": 36,
+          "trials": 1330,
+          "scored": 790,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 8,
+            "compact": 1,
+            "shape": 4,
+            "swap": 23
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 1,
+          "stop": "calls",
+          "seconds": 0.2676997999660671
+        }
+      },
+      "parent": 1.1227953980328933,
+      "finetuned": 1.1227953980328933
+    },
+    {
+      "group": "e360103701ec50b1:52",
+      "blocks": 101,
+      "initial_seconds": 5.232264999998733,
+      "v020": 1.2918165569589897,
+      "metrics": {
+        "v020": {
+          "cost": 1.2918165569589897,
+          "feasible": true,
+          "wire": 134.8611608783561,
+          "area": 27952.120999944553,
+          "wire_gap": 0.013855767483549303,
+          "area_gap": 0.04186220134721953,
+          "boundary": 3,
+          "grouping": 1,
+          "mib": 4
+        },
+        "parent": {
+          "cost": 1.2918091476878573,
+          "feasible": true,
+          "wire": 134.85959250704076,
+          "area": 27952.120999944553,
+          "wire_gap": 0.013843976822003412,
+          "area_gap": 0.04186220134721953,
+          "boundary": 3,
+          "grouping": 1,
+          "mib": 4
+        },
+        "finetuned": {
+          "cost": 1.2918091476878573,
+          "feasible": true,
+          "wire": 134.85959250704076,
+          "area": 27952.120999944553,
+          "wire_gap": 0.013843976822003412,
+          "area_gap": 0.04186220134721953,
+          "boundary": 3,
+          "grouping": 1,
+          "mib": 4
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/7112ba3672320febe329cd7dad248f9a0ca7293df3ee5fa1a2409092c2005488",
+          "initial_energy": 0.27193216907770346,
+          "after_root_energy": 0.27193216907770346,
+          "best_energy": 0.2719263673654646,
+          "steps": 36,
+          "trials": 1584,
+          "scored": 1584,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 1,
+            "grouping": 4,
+            "wire": 30,
+            "compact": 1,
+            "shape": 0,
+            "swap": 0
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 5.8017122388509534e-06,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 1,
+          "stop": "calls",
+          "seconds": 0.3648713000584394
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/7112ba3672320febe329cd7dad248f9a0ca7293df3ee5fa1a2409092c2005488",
+          "initial_energy": 0.27193216907770346,
+          "after_root_energy": 0.27193216907770346,
+          "best_energy": 0.2719263673654646,
+          "steps": 36,
+          "trials": 1223,
+          "scored": 795,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 2,
+            "wire": 15,
+            "compact": 1,
+            "shape": 0,
+            "swap": 18
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 5.8017122388509534e-06,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 1,
+          "stop": "calls",
+          "seconds": 0.37662959995213896
+        }
+      },
+      "parent": 1.2918091476878573,
+      "finetuned": 1.2918091476878573
+    },
+    {
+      "group": "e360103701ec50b1:76",
+      "blocks": 101,
+      "initial_seconds": 4.460933900089003,
+      "v020": 1.138546104724023,
+      "metrics": {
+        "v020": {
+          "cost": 1.138546104724023,
+          "feasible": true,
+          "wire": 120.83057373741183,
+          "area": 29700.0,
+          "wire_gap": 0.0014402056228814011,
+          "area_gap": 0.0,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 4
+        },
+        "parent": {
+          "cost": 1.138546104724023,
+          "feasible": true,
+          "wire": 120.83057373741183,
+          "area": 29700.0,
+          "wire_gap": 0.0014402056228814011,
+          "area_gap": 0.0,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 4
+        },
+        "finetuned": {
+          "cost": 1.138546104724023,
+          "feasible": true,
+          "wire": 120.83057373741183,
+          "area": 29700.0,
+          "wire_gap": 0.0014402056228814011,
+          "area_gap": 0.0,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 4
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/900afac99a941e1af34fdf6084634e68adc4597a377bda69240b267f91bd3155",
+          "initial_energy": 0.15141838498203164,
+          "after_root_energy": 0.15141838498203164,
+          "best_energy": 0.15141838498203164,
+          "steps": 36,
+          "trials": 921,
+          "scored": 182,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 4,
+            "shape": 0,
+            "swap": 32
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 2,
+          "stop": "calls",
+          "seconds": 0.5273791999788955
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/900afac99a941e1af34fdf6084634e68adc4597a377bda69240b267f91bd3155",
+          "initial_energy": 0.15141838498203164,
+          "after_root_energy": 0.15141838498203164,
+          "best_energy": 0.15141838498203164,
+          "steps": 36,
+          "trials": 927,
+          "scored": 188,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 4,
+            "compact": 0,
+            "shape": 0,
+            "swap": 32
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 2,
+          "stop": "calls",
+          "seconds": 0.4959401999367401
+        }
+      },
+      "parent": 1.138546104724023,
+      "finetuned": 1.138546104724023
+    },
+    {
+      "group": "f6cf8c38b10ada90:14",
+      "blocks": 110,
+      "initial_seconds": 5.823819699930027,
+      "v020": 1.1440277610586476,
+      "metrics": {
+        "v020": {
+          "cost": 1.1440277610586476,
+          "feasible": true,
+          "wire": 320.665393878274,
+          "area": 37599.781796336174,
+          "wire_gap": 0.0075691527682808495,
+          "area_gap": 0.019295754617658156,
+          "boundary": 1,
+          "grouping": 1,
+          "mib": 2
+        },
+        "parent": {
+          "cost": 1.1440277610586476,
+          "feasible": true,
+          "wire": 320.665393878274,
+          "area": 37599.781796336174,
+          "wire_gap": 0.0075691527682808495,
+          "area_gap": 0.019295754617658156,
+          "boundary": 1,
+          "grouping": 1,
+          "mib": 2
+        },
+        "finetuned": {
+          "cost": 1.1440277610586476,
+          "feasible": true,
+          "wire": 320.665393878274,
+          "area": 37599.781796336174,
+          "wire_gap": 0.0075691527682808495,
+          "area_gap": 0.019295754617658156,
+          "boundary": 1,
+          "grouping": 1,
+          "mib": 2
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/d84e102082d629a6ce9c8119d7fed96971f89be17c66438773d1b348491818ac",
+          "initial_energy": 0.15355365750274902,
+          "after_root_energy": 0.15355365750274902,
+          "best_energy": 0.15355365750274902,
+          "steps": 36,
+          "trials": 877,
+          "scored": 89,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 2,
+            "shape": 0,
+            "swap": 34
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 1,
+          "stop": "calls",
+          "seconds": 0.3883625000016764
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/d84e102082d629a6ce9c8119d7fed96971f89be17c66438773d1b348491818ac",
+          "initial_energy": 0.15355365750274902,
+          "after_root_energy": 0.15355365750274902,
+          "best_energy": 0.15355365750274902,
+          "steps": 36,
+          "trials": 877,
+          "scored": 89,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 2,
+            "shape": 0,
+            "swap": 34
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 1,
+          "stop": "calls",
+          "seconds": 0.40953990002162755
+        }
+      },
+      "parent": 1.1440277610586476,
+      "finetuned": 1.1440277610586476
+    },
+    {
+      "group": "f6cf8c38b10ada90:61",
+      "blocks": 110,
+      "initial_seconds": 3.068469800055027,
+      "v020": 1.0736283965592994,
+      "metrics": {
+        "v020": {
+          "cost": 1.0736283965592994,
+          "feasible": true,
+          "wire": 328.02201312228635,
+          "area": 36635.67336892014,
+          "wire_gap": 0.0003526648513834191,
+          "area_gap": 0.0013850859346765838,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 2
+        },
+        "parent": {
+          "cost": 1.0736283965592994,
+          "feasible": true,
+          "wire": 328.02201312228635,
+          "area": 36635.67336892014,
+          "wire_gap": 0.0003526648513834191,
+          "area_gap": 0.0013850859346765838,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 2
+        },
+        "finetuned": {
+          "cost": 1.0736283965592994,
+          "feasible": true,
+          "wire": 328.02201312228635,
+          "area": 36635.67336892014,
+          "wire_gap": 0.0003526648513834191,
+          "area_gap": 0.0013850859346765838,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 2
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/fa995adbaf7cdeebfe479d689dc9886f68c91ed5f5451d1ae12733fb26fe431d",
+          "initial_energy": 0.0923237153882742,
+          "after_root_energy": 0.0923237153882742,
+          "best_energy": 0.0923237153882742,
+          "steps": 36,
+          "trials": 848,
+          "scored": 14,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 0,
+            "shape": 0,
+            "swap": 36
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.8703606999479234
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/fa995adbaf7cdeebfe479d689dc9886f68c91ed5f5451d1ae12733fb26fe431d",
+          "initial_energy": 0.0923237153882742,
+          "after_root_energy": 0.0923237153882742,
+          "best_energy": 0.0923237153882742,
+          "steps": 36,
+          "trials": 2013,
+          "scored": 2013,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 14,
+            "compact": 12,
+            "shape": 10,
+            "swap": 0
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.9549313000170514
+        }
+      },
+      "parent": 1.0736283965592994,
+      "finetuned": 1.0736283965592994
+    },
+    {
+      "group": "e650752d9e7dfbc4:54",
+      "blocks": 115,
+      "initial_seconds": 6.293479899992235,
+      "v020": 1.1956005708538147,
+      "metrics": {
+        "v020": {
+          "cost": 1.1956005708538147,
+          "feasible": true,
+          "wire": 1299.98374991133,
+          "area": 37529.128207659676,
+          "wire_gap": 0.061644578489182596,
+          "area_gap": 0.09064598104212951,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 4
+        },
+        "parent": {
+          "cost": 1.1956005708538147,
+          "feasible": true,
+          "wire": 1299.98374991133,
+          "area": 37529.128207659676,
+          "wire_gap": 0.061644578489182596,
+          "area_gap": 0.09064598104212951,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 4
+        },
+        "finetuned": {
+          "cost": 1.1951972686565393,
+          "feasible": true,
+          "wire": 1299.094745015924,
+          "area": 37529.128207659676,
+          "wire_gap": 0.06091856385436692,
+          "area_gap": 0.09064598104212951,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 4
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/8c028f89b0ad57b577fc7fac12995ec1443ed50ecff70306868cc56449708ffe",
+          "initial_energy": 0.18579379523589418,
+          "after_root_energy": 0.18579379523589418,
+          "best_energy": 0.18579379523589418,
+          "steps": 36,
+          "trials": 853,
+          "scored": 9,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 0,
+            "shape": 0,
+            "swap": 36
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 1.2143251000670716
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/8c028f89b0ad57b577fc7fac12995ec1443ed50ecff70306868cc56449708ffe",
+          "initial_energy": 0.18579379523589418,
+          "after_root_energy": 0.18579379523589418,
+          "best_energy": 0.18545545963801735,
+          "steps": 36,
+          "trials": 2400,
+          "scored": 2400,
+          "accepted": 2,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 22,
+            "compact": 2,
+            "shape": 12,
+            "swap": 0
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 3.2910544728315116e-05,
+            "compact": 0.0,
+            "shape": 0.00030542505314851143,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 1.4200136000290513
+        }
+      },
+      "parent": 1.1956005708538147,
+      "finetuned": 1.1951972686565393
+    },
+    {
+      "group": "e650752d9e7dfbc4:111",
+      "blocks": 115,
+      "initial_seconds": 8.604939899989404,
+      "v020": 1.2628211215861884,
+      "metrics": {
+        "v020": {
+          "cost": 1.2628211215861884,
+          "feasible": true,
+          "wire": 1251.6195187376902,
+          "area": 36024.78211590698,
+          "wire_gap": 0.020917400199713734,
+          "area_gap": 0.03632650928907943,
+          "boundary": 1,
+          "grouping": 2,
+          "mib": 5
+        },
+        "parent": {
+          "cost": 1.2628211215861884,
+          "feasible": true,
+          "wire": 1251.6195187376902,
+          "area": 36024.78211590698,
+          "wire_gap": 0.020917400199713734,
+          "area_gap": 0.03632650928907943,
+          "boundary": 1,
+          "grouping": 2,
+          "mib": 5
+        },
+        "finetuned": {
+          "cost": 1.2628211215861884,
+          "feasible": true,
+          "wire": 1251.6195187376902,
+          "area": 36024.78211590698,
+          "wire_gap": 0.020917400199713734,
+          "area_gap": 0.03632650928907943,
+          "boundary": 1,
+          "grouping": 2,
+          "mib": 5
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/9b9693d18ea025d1df76a4bb6c52dd4c87ed177a3ac435621bd3702638b7777c",
+          "initial_energy": 0.26294776957201665,
+          "after_root_energy": 0.26294776957201665,
+          "best_energy": 0.26294776957201665,
+          "steps": 36,
+          "trials": 834,
+          "scored": 8,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 0,
+            "shape": 0,
+            "swap": 36
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 2,
+          "stop": "calls",
+          "seconds": 0.9682648000307381
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/9b9693d18ea025d1df76a4bb6c52dd4c87ed177a3ac435621bd3702638b7777c",
+          "initial_energy": 0.26294776957201665,
+          "after_root_energy": 0.26294776957201665,
+          "best_energy": 0.26294776957201665,
+          "steps": 36,
+          "trials": 834,
+          "scored": 8,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 0,
+            "shape": 0,
+            "swap": 36
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 1,
+          "stop": "calls",
+          "seconds": 0.8400459999684244
+        }
+      },
+      "parent": 1.2628211215861884,
+      "finetuned": 1.2628211215861884
+    },
+    {
+      "group": "f4481a3f3dd4177c:6",
+      "blocks": 120,
+      "initial_seconds": 3.400834200088866,
+      "v020": 1.1720216441981532,
+      "metrics": {
+        "v020": {
+          "cost": 1.1720216441981532,
+          "feasible": true,
+          "wire": 1219.4891831756593,
+          "area": 36789.427789741836,
+          "wire_gap": -0.008255238387231235,
+          "area_gap": -0.014322479108835173,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 5
+        },
+        "parent": {
+          "cost": 1.1720216441981532,
+          "feasible": true,
+          "wire": 1219.4891831756593,
+          "area": 36789.427789741836,
+          "wire_gap": -0.008255238387231235,
+          "area_gap": -0.014322479108835173,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 5
+        },
+        "finetuned": {
+          "cost": 1.1720216441981532,
+          "feasible": true,
+          "wire": 1218.828199913343,
+          "area": 36789.427789741836,
+          "wire_gap": -0.008792780414630592,
+          "area_gap": -0.014322479108835173,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 5
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/08b6d3d4b62443b538d28feb79f26f3064dee27067f4f28e6d5ad9f7a3d310dd",
+          "initial_energy": 0.18059994656635517,
+          "after_root_energy": 0.18059994656635517,
+          "best_energy": 0.18059994656635517,
+          "steps": 36,
+          "trials": 857,
+          "scored": 9,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 0,
+            "shape": 0,
+            "swap": 36
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 1,
+          "stop": "calls",
+          "seconds": 0.6356343999505043
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/08b6d3d4b62443b538d28feb79f26f3064dee27067f4f28e6d5ad9f7a3d310dd",
+          "initial_energy": 0.18059994656635517,
+          "after_root_energy": 0.18059994656635517,
+          "best_energy": 0.180596324227938,
+          "steps": 36,
+          "trials": 2058,
+          "scored": 2040,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 20,
+            "compact": 4,
+            "shape": 11,
+            "swap": 1
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 3.6223384171640838e-06,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 0,
+          "stop": "calls",
+          "seconds": 0.6470860000699759
+        }
+      },
+      "parent": 1.1720216441981532,
+      "finetuned": 1.1720216441981532
+    },
+    {
+      "group": "f4481a3f3dd4177c:48",
+      "blocks": 120,
+      "initial_seconds": 3.4288630000082776,
+      "v020": 1.138187491738526,
+      "metrics": {
+        "v020": {
+          "cost": 1.138187491738526,
+          "feasible": true,
+          "wire": 1405.426962217595,
+          "area": 39648.40627014637,
+          "wire_gap": 0.008730270232532061,
+          "area_gap": 0.0114389354629176,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 4
+        },
+        "parent": {
+          "cost": 1.138187491738526,
+          "feasible": true,
+          "wire": 1405.426962217595,
+          "area": 39648.40627014637,
+          "wire_gap": 0.008730270232532061,
+          "area_gap": 0.0114389354629176,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 4
+        },
+        "finetuned": {
+          "cost": 1.137922435544203,
+          "feasible": true,
+          "wire": 1404.7715038324116,
+          "area": 39648.40627014637,
+          "wire_gap": 0.00825982194045644,
+          "area_gap": 0.0114389354629176,
+          "boundary": 0,
+          "grouping": 0,
+          "mib": 4
+        }
+      },
+      "refinement": {
+        "parent": {
+          "objective_id": "predicted_reference_gap/v1/e4786e455aa1e72e915f8b46cd1c2a93d905fe596ff8da75b7156b8cbf8dcd88",
+          "initial_energy": 0.14311344081773889,
+          "after_root_energy": 0.14311344081773889,
+          "best_energy": 0.14311344081773889,
+          "steps": 36,
+          "trials": 854,
+          "scored": 8,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 0,
+            "shape": 0,
+            "swap": 36
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 0,
+          "stop": "calls",
+          "seconds": 0.26156260003335774
+        },
+        "finetuned": {
+          "objective_id": "predicted_reference_gap/v1/e4786e455aa1e72e915f8b46cd1c2a93d905fe596ff8da75b7156b8cbf8dcd88",
+          "initial_energy": 0.14311344081773889,
+          "after_root_energy": 0.14311344081773889,
+          "best_energy": 0.143110351233886,
+          "steps": 36,
+          "trials": 2086,
+          "scored": 2086,
+          "accepted": 2,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 25,
+            "compact": 0,
+            "shape": 11,
+            "swap": 0
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 2.2977438501881053e-07,
+            "compact": 0.0,
+            "shape": 2.8598094678755626e-06,
+            "swap": 0.0
+          },
+          "lp_calls": 0,
+          "stop": "calls",
+          "seconds": 0.3903033999959007
+        }
+      },
+      "parent": 1.138187491738526,
+      "finetuned": 1.137922435544203
+    }
+  ]
+}
