@@ -16,6 +16,8 @@ v046 去掉几何 A 的墙钟截止。直接 A 在官方公开百题上的加权
 
 v047 在同一合法化布局上测编解码、raw、保护选择与两版多步 Q，所有候选都采用无时限 A。官方公开百题的前十六保护选择从 1.027629 降至 1.025369，全部硬合法。[官方百题对照](experiments/versions/v047_public_uncapped_topology/RESULTS.md)
 
+以含时间项的公开验证 Cost 为目标，采用 v048。它缩短 v020 形状精修，追加精确 HPWL 锥规划和保持接触的快速轴向滑动。公开百题同机复跑的 Alpha 历史中位数参考分从 v045 的 0.730815 降到 0.720274，完整 solve 从 122.943 秒降到 94.008 秒，全部硬合法。[含时百题对照](experiments/versions/v048_exact_geometry/RESULTS.md)
+
 ## 测试依赖
 
 旧初始布局测试使用 OSQP 0.6 API。若全量测试在导入 `osqp` 时失败，从仓库根目录执行：
@@ -36,6 +38,9 @@ v047 在同一合法化布局上测编解码、raw、保护选择与两版多步
 
 | 文件 | 职责 |
 |---|---|
+| [my_optimizer.py（v048）](experiments/versions/v048_exact_geometry/my_optimizer.py)、[geometry.py（v048）](experiments/versions/v048_exact_geometry/geometry.py)、[sweep.py（v048）](experiments/versions/v048_exact_geometry/sweep.py) | 官方入口、短时 A、精确线长子问题与接触成分滑动 |
+| [audit.py（v048）](experiments/versions/v048_exact_geometry/audit.py)、[CHECKPOINTS.json（v048）](experiments/versions/v048_exact_geometry/CHECKPOINTS.json)、[SELECTION.json（v048）](experiments/versions/v048_exact_geometry/SELECTION.json) | 内部同起点对照、冻结权重和预算指纹 |
+| [DESIGN.md（v048）](experiments/versions/v048_exact_geometry/DESIGN.md)、[RESULTS.md（v048）](experiments/versions/v048_exact_geometry/RESULTS.md) | 模型与适用范围、含时百题重算及复现命令 |
 | [my_optimizer.py（v047）](experiments/versions/v047_public_uncapped_topology/my_optimizer.py)、[report.py（v047）](experiments/versions/v047_public_uncapped_topology/report.py) | 同起点拓扑策略官方入口、候选记录及官方统一重评分 |
 | [CHECKPOINTS.json（v047）](experiments/versions/v047_public_uncapped_topology/CHECKPOINTS.json)、[SELECTION.json（v047）](experiments/versions/v047_public_uncapped_topology/SELECTION.json) | Transformer、参考代理和两版 Q 的冻结权重、源码及算量 |
 | [DESIGN.md（v047）](experiments/versions/v047_public_uncapped_topology/DESIGN.md)、[RESULTS.md（v047）](experiments/versions/v047_public_uncapped_topology/RESULTS.md) | 官方百题同起点对照和耗时口径 |
