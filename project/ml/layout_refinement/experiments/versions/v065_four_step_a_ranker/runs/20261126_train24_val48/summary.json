@@ -1,0 +1,3909 @@
+{
+  "training": {
+    "groups": [
+      "d561b10b82ea18a5:32",
+      "d561b10b82ea18a5:56",
+      "1bbf898083fce956:30",
+      "b9eaceca53f9d593:31",
+      "2467a0f3c3198b99:106",
+      "d7fc217294fa5874:60",
+      "12a004f246b77dce:50",
+      "12a004f246b77dce:91",
+      "19b35934741c1979:57",
+      "3b14a32333c3174d:7",
+      "58b4f4eda4705ac1:62",
+      "6d470ce40a20ba29:40",
+      "177ce4bf459cef15:30",
+      "c7f8638a193f394a:3",
+      "3047ca6d9fe99fdf:66",
+      "813c35d536c60a85:91",
+      "4f07f5a2e2c55c43:110",
+      "69aa8599b960b3dc:101",
+      "3797c907b8096010:44",
+      "e3c999580a61cf1a:34",
+      "1621eb666741ae03:50",
+      "1a8d3536683019a1:28",
+      "12c76901da21cdfa:48",
+      "d48d8add361a55f5:106"
+    ],
+    "source": {
+      "initial": "transformer_legalize_only/v1",
+      "split": "training",
+      "device": "cpu",
+      "stage_one_checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+      "legalizer_entry_sha256": "b40ec5e513e5dcec30ac7ddae9770d9d681e039518625e58f8142f4b0954e8d6",
+      "manifest_sha256": "ba49d19b72d93bf0ca5e89b889c02772f1211e087e4b4e7e71c544b43d79068a",
+      "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d"
+    },
+    "diagnostic_sha256": "2a6d986d69bb4cf0590194819a1385af05e316493661d75f67283bc22c24ee44",
+    "reference_sha256": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "source_sha256": {
+      "v065_four_step_a_ranker/train.py": "ecfc729bc0ba160fd3230f9db3b7240cde8112837381d9835914cb4ff19d0f60",
+      "v064_four_step_shortlist/search.py": "14fed2f7aa0697716432b81e10a1d08b74cec974e236c60da149bd397dce6837",
+      "v064_four_step_shortlist/audit.py": "8a889a0d3bae933a4b77cf3c0ec10af972db5cd1adcb9908f574a21b72262ffa",
+      "v053_topology_a_ranker/collection.py": "318d0714254484ed8017dbdc4f5e9e3aeaf81cf4a91c45e331d673982d46ab42",
+      "v013_calibrated_quality/models.py": "5386852f9861e5c9cd5aa1a905c3c01e9caac64092dea937c96c54c9f35ed3be",
+      "v061_uncapped_topology/search.py": "9c0a9c55bd419e09cbc80e321a8a9fa9ae6e043c3f9142e10124ad556df19bc8"
+    },
+    "seed": 2026112665,
+    "label_slots": 16,
+    "raw_slots_kept": 2,
+    "ridge": 0.05
+  },
+  "validation": {
+    "groups": [
+      "e2e9e6812e55752a:18",
+      "e2e9e6812e55752a:37",
+      "e2e9e6812e55752a:45",
+      "e2e9e6812e55752a:71",
+      "de7fa580dc8ef8f4:2",
+      "de7fa580dc8ef8f4:18",
+      "de7fa580dc8ef8f4:42",
+      "de7fa580dc8ef8f4:61",
+      "f64ebdc632280dbf:42",
+      "f64ebdc632280dbf:75",
+      "f64ebdc632280dbf:92",
+      "f64ebdc632280dbf:94",
+      "ffbbe76098a7e14a:22",
+      "ffbbe76098a7e14a:45",
+      "ffbbe76098a7e14a:96",
+      "ffbbe76098a7e14a:109",
+      "a37e4e8a03ad3025:31",
+      "a37e4e8a03ad3025:50",
+      "a37e4e8a03ad3025:89",
+      "a37e4e8a03ad3025:103",
+      "ee57b2e5ab5ed432:7",
+      "ee57b2e5ab5ed432:63",
+      "ee57b2e5ab5ed432:65",
+      "ee57b2e5ab5ed432:97",
+      "d17208012afe4417:42",
+      "d17208012afe4417:44",
+      "d17208012afe4417:47",
+      "d17208012afe4417:48",
+      "ea6eeb09ef3f11f8:5",
+      "ea6eeb09ef3f11f8:32",
+      "ea6eeb09ef3f11f8:78",
+      "ea6eeb09ef3f11f8:101",
+      "e360103701ec50b1:8",
+      "e360103701ec50b1:24",
+      "e360103701ec50b1:47",
+      "e360103701ec50b1:54",
+      "f6cf8c38b10ada90:28",
+      "f6cf8c38b10ada90:54",
+      "f6cf8c38b10ada90:101",
+      "f6cf8c38b10ada90:102",
+      "e650752d9e7dfbc4:32",
+      "e650752d9e7dfbc4:86",
+      "e650752d9e7dfbc4:90",
+      "e650752d9e7dfbc4:101",
+      "f4481a3f3dd4177c:46",
+      "f4481a3f3dd4177c:56",
+      "f4481a3f3dd4177c:69",
+      "f4481a3f3dd4177c:102"
+    ],
+    "source": {
+      "initial": "transformer_legalize_only/v1",
+      "split": "validation",
+      "device": "cpu",
+      "stage_one_checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+      "legalizer_entry_sha256": "b40ec5e513e5dcec30ac7ddae9770d9d681e039518625e58f8142f4b0954e8d6",
+      "manifest_sha256": "ba49d19b72d93bf0ca5e89b889c02772f1211e087e4b4e7e71c544b43d79068a",
+      "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d"
+    },
+    "diagnostic_sha256": "2a6d986d69bb4cf0590194819a1385af05e316493661d75f67283bc22c24ee44",
+    "reference_sha256": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "source_sha256": {
+      "v065_four_step_a_ranker/train.py": "ecfc729bc0ba160fd3230f9db3b7240cde8112837381d9835914cb4ff19d0f60",
+      "v064_four_step_shortlist/search.py": "14fed2f7aa0697716432b81e10a1d08b74cec974e236c60da149bd397dce6837",
+      "v064_four_step_shortlist/audit.py": "8a889a0d3bae933a4b77cf3c0ec10af972db5cd1adcb9908f574a21b72262ffa",
+      "v053_topology_a_ranker/collection.py": "318d0714254484ed8017dbdc4f5e9e3aeaf81cf4a91c45e331d673982d46ab42",
+      "v013_calibrated_quality/models.py": "5386852f9861e5c9cd5aa1a905c3c01e9caac64092dea937c96c54c9f35ed3be",
+      "v061_uncapped_topology/search.py": "9c0a9c55bd419e09cbc80e321a8a9fa9ae6e043c3f9142e10124ad556df19bc8"
+    },
+    "seed": 2026112665,
+    "label_slots": 16,
+    "raw_slots_kept": 2,
+    "ridge": 0.05,
+    "model_sha256": "0d59fcb96585b993cc5f7122ca3c86064c493993fa15dbd73f20d16654817390",
+    "validation_seed": 2026112666
+  },
+  "training_labels": 368,
+  "positive_training_labels": 42,
+  "training_cases_with_positive": 11,
+  "training_a_calls": 392,
+  "training_initialization_seconds": 18.861931600025855,
+  "validation_initialization_seconds": 1.8236474000150338,
+  "model": "checkpoints/20261126_train24_val48/ranker.npz",
+  "model_sha256": "0d59fcb96585b993cc5f7122ca3c86064c493993fa15dbd73f20d16654817390",
+  "changed_shortlists": 41,
+  "validation_unique_a_calls": 239,
+  "summary": {
+    "direct": {
+      "weighted": 1.1979102654492866,
+      "relative_cost_percent": 0.9703328354949248,
+      "wins_ties_losses": [
+        0,
+        37,
+        11
+      ],
+      "relative_ci95_percent": [
+        0.03680675288728619,
+        2.067020803341671
+      ],
+      "a_calls": 48,
+      "shape_modes": 384,
+      "solve_seconds": 10792.717311000451,
+      "geometry_seconds": 2667.9614628000418,
+      "selection_seconds": 0.0
+    },
+    "raw3": {
+      "weighted": 1.1863982536345323,
+      "relative_cost_percent": 0.0,
+      "wins_ties_losses": [
+        0,
+        48,
+        0
+      ],
+      "relative_ci95_percent": [
+        0.0,
+        0.0
+      ],
+      "a_calls": 183,
+      "shape_modes": 1464,
+      "solve_seconds": 11109.58150900167,
+      "geometry_seconds": 2942.8078536993125,
+      "selection_seconds": 0.16156750079244375
+    },
+    "soft3": {
+      "weighted": 1.1862605271809425,
+      "relative_cost_percent": -0.011608787619832306,
+      "wins_ties_losses": [
+        2,
+        46,
+        0
+      ],
+      "relative_ci95_percent": [
+        -0.034541743714558426,
+        0.0
+      ],
+      "a_calls": 183,
+      "shape_modes": 1464,
+      "solve_seconds": 11111.34604390082,
+      "geometry_seconds": 2941.279815399088,
+      "selection_seconds": 3.454140700167045
+    },
+    "ranker3": {
+      "weighted": 1.1862830178805752,
+      "relative_cost_percent": -0.009713075150274975,
+      "wins_ties_losses": [
+        3,
+        44,
+        1
+      ],
+      "relative_ci95_percent": [
+        -0.02314849204903019,
+        0.0004180078179810695
+      ],
+      "a_calls": 183,
+      "shape_modes": 1464,
+      "solve_seconds": 11111.981165902456,
+      "geometry_seconds": 2941.662597699673,
+      "selection_seconds": 3.706480401218869
+    }
+  },
+  "rows": [
+    {
+      "group": "e2e9e6812e55752a:18",
+      "blocks": 21,
+      "legalizer_sha256": "4605eb25f693b4dcc3331d65df5c6ae761589ac8a69a95ccf00630ea9e31f216",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 142,
+        "encoding_error": null,
+        "seconds": 0.31896349997259676
+      },
+      "pool_size": 62,
+      "unique_a_calls": 6,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 0.36895899986848235,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 0.7415960999205709
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 1.4770753998309374,
+          "topology_seconds": 0.31896349997259676,
+          "selection_seconds": 0.0021644999505952,
+          "solve_seconds": 2.170840499806218
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            5,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 1.4399308997672051,
+          "topology_seconds": 0.31896349997259676,
+          "selection_seconds": 0.021718100062571466,
+          "solve_seconds": 2.153249599854462
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            52
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 1.6654062998713925,
+          "topology_seconds": 0.31896349997259676,
+          "selection_seconds": 0.029644700000062585,
+          "solve_seconds": 2.3866515998961404
+        }
+      },
+      "direct": 1.3602823761150602,
+      "raw3": 1.3602823761150602,
+      "soft3": 1.3602823761150602,
+      "ranker3": 1.3602823761150602
+    },
+    {
+      "group": "e2e9e6812e55752a:37",
+      "blocks": 21,
+      "legalizer_sha256": "651853c152d1cae3cdd1b7271b328dcacfdfe1c13042a61f133f2ca9d9e85ad6",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 156,
+        "encoding_error": null,
+        "seconds": 0.36874669999815524
+      },
+      "pool_size": 27,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 0.4238798998994753,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 1.0705816998379305
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 1.6579449998680502,
+          "topology_seconds": 0.36874669999815524,
+          "selection_seconds": 0.014095500111579895,
+          "solve_seconds": 2.6874889999162406
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            4
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 1.5383549998514354,
+          "topology_seconds": 0.36874669999815524,
+          "selection_seconds": 0.01740709994919598,
+          "solve_seconds": 2.571210599737242
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 1.6579449998680502,
+          "topology_seconds": 0.36874669999815524,
+          "selection_seconds": 0.0018629999831318855,
+          "solve_seconds": 2.6752564997877926
+        }
+      },
+      "direct": 1.5056264590851367,
+      "soft3": 1.5056264590851367,
+      "ranker3": 1.5056264590851367,
+      "raw3": 1.5056264590851367
+    },
+    {
+      "group": "e2e9e6812e55752a:45",
+      "blocks": 21,
+      "legalizer_sha256": "1b085bbfafb77554f7ab23df2cb194454d7a4155a9b30960b0b9201dc6e93f35",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 142,
+        "encoding_error": null,
+        "seconds": 0.43632149999029934
+      },
+      "pool_size": 77,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 0.49006009998265654,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 1.194165199995041
+        },
+        "ranker3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            70
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 1.7385018998757005,
+          "topology_seconds": 0.43632149999029934,
+          "selection_seconds": 0.0402689001057297,
+          "solve_seconds": 2.919197399984114
+        },
+        "raw3": {
+          "rank": 3,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 1.7950512999668717,
+          "topology_seconds": 0.43632149999029934,
+          "selection_seconds": 0.002065200009383261,
+          "solve_seconds": 2.9375430999789387
+        },
+        "soft3": {
+          "rank": 3,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 1.7950512999668717,
+          "topology_seconds": 0.43632149999029934,
+          "selection_seconds": 0.033809800050221384,
+          "solve_seconds": 2.969287700019777
+        }
+      },
+      "direct": 1.4292400324179777,
+      "ranker3": 1.4292400324179777,
+      "raw3": 1.4292400324179777,
+      "soft3": 1.4292400324179777
+    },
+    {
+      "group": "e2e9e6812e55752a:71",
+      "blocks": 21,
+      "legalizer_sha256": "4588efb8522bce2e925ae8e266fa454f697a8f50113a44ff3dd7ec95850aec9f",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 332,
+        "encoding_error": null,
+        "seconds": 0.6319352999562398
+      },
+      "pool_size": 30,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 2.0266044000163674,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 2.4179563000798225
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.0267656999640167,
+          "topology_seconds": 0.6319352999562398,
+          "selection_seconds": 0.0023812000872567296,
+          "solve_seconds": 4.052434100070968
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.0267656999640167,
+          "topology_seconds": 0.6319352999562398,
+          "selection_seconds": 0.015613000025041401,
+          "solve_seconds": 4.065665900008753
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            29
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.284101100056432,
+          "topology_seconds": 0.6319352999562398,
+          "selection_seconds": 0.019310699892230332,
+          "solve_seconds": 4.326698999968357
+        }
+      },
+      "direct": 1.4211338080616092,
+      "raw3": 1.4211338080616092,
+      "soft3": 1.4211338080616092,
+      "ranker3": 1.4211338080616092
+    },
+    {
+      "group": "de7fa580dc8ef8f4:2",
+      "blocks": 29,
+      "legalizer_sha256": "5d05536cec60cc3b6b107363fa59b5de1516d94b6565f75ee7fd94d6cc451629",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 156,
+        "encoding_error": null,
+        "seconds": 0.33988500002305955
+      },
+      "pool_size": 33,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 0.6275367999915034,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 1.434229000005871
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 2.045891599962488,
+          "topology_seconds": 0.33988500002305955,
+          "selection_seconds": 0.011135999928228557,
+          "solve_seconds": 3.2036047999281436
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            33
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 2.10364959994331,
+          "topology_seconds": 0.33988500002305955,
+          "selection_seconds": 0.01365460001397878,
+          "solve_seconds": 3.263881399994716
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 2.045891599962488,
+          "topology_seconds": 0.33988500002305955,
+          "selection_seconds": 0.0015469000209122896,
+          "solve_seconds": 3.1940157000208274
+        }
+      },
+      "direct": 1.3006855768947,
+      "soft3": 1.3006855768947,
+      "ranker3": 1.3006855768947,
+      "raw3": 1.3006855768947
+    },
+    {
+      "group": "de7fa580dc8ef8f4:18",
+      "blocks": 29,
+      "legalizer_sha256": "b39b7400a2c015ff93eedb53df9d9e339c9187279915fcb125417330d1298903",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 245,
+        "encoding_error": null,
+        "seconds": 0.3941179000539705
+      },
+      "pool_size": 52,
+      "unique_a_calls": 6,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 0.5121609999332577,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 0.9852607999928296
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            21
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 2.4013566999929026,
+          "topology_seconds": 0.3941179000539705,
+          "selection_seconds": 0.02133530005812645,
+          "solve_seconds": 3.2899097001645714
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 2.1743485998595133,
+          "topology_seconds": 0.3941179000539705,
+          "selection_seconds": 0.0015422999858856201,
+          "solve_seconds": 3.0431085999589413
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            10,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 2.062091999920085,
+          "topology_seconds": 0.3941179000539705,
+          "selection_seconds": 0.016819900018163025,
+          "solve_seconds": 2.9461296000517905
+        }
+      },
+      "direct": 1.4462979371810132,
+      "ranker3": 1.4462979371810132,
+      "raw3": 1.4462979371810132,
+      "soft3": 1.4462979371810132
+    },
+    {
+      "group": "de7fa580dc8ef8f4:42",
+      "blocks": 29,
+      "legalizer_sha256": "04d11e506b14fdd8093462b14c1c9952ea868b2f633240a0d88322458a7f259d",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 262,
+        "encoding_error": null,
+        "seconds": 0.40509790007490665
+      },
+      "pool_size": 48,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 0.5644120000069961,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 1.0482886999379843
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 2.2467302000150084,
+          "topology_seconds": 0.40509790007490665,
+          "selection_seconds": 0.0018758000805974007,
+          "solve_seconds": 3.1375806001015007
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 2.2467302000150084,
+          "topology_seconds": 0.40509790007490665,
+          "selection_seconds": 0.017446300014853477,
+          "solve_seconds": 3.153151100035757
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            27
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 2.1670748001197353,
+          "topology_seconds": 0.40509790007490665,
+          "selection_seconds": 0.020328800077550113,
+          "solve_seconds": 3.0763782002031803
+        }
+      },
+      "direct": 1.4549914146182013,
+      "raw3": 1.4549914146182013,
+      "soft3": 1.4549914146182013,
+      "ranker3": 1.4549914146182013
+    },
+    {
+      "group": "de7fa580dc8ef8f4:61",
+      "blocks": 29,
+      "legalizer_sha256": "f2a678ba819b460bda727de236ca2bba4b71544bb349a8002194699574709512",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 126,
+        "encoding_error": null,
+        "seconds": 0.33708630001638085
+      },
+      "pool_size": 57,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 0.44185039994772524,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 0.9121533998986706
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 2.0607142000226304,
+          "topology_seconds": 0.33708630001638085,
+          "selection_seconds": 0.019653900060802698,
+          "solve_seconds": 2.8877574000507593
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            49
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 2.008778899908066,
+          "topology_seconds": 0.33708630001638085,
+          "selection_seconds": 0.022701100097037852,
+          "solve_seconds": 2.83886929997243
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 2.0607142000226304,
+          "topology_seconds": 0.33708630001638085,
+          "selection_seconds": 0.0016559000359848142,
+          "solve_seconds": 2.8697594000259414
+        }
+      },
+      "direct": 1.1549358939691174,
+      "soft3": 1.1549358939691174,
+      "ranker3": 1.1549358939691174,
+      "raw3": 1.1549358939691174
+    },
+    {
+      "group": "f64ebdc632280dbf:42",
+      "blocks": 40,
+      "legalizer_sha256": "bcfb714e17acc2face5a237cb33fe9776f1a7391eec42d9884c0e538c75cca9f",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 106,
+        "topology_trials": 447,
+        "encoding_error": null,
+        "seconds": 0.7720066000474617
+      },
+      "pool_size": 63,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 0.7660491999704391,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 1.749078799970448
+        },
+        "ranker3": {
+          "rank": 22,
+          "ranks": [
+            1,
+            2,
+            22
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.1421453999355435,
+          "topology_seconds": 0.7720066000474617,
+          "selection_seconds": 0.029595000203698874,
+          "solve_seconds": 4.926776600186713
+        },
+        "raw3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.089335799915716,
+          "topology_seconds": 0.7720066000474617,
+          "selection_seconds": 0.0021416000090539455,
+          "solve_seconds": 4.846513599972241
+        },
+        "soft3": {
+          "rank": 22,
+          "ranks": [
+            1,
+            22,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.1421453999355435,
+          "topology_seconds": 0.7720066000474617,
+          "selection_seconds": 0.025784400175325572,
+          "solve_seconds": 4.92296600015834
+        }
+      },
+      "direct": 1.3342146857138522,
+      "ranker3": 1.3103185430275461,
+      "raw3": 1.3269971542449488,
+      "soft3": 1.3103185430275461
+    },
+    {
+      "group": "f64ebdc632280dbf:75",
+      "blocks": 40,
+      "legalizer_sha256": "ab093c783dbbffc5afff1d16cfc4e354bd3cdeec7eb628c2c156a26a6991d57b",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 179,
+        "encoding_error": null,
+        "seconds": 0.5128765000263229
+      },
+      "pool_size": 97,
+      "unique_a_calls": 6,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 1.037763100117445,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 2.021025700145401
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.717665200238116,
+          "topology_seconds": 0.5128765000263229,
+          "selection_seconds": 0.0022955999011173844,
+          "solve_seconds": 5.216099900193512
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            30,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.8985128002241254,
+          "topology_seconds": 0.5128765000263229,
+          "selection_seconds": 0.03797389997635037,
+          "solve_seconds": 5.432625800254755
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            79
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.73750090028625,
+          "topology_seconds": 0.5128765000263229,
+          "selection_seconds": 0.04283480008598417,
+          "solve_seconds": 5.276474800426513
+        }
+      },
+      "direct": 1.2646843298004933,
+      "raw3": 1.2646843298004933,
+      "soft3": 1.2646843298004933,
+      "ranker3": 1.2646843298004933
+    },
+    {
+      "group": "f64ebdc632280dbf:92",
+      "blocks": 40,
+      "legalizer_sha256": "7b8ef7d34b0cff262fc9f07679c064137ffa713b0b7d7b1086e6936a6c409157",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 266,
+        "encoding_error": null,
+        "seconds": 0.6089259999571368
+      },
+      "pool_size": 106,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 0.7823888000566512,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 1.7840265000704676
+        },
+        "soft3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.1069445001194254,
+          "topology_seconds": 0.6089259999571368,
+          "selection_seconds": 0.06113929988350719,
+          "solve_seconds": 4.778647499973886
+        },
+        "ranker3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            70
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.1349351002136245,
+          "topology_seconds": 0.6089259999571368,
+          "selection_seconds": 0.0676382000092417,
+          "solve_seconds": 4.813137000193819
+        },
+        "raw3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.1069445001194254,
+          "topology_seconds": 0.6089259999571368,
+          "selection_seconds": 0.002706600003875792,
+          "solve_seconds": 4.720214800094254
+        }
+      },
+      "direct": 1.3547037950293508,
+      "soft3": 1.3471156967001219,
+      "ranker3": 1.3471156967001219,
+      "raw3": 1.3471156967001219
+    },
+    {
+      "group": "f64ebdc632280dbf:94",
+      "blocks": 40,
+      "legalizer_sha256": "f2116fe51a2dafd37323932af46762a72d44f001e950bc8ab070d5c9c5db007e",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 84,
+        "topology_trials": 448,
+        "encoding_error": null,
+        "seconds": 0.642369500012137
+      },
+      "pool_size": 37,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 0.9843056000536308,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 2.1495678001083434
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            19
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.736523099942133,
+          "topology_seconds": 0.642369500012137,
+          "selection_seconds": 0.019430699991062284,
+          "solve_seconds": 5.563585500000045
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.869773600017652,
+          "topology_seconds": 0.642369500012137,
+          "selection_seconds": 0.0016931999707594514,
+          "solve_seconds": 5.679098500055261
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.869773600017652,
+          "topology_seconds": 0.642369500012137,
+          "selection_seconds": 0.016484000021591783,
+          "solve_seconds": 5.693889300106093
+        }
+      },
+      "direct": 1.3926213400343075,
+      "ranker3": 1.3926213400343075,
+      "raw3": 1.3926213400343075,
+      "soft3": 1.3926213400343075
+    },
+    {
+      "group": "ffbbe76098a7e14a:22",
+      "blocks": 50,
+      "legalizer_sha256": "b821a719eaa1f73c45466f7f484a673270bdcc2feb10d425b44abcda1490aee4",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 229,
+        "encoding_error": null,
+        "seconds": 0.7472479999996722
+      },
+      "pool_size": 77,
+      "unique_a_calls": 6,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 1.1212163000600412,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 1.7084525000536814
+        },
+        "raw3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.571213600109331,
+          "topology_seconds": 0.7472479999996722,
+          "selection_seconds": 0.0020955000072717667,
+          "solve_seconds": 5.907793300109915
+        },
+        "soft3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            29,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.430290800053626,
+          "topology_seconds": 0.7472479999996722,
+          "selection_seconds": 0.0417632000753656,
+          "solve_seconds": 5.806538200122304
+        },
+        "ranker3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            21
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.562013600021601,
+          "topology_seconds": 0.7472479999996722,
+          "selection_seconds": 0.04690780001692474,
+          "solve_seconds": 5.943405600031838
+        }
+      },
+      "direct": 1.2569962066425984,
+      "raw3": 1.2568796241939901,
+      "soft3": 1.2568796241939901,
+      "ranker3": 1.2568796241939901
+    },
+    {
+      "group": "ffbbe76098a7e14a:45",
+      "blocks": 50,
+      "legalizer_sha256": "3ab399e7288944da907a03daccdf39879d1aebc0020c0208c68f5fd6b0a21869",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 130,
+        "encoding_error": null,
+        "seconds": 0.43868050002492964
+      },
+      "pool_size": 87,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 1.2407762999646366,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 1.867471699952148
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.777477800031193,
+          "topology_seconds": 0.43868050002492964,
+          "selection_seconds": 0.038961200043559074,
+          "solve_seconds": 5.881814900087193
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            45
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.700840899953619,
+          "topology_seconds": 0.43868050002492964,
+          "selection_seconds": 0.0436943001113832,
+          "solve_seconds": 5.809911100077443
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.777477800031193,
+          "topology_seconds": 0.43868050002492964,
+          "selection_seconds": 0.003799400059506297,
+          "solve_seconds": 5.84665310010314
+        }
+      },
+      "direct": 1.2618238060756062,
+      "soft3": 1.2618238060756062,
+      "ranker3": 1.2618238060756062,
+      "raw3": 1.2618238060756062
+    },
+    {
+      "group": "ffbbe76098a7e14a:96",
+      "blocks": 50,
+      "legalizer_sha256": "ffea1c7b240b8c1016c1afed6b8b2e750b0bce9e9595ef9ea3629086396187c0",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 198,
+        "encoding_error": null,
+        "seconds": 0.460604100022465
+      },
+      "pool_size": 68,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 1.0257498000282794,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 1.6664234000490978
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            7
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.251979399938136,
+          "topology_seconds": 0.460604100022465,
+          "selection_seconds": 0.03987139998935163,
+          "solve_seconds": 5.393128499970771
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.306974899955094,
+          "topology_seconds": 0.460604100022465,
+          "selection_seconds": 0.0019932000432163477,
+          "solve_seconds": 5.410245800041594
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.306974899955094,
+          "topology_seconds": 0.460604100022465,
+          "selection_seconds": 0.0356442000484094,
+          "solve_seconds": 5.443896800046787
+        }
+      },
+      "direct": 1.298946023711067,
+      "ranker3": 1.298946023711067,
+      "raw3": 1.298946023711067,
+      "soft3": 1.298946023711067
+    },
+    {
+      "group": "ffbbe76098a7e14a:109",
+      "blocks": 50,
+      "legalizer_sha256": "717a396c389586f4bf7687233dde2541e520de5efc7237022e61724f7152bb49",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 370,
+        "encoding_error": null,
+        "seconds": 0.8192405999870971
+      },
+      "pool_size": 27,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 0.9611754999496043,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 1.6977419999893755
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.876392199890688,
+          "topology_seconds": 0.8192405999870971,
+          "selection_seconds": 0.0026679999427869916,
+          "solve_seconds": 5.434867299860343
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.876392199890688,
+          "topology_seconds": 0.8192405999870971,
+          "selection_seconds": 0.01337449997663498,
+          "solve_seconds": 5.445573799894191
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            25
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 3.9448417999083176,
+          "topology_seconds": 0.8192405999870971,
+          "selection_seconds": 0.01720920007210225,
+          "solve_seconds": 5.517858100007288
+        }
+      },
+      "direct": 1.2214027581601699,
+      "raw3": 1.2214027581601699,
+      "soft3": 1.2214027581601699,
+      "ranker3": 1.2214027581601699
+    },
+    {
+      "group": "a37e4e8a03ad3025:31",
+      "blocks": 60,
+      "legalizer_sha256": "8c65ea2e25da6222d09a84d6e6279ecb7f2e78ea470b331ab4e5e57722c0e2d2",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 165,
+        "encoding_error": null,
+        "seconds": 0.5939457999775186
+      },
+      "pool_size": 111,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 1.3005385999567807,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 2.0561448000371456
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            3,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.736996199819259,
+          "topology_seconds": 0.5939457999775186,
+          "selection_seconds": 0.10197869990952313,
+          "solve_seconds": 6.188526899786666
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            59
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.97561349987518,
+          "topology_seconds": 0.5939457999775186,
+          "selection_seconds": 0.11178079980891198,
+          "solve_seconds": 6.436946299741976
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.736996199819259,
+          "topology_seconds": 0.5939457999775186,
+          "selection_seconds": 0.0031808001222088933,
+          "solve_seconds": 6.089728999999352
+        }
+      },
+      "direct": 1.3523092200682991,
+      "soft3": 1.3523092200682991,
+      "ranker3": 1.3523092200682991,
+      "raw3": 1.3523092200682991
+    },
+    {
+      "group": "a37e4e8a03ad3025:50",
+      "blocks": 60,
+      "legalizer_sha256": "90423d22755dfccccb4780111be993d1017f47d0d7feacdd4195fd1b00e7febd",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 103,
+        "topology_trials": 441,
+        "encoding_error": null,
+        "seconds": 0.8802848000777885
+      },
+      "pool_size": 50,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 1.5266705999383703,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 2.2735876999795437
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            15
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 6.23939420003444,
+          "topology_seconds": 0.8802848000777885,
+          "selection_seconds": 0.03252979996614158,
+          "solve_seconds": 7.899125900119543
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 6.159896899946034,
+          "topology_seconds": 0.8802848000777885,
+          "selection_seconds": 0.002343200147151947,
+          "solve_seconds": 7.789442000212148
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 6.159896899946034,
+          "topology_seconds": 0.8802848000777885,
+          "selection_seconds": 0.028763100039213896,
+          "solve_seconds": 7.81586190010421
+        }
+      },
+      "direct": 1.2345985950181075,
+      "ranker3": 1.2345985950181075,
+      "raw3": 1.2345985950181075,
+      "soft3": 1.2345985950181075
+    },
+    {
+      "group": "a37e4e8a03ad3025:89",
+      "blocks": 60,
+      "legalizer_sha256": "5658f21ce8bbebe5c5295c7481a590921ffd6438eb1f4acfbae6eb92c7fea035",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 181,
+        "encoding_error": null,
+        "seconds": 0.5920969999860972
+      },
+      "pool_size": 85,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 1.4083395000780001,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 2.134830400114879
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 5.660436999984086,
+          "topology_seconds": 0.5920969999860972,
+          "selection_seconds": 0.0030017999233677983,
+          "solve_seconds": 6.9820266999304295
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 5.660436999984086,
+          "topology_seconds": 0.5920969999860972,
+          "selection_seconds": 0.05357770016416907,
+          "solve_seconds": 7.032602600171231
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            77
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 5.716981900040992,
+          "topology_seconds": 0.5920969999860972,
+          "selection_seconds": 0.05874720017891377,
+          "solve_seconds": 7.0943170002428815
+        }
+      },
+      "direct": 1.2595685362456337,
+      "raw3": 1.2595685362456337,
+      "soft3": 1.2595685362456337,
+      "ranker3": 1.2595685362456337
+    },
+    {
+      "group": "a37e4e8a03ad3025:103",
+      "blocks": 60,
+      "legalizer_sha256": "cc857896e92c8fda2445505fa477fc0d152fe2b64fc84fe6fd007b8f1b19f23d",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 244,
+        "encoding_error": null,
+        "seconds": 0.6040653999662027
+      },
+      "pool_size": 56,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 0.9490071000764146,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 2.583027800079435
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.680961000151001,
+          "topology_seconds": 0.6040653999662027,
+          "selection_seconds": 0.03241409990005195,
+          "solve_seconds": 6.951461200020276
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            16
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.734733400284313,
+          "topology_seconds": 0.6040653999662027,
+          "selection_seconds": 0.03575329983141273,
+          "solve_seconds": 7.0085728000849485
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.680961000151001,
+          "topology_seconds": 0.6040653999662027,
+          "selection_seconds": 0.0026057000504806638,
+          "solve_seconds": 6.921652800170705
+        }
+      },
+      "direct": 1.468892743908122,
+      "soft3": 1.468892743908122,
+      "ranker3": 1.468892743908122,
+      "raw3": 1.468892743908122
+    },
+    {
+      "group": "ee57b2e5ab5ed432:7",
+      "blocks": 70,
+      "legalizer_sha256": "edd6a52f9f32477c1142cd41d86134c25519b9976ee8de894dea221b037461fa",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 210,
+        "encoding_error": null,
+        "seconds": 0.9185054000699893
+      },
+      "pool_size": 56,
+      "unique_a_calls": 6,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 1.8468167999526486,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 6.605735499993898
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            8
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 7.563918499974534,
+          "topology_seconds": 0.9185054000699893,
+          "selection_seconds": 0.0661168999504298,
+          "solve_seconds": 13.307459500036202
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 7.525735199917108,
+          "topology_seconds": 0.9185054000699893,
+          "selection_seconds": 0.0044408999383449554,
+          "solve_seconds": 13.207600199966691
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            21,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 7.261096099973656,
+          "topology_seconds": 0.9185054000699893,
+          "selection_seconds": 0.05964250001125038,
+          "solve_seconds": 12.998162700096145
+        }
+      },
+      "direct": 1.0965394296881747,
+      "ranker3": 1.0965394296881747,
+      "raw3": 1.0965394296881747,
+      "soft3": 1.0965394296881747
+    },
+    {
+      "group": "ee57b2e5ab5ed432:63",
+      "blocks": 70,
+      "legalizer_sha256": "72aeaf3abcd17e4801103b2f2ff6b6d7c39451f8978328b134b8ebef92d822ea",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 266,
+        "encoding_error": null,
+        "seconds": 7.100393800064921
+      },
+      "pool_size": 72,
+      "unique_a_calls": 6,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 2573.3392132999143,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 10618.158207299886
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 2587.099230899941,
+          "topology_seconds": 7.100393800064921,
+          "selection_seconds": 0.008198900031857193,
+          "solve_seconds": 10639.02681760001
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            44,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 2586.3509572998155,
+          "topology_seconds": 7.100393800064921,
+          "selection_seconds": 0.8142406998667866,
+          "solve_seconds": 10639.08458579972
+        },
+        "ranker3": {
+          "rank": 14,
+          "ranks": [
+            1,
+            2,
+            14
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 2586.213406199822,
+          "topology_seconds": 7.100393800064921,
+          "selection_seconds": 0.8349503999343142,
+          "solve_seconds": 10638.967744399793
+        }
+      },
+      "direct": 1.1506804515125504,
+      "raw3": 1.1506804515125504,
+      "soft3": 1.1506804515125504,
+      "ranker3": 1.122390269864833
+    },
+    {
+      "group": "ee57b2e5ab5ed432:65",
+      "blocks": 70,
+      "legalizer_sha256": "069e09579319ba3dd010ebca5d775706bc9044ede40563e522a5324f02f86a5a",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 224,
+        "encoding_error": null,
+        "seconds": 0.7939458000473678
+      },
+      "pool_size": 59,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 1.6763142000418156,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 3.0070654000155628
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 8.291418300010264,
+          "topology_seconds": 0.7939458000473678,
+          "selection_seconds": 0.05379730009008199,
+          "solve_seconds": 10.46991260012146
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            20
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 6.954680500086397,
+          "topology_seconds": 0.7939458000473678,
+          "selection_seconds": 0.05805980006698519,
+          "solve_seconds": 9.137437300174497
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 8.291418300010264,
+          "topology_seconds": 0.7939458000473678,
+          "selection_seconds": 0.003597400151193142,
+          "solve_seconds": 10.419712700182572
+        }
+      },
+      "direct": 1.123293430327997,
+      "soft3": 1.123293430327997,
+      "ranker3": 1.123293430327997,
+      "raw3": 1.123293430327997
+    },
+    {
+      "group": "ee57b2e5ab5ed432:97",
+      "blocks": 70,
+      "legalizer_sha256": "2569c54d2c9fce01e1b623a12500ae99ee8233bf759c14bfae6921379f2f4af7",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 339,
+        "encoding_error": null,
+        "seconds": 0.9305140000069514
+      },
+      "pool_size": 54,
+      "unique_a_calls": 6,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 1.2380457000108436,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 2.7896251000929624
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            24
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.5846291000489146,
+          "topology_seconds": 0.9305140000069514,
+          "selection_seconds": 0.03151090000756085,
+          "solve_seconds": 7.098233400145546
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 4.739626300055534,
+          "topology_seconds": 0.9305140000069514,
+          "selection_seconds": 0.001624200027436018,
+          "solve_seconds": 7.22334390017204
+        },
+        "soft3": {
+          "rank": 46,
+          "ranks": [
+            1,
+            46,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 5.008498800103553,
+          "topology_seconds": 0.9305140000069514,
+          "selection_seconds": 0.028773500001989305,
+          "solve_seconds": 7.519365700194612
+        }
+      },
+      "direct": 1.2232710027116729,
+      "ranker3": 1.2232710027116729,
+      "raw3": 1.2232710027116729,
+      "soft3": 1.1377926848835958
+    },
+    {
+      "group": "d17208012afe4417:42",
+      "blocks": 80,
+      "legalizer_sha256": "cd7e771ef42d3dbd986283eacdae75ec157a04e62a3fc2a127de093d9f99dffc",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 321,
+        "encoding_error": null,
+        "seconds": 0.8331585000269115
+      },
+      "pool_size": 90,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": false,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 1.5601094000739977,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 2.4681732001481578
+        },
+        "raw3": {
+          "rank": 3,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 6.0526706002419814,
+          "topology_seconds": 0.8331585000269115,
+          "selection_seconds": 0.0017980000702664256,
+          "solve_seconds": 7.7956909004133195
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            45,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 6.359623300144449,
+          "topology_seconds": 0.8331585000269115,
+          "selection_seconds": 0.061025699833408,
+          "solve_seconds": 8.161871300078928
+        },
+        "ranker3": {
+          "rank": 3,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 6.0526706002419814,
+          "topology_seconds": 0.8331585000269115,
+          "selection_seconds": 0.06469270004890859,
+          "solve_seconds": 7.858585600391962
+        }
+      },
+      "direct": 1.2263982635139905,
+      "raw3": 1.2263982635139905,
+      "soft3": 1.2263982635139905,
+      "ranker3": 1.2263982635139905
+    },
+    {
+      "group": "d17208012afe4417:44",
+      "blocks": 80,
+      "legalizer_sha256": "3c643f8c668200ab6f0030366b5fad1bbaa196bdb5f8f1198452747661c2e410",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 244,
+        "encoding_error": null,
+        "seconds": 0.5527624000096694
+      },
+      "pool_size": 82,
+      "unique_a_calls": 4,
+      "raw_and_ranker_differ": false,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 1.4885026999982074,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 2.547482099966146
+        },
+        "soft3": {
+          "rank": 2,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 6.340652799932286,
+          "topology_seconds": 0.5527624000096694,
+          "selection_seconds": 0.05390379996970296,
+          "solve_seconds": 8.006298399879597
+        },
+        "ranker3": {
+          "rank": 2,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 6.340652799932286,
+          "topology_seconds": 0.5527624000096694,
+          "selection_seconds": 0.05736929993145168,
+          "solve_seconds": 8.009763899841346
+        },
+        "raw3": {
+          "rank": 2,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 6.340652799932286,
+          "topology_seconds": 0.5527624000096694,
+          "selection_seconds": 0.002476799883879721,
+          "solve_seconds": 7.954871399793774
+        }
+      },
+      "direct": 1.177349006156492,
+      "soft3": 1.177349006156492,
+      "ranker3": 1.177349006156492,
+      "raw3": 1.177349006156492
+    },
+    {
+      "group": "d17208012afe4417:47",
+      "blocks": 80,
+      "legalizer_sha256": "2bdd35faa76aecdefb008149995c92a966ed029f2f35b381e7f5e5b7e5649884",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 208,
+        "encoding_error": null,
+        "seconds": 0.4718963000923395
+      },
+      "pool_size": 101,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 1.3270383999915794,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 2.297227800008841
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            21
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 5.5908520999364555,
+          "topology_seconds": 0.4718963000923395,
+          "selection_seconds": 0.06056320003699511,
+          "solve_seconds": 7.093501000083052
+        },
+        "raw3": {
+          "rank": 3,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 5.7332048000535,
+          "topology_seconds": 0.4718963000923395,
+          "selection_seconds": 0.002288200077600777,
+          "solve_seconds": 7.177578700240701
+        },
+        "soft3": {
+          "rank": 3,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 5.7332048000535,
+          "topology_seconds": 0.4718963000923395,
+          "selection_seconds": 0.056714999955147505,
+          "solve_seconds": 7.232005500118248
+        }
+      },
+      "direct": 1.2383690131673,
+      "ranker3": 1.2383690131673,
+      "raw3": 1.2370950844673394,
+      "soft3": 1.2370950844673394
+    },
+    {
+      "group": "d17208012afe4417:48",
+      "blocks": 80,
+      "legalizer_sha256": "a3208e1f24aa0a85cd48397358cb3a3ed3c637db41cd4b858b8f7674154b522b",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 390,
+        "encoding_error": null,
+        "seconds": 0.8220772000495344
+      },
+      "pool_size": 94,
+      "unique_a_calls": 6,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 1.442392299999483,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 2.46224930009339
+        },
+        "raw3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 7.903029500041157,
+          "topology_seconds": 0.8220772000495344,
+          "selection_seconds": 0.00344030000269413,
+          "solve_seconds": 9.748404000187293
+        },
+        "soft3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            40,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 7.601969399955124,
+          "topology_seconds": 0.8220772000495344,
+          "selection_seconds": 0.06367509998381138,
+          "solve_seconds": 9.507578700082377
+        },
+        "ranker3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            41
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 7.52453960001003,
+          "topology_seconds": 0.8220772000495344,
+          "selection_seconds": 0.06783040007576346,
+          "solve_seconds": 9.434304200229235
+        }
+      },
+      "direct": 1.2316236423470497,
+      "raw3": 1.2316236423470497,
+      "soft3": 1.2316236423470497,
+      "ranker3": 1.2316236423470497
+    },
+    {
+      "group": "ea6eeb09ef3f11f8:5",
+      "blocks": 90,
+      "legalizer_sha256": "c878e75ad6979e7ccc6ab94c5ab0de998ee689762fc180a52a457a65c74ef755",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 190,
+        "encoding_error": null,
+        "seconds": 0.9348793000681326
+      },
+      "pool_size": 110,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 2.446181599982083,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 3.8509224000154063
+        },
+        "soft3": {
+          "rank": 2,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 9.886529599898495,
+          "topology_seconds": 0.9348793000681326,
+          "selection_seconds": 0.10478389996569604,
+          "solve_seconds": 12.330933599965647
+        },
+        "ranker3": {
+          "rank": 2,
+          "ranks": [
+            1,
+            2,
+            8
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 10.257557099917904,
+          "topology_seconds": 0.9348793000681326,
+          "selection_seconds": 0.11031949997413903,
+          "solve_seconds": 12.707496699993499
+        },
+        "raw3": {
+          "rank": 2,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 9.886529599898495,
+          "topology_seconds": 0.9348793000681326,
+          "selection_seconds": 0.0035763001069426537,
+          "solve_seconds": 12.229726000106893
+        }
+      },
+      "direct": 1.1624504211156703,
+      "soft3": 1.1617101599850175,
+      "ranker3": 1.1617101599850175,
+      "raw3": 1.1617101599850175
+    },
+    {
+      "group": "ea6eeb09ef3f11f8:32",
+      "blocks": 90,
+      "legalizer_sha256": "9dc109f032f414e65262d07235d0ed416081c66d272c0a40ca146d17884ab3e2",
+      "search": {
+        "actions": [],
+        "fast_scores": 0,
+        "topology_trials": 0,
+        "encoding_error": "reference geometry would displace a preplaced block",
+        "seconds": 0.03741510002873838
+      },
+      "pool_size": 0,
+      "unique_a_calls": 1,
+      "raw_and_ranker_differ": false,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 2.601270299986936,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 3.978291800012812
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 2.601270299986936,
+          "topology_seconds": 0.03741510002873838,
+          "selection_seconds": 0.0001810999820008874,
+          "solve_seconds": 4.015888000023551
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 2.601270299986936,
+          "topology_seconds": 0.03741510002873838,
+          "selection_seconds": 6.670004222542048e-05,
+          "solve_seconds": 4.015773600083776
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 2.601270299986936,
+          "topology_seconds": 0.03741510002873838,
+          "selection_seconds": 6.490002851933241e-05,
+          "solve_seconds": 4.01577180007007
+        }
+      },
+      "direct": 1.121101992779355,
+      "ranker3": 1.121101992779355,
+      "raw3": 1.121101992779355,
+      "soft3": 1.121101992779355
+    },
+    {
+      "group": "ea6eeb09ef3f11f8:78",
+      "blocks": 90,
+      "legalizer_sha256": "0bbb582c1035424fb55a54bdee108b79bcbfa29ab9d6443056662233bcfb6708",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 133,
+        "encoding_error": null,
+        "seconds": 0.823632700019516
+      },
+      "pool_size": 95,
+      "unique_a_calls": 6,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 2.340320299961604,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 3.6792283998802304
+        },
+        "raw3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 9.812253399984911,
+          "topology_seconds": 0.823632700019516,
+          "selection_seconds": 0.004888600087724626,
+          "solve_seconds": 11.979682800010778
+        },
+        "soft3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            67,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 9.549083700054325,
+          "topology_seconds": 0.823632700019516,
+          "selection_seconds": 0.11766449990682304,
+          "solve_seconds": 11.82928899989929
+        },
+        "ranker3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            5
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 9.840952700003982,
+          "topology_seconds": 0.823632700019516,
+          "selection_seconds": 0.12744780001230538,
+          "solve_seconds": 12.13094129995443
+        }
+      },
+      "direct": 1.0907218050432474,
+      "raw3": 1.0857894806281723,
+      "soft3": 1.0857894806281723,
+      "ranker3": 1.0857894806281723
+    },
+    {
+      "group": "ea6eeb09ef3f11f8:101",
+      "blocks": 90,
+      "legalizer_sha256": "3cb9b9781bae1bbcefdabcfc7a34eb2e35b90400bf7092ea932903d8f11d0e88",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 129,
+        "encoding_error": null,
+        "seconds": 0.6490427000680938
+      },
+      "pool_size": 83,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 2.638810900039971,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 3.95206090004649
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 10.563692699884996,
+          "topology_seconds": 0.6490427000680938,
+          "selection_seconds": 0.09305370005313307,
+          "solve_seconds": 12.619039100012742
+        },
+        "ranker3": {
+          "rank": 33,
+          "ranks": [
+            1,
+            2,
+            33
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 10.60957059985958,
+          "topology_seconds": 0.6490427000680938,
+          "selection_seconds": 0.09980470011942089,
+          "solve_seconds": 12.671668000053614
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 10.563692699884996,
+          "topology_seconds": 0.6490427000680938,
+          "selection_seconds": 0.0038264000322669744,
+          "solve_seconds": 12.529811799991876
+        }
+      },
+      "direct": 1.1135735204255008,
+      "soft3": 1.1135735204255008,
+      "ranker3": 1.1048970933061364,
+      "raw3": 1.1135735204255008
+    },
+    {
+      "group": "e360103701ec50b1:8",
+      "blocks": 101,
+      "legalizer_sha256": "7904ab2907a41dd2bc29799c56c64b44fa8807fe28c8db8e8d19c8663058c140",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 102,
+        "topology_trials": 448,
+        "encoding_error": null,
+        "seconds": 1.4638837000820786
+      },
+      "pool_size": 95,
+      "unique_a_calls": 6,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 2.858570799930021,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 7.079010699875653
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            29
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 11.45987209980376,
+          "topology_seconds": 1.4638837000820786,
+          "selection_seconds": 0.12132919998839498,
+          "solve_seconds": 17.265524899819866
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 11.608289099880494,
+          "topology_seconds": 1.4638837000820786,
+          "selection_seconds": 0.003886100137606263,
+          "solve_seconds": 17.29649880004581
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            28,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 11.525768299819902,
+          "topology_seconds": 1.4638837000820786,
+          "selection_seconds": 0.11474089988041669,
+          "solve_seconds": 17.32483279972803
+        }
+      },
+      "direct": 1.396394740895037,
+      "ranker3": 1.396394740895037,
+      "raw3": 1.396394740895037,
+      "soft3": 1.396394740895037
+    },
+    {
+      "group": "e360103701ec50b1:24",
+      "blocks": 101,
+      "legalizer_sha256": "bda64bbc7bebf5e5daa2f37730d5c62d8000bb97b7845d5f4259e1ad4e679524",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 147,
+        "encoding_error": null,
+        "seconds": 0.763106600032188
+      },
+      "pool_size": 55,
+      "unique_a_calls": 6,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 3.6361178000224754,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 5.068466700031422
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 13.041844600113109,
+          "topology_seconds": 0.763106600032188,
+          "selection_seconds": 0.004220600123517215,
+          "solve_seconds": 15.24152070027776
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            31,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 12.81672950007487,
+          "topology_seconds": 0.763106600032188,
+          "selection_seconds": 0.06913920002989471,
+          "solve_seconds": 15.0813242001459
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            50
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 12.992297200136818,
+          "topology_seconds": 0.763106600032188,
+          "selection_seconds": 0.07379000005312264,
+          "solve_seconds": 15.261542700231075
+        }
+      },
+      "direct": 1.14966906244426,
+      "raw3": 1.14966906244426,
+      "soft3": 1.14966906244426,
+      "ranker3": 1.14966906244426
+    },
+    {
+      "group": "e360103701ec50b1:47",
+      "blocks": 101,
+      "legalizer_sha256": "42b004b80faf004dfcc33d5815950bd8835a3e9b4269a1915fc7d598f47badb8",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 245,
+        "encoding_error": null,
+        "seconds": 1.0040394000243396
+      },
+      "pool_size": 36,
+      "unique_a_calls": 4,
+      "raw_and_ranker_differ": false,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 2.9647140000015497,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 4.606299999984913
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 11.7190197998425,
+          "topology_seconds": 1.0040394000243396,
+          "selection_seconds": 0.04590489994734526,
+          "solve_seconds": 14.410550099797547
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 11.7190197998425,
+          "topology_seconds": 1.0040394000243396,
+          "selection_seconds": 0.04987629991956055,
+          "solve_seconds": 14.414521499769762
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 11.7190197998425,
+          "topology_seconds": 1.0040394000243396,
+          "selection_seconds": 0.0040290000615641475,
+          "solve_seconds": 14.368674199911766
+        }
+      },
+      "direct": 1.1552520765603758,
+      "soft3": 1.1552520765603758,
+      "ranker3": 1.1552520765603758,
+      "raw3": 1.1552520765603758
+    },
+    {
+      "group": "e360103701ec50b1:54",
+      "blocks": 101,
+      "legalizer_sha256": "1a294d3edc3dd257821001f72b82e34485be3cae11e9e1aa6287217fa758f688",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 78,
+        "topology_trials": 448,
+        "encoding_error": null,
+        "seconds": 1.542451100074686
+      },
+      "pool_size": 51,
+      "unique_a_calls": 6,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 2.8489820000249892,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 4.40722460008692
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            11
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 13.147998999920674,
+          "topology_seconds": 1.542451100074686,
+          "selection_seconds": 0.06753450003452599,
+          "solve_seconds": 16.316227200091816
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 13.438549399957992,
+          "topology_seconds": 1.542451100074686,
+          "selection_seconds": 0.006478799972683191,
+          "solve_seconds": 16.545721900067292
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            26,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 13.240306099993177,
+          "topology_seconds": 1.542451100074686,
+          "selection_seconds": 0.06392750004306436,
+          "solve_seconds": 16.404927300172858
+        }
+      },
+      "direct": 1.1463244887358404,
+      "ranker3": 1.1463244887358404,
+      "raw3": 1.1463244887358404,
+      "soft3": 1.1463244887358404
+    },
+    {
+      "group": "f6cf8c38b10ada90:28",
+      "blocks": 110,
+      "legalizer_sha256": "025c06c8a3e96887b486c2d1a8abb41e2f0a707267cd31c70ed3a982a8fa3925",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 416,
+        "encoding_error": null,
+        "seconds": 2.704364800010808
+      },
+      "pool_size": 101,
+      "unique_a_calls": 6,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 3.982425900059752,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 5.786680800025351
+        },
+        "raw3": {
+          "rank": 2,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 15.196042399969883,
+          "topology_seconds": 2.704364800010808,
+          "selection_seconds": 0.0068243000423535705,
+          "solve_seconds": 19.711486399988644
+        },
+        "soft3": {
+          "rank": 2,
+          "ranks": [
+            1,
+            28,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 15.865298299933784,
+          "topology_seconds": 2.704364800010808,
+          "selection_seconds": 0.16285890014842153,
+          "solve_seconds": 20.536776900058612
+        },
+        "ranker3": {
+          "rank": 2,
+          "ranks": [
+            1,
+            2,
+            14
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 15.127629700000398,
+          "topology_seconds": 2.704364800010808,
+          "selection_seconds": 0.1703370000468567,
+          "solve_seconds": 19.80658640002366
+        }
+      },
+      "direct": 1.0357105566182236,
+      "raw3": 1.0357105566182236,
+      "soft3": 1.0357105566182236,
+      "ranker3": 1.0357105566182236
+    },
+    {
+      "group": "f6cf8c38b10ada90:54",
+      "blocks": 110,
+      "legalizer_sha256": "46fd18c617baad60629f320810f9ee4521895f3671fc4a7804240f8bca7cf2d4",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 130,
+        "encoding_error": null,
+        "seconds": 0.8338885999983177
+      },
+      "pool_size": 58,
+      "unique_a_calls": 4,
+      "raw_and_ranker_differ": false,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 3.7142922999337316,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 5.996672399924137
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 14.937998999841511,
+          "topology_seconds": 0.8338885999983177,
+          "selection_seconds": 0.07736660004593432,
+          "solve_seconds": 18.13163429987617
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 14.937998999841511,
+          "topology_seconds": 0.8338885999983177,
+          "selection_seconds": 0.08332230011001229,
+          "solve_seconds": 18.137589999940246
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 14.937998999841511,
+          "topology_seconds": 0.8338885999983177,
+          "selection_seconds": 0.006728599895723164,
+          "solve_seconds": 18.060996299725957
+        }
+      },
+      "direct": 1.0727332185414,
+      "soft3": 1.0727332185414,
+      "ranker3": 1.0727332185414,
+      "raw3": 1.0727332185414
+    },
+    {
+      "group": "f6cf8c38b10ada90:101",
+      "blocks": 110,
+      "legalizer_sha256": "32ff3fc713309a83da6fd0e236cfff9da78f49b5bb96d7dee9c2b8dd9718e204",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 147,
+        "encoding_error": null,
+        "seconds": 0.9232076000189409
+      },
+      "pool_size": 80,
+      "unique_a_calls": 6,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 2.9602309999754652,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 8.726504199905321
+        },
+        "ranker3": {
+          "rank": 2,
+          "ranks": [
+            1,
+            2,
+            5
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 12.5333404999692,
+          "topology_seconds": 0.9232076000189409,
+          "selection_seconds": 0.11456209991592914,
+          "solve_seconds": 19.337383399833925
+        },
+        "raw3": {
+          "rank": 2,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 12.32529199984856,
+          "topology_seconds": 0.9232076000189409,
+          "selection_seconds": 0.005343899945728481,
+          "solve_seconds": 19.020116699743085
+        },
+        "soft3": {
+          "rank": 2,
+          "ranks": [
+            1,
+            15,
+            2
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 11.691860999912024,
+          "topology_seconds": 0.9232076000189409,
+          "selection_seconds": 0.10770689987111837,
+          "solve_seconds": 18.48904869973194
+        }
+      },
+      "direct": 2.3650821414829286,
+      "ranker3": 2.2023783114740674,
+      "raw3": 2.2023783114740674,
+      "soft3": 2.2023783114740674
+    },
+    {
+      "group": "f6cf8c38b10ada90:102",
+      "blocks": 110,
+      "legalizer_sha256": "311e17d5afef088982baa572e290eb0ed5acd49b3c8f9604fe6f49b9ca11318f",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 172,
+        "encoding_error": null,
+        "seconds": 1.0522231999784708
+      },
+      "pool_size": 52,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 3.6643662999849766,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 8.860306499991566
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 14.77246320003178,
+          "topology_seconds": 1.0522231999784708,
+          "selection_seconds": 0.005637000082060695,
+          "solve_seconds": 21.0262636000989
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 14.77246320003178,
+          "topology_seconds": 1.0522231999784708,
+          "selection_seconds": 0.08873770001810044,
+          "solve_seconds": 21.10936430003494
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            16
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 14.91571189998649,
+          "topology_seconds": 1.0522231999784708,
+          "selection_seconds": 0.09597489994484931,
+          "solve_seconds": 21.2598501999164
+        }
+      },
+      "direct": 1.0387260439391908,
+      "raw3": 1.0387260439391908,
+      "soft3": 1.0387260439391908,
+      "ranker3": 1.0387260439391908
+    },
+    {
+      "group": "e650752d9e7dfbc4:32",
+      "blocks": 115,
+      "legalizer_sha256": "f700184ed341cf8698ce25414ccbf45355f8e2f4d17a9219c2cbfbbc6b5cc9af",
+      "search": {
+        "actions": [],
+        "fast_scores": 0,
+        "topology_trials": 0,
+        "encoding_error": "reference geometry would displace a preplaced block",
+        "seconds": 0.04677990009076893
+      },
+      "pool_size": 0,
+      "unique_a_calls": 1,
+      "raw_and_ranker_differ": false,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 3.877397899981588,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 5.844789299997501
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 3.877397899981588,
+          "topology_seconds": 0.04677990009076893,
+          "selection_seconds": 0.0001607000594958663,
+          "solve_seconds": 5.891729900147766
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 3.877397899981588,
+          "topology_seconds": 0.04677990009076893,
+          "selection_seconds": 0.00014690007083117962,
+          "solve_seconds": 5.891716100159101
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 3.877397899981588,
+          "topology_seconds": 0.04677990009076893,
+          "selection_seconds": 5.719996988773346e-05,
+          "solve_seconds": 5.891626400058158
+        }
+      },
+      "direct": 1.1461574107808081,
+      "soft3": 1.1461574107808081,
+      "ranker3": 1.1461574107808081,
+      "raw3": 1.1461574107808081
+    },
+    {
+      "group": "e650752d9e7dfbc4:86",
+      "blocks": 115,
+      "legalizer_sha256": "2f2625b14112171cff5f0fd42f5d40c2a5eecaac83cacdaffc05981ac69b34cb",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 129,
+        "encoding_error": null,
+        "seconds": 0.34139229997526854
+      },
+      "pool_size": 107,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 1.492631800007075,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 2.5259270999813452
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            21
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 12.039375599939376,
+          "topology_seconds": 0.34139229997526854,
+          "selection_seconds": 0.09596180019434541,
+          "solve_seconds": 13.51002500008326
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 12.173402799875475,
+          "topology_seconds": 0.34139229997526854,
+          "selection_seconds": 0.0018668000120669603,
+          "solve_seconds": 13.549957199837081
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 12.173402799875475,
+          "topology_seconds": 0.34139229997526854,
+          "selection_seconds": 0.08844940015114844,
+          "solve_seconds": 13.636539799976163
+        }
+      },
+      "direct": 1.1125633382173106,
+      "ranker3": 1.1125633382173106,
+      "raw3": 1.1125633382173106,
+      "soft3": 1.1125633382173106
+    },
+    {
+      "group": "e650752d9e7dfbc4:90",
+      "blocks": 115,
+      "legalizer_sha256": "c0492c2b735ae8e00fef3dac903abd303a9c5b0d7e9f84259f4aacfd6497d9ef",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 175,
+        "encoding_error": null,
+        "seconds": 0.8706726999953389
+      },
+      "pool_size": 30,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 3.6998818001011387,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 5.665056400001049
+        },
+        "raw3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 14.87305590021424,
+          "topology_seconds": 0.8706726999953389,
+          "selection_seconds": 0.006539999973028898,
+          "solve_seconds": 17.715443200082518
+        },
+        "soft3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 14.87305590021424,
+          "topology_seconds": 0.8706726999953389,
+          "selection_seconds": 0.05314209987409413,
+          "solve_seconds": 17.762045299983583
+        },
+        "ranker3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            14
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 14.624457600177266,
+          "topology_seconds": 0.8706726999953389,
+          "selection_seconds": 0.06035050004720688,
+          "solve_seconds": 17.520655400119722
+        }
+      },
+      "direct": 1.1093160085930702,
+      "raw3": 1.1093077092984054,
+      "soft3": 1.1093077092984054,
+      "ranker3": 1.1093077092984054
+    },
+    {
+      "group": "e650752d9e7dfbc4:101",
+      "blocks": 115,
+      "legalizer_sha256": "a542447c4838b48b3737084d3dce963ee6235c76b1c112ea17ab53be924880f7",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 201,
+        "encoding_error": null,
+        "seconds": 1.1402317000320181
+      },
+      "pool_size": 52,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 3.631429100059904,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 8.22309100010898
+        },
+        "soft3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 13.962273800047114,
+          "topology_seconds": 1.1402317000320181,
+          "selection_seconds": 0.08373989991378039,
+          "solve_seconds": 19.77790730004199
+        },
+        "ranker3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            8
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 14.302388600073755,
+          "topology_seconds": 1.1402317000320181,
+          "selection_seconds": 0.08897550008259714,
+          "solve_seconds": 20.123257700237446
+        },
+        "raw3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 13.962273800047114,
+          "topology_seconds": 1.1402317000320181,
+          "selection_seconds": 0.006367900059558451,
+          "solve_seconds": 19.700535300187767
+        }
+      },
+      "direct": 1.1643598361408944,
+      "soft3": 1.160255977376894,
+      "ranker3": 1.160255977376894,
+      "raw3": 1.160255977376894
+    },
+    {
+      "group": "f4481a3f3dd4177c:46",
+      "blocks": 120,
+      "legalizer_sha256": "306d103fedf8b3d4d88f24141fda08fbba7779c14410be571a26397d90d62393",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 283,
+        "encoding_error": null,
+        "seconds": 1.40508190006949
+      },
+      "pool_size": 58,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 4.330009100027382,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 6.294670000090264
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            7
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 19.932430700049736,
+          "topology_seconds": 1.40508190006949,
+          "selection_seconds": 0.12558750016614795,
+          "solve_seconds": 23.427761000348255
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 19.301043599960394,
+          "topology_seconds": 1.40508190006949,
+          "selection_seconds": 0.0074434998678043485,
+          "solve_seconds": 22.67822989996057
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 19.301043599960394,
+          "topology_seconds": 1.40508190006949,
+          "selection_seconds": 0.1176536000566557,
+          "solve_seconds": 22.78844000014942
+        }
+      },
+      "direct": 1.1512462720687588,
+      "ranker3": 1.1512462720687588,
+      "raw3": 1.1512462720687588,
+      "soft3": 1.1512462720687588
+    },
+    {
+      "group": "f4481a3f3dd4177c:56",
+      "blocks": 120,
+      "legalizer_sha256": "23d9b0a7d278f95866265ba93c71ed11a37bca19f95d828a2b2aa4275de4f9d6",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 202,
+        "encoding_error": null,
+        "seconds": 1.0796540000010282
+      },
+      "pool_size": 84,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 3.6929250999819487,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 9.907625599997118
+        },
+        "raw3": {
+          "rank": 2,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 15.486909999977797,
+          "topology_seconds": 1.0796540000010282,
+          "selection_seconds": 0.004863400012254715,
+          "solve_seconds": 22.78612790000625
+        },
+        "soft3": {
+          "rank": 2,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 15.486909999977797,
+          "topology_seconds": 1.0796540000010282,
+          "selection_seconds": 0.12757720006629825,
+          "solve_seconds": 22.908841700060293
+        },
+        "ranker3": {
+          "rank": 2,
+          "ranks": [
+            1,
+            2,
+            17
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 15.391051599988714,
+          "topology_seconds": 1.0796540000010282,
+          "selection_seconds": 0.13498009997420013,
+          "solve_seconds": 22.82038619997911
+        }
+      },
+      "direct": 1.1905612208031469,
+      "raw3": 1.1550850160988466,
+      "soft3": 1.1550850160988466,
+      "ranker3": 1.1550850160988466
+    },
+    {
+      "group": "f4481a3f3dd4177c:69",
+      "blocks": 120,
+      "legalizer_sha256": "ae338f27a97269e73eddbe6b270afd0b13a29339194d7a284dfd9e54fa85cd17",
+      "search": {
+        "actions": [],
+        "fast_scores": 0,
+        "topology_trials": 0,
+        "encoding_error": "reference geometry would displace a preplaced block",
+        "seconds": 0.060687300050631166
+      },
+      "pool_size": 0,
+      "unique_a_calls": 1,
+      "raw_and_ranker_differ": false,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 4.192941900109872,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 6.087342300103046
+        },
+        "soft3": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 4.192941900109872,
+          "topology_seconds": 0.060687300050631166,
+          "selection_seconds": 0.0001775999553501606,
+          "solve_seconds": 6.148207200109027
+        },
+        "ranker3": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 4.192941900109872,
+          "topology_seconds": 0.060687300050631166,
+          "selection_seconds": 8.130003698170185e-05,
+          "solve_seconds": 6.148110900190659
+        },
+        "raw3": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 4.192941900109872,
+          "topology_seconds": 0.060687300050631166,
+          "selection_seconds": 5.4299947805702686e-05,
+          "solve_seconds": 6.148083900101483
+        }
+      },
+      "direct": 1.1535649948951077,
+      "soft3": 1.1535649948951077,
+      "ranker3": 1.1535649948951077,
+      "raw3": 1.1535649948951077
+    },
+    {
+      "group": "f4481a3f3dd4177c:102",
+      "blocks": 120,
+      "legalizer_sha256": "4a7de81a1510747e02f1327c3f58ea987558f494a02fbc8a187d29da7d683864",
+      "search": {
+        "actions": [
+          "raw",
+          "raw",
+          "raw",
+          "raw"
+        ],
+        "fast_scores": 112,
+        "topology_trials": 130,
+        "encoding_error": null,
+        "seconds": 0.8518526999978349
+      },
+      "pool_size": 53,
+      "unique_a_calls": 5,
+      "raw_and_ranker_differ": true,
+      "methods": {
+        "direct": {
+          "rank": 0,
+          "ranks": [],
+          "a_calls": 1,
+          "shape_modes": 8,
+          "geometry_seconds": 3.9100860999897122,
+          "topology_seconds": 0.0,
+          "selection_seconds": 0.0,
+          "solve_seconds": 8.345763899968006
+        },
+        "ranker3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            12
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 16.549256999976933,
+          "topology_seconds": 0.8518526999978349,
+          "selection_seconds": 0.11418010003399104,
+          "solve_seconds": 21.950967599987052
+        },
+        "raw3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 16.31342320004478,
+          "topology_seconds": 0.8518526999978349,
+          "selection_seconds": 0.0053839999018236995,
+          "solve_seconds": 21.606337699922733
+        },
+        "soft3": {
+          "rank": 1,
+          "ranks": [
+            1,
+            2,
+            3
+          ],
+          "a_calls": 4,
+          "shape_modes": 32,
+          "geometry_seconds": 16.31342320004478,
+          "topology_seconds": 0.8518526999978349,
+          "selection_seconds": 0.10736619995441288,
+          "solve_seconds": 21.708319899975322
+        }
+      },
+      "direct": 1.1620877153204592,
+      "ranker3": 1.158969830463244,
+      "raw3": 1.158969830463244,
+      "soft3": 1.158969830463244
+    }
+  ]
+}

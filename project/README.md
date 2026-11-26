@@ -116,6 +116,10 @@ v046 直接运行无时限 A，官方公开百题均硬合法，加权 Cost 为 
 
 v047 将无时限 A 用在同一起点的拓扑对照上。官方公开百题的前十六保护选择从 1.027629 降至 1.025369，58 题改善，四步 raw 为 1.025956。v055 比匹配 raw 高 0.0454%，v056 与之逐题同分。各策略百题均硬合法。[完整策略对照](ml/initial_placement/experiments/versions/v047_public_uncapped_topology/RESULTS.md)
 
+v064 在同一四步 raw 缓存上比较 raw 前三与软约束补位。48 道内部验证题加权 Cost 从 1.197839 降至 1.197775，1 胜 47 平。12 道全缓存诊断题里，保留原选择保护的事后最优比两套入围的合并池低 0.4140%。[配对结果与全缓存诊断](ml/layout_refinement/experiments/versions/v064_four_step_shortlist/RESULTS.md)
+
+v065 使用完整 A 的终局收益训练线性排序器，保持 raw 前两名和三候选预算。新 48 道内部验证题上，排序器相对 raw 前三降 0.00971%，3 胜、44 平、1 负。软约束补位同批降 0.01161%。[独立验证](ml/layout_refinement/experiments/versions/v065_four_step_a_ranker/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -1629,9 +1633,24 @@ project/
 │   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │       │   └── audit.py  该模块对应的数据、模型或几何实现
-│   │   │       └── v063_public_uncapped_topology/
+│   │   │       ├── v063_public_uncapped_topology/
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       ├── v064_four_step_shortlist/
+│   │   │       │   ├── runs/
+│   │   │       │   │   └── 20261126_internal48_cache12/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   ├── audit.py  该模块对应的数据、模型或几何实现
+│   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │       └── v065_four_step_a_ranker/
+│   │   │           ├── runs/
+│   │   │           │   └── 20261126_train24_val48/
+│   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │           └── search.py  拓扑搜索入口、跨轮状态和评分调度
+│   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │           └── train.py  该模块对应的数据、模型或几何实现
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -1706,6 +1725,7 @@ project/
 │   ├── test_finalist_selector.py  对应算法与接口的自动检查
 │   ├── test_fixed_rooms.py  对应算法与接口的自动检查
 │   ├── test_floorset_ppo_training.py  对应算法与接口的自动检查
+│   ├── test_four_step_shortlist.py  对应算法与接口的自动检查
 │   ├── test_graph_advantage.py  训练控制变量不改变期望策略梯度的精确枚举检查
 │   ├── test_graph_ppo.py  对应算法与接口的自动检查
 │   ├── test_groupflow.py  对应算法与接口的自动检查

@@ -106,6 +106,10 @@ v061 撤掉拓扑和几何的时间限额，在 48 道同起点题上比较直�
 
 v063 将 v061、v062 与两版多步 Q 共用几何缓存，通过 v047 评测官方公开 100 题。前五、前十六保护选择比直接 A 降低 0.1724%、0.2199%，四步 raw 降低 0.1628%。[设计](experiments/versions/v063_public_uncapped_topology/DESIGN.md) · [官方百题](../initial_placement/experiments/versions/v047_public_uncapped_topology/RESULTS.md)
 
+v064 的同算量软约束补位相对 raw 前三为 1 胜 47 平，内部加权 Cost 降低 0.00532%。12 道全缓存诊断题中，有 4 题的两套入围都漏过可通过原保护规则的更好候选。[结果](experiments/versions/v064_four_step_shortlist/RESULTS.md)
+
+v065 从 24 道内部训练题收集 368 个候选标签，用线性模型为第三个 A 名额排序。独立 48 题上与 raw 同为 183 次 A，加权 Cost 从 1.186398 降至 1.186283，软约束补位为 1.186261。[训练与独立验证](experiments/versions/v065_four_step_a_ranker/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -398,6 +402,10 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [DESIGN.md（v061）](experiments/versions/v061_uncapped_topology/DESIGN.md)、[RESULTS.md（v061）](experiments/versions/v061_uncapped_topology/RESULTS.md) | 去时间限额的候选规则、解码控制和真实增量 |
 | [audit.py（v062）](experiments/versions/v062_wide_uncapped_topology/audit.py)、[DESIGN.md（v062）](experiments/versions/v062_wide_uncapped_topology/DESIGN.md)、[RESULTS.md（v062）](experiments/versions/v062_wide_uncapped_topology/RESULTS.md) | 大规模原题的原起点复核、按软约束补候选及十六入围评测 |
 | [search.py（v063）](experiments/versions/v063_public_uncapped_topology/search.py)、[DESIGN.md（v063）](experiments/versions/v063_public_uncapped_topology/DESIGN.md) | 复用 v061、v062 与两版 Q 的同起点候选生成、几何缓存及阶段计时 |
+| [search.py（v064）](experiments/versions/v064_four_step_shortlist/search.py)、[audit.py（v064）](experiments/versions/v064_four_step_shortlist/audit.py) | 原四步 raw 缓存、同算量软约束入围和全缓存真实终局诊断 |
+| [DESIGN.md（v064）](experiments/versions/v064_four_step_shortlist/DESIGN.md)、[RESULTS.md（v064）](experiments/versions/v064_four_step_shortlist/RESULTS.md) | 入围与终局选择损失、候选结果和复现实验 |
+| [train.py（v065）](experiments/versions/v065_four_step_a_ranker/train.py)、[DESIGN.md（v065）](experiments/versions/v065_four_step_a_ranker/DESIGN.md) | 完整 A 候选标签、线性收益回归和独立验证配对 |
+| [RESULTS.md（v065）](experiments/versions/v065_four_step_a_ranker/RESULTS.md) | 相同 A 调用数下的排序器与启发式对照 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |
