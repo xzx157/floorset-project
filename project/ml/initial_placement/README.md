@@ -12,7 +12,7 @@ v020 的原始权重可从 [GitHub Release](https://github.com/xzx157/floorset-p
 
 v045 用显式合法化交接执行完整 A，官方公开百题加权 Cost 为 1.034170，100/100 硬合法。v058 按同题原版 A 的实耗匹配两种 raw 路线，48 道内部验证题上，直接完整 A、raw 单候选、raw 三候选分别为 1.235440、1.251408、1.290153。[同耗时评测](../layout_refinement/experiments/versions/v058_measured_geometry_budget/RESULTS.md) · [官方验收](experiments/versions/v045_measured_geometry_budget/RESULTS.md)
 
-v046 去掉几何 A 的墙钟截止并保留固定位置和形状求解的迭代上限，用于量化充分几何优化下拓扑的增量。[实现](experiments/versions/v046_uncapped_geometry/DESIGN.md) · [内部对照](../layout_refinement/experiments/versions/v061_uncapped_topology/RESULTS.md)
+v046 去掉几何 A 的墙钟截止。直接 A 在官方公开百题上的加权 Cost 为 1.027629，100/100 硬合法。原版 v020 同机复跑为 1.037181，v046 的完整 solve 用时为 v020 的 2.06 倍。[官方验收](experiments/versions/v046_uncapped_geometry/RESULTS.md) · [内部拓扑对照](../layout_refinement/experiments/versions/v061_uncapped_topology/RESULTS.md)
 
 ## 测试依赖
 
@@ -35,6 +35,8 @@ v046 去掉几何 A 的墙钟截止并保留固定位置和形状求解的迭代
 | 文件 | 职责 |
 |---|---|
 | [geometry.py（v046）](experiments/versions/v046_uncapped_geometry/geometry.py)、[DESIGN.md（v046）](experiments/versions/v046_uncapped_geometry/DESIGN.md) | 无时限的原位 QP、完整八模式形状优化与计时 |
+| [my_optimizer.py（v046）](experiments/versions/v046_uncapped_geometry/my_optimizer.py)、[CHECKPOINTS.json（v046）](experiments/versions/v046_uncapped_geometry/CHECKPOINTS.json)、[SELECTION.json（v046）](experiments/versions/v046_uncapped_geometry/SELECTION.json) | 直接 A 的官方入口、检查点和冻结指纹 |
+| [RESULTS.md（v046）](experiments/versions/v046_uncapped_geometry/RESULTS.md) | 无时限 A 和原版 v020 的官方百题对照 |
 | [polish.py（v044）](experiments/versions/v044_shared_geometry_budget/polish.py)、[geometry.py（v044）](experiments/versions/v044_shared_geometry_budget/geometry.py)、[DESIGN.md（v044）](experiments/versions/v044_shared_geometry_budget/DESIGN.md) | 限时位置 QP 与首次整体几何截止实现 |
 | [geometry.py（v045）](experiments/versions/v045_measured_geometry_budget/geometry.py)、[DESIGN.md（v045）](experiments/versions/v045_measured_geometry_budget/DESIGN.md) | 逐轮保留及时通过硬约束与代理验证的形状改进 |
 | [my_optimizer.py（v045）](experiments/versions/v045_measured_geometry_budget/my_optimizer.py)、[CHECKPOINTS.json（v045）](experiments/versions/v045_measured_geometry_budget/CHECKPOINTS.json)、[SELECTION.json（v045）](experiments/versions/v045_measured_geometry_budget/SELECTION.json) | 完整 A 入口、权重和冻结证据 |

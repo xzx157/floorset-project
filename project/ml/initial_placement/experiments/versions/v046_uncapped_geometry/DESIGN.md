@@ -2,4 +2,4 @@
 
 复用 v044 的固定尺寸位置 QP 建模和 v045 的形状邻域、合法性检查与验收规则。位置最多四轮，原生 QP 最多 80 次迭代，位置与形状的原生时限均为无穷大。八个形状模式都可执行，原 v020 每个锥规划的迭代上限与割平面终止条件继续生效。阶段耗时只记录，用于比较分数所需的实际算力。
 
-服务于从相同 Transformer 合法化输出开始的内部拓扑质量对照。[实验设计](../../../../layout_refinement/experiments/versions/v061_uncapped_topology/DESIGN.md)
+内部拓扑质量对照从相同 Transformer 合法化输出开始。官方评测入口复用同一合法化器和检查点，直接执行一次几何 A，末端硬约束检查失败时回退到合法化布局。官方公开验证仅用于冻结后的验收。[内部实验设计](../../../../layout_refinement/experiments/versions/v061_uncapped_topology/DESIGN.md)
