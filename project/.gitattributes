@@ -5,6 +5,9 @@
 /ml/initial_placement/experiments/versions/v046_uncapped_geometry/CHECKPOINTS.json -text -whitespace
 /ml/initial_placement/experiments/versions/v046_uncapped_geometry/SELECTION.json -text -whitespace
 /ml/initial_placement/experiments/versions/v046_uncapped_geometry/DESIGN.md -text -whitespace
+/ml/initial_placement/experiments/versions/v047_public_uncapped_topology/CHECKPOINTS.json -text -whitespace
+/ml/initial_placement/experiments/versions/v047_public_uncapped_topology/SELECTION.json -text -whitespace
+/ml/initial_placement/experiments/versions/v047_public_uncapped_topology/DESIGN.md -text -whitespace
 /docs/official/alpha_median_runtimes.csv -text -whitespace
 # Preserve new experiment evidence and archived scoring bytes on Windows too.
 /ml/initial_placement/experiments/versions/v00[6-9]_*/**/*.json -text -whitespace

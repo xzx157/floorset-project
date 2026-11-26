@@ -14,6 +14,8 @@ v045 用显式合法化交接执行完整 A，官方公开百题加权 Cost 为 
 
 v046 去掉几何 A 的墙钟截止。直接 A 在官方公开百题上的加权 Cost 为 1.027629，100/100 硬合法。原版 v020 同机复跑为 1.037181，v046 的完整 solve 用时为 v020 的 2.06 倍。[官方验收](experiments/versions/v046_uncapped_geometry/RESULTS.md) · [内部拓扑对照](../layout_refinement/experiments/versions/v061_uncapped_topology/RESULTS.md)
 
+v047 在同一合法化布局上测编解码、raw、保护选择与两版多步 Q，所有候选都采用无时限 A。官方公开百题的前十六保护选择从 1.027629 降至 1.025369，全部硬合法。[官方百题对照](experiments/versions/v047_public_uncapped_topology/RESULTS.md)
+
 ## 测试依赖
 
 旧初始布局测试使用 OSQP 0.6 API。若全量测试在导入 `osqp` 时失败，从仓库根目录执行：
@@ -34,6 +36,9 @@ v046 去掉几何 A 的墙钟截止。直接 A 在官方公开百题上的加权
 
 | 文件 | 职责 |
 |---|---|
+| [my_optimizer.py（v047）](experiments/versions/v047_public_uncapped_topology/my_optimizer.py)、[report.py（v047）](experiments/versions/v047_public_uncapped_topology/report.py) | 同起点拓扑策略官方入口、候选记录及官方统一重评分 |
+| [CHECKPOINTS.json（v047）](experiments/versions/v047_public_uncapped_topology/CHECKPOINTS.json)、[SELECTION.json（v047）](experiments/versions/v047_public_uncapped_topology/SELECTION.json) | Transformer、参考代理和两版 Q 的冻结权重、源码及算量 |
+| [DESIGN.md（v047）](experiments/versions/v047_public_uncapped_topology/DESIGN.md)、[RESULTS.md（v047）](experiments/versions/v047_public_uncapped_topology/RESULTS.md) | 官方百题同起点对照和耗时口径 |
 | [geometry.py（v046）](experiments/versions/v046_uncapped_geometry/geometry.py)、[DESIGN.md（v046）](experiments/versions/v046_uncapped_geometry/DESIGN.md) | 无时限的原位 QP、完整八模式形状优化与计时 |
 | [my_optimizer.py（v046）](experiments/versions/v046_uncapped_geometry/my_optimizer.py)、[CHECKPOINTS.json（v046）](experiments/versions/v046_uncapped_geometry/CHECKPOINTS.json)、[SELECTION.json（v046）](experiments/versions/v046_uncapped_geometry/SELECTION.json) | 直接 A 的官方入口、检查点和冻结指纹 |
 | [RESULTS.md（v046）](experiments/versions/v046_uncapped_geometry/RESULTS.md) | 无时限 A 和原版 v020 的官方百题对照 |

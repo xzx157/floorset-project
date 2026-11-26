@@ -16,6 +16,7 @@ PrimeTensorData/
 /**/experiments/versions/*/runs/*/result.json
 /**/experiments/versions/*/runs/*/solutions.json
 /**/experiments/versions/*/runs/*/rescore.json
+/ml/initial_placement/experiments/versions/v047_public_uncapped_topology/runs/*/portfolio_solutions.jsonl
 checkpoints/
 /**/experiments/benchmarks/
 /ml/layout_refinement/benchmarks/

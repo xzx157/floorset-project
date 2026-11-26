@@ -114,6 +114,8 @@ v061 去掉拓扑与几何的墙钟截止，用同样的完整 A 在 48 道内�
 
 v046 直接运行无时限 A，官方公开百题均硬合法，加权 Cost 为 1.027629。与本轮 v020 的 1.037181 相比降低 0.9210%，完整 solve 用时从 172.930 秒增至 356.367 秒。[官方百题对照](ml/initial_placement/experiments/versions/v046_uncapped_geometry/RESULTS.md)
 
+v047 将无时限 A 用在同一起点的拓扑对照上。官方公开百题的前十六保护选择从 1.027629 降至 1.025369，58 题改善，四步 raw 为 1.025956。v055 比匹配 raw 高 0.0454%，v056 与之逐题同分。各策略百题均硬合法。[完整策略对照](ml/initial_placement/experiments/versions/v047_public_uncapped_topology/RESULTS.md)
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -888,18 +890,31 @@ project/
 │   │   │   │   │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
 │   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   └── v046_uncapped_geometry/
+│   │   │   │   ├── v046_uncapped_geometry/
+│   │   │   │   │   ├── runs/
+│   │   │   │   │   │   └── v046_uncapped_geometry__my_optimizer__cases_all100__20261126_091438_414803_seed20261011/
+│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │   │   │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   └── v047_public_uncapped_topology/
 │   │   │   │       ├── runs/
-│   │   │   │       │   └── v046_uncapped_geometry__my_optimizer__cases_all100__20261126_091438_414803_seed20261011/
+│   │   │   │       │   └── v047_public_uncapped_topology__my_optimizer__cases_all100__20261126_094233_671169_seed20261011/
 │   │   │   │       │       ├── config.json  原始命令、数据/源码/权重及环境指纹
 │   │   │   │       │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │   │       │       ├── portfolio.json  具名实验、审计或性能证据与指纹
 │   │   │   │       │       └── summary.json  逐例本地成本、solve时间与验收状态
 │   │   │   │       ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │   │       ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │       ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │   │       ├── SELECTION.json  具名实验、审计或性能证据与指纹
-│   │   │   │       ├── geometry.py  几何优化、输出与实际硬约束检查
-│   │   │   │       └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │       ├── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │       └── report.py  该模块对应的数据、模型或几何实现
 │   │   │   └── INDEX.md  全部正式运行及结果索引
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── fetch_transformer_data.py  固定原始分片下载和SHA校验
@@ -1607,13 +1622,16 @@ project/
 │   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │       │   ├── audit.py  该模块对应的数据、模型或几何实现
 │   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
-│   │   │       └── v062_wide_uncapped_topology/
-│   │   │           ├── runs/
-│   │   │           │   └── 20261126_large_12/
-│   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       ├── v062_wide_uncapped_topology/
+│   │   │       │   ├── runs/
+│   │   │       │   │   └── 20261126_large_12/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   └── audit.py  该模块对应的数据、模型或几何实现
+│   │   │       └── v063_public_uncapped_topology/
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │           └── audit.py  该模块对应的数据、模型或几何实现
+│   │   │           └── search.py  拓扑搜索入口、跨轮状态和评分调度
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
