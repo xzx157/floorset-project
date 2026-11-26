@@ -110,6 +110,8 @@ v064 的同算量软约束补位相对 raw 前三为 1 胜 47 平，内部加权
 
 v065 从 24 道内部训练题收集 368 个候选标签，用线性模型为第三个 A 名额排序。独立 48 题上与 raw 同为 183 次 A，加权 Cost 从 1.186398 降至 1.186283，软约束补位为 1.186261。[训练与独立验证](experiments/versions/v065_four_step_a_ranker/RESULTS.md)
 
+v066 将训练集扩到 24、48、72 题，分别拟合线性和增加 64 个非线性特征的版本。新 48 道内部验证题上，6 组排序均使用 174 次 A，最低加权 Cost 为 1.175994259，来自 24 题线性版。[数据量与容量结果](experiments/versions/v066_ranker_scale/RESULTS.md)
+
 原单路径状态、预算与输出遵循[v3 搜索协议](../../docs/RL_SEARCH_V3.md)，新图搜索遵循[v4](../../docs/RL_SEARCH_V4.md)，位置 LP 遵循[v2 几何协议](../../docs/RL_HANDOFF_V2.md)。原有九维 MLP 的接口见后文。
 
 现有 PPO 的瓶颈、固定拓扑与随机策略对照，以及后续改进的验收顺序见 [2026-11-23 诊断](../../docs/PPO_DIAGNOSIS_20261123.md)。
@@ -406,6 +408,7 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [DESIGN.md（v064）](experiments/versions/v064_four_step_shortlist/DESIGN.md)、[RESULTS.md（v064）](experiments/versions/v064_four_step_shortlist/RESULTS.md) | 入围与终局选择损失、候选结果和复现实验 |
 | [train.py（v065）](experiments/versions/v065_four_step_a_ranker/train.py)、[DESIGN.md（v065）](experiments/versions/v065_four_step_a_ranker/DESIGN.md) | 完整 A 候选标签、线性收益回归和独立验证配对 |
 | [RESULTS.md（v065）](experiments/versions/v065_four_step_a_ranker/RESULTS.md) | 相同 A 调用数下的排序器与启发式对照 |
+| [curve.py（v066）](experiments/versions/v066_ranker_scale/curve.py)、[DESIGN.md（v066）](experiments/versions/v066_ranker_scale/DESIGN.md)、[RESULTS.md（v066）](experiments/versions/v066_ranker_scale/RESULTS.md) | 嵌套训练集、两档容量、固定第三席和独立验证 |
 | [DESIGN.md（v019）](experiments/versions/v019_graph_advantage/DESIGN.md)、[train.py（v019）](experiments/versions/v019_graph_advantage/train.py) | 原拓扑 Actor 的第二轮训练，仅以同策略 greedy 结果中心化训练回报 |
 | [本轮重训报告](../../docs/GRAPH_PPO_RETRAIN_20261124.md)、[MODEL.json（v018）](experiments/versions/v018_graph_ppo/MODEL.json)、[EVALUATION.json（v018）](experiments/versions/v018_graph_ppo/EVALUATION.json)、[RESULTS.md（v018）](experiments/versions/v018_graph_ppo/RESULTS.md) | 范围纠正、实际训练量、等工作量与限时对照，及尚未确认的收益 |
 | [summarize_graph_retraining.py](../../scripts/summarize_graph_retraining.py) | 校验最终训练、实际物理工作量和源指纹，生成无原始坐标的模型/验证摘要及公开前冻结决定 |
