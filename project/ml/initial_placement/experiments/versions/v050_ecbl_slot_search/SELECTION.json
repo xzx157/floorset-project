@@ -1,0 +1,39 @@
+{
+  "decision": "Embed the ECBL walls at reference coordinates and try protected one- and two-block exchanges, including local divider movement.",
+  "primary_metric": "Paired Cost with pinned official Alpha historical per-case time medians",
+  "official_public_used_for_training_or_selection": false,
+  "official_test": {
+    "cases": "0-99",
+    "seed": 20261011,
+    "cpu_threads": 2,
+    "device": "cpu",
+    "comparator": "shared v049 geometry"
+  },
+  "budget": {
+    "seconds": 0.045,
+    "solve_fraction": 0.035,
+    "target_blocks": 8,
+    "trials": 48,
+    "perimeter": true,
+    "repartition": true
+  },
+  "internal_evidence": {
+    "project/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/runs/20261202_internal24/summary.json": "9a154e8652163ccb159b9261c4e7632dd11a1c2aab4fa62edeed60416f0913e3",
+    "project/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/runs/20261202_internal36/summary.json": "ff3d9848b38aff35dea1df78254bba169cad32877afbc48bbe7fe1a8417faa7b"
+  },
+  "baseline_selection_sha256": "a97a715c1b9dc40443a61eb75be552f3e15f872f370d9da24cc7d9b87b1c4b37",
+  "checkpoint_sha256": "1e86dd404d9c73c05cae7e4857dbbc9b269393b5276ecf2302ea16975a468393",
+  "checkpoint_sha256_by_role": {
+    "stage_one": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+  },
+  "source_sha256": {
+    "project/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/audit.py": "96c42306d9b6d80430b0d50a3ee9d9ed27af17ccf22b6aa3789f08a43d12b83b",
+    "project/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/my_optimizer.py": "9a9301a49d1952edff96671b03a972e905dbd6cbff7c15216e9931db647e329f",
+    "project/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/search.py": "d163e6df91d6d05d77bbb0915532d435158ffff8c062ffa3667223a54ca2d777",
+    "project/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/slots.py": "455b3f360af5861b71c255467ab2287402a007d8c25b09104c3d82404b6d7004",
+    "project/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/timing_probe/my_optimizer.py": "58e306430e37067a4fd4d8dfa1c9a7301f74dcb3d935c69d1f0869dc5845e02c",
+    "project/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/timing_probe/report.py": "7ccce134acb23a9e57978f364eaf616b5dcc088ef1d4d5b9a16a64f4e60d4fc5",
+    "project/ml/layout_refinement/experiments/versions/v001_lp_geometry/checks.py": "cdd54a3fc6e0bab8c2b7e8c6b0c0118894730c97c1492f4785def6ea93a9e645",
+    "project/ml/layout_refinement/experiments/versions/v003_topology_ppo/ecbl.py": "abb97cda5c3f62b31941c0fcbaef0875ce1cd3d9519447ee12c1550011593790"
+  }
+}

@@ -1,0 +1,1560 @@
+{
+  "seed": 2026120209,
+  "per_scale": 2,
+  "scales": [
+    21,
+    29,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    101,
+    110,
+    115,
+    120
+  ],
+  "source": {
+    "initial": "transformer_legalize_only/v1",
+    "split": "validation",
+    "device": "cpu",
+    "stage_one_checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+    "legalizer_entry_sha256": "b40ec5e513e5dcec30ac7ddae9770d9d681e039518625e58f8142f4b0954e8d6",
+    "manifest_sha256": "ba49d19b72d93bf0ca5e89b889c02772f1211e087e4b4e7e71c544b43d79068a",
+    "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d"
+  },
+  "budgets": {
+    "room_only": {
+      "seconds": 0.045,
+      "solve_fraction": 0.035,
+      "target_blocks": 8,
+      "trials": 48,
+      "perimeter": true,
+      "repartition": false
+    },
+    "v050": {
+      "seconds": 0.045,
+      "solve_fraction": 0.035,
+      "target_blocks": 8,
+      "trials": 48,
+      "perimeter": true,
+      "repartition": true
+    }
+  },
+  "rows": [
+    {
+      "group": "e2e9e6812e55752a:24",
+      "blocks": 21,
+      "legalizer_sha256": "75c52906be7170187320c2ba37a973f4234131c6eb18d47f7c58277e0ec51222",
+      "v049": {
+        "cost": 1.2595685362456337,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 0.7544274000028963
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 33
+      },
+      "room_only": {
+        "cost": 1.2595685362456337,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 0.7546721000035177,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0002406999992672354
+        }
+      },
+      "v050": {
+        "cost": 1.2595685362456337,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 0.7546409999995376,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.00021149999520275742
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "e2e9e6812e55752a:80",
+      "blocks": 21,
+      "legalizer_sha256": "388fb0489cf4629643bd649a003006ef7eb7b7d2b9aa358328c3e674c1779ba4",
+      "v049": {
+        "cost": 1.4159859698954587,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 0.16111730000557145
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 32
+      },
+      "v050": {
+        "cost": 1.4159859698954587,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 0.16147630001069047,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.00035310000384924933
+        }
+      },
+      "room_only": {
+        "cost": 1.4159859698954587,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 0.1613770000039949,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0002567999981692992
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "de7fa580dc8ef8f4:34",
+      "blocks": 29,
+      "legalizer_sha256": "61f13b52922c0393779b1ae6cccb3f24cd4473f07fb68fc5b48790db00649dc9",
+      "v049": {
+        "cost": 1.513712067204649,
+        "soft": [
+          0,
+          0,
+          6
+        ],
+        "seconds": 0.28133660000457894
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 38
+      },
+      "room_only": {
+        "cost": 1.513712067204649,
+        "soft": [
+          0,
+          0,
+          6
+        ],
+        "seconds": 0.28154860000358894,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0002082999999402091
+        }
+      },
+      "v050": {
+        "cost": 1.513712067204649,
+        "soft": [
+          0,
+          0,
+          6
+        ],
+        "seconds": 0.2815152000039234,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.00017690000095171854
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "de7fa580dc8ef8f4:58",
+      "blocks": 29,
+      "legalizer_sha256": "0d7df136bbf408f038d7269058f307ef518e43d889281205ed5c45cd2514e092",
+      "v049": {
+        "cost": 1.4117464941153497,
+        "soft": [
+          0,
+          1,
+          4
+        ],
+        "seconds": 0.31926050000765827
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 44
+      },
+      "v050": {
+        "cost": 1.4117464941153497,
+        "soft": [
+          0,
+          1,
+          4
+        ],
+        "seconds": 0.32479880000755657,
+        "search": {
+          "trials": 38,
+          "feasible": 10,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 44,
+          "soft_before": [
+            0,
+            1,
+            4
+          ],
+          "seconds": 0.005528799993044231,
+          "soft_after": [
+            0,
+            1,
+            4
+          ]
+        }
+      },
+      "room_only": {
+        "cost": 1.4117464941153497,
+        "soft": [
+          0,
+          1,
+          4
+        ],
+        "seconds": 0.3226491000095848,
+        "search": {
+          "trials": 6,
+          "feasible": 6,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 44,
+          "soft_before": [
+            0,
+            1,
+            4
+          ],
+          "seconds": 0.0033823999983724207,
+          "soft_after": [
+            0,
+            1,
+            4
+          ]
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "f64ebdc632280dbf:44",
+      "blocks": 40,
+      "legalizer_sha256": "7114870b8f48fa8e51141dda5cdd44c3505a64b47acc2999911c5ab8a5b10c5b",
+      "v049": {
+        "cost": 1.460497623910684,
+        "soft": [
+          1,
+          1,
+          4
+        ],
+        "seconds": 0.38224300000001676
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 52
+      },
+      "room_only": {
+        "cost": 1.460497623910684,
+        "soft": [
+          1,
+          1,
+          4
+        ],
+        "seconds": 0.3879449000014574,
+        "search": {
+          "trials": 12,
+          "feasible": 10,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 52,
+          "soft_before": [
+            1,
+            1,
+            4
+          ],
+          "seconds": 0.005690199999662582,
+          "soft_after": [
+            1,
+            1,
+            4
+          ]
+        }
+      },
+      "v050": {
+        "cost": 1.460497623910684,
+        "soft": [
+          1,
+          1,
+          4
+        ],
+        "seconds": 0.38982980000582756,
+        "search": {
+          "trials": 41,
+          "feasible": 15,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 52,
+          "soft_before": [
+            1,
+            1,
+            4
+          ],
+          "seconds": 0.007579400000395253,
+          "soft_after": [
+            1,
+            1,
+            4
+          ]
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "f64ebdc632280dbf:72",
+      "blocks": 40,
+      "legalizer_sha256": "70c2a6defe85730ea72c18709903f3d2d152f2618f6f4b42cb1b8e165258303d",
+      "v049": {
+        "cost": 1.265719678459301,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 0.2540214999971795
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 60
+      },
+      "v050": {
+        "cost": 1.265719678459301,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 0.25440659999730997,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.00038099999801488593
+        }
+      },
+      "room_only": {
+        "cost": 1.265719678459301,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 0.2543680999951903,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0003445000038482249
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "ffbbe76098a7e14a:28",
+      "blocks": 50,
+      "legalizer_sha256": "d6e8dadff690a9574b9a340111b2c3349744b11f022790d90aeebbafdfedea8d",
+      "v049": {
+        "cost": 1.3010321288603353,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.20486730000266107
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 72
+      },
+      "room_only": {
+        "cost": 1.3010321288603353,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.20533670000440907,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.00046519999887095764
+        }
+      },
+      "v050": {
+        "cost": 1.3010321288603353,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.20529570000508102,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0004258999979356304
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "ffbbe76098a7e14a:31",
+      "blocks": 50,
+      "legalizer_sha256": "db78530ecfded05e24d647bd6036e8e62a8035cd0a9043ac4a8a5d90ab846201",
+      "v049": {
+        "cost": 1.3264120293072132,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.2978023000032408
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 72
+      },
+      "v050": {
+        "cost": 1.3264120293072132,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.2981987000021036,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0003913999971700832
+        }
+      },
+      "room_only": {
+        "cost": 1.3264120293072132,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.2981618000048911,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0003569999971659854
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "a37e4e8a03ad3025:40",
+      "blocks": 60,
+      "legalizer_sha256": "04fa9746a024d7d1348c7b3b0eb0d5224cf9fff184e7af426046176cd190649f",
+      "v049": {
+        "cost": 1.2316236423470497,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.36428679999517044
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 93
+      },
+      "room_only": {
+        "cost": 1.2316236423470497,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.3651366999911261,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0008419000005233102
+        }
+      },
+      "v050": {
+        "cost": 1.2316236423470497,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.3648802999887266,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0005901999975321814
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "a37e4e8a03ad3025:64",
+      "blocks": 60,
+      "legalizer_sha256": "372ae2c15f162419684877bf92a1c4cf29a6c61c988ec565ffe81840a4ea4605",
+      "v049": {
+        "cost": 1.244757685814394,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.25215530000423314
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 84
+      },
+      "v050": {
+        "cost": 1.244757685814394,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.2526583000071696,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.000498500005051028
+        }
+      },
+      "room_only": {
+        "cost": 1.244757685814394,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.2526025999977719,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.00044519999937620014
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "ee57b2e5ab5ed432:31",
+      "blocks": 70,
+      "legalizer_sha256": "719382d5d6c80e49ec6bc1bc828379e0a00e7d1eee660ad7a29cf6bd441328b9",
+      "v049": {
+        "cost": 1.1225274862310652,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 0.5947360999998637
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 107
+      },
+      "room_only": {
+        "cost": 1.1225274862310652,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 0.595251200000348,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0005104000010760501
+        }
+      },
+      "v050": {
+        "cost": 1.1225274862310652,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 0.5952166999995825,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0004782999967574142
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "ee57b2e5ab5ed432:52",
+      "blocks": 70,
+      "legalizer_sha256": "7fd92b3523c5dc26c2ebc8aec462dfda204a2863c4365fecc8172c50ec5e397a",
+      "v049": {
+        "cost": 1.1215023787110245,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 0.48102859999926295
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 107
+      },
+      "v050": {
+        "cost": 1.1215023787110245,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 0.4816503999973065,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0006167000028654002
+        }
+      },
+      "room_only": {
+        "cost": 1.1215023787110245,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 0.4815918000022066,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0005611999949906021
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "d17208012afe4417:32",
+      "blocks": 80,
+      "legalizer_sha256": "3ea747d27033ce8ae272587c5481a86eeefdb790afeffe4ff00cf5718ba5c2d5",
+      "v049": {
+        "cost": 1.2840254166877414,
+        "soft": [
+          0,
+          1,
+          5
+        ],
+        "seconds": 0.8188128000037977
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 123
+      },
+      "room_only": {
+        "cost": 1.2840254166877414,
+        "soft": [
+          0,
+          1,
+          5
+        ],
+        "seconds": 0.8301638000048115,
+        "search": {
+          "trials": 15,
+          "feasible": 12,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 123,
+          "soft_before": [
+            0,
+            1,
+            5
+          ],
+          "seconds": 0.011335600000165869,
+          "soft_after": [
+            0,
+            1,
+            5
+          ]
+        }
+      },
+      "v050": {
+        "cost": 1.2840254166877414,
+        "soft": [
+          0,
+          1,
+          5
+        ],
+        "seconds": 0.8281354000064312,
+        "search": {
+          "trials": 48,
+          "feasible": 5,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 123,
+          "soft_before": [
+            0,
+            1,
+            5
+          ],
+          "seconds": 0.009308400003646966,
+          "soft_after": [
+            0,
+            1,
+            5
+          ]
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "d17208012afe4417:50",
+      "blocks": 80,
+      "legalizer_sha256": "a65042e66a06f31923449709967db80b3dd9708629c87e141f60711444722f96",
+      "v049": {
+        "cost": 1.24024840493964,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.7961406000031275
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 112
+      },
+      "v050": {
+        "cost": 1.24024840493964,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.7967665000032866,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0006199999988893978
+        }
+      },
+      "room_only": {
+        "cost": 1.24024840493964,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.796708400004718,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0005651999963447452
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "ea6eeb09ef3f11f8:30",
+      "blocks": 90,
+      "legalizer_sha256": "67a9be8ae4bc462524cb7fcd7bc9a6d4b5da78f69dcb8d55fe8e4f13155e0cf9",
+      "v049": {
+        "cost": 1.1563535385918737,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 1.100568399997428
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 137
+      },
+      "room_only": {
+        "cost": 1.1563535385918737,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 1.1013086000020849,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0007322000019485131
+        }
+      },
+      "v050": {
+        "cost": 1.1563535385918737,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 1.101194700000633,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0006223000018508174
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "ea6eeb09ef3f11f8:59",
+      "blocks": 90,
+      "legalizer_sha256": "3a04dadd9f4a1558865b59f579e4988023106f0b540977c28c5e5858e6101cbd",
+      "v049": {
+        "cost": 1.110660074168445,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 0.491069099996821
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 130
+      },
+      "v050": {
+        "cost": 1.110660074168445,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 0.49216189999424387,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0010867999953916296
+        }
+      },
+      "room_only": {
+        "cost": 1.110660074168445,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 0.492072899993218,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.001001099997665733
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "e360103701ec50b1:73",
+      "blocks": 101,
+      "legalizer_sha256": "3c784dca6909984bfc2db85c6a8c550d2bf4a3fd418af68fac883111f6bbad4e",
+      "v049": {
+        "cost": 1.221899668107779,
+        "soft": [
+          0,
+          2,
+          4
+        ],
+        "seconds": 1.3023462999990443
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 150
+      },
+      "room_only": {
+        "cost": 1.221899668107779,
+        "soft": [
+          0,
+          2,
+          4
+        ],
+        "seconds": 1.328268899997056,
+        "search": {
+          "trials": 28,
+          "feasible": 27,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 150,
+          "soft_before": [
+            0,
+            2,
+            4
+          ],
+          "seconds": 0.02590269999927841,
+          "soft_after": [
+            0,
+            2,
+            4
+          ]
+        }
+      },
+      "v050": {
+        "cost": 1.184129502886708,
+        "soft": [
+          0,
+          1,
+          4
+        ],
+        "seconds": 1.3126871999993455,
+        "search": {
+          "trials": 48,
+          "feasible": 2,
+          "soft_improvements": 2,
+          "accepted": true,
+          "reason": "accepted",
+          "slots": 150,
+          "soft_before": [
+            0,
+            2,
+            4
+          ],
+          "seconds": 0.01032649999979185,
+          "action": [
+            "swap_divider",
+            12,
+            77
+          ],
+          "soft_after": [
+            0,
+            1,
+            4
+          ],
+          "timed_bound": 0.9717259814398699
+        }
+      },
+      "same_layout": false
+    },
+    {
+      "group": "e360103701ec50b1:104",
+      "blocks": 101,
+      "legalizer_sha256": "ca09ad45b74451f14ff3f0a6671b7f4d8629f702e68536d24e2fe25c26615562",
+      "v049": {
+        "cost": 1.1229597826232534,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 0.769193300002371
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 156
+      },
+      "v050": {
+        "cost": 1.1229597826232534,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 0.7706254000077024,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0014207999993232079
+        }
+      },
+      "room_only": {
+        "cost": 1.1229597826232534,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 0.7704124000010779,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0012146000008215196
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "f6cf8c38b10ada90:24",
+      "blocks": 110,
+      "legalizer_sha256": "aeacc8150e7c20a1569b9cfc4d743fa1685d484cbb3873635d4e9ab1e150a650",
+      "v049": {
+        "cost": 1.0644944589178593,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 0.6768757999961963
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 160
+      },
+      "room_only": {
+        "cost": 1.0644944589178593,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 0.6778999999951338,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0010191999972448684
+        }
+      },
+      "v050": {
+        "cost": 1.0644944589178593,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 0.6778472999940277,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0009688000063761137
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "f6cf8c38b10ada90:100",
+      "blocks": 110,
+      "legalizer_sha256": "3747395b38245f3d6b90ef491d9d6413e554d7d0117a15e9723e0f13a55b9e05",
+      "v049": {
+        "cost": 1.0645084565960947,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 0.9121004000044195
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 265
+      },
+      "v050": {
+        "cost": 1.0645084565960947,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 0.913219800007937,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0011134000014862977
+        }
+      },
+      "room_only": {
+        "cost": 1.0645084565960947,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 0.9131735000046319,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0010698999976739287
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "e650752d9e7dfbc4:15",
+      "blocks": 115,
+      "legalizer_sha256": "365d135b6c6e43611dece6da640c2dac4b36304960eef9fdaa9e397410af062f",
+      "v049": {
+        "cost": 1.1535649948951077,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 1.005427399999462
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 152
+      },
+      "room_only": {
+        "cost": 1.1535649948951077,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 1.007215300000098,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0017818999986047857
+        }
+      },
+      "v050": {
+        "cost": 1.1535649948951077,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 1.0071803999962867,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.001749500006553717
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "e650752d9e7dfbc4:76",
+      "blocks": 115,
+      "legalizer_sha256": "276afa36e56cb33f19c3b298681e8e4671ac046045226d758cf09e105b2d86ef",
+      "v049": {
+        "cost": 1.290365743481383,
+        "soft": [
+          2,
+          1,
+          5
+        ],
+        "seconds": 2.0998192000042764
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 167
+      },
+      "v050": {
+        "cost": 1.290365743481383,
+        "soft": [
+          2,
+          1,
+          5
+        ],
+        "seconds": 2.112827400007518,
+        "search": {
+          "trials": 48,
+          "feasible": 4,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 167,
+          "soft_before": [
+            2,
+            1,
+            5
+          ],
+          "seconds": 0.012994999997317791,
+          "soft_after": [
+            2,
+            1,
+            5
+          ]
+        }
+      },
+      "room_only": {
+        "cost": 1.290365743481383,
+        "soft": [
+          2,
+          1,
+          5
+        ],
+        "seconds": 2.1260544000033406,
+        "search": {
+          "trials": 27,
+          "feasible": 23,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 167,
+          "soft_before": [
+            2,
+            1,
+            5
+          ],
+          "seconds": 0.026211600001261104,
+          "soft_after": [
+            2,
+            1,
+            5
+          ]
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "f4481a3f3dd4177c:37",
+      "blocks": 120,
+      "legalizer_sha256": "b3499e28ff3b26b0ebee65cfa4d49d3e7f30003f8faf62a17fa6869a08f7eb72",
+      "v049": {
+        "cost": 1.1331484530668263,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 1.0672013000003062
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 166
+      },
+      "room_only": {
+        "cost": 1.1331484530668263,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 1.0685346000027494,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0013258000035420991
+        }
+      },
+      "v050": {
+        "cost": 1.1331484530668263,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 1.0684700999991037,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0012654000020120293
+        }
+      },
+      "same_layout": true
+    },
+    {
+      "group": "f4481a3f3dd4177c:111",
+      "blocks": 120,
+      "legalizer_sha256": "38cbe71bc1bf216fbb7a3b0d815c11c0e79bd858e054b75bbf6f183b81f3a820",
+      "v049": {
+        "cost": 1.133967752879736,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 2.0067465000029188
+      },
+      "old_codec": {
+        "stage": "ok"
+      },
+      "reference_codec": {
+        "stage": "ok",
+        "rooms": 177
+      },
+      "v050": {
+        "cost": 1.133967752879736,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 2.0080970999988494,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0013448999961838126
+        }
+      },
+      "room_only": {
+        "cost": 1.133967752879736,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 2.0080474999995204,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0012978000013390556
+        }
+      },
+      "same_layout": true
+    }
+  ],
+  "summary": {
+    "v049": {
+      "weighted_r1": 1.1509056019482549,
+      "seconds": 17.393583800032502,
+      "cost_by_assumed_base_runtime_ratio": {
+        "0.2": 0.8056339213637783,
+        "0.3": 0.8056339213637783,
+        "0.5": 0.9348258331622856,
+        "1.0": 1.1509056019482549
+      },
+      "soft_violations": [
+        3,
+        6,
+        96
+      ]
+    },
+    "room_only": {
+      "weighted_r1": 1.1509056019482549,
+      "seconds": 17.480500900026527,
+      "cost_by_assumed_base_runtime_ratio": {
+        "0.2": 0.8056339213637783,
+        "0.3": 0.8056840957110851,
+        "0.5": 0.9359068872753766,
+        "1.0": 1.15223653568011
+      },
+      "soft_violations": [
+        3,
+        6,
+        96
+      ]
+    },
+    "v050": {
+      "weighted_r1": 1.149319369143437,
+      "seconds": 17.45378100004018,
+      "cost_by_assumed_base_runtime_ratio": {
+        "0.2": 0.8045235584004058,
+        "0.3": 0.8045239918884028,
+        "0.5": 0.934196518140074,
+        "1.0": 1.1501308242744248
+      },
+      "soft_violations": [
+        3,
+        5,
+        96
+      ]
+    },
+    "old_codec_failures": 0,
+    "old_codec_failures_resolved": 0,
+    "reference_codec_failures": 0,
+    "attempts": 223,
+    "accepted": 1,
+    "same_layouts": 23
+  }
+}

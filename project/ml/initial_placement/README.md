@@ -20,6 +20,8 @@ v047 在同一合法化布局上测编解码、raw、保护选择与两版多步
 
 v049 限制位置 QP 整段耗时，按残余约束和估计质量缺口触发形状搜索。公开百题共用合法化输出的配对验证里，含时 Cost 从 v048 的 0.825432 降到 0.808525，布局 Cost 为 1.031063 → 1.034951。全部布局硬合法。[独立运行与配对结果](experiments/versions/v049_timed_contact_repair/RESULTS.md)
 
+v050 从 v049 的合法布局恢复 ECBL 墙图，对残留贴边和分组问题尝试一次局部房间交换。官方公开百题配对中修复一项贴边违反，含时 Cost 从 0.719838 降到 0.719668，100/100 硬合法。[设计](experiments/versions/v050_ecbl_slot_search/DESIGN.md) · [编解码回归与含时评估](experiments/versions/v050_ecbl_slot_search/RESULTS.md)
+
 ## 测试依赖
 
 旧初始布局测试使用 OSQP 0.6 API。若全量测试在导入 `osqp` 时失败，从仓库根目录执行：
@@ -40,6 +42,9 @@ v049 限制位置 QP 整段耗时，按残余约束和估计质量缺口触发�
 
 | 文件 | 职责 |
 |---|---|
+| [my_optimizer.py（v050）](experiments/versions/v050_ecbl_slot_search/my_optimizer.py)、[slots.py（v050）](experiments/versions/v050_ecbl_slot_search/slots.py)、[search.py（v050）](experiments/versions/v050_ecbl_slot_search/search.py) | 官方入口、容差内参考墙图和受保护的局部房间交换 |
+| [audit.py（v050）](experiments/versions/v050_ecbl_slot_search/audit.py)、[DESIGN.md（v050）](experiments/versions/v050_ecbl_slot_search/DESIGN.md)、[CHECKPOINTS.json（v050）](experiments/versions/v050_ecbl_slot_search/CHECKPOINTS.json)、[SELECTION.json（v050）](experiments/versions/v050_ecbl_slot_search/SELECTION.json)、[RESULTS.md（v050）](experiments/versions/v050_ecbl_slot_search/RESULTS.md) | 内部回归、冻结权重预算和公开配对复现 |
+| [my_optimizer.py（v050 计时探针）](experiments/versions/v050_ecbl_slot_search/timing_probe/my_optimizer.py)、[report.py（v050 计时探针）](experiments/versions/v050_ecbl_slot_search/timing_probe/report.py)、[DESIGN.md（v050 计时探针）](experiments/versions/v050_ecbl_slot_search/timing_probe/DESIGN.md)、[CHECKPOINTS.json（v050 计时探针）](experiments/versions/v050_ecbl_slot_search/timing_probe/CHECKPOINTS.json) | 同一 v049 终局的逐题计时、官方重评分和 Alpha 参考重算 |
 | [my_optimizer.py（v049）](experiments/versions/v049_timed_contact_repair/my_optimizer.py)、[geometry.py（v049）](experiments/versions/v049_timed_contact_repair/geometry.py)、[repair.py（v049）](experiments/versions/v049_timed_contact_repair/repair.py) | 官方入口、按需几何精修和计时保护的差约束修复 |
 | [audit.py（v049）](experiments/versions/v049_timed_contact_repair/audit.py)、[CHECKPOINTS.json（v049）](experiments/versions/v049_timed_contact_repair/CHECKPOINTS.json)、[SELECTION.json（v049）](experiments/versions/v049_timed_contact_repair/SELECTION.json) | 内部同起点测量、冻结权重和预算 |
 | [my_optimizer.py（v049 计时探针）](experiments/versions/v049_timed_contact_repair/timing_probe/my_optimizer.py)、[report.py（v049 计时探针）](experiments/versions/v049_timed_contact_repair/timing_probe/report.py)、[CHECKPOINTS.json（v049 计时探针）](experiments/versions/v049_timed_contact_repair/timing_probe/CHECKPOINTS.json)、[DESIGN.md（v049 计时探针）](experiments/versions/v049_timed_contact_repair/timing_probe/DESIGN.md) | 公开百题共享前置阶段、执行顺序交替及官方重评分 |

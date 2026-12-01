@@ -64,3 +64,7 @@
 /scripts/benchmark_graph_advantage.py -text -whitespace
 /scripts/summarize_graph_retraining.py -text -whitespace
 /ml/layout_refinement/experiments/versions/v017_selection_ppo/*.json -text -whitespace
+# Preserve the v050 evidence and paired timing probe bytes across checkouts.
+/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/**/*.json -text -whitespace
+/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/**/*.md -text -whitespace
+/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/timing_probe/*.py -text -whitespace
