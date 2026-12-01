@@ -6,6 +6,8 @@
 
 含时间项的公开验证使用 **v048_exact_geometry**。在冻结 v020 合法化后，用短时形状精修、精确 HPWL 和轴向滑动平衡质量与耗时。公开百题同机复跑的 Alpha 历史中位数参考分从 v045 的 **0.730815** 降到 **0.720274**，完整 solve 合计 **94.008 秒**，100 题全部硬合法。[设计与含时对照](ml/initial_placement/experiments/versions/v048_exact_geometry/RESULTS.md)
 
+**v049_timed_contact_repair** 限制位置 QP 并按需执行形状搜索。公开百题逐题复用同一合法化结果时，含时 Cost 从 **0.825432** 降到 **0.808525**，几何实耗从 61.716 秒降到 43.126 秒，两版均 100/100 硬合法。[含时对照和复现](ml/initial_placement/experiments/versions/v049_timed_contact_repair/RESULTS.md)
+
 | 结果 | 当前实测 |
 |---|---:|
 | 官方Alpha历史逐例时间参考估分 ↓ | **0.739267** |

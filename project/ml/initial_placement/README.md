@@ -18,6 +18,8 @@ v047 在同一合法化布局上测编解码、raw、保护选择与两版多步
 
 以含时间项的公开验证 Cost 为目标，采用 v048。它缩短 v020 形状精修，追加精确 HPWL 锥规划和保持接触的快速轴向滑动。公开百题同机复跑的 Alpha 历史中位数参考分从 v045 的 0.730815 降到 0.720274，完整 solve 从 122.943 秒降到 94.008 秒，全部硬合法。[含时百题对照](experiments/versions/v048_exact_geometry/RESULTS.md)
 
+v049 限制位置 QP 整段耗时，按残余约束和估计质量缺口触发形状搜索。公开百题共用合法化输出的配对验证里，含时 Cost 从 v048 的 0.825432 降到 0.808525，布局 Cost 为 1.031063 → 1.034951。全部布局硬合法。[独立运行与配对结果](experiments/versions/v049_timed_contact_repair/RESULTS.md)
+
 ## 测试依赖
 
 旧初始布局测试使用 OSQP 0.6 API。若全量测试在导入 `osqp` 时失败，从仓库根目录执行：
@@ -38,6 +40,10 @@ v047 在同一合法化布局上测编解码、raw、保护选择与两版多步
 
 | 文件 | 职责 |
 |---|---|
+| [my_optimizer.py（v049）](experiments/versions/v049_timed_contact_repair/my_optimizer.py)、[geometry.py（v049）](experiments/versions/v049_timed_contact_repair/geometry.py)、[repair.py（v049）](experiments/versions/v049_timed_contact_repair/repair.py) | 官方入口、按需几何精修和计时保护的差约束修复 |
+| [audit.py（v049）](experiments/versions/v049_timed_contact_repair/audit.py)、[CHECKPOINTS.json（v049）](experiments/versions/v049_timed_contact_repair/CHECKPOINTS.json)、[SELECTION.json（v049）](experiments/versions/v049_timed_contact_repair/SELECTION.json) | 内部同起点测量、冻结权重和预算 |
+| [my_optimizer.py（v049 计时探针）](experiments/versions/v049_timed_contact_repair/timing_probe/my_optimizer.py)、[report.py（v049 计时探针）](experiments/versions/v049_timed_contact_repair/timing_probe/report.py)、[CHECKPOINTS.json（v049 计时探针）](experiments/versions/v049_timed_contact_repair/timing_probe/CHECKPOINTS.json)、[DESIGN.md（v049 计时探针）](experiments/versions/v049_timed_contact_repair/timing_probe/DESIGN.md) | 公开百题共享前置阶段、执行顺序交替及官方重评分 |
+| [DESIGN.md（v049）](experiments/versions/v049_timed_contact_repair/DESIGN.md)、[RESULTS.md（v049）](experiments/versions/v049_timed_contact_repair/RESULTS.md) | 预算、接收约束、独立与配对含时分以及复现 |
 | [my_optimizer.py（v048）](experiments/versions/v048_exact_geometry/my_optimizer.py)、[geometry.py（v048）](experiments/versions/v048_exact_geometry/geometry.py)、[sweep.py（v048）](experiments/versions/v048_exact_geometry/sweep.py) | 官方入口、短时 A、精确线长子问题与接触成分滑动 |
 | [audit.py（v048）](experiments/versions/v048_exact_geometry/audit.py)、[CHECKPOINTS.json（v048）](experiments/versions/v048_exact_geometry/CHECKPOINTS.json)、[SELECTION.json（v048）](experiments/versions/v048_exact_geometry/SELECTION.json) | 内部同起点对照、冻结权重和预算指纹 |
 | [DESIGN.md（v048）](experiments/versions/v048_exact_geometry/DESIGN.md)、[RESULTS.md（v048）](experiments/versions/v048_exact_geometry/RESULTS.md) | 模型与适用范围、含时百题重算及复现命令 |
