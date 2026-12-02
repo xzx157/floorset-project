@@ -31,6 +31,7 @@
 | casewise_vs_v020.json | 独立求解相对v020的逐题胜平负 |
 | repository_state.json | 开始时本地/远程/服务器提交、CPU与环境状态 |
 | .gitignore | 完整坐标、日志和中间评分目录的忽略规则 |
+| .gitattributes | 保留源码与测评JSON/CSV原始字节，避免Windows换行改变已记录SHA |
 
 ## 复现
 

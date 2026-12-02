@@ -1139,6 +1139,7 @@ project/
 │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
 │   │   ├── score_breakdown.json  官方公式各项、计时、来源与贡献
 │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   ├── .gitattributes  归档源、证据、校准和时间表的字节保护
 │   ├── .gitignore  数据、权重和完整输出的忽略规则
 │   ├── README.md  目录入口、文件级介绍与修改位置
 │   ├── casewise_vs_v020.json  具名实验、审计或性能证据与指纹
