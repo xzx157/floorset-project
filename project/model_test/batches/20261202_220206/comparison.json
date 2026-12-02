@@ -1,0 +1,118 @@
+{
+  "batch": "20261202_220206",
+  "protocol": "Independent full solve per variant, sequential CPU2; fixed source/weights/data; no gradients; initialization excluded by original official runner. All four results retained, no fastest rerun selection.",
+  "results": [
+    {
+      "variant": "final_v020",
+      "version": "v020_refined_reference",
+      "official_local_score": 1.0421693184068341,
+      "alpha_reference_score": 0.7296043406717941,
+      "feasible": 100,
+      "solve_seconds": 89.76657700538635,
+      "median_seconds": 0.8441234827041626,
+      "p95_seconds": 1.7861361145973205,
+      "maximum_seconds": 2.839311122894287,
+      "floor_cases": 97,
+      "weighted_terms": {
+        "hpwl_gap": 0.016854473634196305,
+        "area_gap": 0.007318130686515584,
+        "v_relative": 0.013792435251586828,
+        "quality_factor": 1.0120863021603559,
+        "violation_factor": 1.0294731942880762,
+        "time_factor": 0.7000709751513212,
+        "runtime_ratio": 0.19794323589946675
+      },
+      "violation_totals": {
+        "boundary_violations": 29,
+        "grouping_violations": 20,
+        "mib_violations": 0
+      },
+      "summary_sha256": "24f0632cca15397e034a0f36140f43ddf5c9496b0d6dd55a8f49d012516a7e4d",
+      "score_sha256": "100f305c9f21d1c0382d48215e6951531949cb289c79a513fe73a8439f3c83bb"
+    },
+    {
+      "variant": "initial_v048",
+      "version": "v048_exact_geometry",
+      "official_local_score": 1.036182716836279,
+      "alpha_reference_score": 0.7254146927918506,
+      "feasible": 100,
+      "solve_seconds": 75.51367139816284,
+      "median_seconds": 0.6455968618392944,
+      "p95_seconds": 1.5706990838050843,
+      "maximum_seconds": 2.2629778385162354,
+      "floor_cases": 99,
+      "weighted_terms": {
+        "hpwl_gap": 0.015043321930505912,
+        "area_gap": 0.004372286470538777,
+        "v_relative": 0.012338941577675568,
+        "quality_factor": 1.0097078042005223,
+        "violation_factor": 1.0261006601283227,
+        "time_factor": 0.7000828451039738,
+        "runtime_ratio": 0.15912201905542755
+      },
+      "violation_totals": {
+        "boundary_violations": 28,
+        "grouping_violations": 22,
+        "mib_violations": 0
+      },
+      "summary_sha256": "a27d1d8f9b4c82d445321aa95e466c6e89523731d20d8f90aa9804533a1c1d23",
+      "score_sha256": "4dc0e596ea259b47870040108ba56a7680781b2caedeafdbb1f2c1395e155796"
+    },
+    {
+      "variant": "initial_v049",
+      "version": "v049_timed_contact_repair",
+      "official_local_score": 1.0347920384927687,
+      "alpha_reference_score": 0.7243544269449381,
+      "feasible": 100,
+      "solve_seconds": 57.444610834121704,
+      "median_seconds": 0.4703552722930908,
+      "p95_seconds": 1.2715662121772764,
+      "maximum_seconds": 2.3052191734313965,
+      "floor_cases": 100,
+      "weighted_terms": {
+        "hpwl_gap": 0.015249776804822934,
+        "area_gap": 0.005812515176516389,
+        "v_relative": 0.011339524833256212,
+        "quality_factor": 1.0105311459906696,
+        "violation_factor": 1.0238652416482907,
+        "time_factor": 0.6999999999999998,
+        "runtime_ratio": 0.1327922759785627
+      },
+      "violation_totals": {
+        "boundary_violations": 27,
+        "grouping_violations": 20,
+        "mib_violations": 0
+      },
+      "summary_sha256": "e4197289deec8b9fed0cc45444d4f9be2c16ee47952c20a2f1fa7bfff933a42b",
+      "score_sha256": "3a58bbee9b6747648bd4fc3045228e44347662f40311f6895bc1f73652b9369c"
+    },
+    {
+      "variant": "initial_v050",
+      "version": "v050_ecbl_slot_search",
+      "official_local_score": 1.0314504507231097,
+      "alpha_reference_score": 0.7220153155061767,
+      "feasible": 100,
+      "solve_seconds": 57.781131744384766,
+      "median_seconds": 0.4631303548812866,
+      "p95_seconds": 1.271891975402832,
+      "maximum_seconds": 2.3539044857025146,
+      "floor_cases": 100,
+      "weighted_terms": {
+        "hpwl_gap": 0.015098159693880838,
+        "area_gap": 0.005806811465226992,
+        "v_relative": 0.009876560269309045,
+        "quality_factor": 1.0104524855795538,
+        "violation_factor": 1.0206678879713877,
+        "time_factor": 0.6999999999999998,
+        "runtime_ratio": 0.13269554334779585
+      },
+      "violation_totals": {
+        "boundary_violations": 25,
+        "grouping_violations": 16,
+        "mib_violations": 0
+      },
+      "summary_sha256": "ef745063ef4e8c2eec3d43a9fae1bde605dcd8845d344a5b5fe21e1aceb9606a",
+      "score_sha256": "4d0b5597ad7f2218425dbd8d8fff34682b4e11a579cc915a3c6aaec1ceaf1c16"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "local_head": "54edd804e351916a98688e4779ab58866c4e4137",
+  "origin_main": "08606a04e241fb2b1bb3943df5512822065f32f4",
+  "upstream_main": "62734a5c14fc50c963dfb994a02e6d4a67695aa1",
+  "ahead_behind": "2\t0",
+  "official_diff_vs_upstream": [],
+  "server_initial_head": "c1acab18016554d31c6ddcd01bace2391f4944af",
+  "server_evaluation_source": "54edd804e351916a98688e4779ab58866c4e4137",
+  "accepted_batch": "a100_20261202_222752",
+  "invalidated_batch": "a100_20261202_222144"
+}

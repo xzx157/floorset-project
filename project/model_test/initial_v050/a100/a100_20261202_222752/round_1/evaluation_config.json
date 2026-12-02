@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/home/zixiang/芯片设计自动化/.venv/bin/python",
+    "-B",
+    "-X",
+    "utf8",
+    "project/scripts/test_optimizer.py",
+    "--optimizer",
+    "/home/zixiang/芯片设计自动化/floorset-project/project/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/my_optimizer.py",
+    "--all",
+    "--threads",
+    "2",
+    "--seed",
+    "20261011",
+    "--require-feasible",
+    "--no-snapshot",
+    "--export-dir",
+    "/home/zixiang/芯片设计自动化/floorset-project/project/model_test/initial_v050/a100/a100_20261202_222752/round_1/run",
+    "--note",
+    "Fixed A100 three-round comparison a100_20261202_222752 round 1"
+  ],
+  "round": 1,
+  "variant": "initial_v050",
+  "batch_config": "project/model_test/a100/a100_20261202_222752/config.json"
+}

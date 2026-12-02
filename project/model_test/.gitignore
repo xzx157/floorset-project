@@ -5,3 +5,10 @@ scores/
 **/result.json
 **/rescore.json
 batches/*/partial.json
+
+a100/*/partial.json
+
+# Keep small official scoring evidence for the A100 comparison.
+!**/a100/**/scores/
+!**/a100/**/scores/score_breakdown.json
+!**/a100/**/scores/per_case.csv

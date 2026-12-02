@@ -1,0 +1,226 @@
+{
+  "batch": "a100_20261202_222752",
+  "device": "NVIDIA A100 80GB PCIe",
+  "gpu_uuid": "GPU-be0df8ba-d9a9-5853-f1af-ff6955956315",
+  "rounds": 3,
+  "cases_per_variant": 300,
+  "score_verified_cases": 1200,
+  "foreign_gpu_process_detected": false,
+  "aggregates": {
+    "final_v020": {
+      "local": {
+        "mean": 1.0446431653057688,
+        "median": 1.0445532420057766,
+        "minimum": 1.0444530630987487,
+        "maximum": 1.044923190812781,
+        "sample_std": 0.00024762808157880465
+      },
+      "alpha_reference": {
+        "mean": 0.739502149415163,
+        "median": 0.7396246732269555,
+        "minimum": 0.7390947792593452,
+        "maximum": 0.7397869957591884,
+        "sample_std": 0.0003620082651071705
+      },
+      "solve_seconds": {
+        "mean": 96.90837256113689,
+        "median": 97.08703970909119,
+        "minimum": 95.51324820518494,
+        "maximum": 98.12482976913452,
+        "sample_std": 1.3149262445509764
+      },
+      "feasible": 300,
+      "nonnegative": 300,
+      "terms_mean": {
+        "hpwl_gap": 0.01692510303787627,
+        "area_gap": 0.01419933655914701,
+        "v_relative": 0.013355091422736783,
+        "quality_factor": 1.0155622197985115,
+        "violation_factor": 1.0285022965541628,
+        "time_factor": 0.7071967086271888,
+        "runtime_ratio": 0.2135096812666908
+      },
+      "violations_sum": {
+        "boundary_violations": 87,
+        "grouping_violations": 62,
+        "mib_violations": 0
+      },
+      "floor_cases": [
+        87,
+        86,
+        87
+      ]
+    },
+    "initial_v048": {
+      "local": {
+        "mean": 1.0358680822985864,
+        "median": 1.0358236649700348,
+        "minimum": 1.0357034257051791,
+        "maximum": 1.036077156220545,
+        "sample_std": 0.00019078338196935662
+      },
+      "alpha_reference": {
+        "mean": 0.7306085708316016,
+        "median": 0.729994819336966,
+        "minimum": 0.7298657677562548,
+        "maximum": 0.7319651254015839,
+        "sample_std": 0.0011765814054394933
+      },
+      "solve_seconds": {
+        "mean": 84.87728357315063,
+        "median": 84.53480696678162,
+        "minimum": 83.58998680114746,
+        "maximum": 86.50705695152283,
+        "sample_std": 1.4883857816390447
+      },
+      "feasible": 300,
+      "nonnegative": 300,
+      "terms_mean": {
+        "hpwl_gap": 0.015056986059773259,
+        "area_gap": 0.00532153149269487,
+        "v_relative": 0.011976369864440417,
+        "quality_factor": 1.0101892587762338,
+        "violation_factor": 1.025308288817208,
+        "time_factor": 0.7049301481449458,
+        "runtime_ratio": 0.19299070297793167
+      },
+      "violations_sum": {
+        "boundary_violations": 78,
+        "grouping_violations": 69,
+        "mib_violations": 0
+      },
+      "floor_cases": [
+        89,
+        88,
+        89
+      ]
+    },
+    "initial_v049": {
+      "local": {
+        "mean": 1.035265664918008,
+        "median": 1.0344656024961372,
+        "minimum": 1.0343057644250746,
+        "maximum": 1.0370256278328127,
+        "sample_std": 0.0015262664080545533
+      },
+      "alpha_reference": {
+        "mean": 0.7285017672482036,
+        "median": 0.7292041992949905,
+        "minimum": 0.7269634743915313,
+        "maximum": 0.7293376280580889,
+        "sample_std": 0.0013338701186293
+      },
+      "solve_seconds": {
+        "mean": 77.89405878384908,
+        "median": 77.48023676872253,
+        "minimum": 77.06343626976013,
+        "maximum": 79.13850331306458,
+        "sample_std": 1.0976849747102342
+      },
+      "feasible": 300,
+      "nonnegative": 300,
+      "terms_mean": {
+        "hpwl_gap": 0.015580510740529387,
+        "area_gap": 0.00667802189741475,
+        "v_relative": 0.011281270337213371,
+        "quality_factor": 1.0111292663189717,
+        "violation_factor": 1.0237531839735152,
+        "time_factor": 0.7033976986773355,
+        "runtime_ratio": 0.1768737041475768
+      },
+      "violations_sum": {
+        "boundary_violations": 78,
+        "grouping_violations": 52,
+        "mib_violations": 0
+      },
+      "floor_cases": [
+        90,
+        89,
+        90
+      ]
+    },
+    "initial_v050": {
+      "local": {
+        "mean": 1.0330554671186987,
+        "median": 1.0330513734556754,
+        "minimum": 1.0330268719458748,
+        "maximum": 1.0330881559545455,
+        "sample_std": 3.0846409635435025e-05
+      },
+      "alpha_reference": {
+        "mean": 0.7267971523285374,
+        "median": 0.7266753324525168,
+        "minimum": 0.7262610103625775,
+        "maximum": 0.7274551141705178,
+        "sample_std": 0.00060630111139566
+      },
+      "solve_seconds": {
+        "mean": 78.56332055727641,
+        "median": 79.08297085762024,
+        "minimum": 76.97217416763306,
+        "maximum": 79.63481664657593,
+        "sample_std": 1.4053268547399693
+      },
+      "feasible": 300,
+      "nonnegative": 300,
+      "terms_mean": {
+        "hpwl_gap": 0.015348324562686389,
+        "area_gap": 0.0064643482740710185,
+        "v_relative": 0.010354498071879369,
+        "quality_factor": 1.0109063364183786,
+        "violation_factor": 1.0218340619463535,
+        "time_factor": 0.7032942584481321,
+        "runtime_ratio": 0.17619952578282225
+      },
+      "violations_sum": {
+        "boundary_violations": 75,
+        "grouping_violations": 41,
+        "mib_violations": 0
+      },
+      "floor_cases": [
+        90,
+        90,
+        92
+      ]
+    }
+  },
+  "paired_case_counts": {
+    "initial_v048": {
+      "local": {
+        "wins": 242,
+        "ties": 29,
+        "losses": 29
+      },
+      "alpha_reference": {
+        "wins": 239,
+        "ties": 29,
+        "losses": 32
+      }
+    },
+    "initial_v049": {
+      "local": {
+        "wins": 212,
+        "ties": 17,
+        "losses": 71
+      },
+      "alpha_reference": {
+        "wins": 216,
+        "ties": 17,
+        "losses": 67
+      }
+    },
+    "initial_v050": {
+      "local": {
+        "wins": 212,
+        "ties": 18,
+        "losses": 70
+      },
+      "alpha_reference": {
+        "wins": 215,
+        "ties": 18,
+        "losses": 67
+      }
+    }
+  },
+  "scope": "Means of all three full100 independent runs; historical-alpha estimate, not organizer leaderboard. Only3 repetitions, shared host, no statistical significance claim."
+}

@@ -1,21 +1,20 @@
-# v048_exact_geometry 测评目录
+# v048_exact_geometry 测评入口
 
-本目录整理原归档版本v048_exact_geometry的入口、模型指纹和本轮完整测评结果。my_optimizer.py直接导入原MyOptimizer，无算法修改；必须在本仓库依赖结构下运行，不是独立打包的模型。四种方法共享同一份Transformer权重。
+本目录的my_optimizer.py仅导入原版本MyOptimizer，正式测试通过MODEL.json指向的原入口运行，不修改源算法或复制权重。四组共享v020原checkpoint，完整依赖由批次指纹记录。
+
+当前A100测试见[统一说明](../README.md)及本目录a100/<批次>/round_*/。根目录已有的summary.json、diagnostics.json、score_breakdown.json等是原有历史测量，不混入本次A100统计。
 
 ## 文件介绍
 
 | 文件 | 内容 |
 |---|---|
-| my_optimizer.py | 原版本的等价入口别名 |
-| MODEL.json | 原源码与共同权重的指纹及路径 |
-| score_breakdown.json | 本轮官方本地分、Alpha参考及公式各项 |
-| per_case.csv | 本轮100题逐例指标、时间和权重 |
-| summary.json、diagnostics.json | 统一官方入口生成的原摘要与诊断 |
-| runs/<批次>/solutions.json、result.json、rescore.json、run.log | 本地保存的坐标、完整结果、重评分与日志 |
-| evaluation_config.json | 比较工具保存的命令和批次信息，非原官方config.json |
-
-使用上一级run_comparison.py统一复现。历史异机记录与本轮复跑分开，公开验证集不用于训练或调参。
-
-## 本轮结果
-
-批次20261202_220206，官方本地R=1分 **1.036182717**，Alpha历史时间参考分 **0.725414693**，完整solve **75.514秒**。100/100硬合法、非负、重评分一致。全体同机比较见上一级README。
+| my_optimizer.py | 原MyOptimizer的别名入口 |
+| MODEL.json | 原入口及冻结源/权重指纹 |
+| a100/<批次>/round_*/evaluation_config.json | 该轮原始命令及批次参数 |
+| 同目录run/summary.json | 原官方完整求解摘要 |
+| 同目录run/diagnostics.json | 官方逐例线长、面积和违反 |
+| 同目录scores/score_breakdown.json | 完整分数公式项及时间 |
+| 同目录scores/per_case.csv | 100例分数、原始指标与时间 |
+| 同目录run/solutions.json、result.json、rescore.json、run.log | 原始坐标、结果及重评分，服务器保留，不提交Git |
+| 根目录evaluation_config.json、summary.json、diagnostics.json、score_breakdown.json、per_case.csv | 历史测量档案 |
+| 根目录runs/、scores/ | 历史原始输出，仅本地保留 |

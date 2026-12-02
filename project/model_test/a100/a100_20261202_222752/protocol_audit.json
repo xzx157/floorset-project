@@ -1,0 +1,22 @@
+{
+  "recorded_at_utc": "2026-12-02T14:28:34.117750+00:00",
+  "official_and_runner_sha256": {
+    "iccad2026contest/iccad2026_evaluate.py": "76d8690728697eac9632654bc4b28b8fa21703082ca0490ac6bf6c2166cea797",
+    "cost.py": "b23c0152782f34f1eedb584fbc189018a205a17a5fb3456ab0962fa78835fe0f",
+    "utils.py": "22f2bf03856697b17bea5e1f21fd8f5c1fca917167242fc180d78158b3b7f74f",
+    "visualize.py": "d27095f0a6a91e98937020cc9584c17a6580d8d965e4d382636aedbdb0e909cd",
+    "lite_dataset.py": "03e3fd7ab9bd8bdb50ee98ec33b19906b6717354ebabffeffc45b85136e33497",
+    "lite_dataset_test.py": "9c9ff96ca0ee16d7bbf2f3436f5665be56e5a4faeec4ca3d817c21e72d2ad790",
+    "liteLoader.py": "4afab1da2ec8266a7a75aa657e98996b248d314d3577f13b0d307e160c55653b",
+    "litetestLoader.py": "78158ee5ec84825243aac591a14866d828ff1ebc500d41d7b93d56325d2c6350",
+    "prime_dataset.py": "12c0b8578d265525954c5793d2c0acf01d1bbeefc4d6c1a6ad60111828ab88d2",
+    "iccad2026contest/requirements.txt": "a0fc9a8bfc926658170fe02a726a8bb90b2838a62d3096448cd3d730f62f294b",
+    "requirements.txt": "59266c9ad33350f32444fb2450deaacd7317fefd2b979c9538fbca33076056da",
+    "project/scripts/test_optimizer.py": "04bc3454184fab977da1389f01c242c361b5a72e7fcb6c6b9d0f645bc84c6624",
+    "project/scripts/score_report.py": "5afd0e020283f686ce2ab43804cdcae42fc10441f850dedd92e92d280cb4e6f7",
+    "project/scripts/experiment_store.py": "5b722b30f6f3dc5e5eace10e5060efe52cdc1172219c190bd84a8b266105ea0e"
+  },
+  "test_scope": "Repo original official public100; no hidden inputs, live submission-median or organizer identical machine access. All weights/configuration frozen; no fitting in this batch.",
+  "upstream_evaluator_diff": "Verified zero local diff against upstream/main 62734a5c14fc50c963dfb994a02e6d4a67695aa1",
+  "invalidated_batch": "a100_20261202_222144: failed dependency compliance, preserved and excluded regardless of scores"
+}

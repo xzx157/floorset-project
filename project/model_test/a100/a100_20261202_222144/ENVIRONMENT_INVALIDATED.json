@@ -1,0 +1,5 @@
+{
+  "reason": "Predeclared official dependency compliance audit found NumPy1.23.5<1.24 and legacy Matplotlib<3.7; entire batch invalidated regardless of results; not a fastest/best rerun choice.",
+  "replacement": "Same seeds, orders, cases and variants after isolated dependency correction",
+  "timestamp": 1796221624.07192
+}
