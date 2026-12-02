@@ -172,7 +172,7 @@ v032 三题完整 solve 为 6.883 / 9.576 / 15.962 秒，其中包括 GroupFlow�
 
 ## 来源与复现
 
-源码入口为 [v013 search.py](../ml/layout_refinement/experiments/versions/v013_calibrated_quality/search.py)，尺寸与几何分开传递同一目标，不修改归档源码或用全局 monkeypatch 切换目标。官方入口为 [v030 my_optimizer.py](../ml/initial_placement/experiments/versions/v030_calibrated_quality/my_optimizer.py)。
+源码入口为 [v013 search.py](../ml/layout_refinement/experiments/versions/v013_calibrated_quality/search.py)，尺寸与几何分开传递同一目标，不修改归档源码或用全局 monkeypatch 切换目标。官方入口为 [v030 my_optimizer.py](https://github.com/xzx157/floorset-project/blob/b036e0d0e45362270e3d5bbb729bf3ed556ee33c/project/ml/initial_placement/experiments/versions/v030_calibrated_quality/my_optimizer.py)。
 
 从仓库根目录 PowerShell 使用本机环境、顺序两线程执行。每次改用尚不存在的模型/报告/输出路径；以下命令展示训练与验证职责，重新采集后需要相应调整后续输入路径：
 

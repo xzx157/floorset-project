@@ -22,4 +22,4 @@ $env:OPENBLAS_NUM_THREADS = '2'
 & $annealPython -B -X utf8 -m project.ml.layout_refinement.experiments.versions.v006_annealed_sizing.validate --internal-data project/ml/initial_placement/data/transformer --checkpoint project/ml/layout_refinement/checkpoints/v005_groupflow_formal_20261123.npz --output project/.tmp-annealed-sizing/internal_validation.json
 ```
 
-`AnnealingConfig.proposals` 和 `lp_trials` 分别调整退火提案和 LP 上限。内部对照的 `--fixed-seconds` 指定固定拓扑的单次尺寸评价预算，`--seconds` 指定完整第二阶段预算。接口校验使用 [v025](../../../../initial_placement/experiments/versions/v025_groupflow_annealed/DESIGN.md)。
+`AnnealingConfig.proposals` 和 `lp_trials` 分别调整退火提案和 LP 上限。内部对照的 `--fixed-seconds` 指定固定拓扑的单次尺寸评价预算，`--seconds` 指定完整第二阶段预算。接口校验使用 [v025](https://github.com/xzx157/floorset-project/blob/b036e0d0e45362270e3d5bbb729bf3ed556ee33c/project/ml/initial_placement/experiments/versions/v025_groupflow_annealed/DESIGN.md)。

@@ -55,7 +55,7 @@
 
 没有采到 120 块说明本轮覆盖不足；119 到 120 并不是天然的能力边界，现有记录不能证明这个单一差异造成了全部大规模失效。
 
-v009 分排起点的最终 PPO Cost 为 9.996015，16/24 例达到 9.999999 封顶，四个 120 块例全部封顶。四例软违反率为 83.8%～93.2%。有限局部编辑从这种初值起步，目前不足以获得有竞争力的整体布局。[v009 RESULTS](../ml/layout_refinement/experiments/versions/v009_pretrained_direct/RESULTS.md)
+v009 分排起点的最终 PPO Cost 为 9.996015，16/24 例达到 9.999999 封顶，四个 120 块例全部封顶。四例软违反率为 83.8%～93.2%。有限局部编辑从这种初值起步，目前不足以获得有竞争力的整体布局。[v009 RESULTS](https://github.com/xzx157/floorset-project/blob/b036e0d0e45362270e3d5bbb729bf3ed556ee33c/project/ml/layout_refinement/experiments/versions/v009_pretrained_direct/RESULTS.md)
 
 ### 2.3 奖励对应最终状态，部署返回轮末历史最佳
 

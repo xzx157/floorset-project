@@ -97,11 +97,11 @@ Cost 使用官方 `exp(N/12)` 权重，越低越好。三组均 24/24 硬合法�
 
 冻结后，v029 经统一入口验收官方公开验证集 0 / 49 / 99：流程通过、3/3 硬合法、保存坐标重评分全部一致。三题本地 Cost 为 1.420313 / 2.496861 / 4.023967，完整 solve 用时为 10.409 / 12.117 / 23.149 秒。这是基本接口及合法性验收，不能覆盖内部加权回退，也不是全 100 例质量结论。120 模块题仅完成初始精评，日志中的新拓扑试探数为零；本版本不保证每个大题在 10 秒二阶段预算内都能获得拓扑搜索时间。
 
-公开归档为 [summary.json](../ml/initial_placement/experiments/versions/v029_guided_topology/runs/v029_guided_topology__my_optimizer__cases_0-49-99__20261123_165254_237277_seed20261011/summary.json)，SHA-256 为 `72d2360dcc00d0d18b9989dea40f198479d337aca7d2d327742fa786230c2f7a`。基本入口为 [my_optimizer.py](../ml/initial_placement/experiments/versions/v029_guided_topology/my_optimizer.py)。
+公开归档为 [summary.json](https://github.com/xzx157/floorset-project/blob/b036e0d0e45362270e3d5bbb729bf3ed556ee33c/project/ml/initial_placement/experiments/versions/v029_guided_topology/runs/v029_guided_topology__my_optimizer__cases_0-49-99__20261123_165254_237277_seed20261011/summary.json)，SHA-256 为 `72d2360dcc00d0d18b9989dea40f198479d337aca7d2d327742fa786230c2f7a`。基本入口为 [my_optimizer.py](https://github.com/xzx157/floorset-project/blob/b036e0d0e45362270e3d5bbb729bf3ed556ee33c/project/ml/initial_placement/experiments/versions/v029_guided_topology/my_optimizer.py)。
 
 ## 复现与产物
 
-在仓库根目录的 PowerShell 运行，输出目录必须尚不存在：
+以下命令对应归档前的版本。请在该提交的工作树根目录使用 PowerShell，并指定新的输出目录。[历史提交](https://github.com/xzx157/floorset-project/commit/b036e0d0e45362270e3d5bbb729bf3ed556ee33c)
 
 ```powershell
 $env:OMP_NUM_THREADS = '2'

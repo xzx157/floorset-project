@@ -24,7 +24,7 @@ $env:OPENBLAS_NUM_THREADS = '2'
 & $layoutPython -B -X utf8 -m $layoutEntry --internal-data $layoutData --checkpoint $layoutWeights --blocks 120 --seconds 30 --output project/.tmp-sizing-first/large_30s.json
 ```
 
-官方运行入口见 [v027](../../../../initial_placement/experiments/versions/v027_groupflow_sizing_first/DESIGN.md)。
+官方运行入口见 [v027](https://github.com/xzx157/floorset-project/blob/b036e0d0e45362270e3d5bbb729bf3ed556ee33c/project/ml/initial_placement/experiments/versions/v027_groupflow_sizing_first/DESIGN.md)。
 
 ## 取消总时限的拓扑对照
 

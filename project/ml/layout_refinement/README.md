@@ -28,19 +28,11 @@ v016/v033 新增固定 LP 工作量三方法对照、1/2/4/8/16 LP 前缀监督�
 
 v020 reference-only 图 PPO 从不使用 GroupFlow 的目标参考布局合法扰动开始，Actor 从纯 reference v004 权重显式迁移，不加载 GroupFlow 后置质量树。三更新开发预训练后的 P0B 中，搜索图 18/18 改变、最终成本 12/18 改变；Actor 相对无 Actor 仍回退 0.348%，oracle 比 Actor 好 2.267%，当前检查点不采用扩训。[设计](experiments/versions/v020_reference_graph_ppo/DESIGN.md) · [P0 结果](experiments/versions/v020_reference_graph_ppo/RESULTS.md)
 
-P0C 进一步隔离 raw 覆盖与 Actor 控制权：coverage raw 使用 16×1-LP 错评再 4×2-LP 复核，strong Actor 将孩子 4/8、父节点 1/2、frontier 32/128 和两个入围名额纳入策略。18 个等 LP 配对中 coverage raw 回退 0.048%，strong Actor 回退 2.740%，coverage+strong Actor 回退 6.114%；均不采用。[设计](experiments/versions/v021_coverage_graph_ppo/DESIGN.md) · [P0C 结果](experiments/versions/v021_coverage_graph_ppo/RESULTS.md)
-
 v022 将 Actor 输入扩为 45 维，增加菜单 raw 排名、相对成本、深度、guided-swap 和候选绝对软约束；训练目标改为相对同图无 Actor raw 前沿的边际收益。12 次更新、24 个训练图中仅 1 个非零奖励，新增参数虽更新但 P0D 新旧 Actor 搜索图 0/18 改变、成本完全相同，因此不采用。[设计](experiments/versions/v022_structural_actor_ppo/DESIGN.md) · [P0D 结果](experiments/versions/v022_structural_actor_ppo/RESULTS.md)
 
 v023 用真实 post-sizing 候选成本训练 pairwise/listwise Actor。pairwise 在内部菜单验证达到 75% pairwise accuracy，P0E 相对 raw 为 3 胜 / 15 平 / 0 负，但改善全部来自一道 40 模块题，官方加权仅改善 0.0067%；listwise 在大规模题回退，PPO 微调奖励全为零。pairwise 保留为研究候选，不替换默认 raw。[设计](experiments/versions/v023_rank_supervised_actor_ppo/DESIGN.md) · [P0E 结果](experiments/versions/v023_rank_supervised_actor_ppo/RESULTS.md)
 
 v024 将监督单位扩展为同一原始题的全部已评价候选。跨菜单排序在同题24候选上把加权 top-1 regret 从0.010536降到0.005903，并达到约79% pairwise accuracy；但 P0F 中独立跨菜单入围退化为 raw，混合入围退化为局部 pairwise，说明当前每题两个菜单的标签没有泛化到完整搜索缓存。[设计](experiments/versions/v024_cross_menu_ranker/DESIGN.md) · [P0F 结果](experiments/versions/v024_cross_menu_ranker/RESULTS.md)
-
-v025 对 PPO 熵正则做 0/0.001/0.01/0.03 消融。四种设置都轻微降低监督排序指标，并在 P0E 中完全退化为 raw；entropy=0 同样回退，说明问题不是熵强度，而是零末端奖励下的 PPO 微调本身破坏监督策略。当前不再在该监督 Actor 上执行末端 PPO。[设计](experiments/versions/v025_entropy_ablation/DESIGN.md) · [结果](experiments/versions/v025_entropy_ablation/RESULTS.md)
-
-v026 比较局部 pairwise Actor 的 1/2/3 个最终入围名额。1 和 2 个名额在18个配对中完全相同，3个名额在80模块题回退并把加权成本升到1.828844；说明收益不是被单个入围名额截断，继续增加 Actor 名额无益。[设计](experiments/versions/v026_local_multislot_actor/DESIGN.md) · [P0G 结果](experiments/versions/v026_local_multislot_actor/RESULTS.md)
-
-v027 将监督覆盖扩到每题六个跨深度父菜单，并与浅层标签合并训练。离线 top-1 regret 降到 0.014993、pairwise accuracy 达到 81.29%，但 P0H 中深层跨菜单模型仍与 raw 完全相同；因此当前瓶颈不是继续增加同类排序标签。[设计](experiments/versions/v027_deep_rank_supervision/DESIGN.md) · [P0H 结果](experiments/versions/v027_deep_rank_supervision/RESULTS.md)
 
 v028 固定 raw 搜索图，对 32 个 raw/Actor/深度/分位混合候选做实际精评。18 个配对中只有 2 个题存在 raw 前六之外的赢家，均为 60 模块题的同一类第 49 位候选；sampled oracle 加权 Cost 为 1.823868，raw 为 1.824128，说明覆盖缺口存在但很稀疏。[设计](experiments/versions/v028_cache_oracle/DESIGN.md) · [P0I 结果](experiments/versions/v028_cache_oracle/RESULTS.md)
 
@@ -48,21 +40,11 @@ v029 从完整 raw 缓存采集分位尾部标签，保留全缓存 raw 排名�
 
 v030 在每例实际 28 LP 下比较 raw 优先图搜索、reference Actor 控制、随机拓扑搜索和纯尺寸优化。raw 优先图搜索加权 Cost 为 1.824128；Actor 为 1.874103，随机拓扑为 2.010483，纯尺寸为 2.214215。随机拓扑保留相同候选生成器和最终 raw 前六规则，仍然显著回退，说明当前 raw 优先级搜索控制有效；Actor 和纯尺寸都不应替代该控制。[设计](experiments/versions/v030_control_baselines/DESIGN.md) · [P0K 结果](experiments/versions/v030_control_baselines/RESULTS.md)
 
-v031 保持 28 LP 和 256 快评分，比较多父节点扩展与 `8x1-LP + 4x4-LP` 粗筛精评。多父节点为 3 胜 / 3 平 / 12 负，粗筛为 0 胜 / 12 平 / 6 负，均不采用。论文式局部搜索需要可靠候选价值来选择邻居；均匀拆分支会削弱当前 raw beam。[设计](experiments/versions/v031_balanced_search/DESIGN.md) · [P0L 结果](experiments/versions/v031_balanced_search/RESULTS.md)
-
 v032 参考 GoodFloorplan 类局部搜索与 Generalizable CBL floorplanner，使用 full-cache raw 排名、Actor 分数、搜索上下文及交互特征训练上下文神经候选排序器。离线 top-6 recall 从45.83%升到58.33%；两个神经名额在原验证取得6胜/9平/3负、加权 Cost 1.819160，但新36配对仍有3次回退。保留为候选恢复研究入口，不替换 raw。[设计](experiments/versions/v032_context_ranker/DESIGN.md) · [论文映射](experiments/versions/v032_context_ranker/REFERENCE_NOTES.md) · [P0M 结果](experiments/versions/v032_context_ranker/RESULTS.md)
 
 v033 实现论文式连续局部搜索轨迹与 replay candidate-Q。初版训练12条轨迹/48个转移；扩展版加入每题3个参考扰动和16候选菜单，合并训练120个转移、验证72个转移。Q 平均即时奖励从行为策略2.834提升到3.795，低于oracle5.819；P0N 中 Q 最终名额和受限Q均为0胜/18平/0负，Q自动接管孩子/frontier仍有9次回退。受限Q保持raw安全边界但尚未产生增益。[设计](experiments/versions/v033_replay_q/DESIGN.md) · [P0N 结果](experiments/versions/v033_replay_q/RESULTS.md)
 
 v034 在与旧GroupFlow报告相同的24个内部验证初值上做同集同种子比较。GroupFlow基线复现为5.082787；固定拓扑28LP为4.812173，raw拓扑搜索28LP为4.609808，受限Q为4.609812。拓扑搜索相对GroupFlow降低9.306%，23胜1负，24/24硬合法。入口支持`--per-scale 8`扩大到48例。[设计](experiments/versions/v034_groupflow_scale/DESIGN.md) · [P0O 结果](experiments/versions/v034_groupflow_scale/RESULTS.md)
-
-v035 从GroupFlow合法初值做无目标随机合法ECBL游走。16步随机起点搜索后Cost为5.333637，64步为6.651185，均差于GroupFlow起点搜索4.609808；但搜索相对随机自身初值分别改善24/24和23/24。完全从零均匀随机布局受固定锚点和ECBL可表示性限制，因此本版测的是远离参考盆地的随机合法局部起点。[设计](experiments/versions/v035_random_start/DESIGN.md) · [P0P 结果](experiments/versions/v035_random_start/RESULTS.md)
-
-v036 按 GoodFloorplan/Hybrid RL+GA 实现长程单路径 accept/reject，并提供 raw、Q阈值和 raw安全门三种分支。24例中 raw为4.375104、Q门为4.429459，均好于旧256快评分beam 4.609808；48例中 raw/Q门为4.665097/4.664852，旧beam为4.880946。但同为1024快评分的beam为4.669277，长游走相对它只低0.09%且逐例23胜/2平/23负；同为256快评分的64×4长游走回退1.47%。因此本版不替换默认搜索，确认候选宽度比继续增加单路径深度更重要。[设计](experiments/versions/v036_local_walk/DESIGN.md) · [论文映射](experiments/versions/v036_local_walk/REFERENCE_NOTES.md) · [P0Q 结果](experiments/versions/v036_local_walk/RESULTS.md)
-
-v037 在独立种子、24个reference-perturbation validation初值上比较256/512/1024快评分raw beam，全程不使用GroupFlow。三组加权Cost为1.698888/1.655249/1.649633，1024相对256改善2.899%，14胜/9平/1负，且每例实际LP均为28。结果支持扩大快候选覆盖；公开入口的实际10秒时限仍需单独审计，因此本版只固定预算曲线，不直接改默认预算。[设计](experiments/versions/v037_fast_budget/DESIGN.md) · [P0R 结果](experiments/versions/v037_fast_budget/RESULTS.md)
-
-v038 使用最新图PPO和数据质量模型的公开refiner，在真实10秒预算下比较512/1024/4096 fast cap。两个独立种子共48例，24/24可行；主种子加权Cost为1.538391/1.495607/1.542405，4096未优于512。合并512/1024为1.563732/1.541882，但普通平均1.477252/1.478394、逐例2胜/40平/6负，收益由少数大规模题主导。因此保持公开默认cap不变，下一步优先调整screening与sizing时间分配。[设计](experiments/versions/v038_time_budget/DESIGN.md) · [P0S 结果](experiments/versions/v038_time_budget/RESULTS.md)
 
 v039 按 Learn-to-Floorplan/GoodFloorplan/Generalizable CBL/Hybrid RL+GA 的线索重建 RL 角色：加入全局 ECBL swap/relocate、67维关系动作特征、3模型 ensemble Q、future-raw 与真实 post-sizing 两种标签，并提供 stock raw 保底 portfolio。三轮独立内部验证共36例、每例40 LP；`stock + global/Q` 相对 stock raw 为3胜/30平/3负，加权Cost 1.347888→1.347497、普通均值1.512986→1.510709，但使用768而非512 fast score，收益集中在少数60/80模块题。未达到采用门槛，保留为研究入口。[设计](experiments/versions/v039_relational_lookahead/DESIGN.md) · [论文映射](experiments/versions/v039_relational_lookahead/REFERENCE_NOTES.md) · [P0T 结果](experiments/versions/v039_relational_lookahead/RESULTS.md)
 
@@ -75,10 +57,6 @@ v042 按论文动作和奖励重做 RL：state来自GA child，动作为二元ac
 v043 补齐 refinement 路线剩下的状态、动作和 GA 接入差异：每个真实 block 加入 CBL 顺序/方向/覆盖/墙/虚假房间特征，对当前完整合法 ECBL 邻域做有界 query-key attention，并把真实 4-LP sizing 终局奖励与 raw listwise 辅助损失结合。训练得到6正/16零/2负；P0W 的 GA+RL 相对 GA raw 为1胜/4平/1负，但在相同 raw 预算下 matched GA 在3题更好，因此只保留为研究实现，不替换默认入口。本版明确不做逐块顺序构造，因为输入始终是完整合法布局。[设计](experiments/versions/v043_action_attention_refinement/DESIGN.md) · [结果](experiments/versions/v043_action_attention_refinement/RESULTS.md) · [论文差异](experiments/versions/v043_action_attention_refinement/REFERENCE_NOTES.md)
 
 v044 针对 finalist 选择补真实 sizing 监督：24个内部训练题采集336条局部菜单标签和288条 archive 标签，按 raw 前12训练288行；冻结 v043 HyperGCN/CBL backbone，训练 residual sizing correction head，推理保留3个 raw 安全 finalist，再从尚未入选的 raw 前12中补3个。训练集 top-1/top-3 为0.667/0.75，但 P0X 相对 action-only RL 六题全平，相对 matched GA 仍为0胜/2平/4负；扩大标签、窗口对齐和 residual 都没有改变最终赢家，因此保留为研究版本，不替换默认入口。[设计](experiments/versions/v044_finalist_selector/DESIGN.md) · [结果](experiments/versions/v044_finalist_selector/RESULTS.md) · [论文差异](experiments/versions/v044_finalist_selector/REFERENCE_NOTES.md)
-
-v045 直接优化 action RL 产生的 archive 分布：从每个 GA child 生成一条 deterministic raw-improvement 轨迹和一条允许一次 raw 回退的 stochastic 轨迹，所有节点进入 archive，但不改写 GA population。两套内部种子的 archive-only P0Y 相对单路径 action RL 都是1胜/5平/0负；第一种子加权 Cost 1.366465→1.344320。population injection 在第二种子出现负例，因此推荐 archive-only，但不替换默认入口。[设计](experiments/versions/v045_diverse_archive/DESIGN.md) · [结果](experiments/versions/v045_diverse_archive/RESULTS.md)
-
-v046 在 diverse archive 上加入真实4-LP sizing probe，并复用 probe 结果作为 finalist，所有 probe 计入同一28 LP预算。P0Z 中 probe加权Cost为1.366392，diverse archive为1.358490，probe相对diverse为1胜/4平/1负；原因是 probe 只测 raw best，没有改变后续扩展方向，还占用了一个 finalist 名额。因此保留为预算会计和 probe 缓存的实验入口，推荐仍是v045 archive-only。[设计](experiments/versions/v046_sizing_probe_archive/DESIGN.md) · [结果](experiments/versions/v046_sizing_probe_archive/RESULTS.md)
 
 v047 把 action policy改成 GA offspring proposal generator：RL提出的合法ECBL子代直接参与GA population选择，proposal菜单缓存并摊销到后续子代，raw安全门防止坏提案。P0AA 最新加权Cost为1.370184，matched GA为1.366268，逐例3胜/1平/2负但普通均值更差；因此接入成功但未超过传统GA，不替换v045 archive-only和默认入口。[设计](experiments/versions/v047_rl_proposal_ga/DESIGN.md) · [结果](experiments/versions/v047_rl_proposal_ga/RESULTS.md)
 
@@ -166,6 +144,8 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 
 [环境与分阶段用法](#floorset-lite-预训练与微调)
 
+已归档的旧实验及其对照结果可从清理前的页面查阅。[布局改进历史实验说明](https://github.com/xzx157/floorset-project/blob/b036e0d0e45362270e3d5bbb729bf3ed556ee33c/project/ml/layout_refinement/README.md)
+
 ## 文件介绍
 
 | 文件 | 职责 |
@@ -177,11 +157,6 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [audit_p0.py（reference graph）](experiments/versions/v020_reference_graph_ppo/audit_p0.py) | P0A 候选/动作 oracle 和 P0B 多搜索种子配对审计 |
 | [RESULTS.md（reference graph）](experiments/versions/v020_reference_graph_ppo/RESULTS.md) | 三更新预训练的 P0A/P0B 结果、限制和继续训练门槛 |
 | [VALIDATION.json（reference graph）](experiments/versions/v020_reference_graph_ppo/VALIDATION.json) | 契约、回归和 P0B 采用状态 |
-| [DESIGN.md（coverage graph）](experiments/versions/v021_coverage_graph_ppo/DESIGN.md) | coverage raw、strong Actor、等 LP P0C 协议 |
-| [coverage.py（coverage graph）](experiments/versions/v021_coverage_graph_ppo/coverage.py) | 多样几何窗口和强化父/孩子/frontier 控制 |
-| [audit_p0c.py（coverage graph）](experiments/versions/v021_coverage_graph_ppo/audit_p0c.py) | stock/coverage 与无/强 Actor 四方法固定 LP 对照 |
-| [RESULTS.md（coverage graph）](experiments/versions/v021_coverage_graph_ppo/RESULTS.md) | P0C 回退结果及原始选择/学习瓶颈分析 |
-| [VALIDATION.json（coverage graph）](experiments/versions/v021_coverage_graph_ppo/VALIDATION.json) | P0C 固定工作量、测试和未采用状态 |
 | [DESIGN.md（structural Actor）](experiments/versions/v022_structural_actor_ppo/DESIGN.md) | 45维结构观测与raw边际奖励的P0D协议 |
 | [observation.py（structural Actor）](experiments/versions/v022_structural_actor_ppo/observation.py) | v2到v3权重迁移、菜单结构特征和边际奖励 |
 | [guide.py（structural Actor）](experiments/versions/v022_structural_actor_ppo/guide.py) | 保持原控制强度的v3图搜索和raw保底 |
@@ -206,20 +181,6 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [audit_p0f.py（cross-menu ranker）](experiments/versions/v024_cross_menu_ranker/audit_p0f.py) | raw、局部、跨菜单1/2名额及混合入围固定LP对照 |
 | [RESULTS.md（cross-menu ranker）](experiments/versions/v024_cross_menu_ranker/RESULTS.md) | 离线排序改善和P0F无闭环收益 |
 | [VALIDATION.json（cross-menu ranker）](experiments/versions/v024_cross_menu_ranker/VALIDATION.json) | 跨菜单指标、P0F和未采用状态 |
-| [DESIGN.md（entropy ablation）](experiments/versions/v025_entropy_ablation/DESIGN.md) | PPO熵系数、排序指标和固定LP消融协议 |
-| [audit_entropy.py（entropy ablation）](experiments/versions/v025_entropy_ablation/audit_entropy.py) | 菜单排序、策略熵和最终布局的联合审计 |
-| [RESULTS.md（entropy ablation）](experiments/versions/v025_entropy_ablation/RESULTS.md) | entropy=0仍回退及PPO微调破坏监督策略 |
-| [VALIDATION.json（entropy ablation）](experiments/versions/v025_entropy_ablation/VALIDATION.json) | 四档熵、训练统计和P0E采用状态 |
-| [DESIGN.md（multi-slot Actor）](experiments/versions/v026_local_multislot_actor/DESIGN.md) | 1/2/3个Actor最终入围名额的固定LP协议 |
-| [guide.py（multi-slot Actor）](experiments/versions/v026_local_multislot_actor/guide.py) | raw/Actor精评名额重分配 |
-| [audit_p0g.py（multi-slot Actor）](experiments/versions/v026_local_multislot_actor/audit_p0g.py) | raw与1/2/3 Actor名额对照 |
-| [RESULTS.md（multi-slot Actor）](experiments/versions/v026_local_multislot_actor/RESULTS.md) | 2名额冗余和3名额回退 |
-| [VALIDATION.json（multi-slot Actor）](experiments/versions/v026_local_multislot_actor/VALIDATION.json) | 固定工作量、P0G和未采用状态 |
-| [DESIGN.md（deep rank）](experiments/versions/v027_deep_rank_supervision/DESIGN.md) | 六个跨深度父菜单、标签合并和P0H协议 |
-| [deep_labels.py（deep rank）](experiments/versions/v027_deep_rank_supervision/deep_labels.py) | 多父节点选择、深度/来源覆盖和真实精评 |
-| [collect_deep.py（deep rank）](experiments/versions/v027_deep_rank_supervision/collect_deep.py) | 训练/验证深层跨菜单标签采集 |
-| [train_deep.py（deep rank）](experiments/versions/v027_deep_rank_supervision/train_deep.py) | 浅层与深层标签合并的跨菜单排序训练 |
-| [audit_p0h.py（deep rank）](experiments/versions/v027_deep_rank_supervision/audit_p0h.py) | raw、局部、浅层跨菜单、深层跨菜单及混合入围 |
 | [DESIGN.md（cache oracle）](experiments/versions/v028_cache_oracle/DESIGN.md) | 完整搜索缓存的混合采样覆盖协议 |
 | [basket.py（cache oracle）](experiments/versions/v028_cache_oracle/basket.py) | raw/Actor/来源/深度/分位确定性入篮 |
 | [audit_p0i.py（cache oracle）](experiments/versions/v028_cache_oracle/audit_p0i.py) | 固定搜索图的32候选sampled oracle审计 |
@@ -239,11 +200,6 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [audit_p0k.py（control baselines）](experiments/versions/v030_control_baselines/audit_p0k.py) | 28 LP优先图搜索、随机拓扑和固定拓扑尺寸对照 |
 | [RESULTS.md（control baselines）](experiments/versions/v030_control_baselines/RESULTS.md) | 优先搜索有效及Actor/纯尺寸/随机控制结果 |
 | [VALIDATION.json（control baselines）](experiments/versions/v030_control_baselines/VALIDATION.json) | 等LP配置、控制组结果和源码状态 |
-| [DESIGN.md（balanced search）](experiments/versions/v031_balanced_search/DESIGN.md) | 等预算多父节点与粗筛精评协议 |
-| [search.py（balanced search）](experiments/versions/v031_balanced_search/search.py) | 父/子结构代表、多父节点rollout和分层候选 |
-| [audit_p0l.py（balanced search）](experiments/versions/v031_balanced_search/audit_p0l.py) | current、diverse和粗筛精评固定28LP审计 |
-| [RESULTS.md（balanced search）](experiments/versions/v031_balanced_search/RESULTS.md) | 多分支和粗筛均未超过raw |
-| [VALIDATION.json（balanced search）](experiments/versions/v031_balanced_search/VALIDATION.json) | P0L指标、LP和未采用状态 |
 | [DESIGN.md（context ranker）](experiments/versions/v032_context_ranker/DESIGN.md) | 上下文神经候选排序、单/双名额和P0M协议 |
 | [REFERENCE_NOTES.md（context ranker）](experiments/versions/v032_context_ranker/REFERENCE_NOTES.md) | GoodFloorplan与Generalizable CBL方法的RL设计映射 |
 | [ranker.py（context ranker）](experiments/versions/v032_context_ranker/ranker.py) | 64-32-1上下文MLP、pairwise/listwise训练和指标 |
@@ -266,25 +222,6 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [audit_p0o.py（GroupFlow scale）](experiments/versions/v034_groupflow_scale/audit_p0o.py) | GroupFlow、固定尺寸、raw拓扑和受限Q比较 |
 | [RESULTS.md（GroupFlow scale）](experiments/versions/v034_groupflow_scale/RESULTS.md) | 24例GroupFlow基线复现和9.306%改善 |
 | [VALIDATION.json（GroupFlow scale）](experiments/versions/v034_groupflow_scale/VALIDATION.json) | 同集抽样、LP、合法性和聚合结果 |
-| [DESIGN.md（random start）](experiments/versions/v035_random_start/DESIGN.md) | 随机合法ECBL游走和24例同题协议 |
-| [random_start.py（random start）](experiments/versions/v035_random_start/random_start.py) | 无目标合法拓扑随机游走 |
-| [audit_p0p.py（random start）](experiments/versions/v035_random_start/audit_p0p.py) | GroupFlow、参考搜索和16/64步随机起点对照 |
-| [RESULTS.md（random start）](experiments/versions/v035_random_start/RESULTS.md) | 随机起点可改善但无法恢复强起点质量 |
-| [VALIDATION.json（random start）](experiments/versions/v035_random_start/VALIDATION.json) | 随机定义、24例结果和未采用状态 |
-| [DESIGN.md（local walk）](experiments/versions/v036_local_walk/DESIGN.md) | GoodFloorplan类单路径接受/拒绝、Q校准和等预算协议 |
-| [walk.py（local walk）](experiments/versions/v036_local_walk/walk.py) | raw、Q阈值与raw安全门三种逐步搜索分支 |
-| [audit_p0q.py（local walk）](experiments/versions/v036_local_walk/audit_p0q.py) | 24/48例长游走、等快评分beam和固定28LP审计 |
-| [RESULTS.md（local walk）](experiments/versions/v036_local_walk/RESULTS.md) | 长程RL未胜过等预算beam及1024快评分对照 |
-| [REFERENCE_NOTES.md（local walk）](experiments/versions/v036_local_walk/REFERENCE_NOTES.md) | GoodFloorplan与Hybrid RL+GA的已实现和未实现部分 |
-| [VALIDATION.json（local walk）](experiments/versions/v036_local_walk/VALIDATION.json) | 扩样结果、Q校准、指纹和未采用状态 |
-| [DESIGN.md（fast budget）](experiments/versions/v037_fast_budget/DESIGN.md) | Reference-only的256/512/1024快评分等LP预算曲线 |
-| [audit_p0r.py（fast budget）](experiments/versions/v037_fast_budget/audit_p0r.py) | 同一初值、proposal、LP种子下的raw beam预算审计 |
-| [RESULTS.md（fast budget）](experiments/versions/v037_fast_budget/RESULTS.md) | 1024快评分改善2.899%的分尺寸结果 |
-| [VALIDATION.json（fast budget）](experiments/versions/v037_fast_budget/VALIDATION.json) | 24例P0R、无跳过案例、28LP和源指纹 |
-| [DESIGN.md（time budget）](experiments/versions/v038_time_budget/DESIGN.md) | 当前公开refiner的10秒时限与512/1024/4096 cap协议 |
-| [audit_p0s.py（time budget）](experiments/versions/v038_time_budget/audit_p0s.py) | 实际耗时、fast/LP、停止原因和官方Cost审计 |
-| [RESULTS.md（time budget）](experiments/versions/v038_time_budget/RESULTS.md) | 两个种子48例的时间受限结果与不切换决定 |
-| [VALIDATION.json（time budget）](experiments/versions/v038_time_budget/VALIDATION.json) | 公开模型指纹、48例聚合和回归结果 |
 | [DESIGN.md（relational lookahead）](experiments/versions/v039_relational_lookahead/DESIGN.md) | 全局ECBL动作、关系特征、future-raw/post-sizing Q与raw保底协议 |
 | [REFERENCE_NOTES.md（relational lookahead）](experiments/versions/v039_relational_lookahead/REFERENCE_NOTES.md) | 四篇floorplan RL/CBL/GA论文与本版实现的映射和缺口 |
 | [operators.py（relational lookahead）](experiments/versions/v039_relational_lookahead/operators.py) | 原ECBL编辑与全局 relocate |
@@ -344,18 +281,6 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [RESULTS.md（finalist selector）](experiments/versions/v044_finalist_selector/RESULTS.md) | 269条标签、selector 排名和 P0X 结果 |
 | [VALIDATION.json（finalist selector）](experiments/versions/v044_finalist_selector/VALIDATION.json) | 回归、标签、selector 和 P0X 指纹 |
 | [SELECTION.json（finalist selector）](experiments/versions/v044_finalist_selector/SELECTION.json) | v044 未采用决定 |
-| [DESIGN.md（diverse archive）](experiments/versions/v045_diverse_archive/DESIGN.md) | 多轨迹 archive 分布、有限 raw 回退与 archive-only 协议 |
-| [search.py（diverse archive）](experiments/versions/v045_diverse_archive/search.py) | deterministic + stochastic action-RL archive 轨迹 |
-| [audit_p0y.py（diverse archive）](experiments/versions/v045_diverse_archive/audit_p0y.py) | 单路径/多样 archive 与 matched GA 的两种子对照 |
-| [RESULTS.md（diverse archive）](experiments/versions/v045_diverse_archive/RESULTS.md) | P0Y 正向但未替换默认入口的结果 |
-| [VALIDATION.json（diverse archive）](experiments/versions/v045_diverse_archive/VALIDATION.json) | 回归、预算和 P0Y 指纹 |
-| [SELECTION.json（diverse archive）](experiments/versions/v045_diverse_archive/SELECTION.json) | archive-only 推荐、默认入口不变 |
-| [DESIGN.md（sizing-probe archive）](experiments/versions/v046_sizing_probe_archive/DESIGN.md) | 搜索内真实 sizing probe、缓存和统一预算协议 |
-| [search.py（sizing-probe archive）](experiments/versions/v046_sizing_probe_archive/search.py) | probe accounting、finalist inclusion 和结果复用 |
-| [audit_p0z.py（sizing-probe archive）](experiments/versions/v046_sizing_probe_archive/audit_p0z.py) | P0Z probe 与 diverse/GA 对照 |
-| [RESULTS.md（sizing-probe archive）](experiments/versions/v046_sizing_probe_archive/RESULTS.md) | probe未获得质量收益的原因与边界 |
-| [VALIDATION.json（sizing-probe archive）](experiments/versions/v046_sizing_probe_archive/VALIDATION.json) | 回归、预算和P0Z结果 |
-| [SELECTION.json（sizing-probe archive）](experiments/versions/v046_sizing_probe_archive/SELECTION.json) | probe未采用决定 |
 | [DESIGN.md（RL proposal GA）](experiments/versions/v047_rl_proposal_ga/DESIGN.md) | action policy作为GA offspring proposal generator的协议 |
 | [search.py（RL proposal GA）](experiments/versions/v047_rl_proposal_ga/search.py) | proposal菜单缓存、raw安全门和GA offspring接入 |
 | [audit_p0aa.py（RL proposal GA）](experiments/versions/v047_rl_proposal_ga/audit_p0aa.py) | proposal GA、GA raw和matched GA的P0AA对照 |
@@ -439,7 +364,6 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [model.py（v016）](experiments/versions/v016_work_control/model.py)、[RL_QUALITY_BUDGET_V2.md](../../docs/RL_QUALITY_BUDGET_V2.md) | 62 维预算条件模型加载校验、监督及计数协议 |
 | [RESULTS.md（v016）](experiments/versions/v016_work_control/RESULTS.md)、[FIXED_WORK.json](experiments/versions/v016_work_control/FIXED_WORK.json)、[MODEL.json（v016）](experiments/versions/v016_work_control/MODEL.json) | 等 LP 对照、整题聚类统计、预算前缀模型的训练与独立误差 |
 | [TIMED_WORK.json](experiments/versions/v016_work_control/TIMED_WORK.json)、[SELECTION.json（v016）](experiments/versions/v016_work_control/SELECTION.json)、[VALIDATION.json（v016）](experiments/versions/v016_work_control/VALIDATION.json) | 限时对照、公开前冻结的实验状态、单元回归与验收指纹 |
-| [my_optimizer.py（v033）](../initial_placement/experiments/versions/v033_budgeted_quality/my_optimizer.py) | 新控制器和预算条件模型的官方实验入口 |
 | [benchmark_work_control.py](../../scripts/benchmark_work_control.py)、[analyze_work_control.py](../../scripts/analyze_work_control.py) | 固定拓扑、无 Actor/有 Actor 搜索的相同 LP 数对照和整题聚类统计 |
 | [collect_budgeted_quality.py](../../scripts/collect_budgeted_quality.py)、[fit_budgeted_quality.py](../../scripts/fit_budgeted_quality.py) | 采集 1/2/4/8/16 LP 前缀，训练组内选择预算模型并独立验证 |
 | [benchmark_budgeted_quality.py](../../scripts/benchmark_budgeted_quality.py)、[test_work_control.py](../../tests/test_work_control.py) | 旧版/预算调度/预算预测限时比较及前缀、格式、超时合同检查 |
@@ -482,8 +406,6 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [test_calibrated_quality.py](../../tests/test_calibrated_quality.py) | 官方公式一致性、错序回归、标签隔离、模型及搜索合同 |
 | [test_bounded_quality.py](../../tests/test_bounded_quality.py) | 极端外推保持训练目标范围、格式隔离与实际最终评分 |
 | [test_deferred_quality.py](../../tests/test_deferred_quality.py) | 原始缓存分不变、仅一次后置预测、原始最好候选及零预算 |
-| [my_optimizer.py（v030）](../initial_placement/experiments/versions/v030_calibrated_quality/my_optimizer.py) | GroupFlow 与统一校准目标的官方入口；默认关闭效果较差的回归预测 |
-| [my_optimizer.py（v031）](../initial_placement/experiments/versions/v031_bounded_quality/my_optimizer.py) | GroupFlow、统一校准目标与有界树质量先验的官方入口 |
 | [my_optimizer.py（v032）](../initial_placement/experiments/versions/v032_deferred_quality/my_optimizer.py) | GroupFlow 与搜索后预测入围的官方入口 |
 | `experiments/versions/v013_calibrated_quality/checkpoints/references_20261123.npz`、`post_sizing_20261123.npz` | 本地参考尺度与优化后组件模型，不提交 Git |
 | `experiments/benchmarks/calibrated-quality-references-20261123/report.json` | 本地完整训练选择、分组超参数与参考误差报告 |
@@ -501,7 +423,6 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [GUIDED_TOPOLOGY_EVALUATION_20261123.md](../../docs/GUIDED_TOPOLOGY_EVALUATION_20261123.md) | 建议判断、完整消融、逐规模质量、真实搜索量及代理错序诊断 |
 | [benchmark_guided_topology.py](../../scripts/benchmark_guided_topology.py) | 同预算比较原 8/64 候选和新级联搜索，原始指标/坐标留在本地 benchmarks/ |
 | [test_guided_topology.py](../../tests/test_guided_topology.py)、[test_budgeted_guided.py](../../tests/test_budgeted_guided.py) | 快分口径、候选覆盖、缓存、预算、推迟 LP 和限时精评检查 |
-| [my_optimizer.py（v029）](../initial_placement/experiments/versions/v029_guided_topology/my_optimizer.py) | GroupFlow 与 v012 的官方七参数入口 |
 | `experiments/benchmarks/guided-topology-validation-20261123/config.json`、`records.jsonl`、`layouts.jsonl`、`summary.json` | 本机三组对照配置、逐运行搜索与评分诊断、坐标和汇总，不提交 Git |
 | `experiments/benchmarks/guided-topology-development-20261123/benchmark_source.py` | 本机保留 v011 开发时的基准脚本，与开发汇总内指纹一致 |
 | `experiments/benchmarks/soft-observation-effect-20261123/summary.json`、`records.jsonl`、`layouts.jsonl` | 本机完整配对汇总、逐运行指标和原始布局，不提交 Git |
@@ -517,7 +438,6 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [VALIDATION.json（v010）](experiments/versions/v010_soft_observation/VALIDATION.json) | 42 项测试、32 步短训练、公开基本合法性与源码/权重指纹 |
 | [RESULTS.md（v010）](experiments/versions/v010_soft_observation/RESULTS.md) | 新输入学习证据、集成验证和仍缺失的结构观测 |
 | [test_soft_observation.py](../../tests/test_soft_observation.py) | 统计语义、迁移兼容性、梯度及训练推理一致性 |
-| [my_optimizer.py（v028）](../initial_placement/experiments/versions/v028_soft_observation_ppo/my_optimizer.py) | GroupFlow 与新观测 PPO 的官方入口 |
 | `experiments/versions/v010_soft_observation/checkpoints/soft_observation_smoke_20261123.npz` | 本机短训练 v2 权重，仅验证集成，不代表质量改进 |
 | `experiments/versions/v010_soft_observation/runs/integration_20261123/train.log` | 本机内部训练来源、观测范围和新增参数更新记录 |
 | [DESIGN.md（v004）](experiments/versions/v004_floorset_training/DESIGN.md) | 官方训练分片、参考扰动、PPO 权重继承和验证范围 |
@@ -536,18 +456,12 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [checkpoint.py（v007）](experiments/versions/v007_annealed_reward_ppo/checkpoint.py) | 加载策略及其训练所用的尺寸配置 |
 | [validate.py（v007）](experiments/versions/v007_annealed_reward_ppo/validate.py) | 同初值、同尺寸评价及同限时的旧新策略对照 |
 | [RESULTS.md（v007）](experiments/versions/v007_annealed_reward_ppo/RESULTS.md) | 新奖励训练规模、权重和配对评测结果 |
-| [my_optimizer.py（v026）](../initial_placement/experiments/versions/v026_groupflow_adapted_ppo/my_optimizer.py) | 接上新奖励训练的 PPO 权重 |
 | [search.py（v008）](experiments/versions/v008_sizing_first/search.py) | 初始尺寸优先、短轮和逐次评价计时 |
 | [validate.py（v008）](experiments/versions/v008_sizing_first/validate.py) | 固定拓扑及原、新预算的等限时对照 |
 | [topology_ablation.py（v008）](experiments/versions/v008_sizing_first/topology_ablation.py) | 不限时比较 PPO 搜拓扑与等次数的固定拓扑尺寸搜索 |
 | [RESULTS.md（v008）](experiments/versions/v008_sizing_first/RESULTS.md) | 尺寸试探深度、限时复核和不限时拓扑对照 |
 | [test_sizing_first.py](../../tests/test_sizing_first.py) | 尺寸评价预留、短轮和保底布局的检查 |
-| [my_optimizer.py（v027）](../initial_placement/experiments/versions/v027_groupflow_sizing_first/my_optimizer.py) | 优先尺寸评价的官方求解入口 |
-| [validate.py（v009）](experiments/versions/v009_pretrained_direct/validate.py) | 用本题输入分排构造 ECBL 起点，比较预训练 PPO 和固定拓扑尺寸搜索 |
-| [DESIGN.md（v009）](experiments/versions/v009_pretrained_direct/DESIGN.md) | 无 GroupFlow 初值、检查点和不限时对照的复现命令 |
-| [RESULTS.md（v009）](experiments/versions/v009_pretrained_direct/RESULTS.md) | 分排起点下的拓扑收益和官方 Cost 封顶诊断 |
 | [test_annealed_sizing.py](../../tests/test_annealed_sizing.py) | 尺寸覆盖、预算、回退及训练推理状态隔离 |
-| [my_optimizer.py（v025）](../initial_placement/experiments/versions/v025_groupflow_annealed/my_optimizer.py) | GroupFlow 与尺寸退火版 PPO 的官方入口 |
 | [test_floorset_ppo_training.py](../../tests/test_floorset_ppo_training.py) | 扰动合法性、重抽边界与权重继承验证 |
 | [benchmark_holdout.py](../../scripts/benchmark_holdout.py) | 在去重后的内部验证集上比较 v020 与 v023，记录双检查点指纹 |
 | [search.py](search.py) | 公共接口，加载策略、接收第一阶段合法初值和执行推理 |
@@ -564,7 +478,6 @@ result = refiner.refine(problem, initial, GuidedSearchBudget(max_seconds=10))
 | [VALIDATION.json（v003）](experiments/versions/v003_topology_ppo/VALIDATION.json) | 合成 PPO 训练和端点布局对照的实测摘要 |
 | [test_ecbl_ppo.py](../../tests/test_ecbl_ppo.py) | 论文图例、跨轮状态、实际评分频率、PPO 梯度和两阶段接线测试 |
 | [my_optimizer.py（v023）](../initial_placement/experiments/versions/v023_topology_ppo/my_optimizer.py) | 对接 v020 及独立 PPO 检查点的官方七参数入口 |
-| [RESULTS.md（v024）](../initial_placement/experiments/versions/v024_groupflow_ppo/RESULTS.md) | v004_reference 在官方公开验证集上的 GroupFlow 成对成本与用时 |
 | [RL_HANDOFF_V2.md](../../docs/RL_HANDOFF_V2.md) | 当前固定 room 接口、原始输入及预算/回退约定 |
 | [RL_HANDOFF.md](../../docs/RL_HANDOFF.md) | 保留 v1 的分离 DAG 历史方案 |
 | [geometry.py](geometry.py) | 当前 v002 公共入口，导出 FixedRooms 和固定 room 位置 LP |

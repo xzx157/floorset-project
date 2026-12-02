@@ -26,4 +26,4 @@ $env:OPENBLAS_NUM_THREADS = '2'
 & $ppoPython -B -X utf8 -m "$ppoEntry.validate" --internal-data $ppoData --old-checkpoint $ppoOld --checkpoint $ppoNew --output project/.tmp-v007-validation/results.json
 ```
 
-阶段权重后缀为 `_u004`、`_u008` 和 `_u012`。可将阶段权重作为新一次训练的初始化。内部验证的 `cost` 越低越好，`solve_seconds` 含完整求解。官方运行入口见 [v026](../../../../initial_placement/experiments/versions/v026_groupflow_adapted_ppo/DESIGN.md)。
+阶段权重后缀为 `_u004`、`_u008` 和 `_u012`。可将阶段权重作为新一次训练的初始化。内部验证的 `cost` 越低越好，`solve_seconds` 含完整求解。官方运行入口见 [v026](https://github.com/xzx157/floorset-project/blob/b036e0d0e45362270e3d5bbb729bf3ed556ee33c/project/ml/initial_placement/experiments/versions/v026_groupflow_adapted_ppo/DESIGN.md)。

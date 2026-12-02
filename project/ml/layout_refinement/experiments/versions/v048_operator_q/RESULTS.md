@@ -4,7 +4,7 @@
 
 | 观察 | 仓库证据 | v048 对应改动 |
 |---|---|---|
-| 排序发生在候选生成之后，学习能访问的增量有限 | 同一个 raw 搜索缓存里做实际精评，18 个配对仅 2 个在 raw 前六之外获得收益。等快评分预算的长游走也落后于 beam。[v028](../v028_cache_oracle/RESULTS.md) · [v036](../v036_local_walk/RESULTS.md) | 策略在生成候选前选邻域。当前合法布局保留实际位置与尺寸，局部编辑可直接利用空隙和共边。 |
+| 排序发生在候选生成之后，学习能访问的增量有限 | 同一个 raw 搜索缓存里做实际精评，18 个配对仅 2 个在 raw 前六之外获得收益。等快评分预算的长游走也落后于 beam。[v028](../v028_cache_oracle/RESULTS.md) · [v036](https://github.com/xzx157/floorset-project/blob/b036e0d0e45362270e3d5bbb729bf3ed556ee33c/project/ml/layout_refinement/experiments/versions/v036_local_walk/RESULTS.md) | 策略在生成候选前选邻域。当前合法布局保留实际位置与尺寸，局部编辑可直接利用空隙和共边。 |
 | 终局奖励稀疏，raw 排序和精评收益的对应关系有限 | v022 的 24 个图只有 1 个非零奖励。v043 的熵已稳定，24 个终局奖励仍有 16 个为零。v033 优化了离线排序，闭环接管搜索仍回退。[v022](../v022_structural_actor_ppo/RESULTS.md) · [v033](../v033_replay_q/RESULTS.md) · [v043](../v043_action_attention_refinement/RESULTS.md) | 按每步实际矩形的几何与软约束评分。训练对同一访问状态试算各可用算子，并复用其转移。 |
 | 学习成本和起点分布影响闭环比较 | v047 的 proposal 争用 GA 快评预算，六题加权 Cost 为 1.370184，匹配 GA 为 1.366268。该实验从扰动参考布局开始。[v047](../v047_rl_proposal_ga/RESULTS.md) | 训练和评估统一从 GroupFlow 开始。把学习、启发式调度和旧搜索分开对照，记录各自的真实工作量。 |
 

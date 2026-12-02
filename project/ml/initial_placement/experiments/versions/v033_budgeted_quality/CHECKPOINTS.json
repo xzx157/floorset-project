@@ -1,5 +1,0 @@
-{
-  "refinement": {"path": "../../../../layout_refinement/experiments/versions/v010_soft_observation/checkpoints/soft_observation_smoke_20261123.npz"},
-  "references": {"path": "../../../../layout_refinement/experiments/versions/v013_calibrated_quality/checkpoints/references_20261123.npz"},
-  "post_sizing": {"path": "../../../../layout_refinement/experiments/versions/v016_work_control/checkpoints/budgeted_quality_20261123.npz"}
-}

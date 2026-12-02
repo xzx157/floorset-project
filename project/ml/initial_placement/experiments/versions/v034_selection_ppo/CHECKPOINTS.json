@@ -1,4 +1,0 @@
-{
-  "refinement": {"path": "../../../../layout_refinement/experiments/versions/v017_selection_ppo/checkpoints/retrain_20261124/selected.npz"},
-  "references": {"path": "../../../../layout_refinement/experiments/versions/v013_calibrated_quality/checkpoints/references_20261123.npz"}
-}

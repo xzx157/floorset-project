@@ -34,6 +34,6 @@
 
 ## 官方基本验收
 
-93 项回归通过。v026 在官方公开验证的用例 0、49、99 上 3/3 硬合法，坐标重评分一致。[逐例报告](../../../../initial_placement/experiments/versions/v026_groupflow_adapted_ppo/runs/v026_groupflow_adapted_ppo__my_optimizer__cases_0-49-99__20261123_035333_272168_seed20261011/summary.json)
+93 项回归通过。v026 在官方公开验证的用例 0、49、99 上 3/3 硬合法，坐标重评分一致。[逐例报告](https://github.com/xzx157/floorset-project/blob/b036e0d0e45362270e3d5bbb729bf3ed556ee33c/project/ml/initial_placement/experiments/versions/v026_groupflow_adapted_ppo/runs/v026_groupflow_adapted_ppo__my_optimizer__cases_0-49-99__20261123_035333_272168_seed20261011/summary.json)
 
 本机原始记录位于 `experiments/benchmarks/ppo-annealed-reward-20261123/`，`train.log` 是逐次更新，`training_verification.json` 是权重核对，`internal_validation.json` 是逐例内部分数与时间，`large_cases_30s.json` 是四个 120 块样例的限时复核。内部配对报告的 SHA-256 为 `449f2a7c97746e91d339c27ba7761420b64e967210e4f4e0e9bcd9f51a5e13c8`。

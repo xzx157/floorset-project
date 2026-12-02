@@ -26,7 +26,7 @@
 两套冻结入口均完成用例 0、49、99，3/3 硬合法，保存坐标重评分一致。低温固定拓扑入口在 120 块的用例 99 上相对原 GroupFlow 调整了 85 块的尺寸，官方本地 Cost 为 `4.047255`，完整 solve 为 6.12 秒。
 
 - 固定拓扑低温入口的逐例验收。[summary.json](../../../../../traditional/experiments/versions/v003_groupflow_sizing/runs/v003_groupflow_sizing__my_optimizer__cases_0-49-99__20261123_024725_761451_seed20261011/summary.json)
-- PPO 加退火入口的逐例验收。[summary.json](../../../../initial_placement/experiments/versions/v025_groupflow_annealed/runs/v025_groupflow_annealed__my_optimizer__cases_0-49-99__20261123_024057_664698_seed20261011/summary.json)
+- PPO 加退火入口的逐例验收。[summary.json](https://github.com/xzx157/floorset-project/blob/b036e0d0e45362270e3d5bbb729bf3ed556ee33c/project/ml/initial_placement/experiments/versions/v025_groupflow_annealed/runs/v025_groupflow_annealed__my_optimizer__cases_0-49-99__20261123_024057_664698_seed20261011/summary.json)
 
 ## 本机复现与逐例数据
 

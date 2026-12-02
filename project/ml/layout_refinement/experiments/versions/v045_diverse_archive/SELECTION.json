@@ -1,8 +1,0 @@
-{
-  "adopt_as_default": false,
-  "default_unchanged": "v032_deferred_quality",
-  "recommended_rl_archive_variant": true,
-  "rl_population": false,
-  "reason": "Diverse stochastic archive-only RL produced no losses versus single-path action RL on two independent internal seeds, but matched GA still has a better mean and the default remains unchanged.",
-  "public_data_used_for_selection": false
-}

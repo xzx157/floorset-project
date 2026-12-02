@@ -8,6 +8,8 @@
 
 ## 后续实验
 
+早期 GroupFlow 集成版本及未采用的 RL 消融已归档。对应的源码、测试和结果可从清理前的版本查阅。[历史实验说明](https://github.com/xzx157/floorset-project/blob/b036e0d0e45362270e3d5bbb729bf3ed556ee33c/project/README.md)
+
 后续的含时间项公开验证使用 **v048_exact_geometry**。在冻结 v020 合法化后，用短时形状精修、精确 HPWL 和轴向滑动平衡质量与耗时。公开百题同机复跑的 Alpha 历史中位数参考分从 v045 的 **0.730815** 降到 **0.720274**，完整 solve 合计 **94.008 秒**，100 题全部硬合法。[设计与含时对照](ml/initial_placement/experiments/versions/v048_exact_geometry/RESULTS.md)
 
 **v049_timed_contact_repair** 限制位置 QP 并按需执行形状搜索。公开百题逐题复用同一合法化结果时，含时 Cost 从 **0.825432** 降到 **0.808525**，几何实耗从 61.716 秒降到 43.126 秒，两版均 100/100 硬合法。[含时对照和复现](ml/initial_placement/experiments/versions/v049_timed_contact_repair/RESULTS.md)
@@ -20,19 +22,11 @@ v016/v033 完成等实际 LP 工作量对照与计划 LP 数条件监督。12 �
 
 新增 reference-only 图 PPO 开发入口：从目标参考布局的合法扰动训练，Actor 由纯 reference v004 权重迁移，不使用 GroupFlow 初值、缓存或后置质量树。三更新预训练的 P0B 中 Actor 比无 Actor 回退 0.348%，当前检查点不继续扩训；P0 已定位到入围覆盖问题。[设计](ml/layout_refinement/experiments/versions/v020_reference_graph_ppo/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v020_reference_graph_ppo/RESULTS.md)
 
-P0C 进一步实现 coverage raw 与 strong Actor，并在每种方法固定 24 个候选 LP 的 18 个配对中验证。coverage raw 相对 stock raw 回退 0.048%，strong Actor 回退 2.740%，两者组合回退 6.114%，均保留为未采用实验。[设计](ml/layout_refinement/experiments/versions/v021_coverage_graph_ppo/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v021_coverage_graph_ppo/RESULTS.md)
-
 v022 将 Actor 观测扩为 45 维并改用同图 raw 边际奖励。12 次更新中 24 个训练图仅 1 个非零奖励，P0D 新旧 Actor 搜索图 0/18 改变、成本完全相同，说明当前终局目标仍过于稀疏；保留为未采用实验。[设计](ml/layout_refinement/experiments/versions/v022_structural_actor_ppo/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v022_structural_actor_ppo/RESULTS.md)
 
 v023 用真实 post-sizing 候选成本训练 pairwise/listwise Actor。pairwise 在 P0E 相对 raw 为 3 胜 / 15 平 / 0 负，但收益仅来自一道 40 模块题，加权改善约 0.0067%；listwise 在大规模题回退，PPO 微调无变化。pairwise 保留为研究候选，不替换 raw。[设计](ml/layout_refinement/experiments/versions/v023_rank_supervised_actor_ppo/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v023_rank_supervised_actor_ppo/RESULTS.md)
 
 v024 把监督单位扩展为同题跨菜单候选，离线加权 top-1 regret 降到 0.005903、pairwise accuracy 约 79%；但 P0F 的独立跨菜单名额退化为 raw，混合名额退化为局部 pairwise，说明现有标签只覆盖每题两个菜单，尚不能泛化到完整搜索缓存。[设计](ml/layout_refinement/experiments/versions/v024_cross_menu_ranker/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v024_cross_menu_ranker/RESULTS.md)
-
-v025 对 PPO 熵正则做 0/0.001/0.01/0.03 消融。四档设置均破坏监督排序并在 P0E 中退化为 raw，entropy=0 也没有保住局部收益，因此根因是零末端奖励下的 PPO 微调而非熵系数。[设计](ml/layout_refinement/experiments/versions/v025_entropy_ablation/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v025_entropy_ablation/RESULTS.md)
-
-v026 比较局部 pairwise Actor 的 1/2/3 个入围名额。1 与 2 个名额完全相同，3 个名额在 80 模块题回退，说明当前收益不是被 Actor 名额数量截断。[设计](ml/layout_refinement/experiments/versions/v026_local_multislot_actor/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v026_local_multislot_actor/RESULTS.md)
-
-v027 把监督菜单从每题两个浅层父节点扩展到六个跨深度父节点，并与浅层标签合并训练跨菜单排序。离线加权 top-1 regret 为 0.014993、pairwise accuracy 为 81.29%；但 P0H 中深层跨菜单 Actor 仍与 raw 完全相同，说明继续增加同类标签没有形成闭环收益。[设计](ml/layout_refinement/experiments/versions/v027_deep_rank_supervision/DESIGN.md) · [P0H 结果](ml/layout_refinement/experiments/versions/v027_deep_rank_supervision/RESULTS.md)
 
 v028 固定同一 raw 搜索图，对每题 32 个混合候选做实际精评，直接测量 raw 前六是否漏检。18 个配对中 2 个存在额外收益，均来自 60 模块题第 49 位的 raw 候选；现有 Actor 没有识别该候选，sampled oracle 加权 Cost 为 1.823868，而 raw 和 Actor 均为 1.824128。[设计](ml/layout_refinement/experiments/versions/v028_cache_oracle/DESIGN.md) · [P0I 结果](ml/layout_refinement/experiments/versions/v028_cache_oracle/RESULTS.md)
 
@@ -40,21 +34,11 @@ v029 采集完整 raw 缓存的分位尾部标签，并试验硬负样本 pairwi
 
 v030 补做每例实际 28 LP 的随机拓扑搜索与纯尺寸优化对照。当前 raw 优先拓扑搜索加权 Cost 为 1.824128；随机拓扑为 2.010483（+10.216%），纯尺寸为 2.214215（+21.385%），reference Actor 控制为 1.874103（+2.740%）。因此当前搜索收益主要来自 raw 代理优先的拓扑路径，而不是拓扑变化或额外尺寸优化本身。[设计](ml/layout_refinement/experiments/versions/v030_control_baselines/DESIGN.md) · [P0K 结果](ml/layout_refinement/experiments/versions/v030_control_baselines/RESULTS.md)
 
-v031 在相同 28 LP 和 256 快评分下比较多父节点扩展与 `8x1 + 4x4` 粗筛精评。多父节点为 3 胜 / 3 平 / 12 负，粗筛为 0 胜 / 12 平 / 6 负，均不采用；说明在没有可靠候选价值模型时，强行增加分支会削弱最强 raw 路径。[设计](ml/layout_refinement/experiments/versions/v031_balanced_search/DESIGN.md) · [P0L 结果](ml/layout_refinement/experiments/versions/v031_balanced_search/RESULTS.md)
-
 v032 参考 GoodFloorplan 类局部搜索和 Generalizable CBL floorplanner，加入 full-cache raw 排名、Actor 分数、搜索上下文与交互特征训练神经候选排序器。离线 top-6 recall 从45.83%升到58.33%；原验证采样两个神经名额取得 6胜 / 9平 / 3负并把加权 Cost 降到1.819160，但新36配对仍有3次回退。保留为候选恢复研究入口，不替换 raw。[设计](ml/layout_refinement/experiments/versions/v032_context_ranker/DESIGN.md) · [论文映射](ml/layout_refinement/experiments/versions/v032_context_ranker/REFERENCE_NOTES.md) · [P0M 结果](ml/layout_refinement/experiments/versions/v032_context_ranker/RESULTS.md)
 
 v033 完成连续局部搜索轨迹和 replay candidate-Q。初版12条轨迹/48个转移验证了链路；扩展版加入每题3个参考扰动和16候选菜单，合并后训练120个转移、验证72个转移，Q 平均即时奖励从行为策略2.834提升到3.795，接近但仍低于oracle5.819。P0N 中 Q 最终名额和受限Q均为0胜/18平/0负，Q接管孩子/frontier后仍有9次回退。受限Q保持raw安全边界但没有增益，replay-Q保留为研究入口。[设计](ml/layout_refinement/experiments/versions/v033_replay_q/DESIGN.md) · [P0N 结果](ml/layout_refinement/experiments/versions/v033_replay_q/RESULTS.md)
 
 v034 在24个GroupFlow初值上与旧实验同集同种子比较。GroupFlow加权Cost完整复现为5.082787；固定拓扑28 LP为4.812173，raw拓扑搜索28 LP为4.609808，受限Q为4.609812。当前拓扑搜索相对GroupFlow降低9.306%，23胜1负且24/24硬合法，确认低成本参考扰动结果并不是评分口径问题。[设计](ml/layout_refinement/experiments/versions/v034_groupflow_scale/DESIGN.md) · [P0O 结果](ml/layout_refinement/experiments/versions/v034_groupflow_scale/RESULTS.md)
-
-v035 从GroupFlow合法初值执行无目标随机ECBL游走，构造16步和64步随机起点，并在24例上与GroupFlow起点比较。16步随机初值/搜索为6.971/5.334，64步为8.815/6.651；搜索能改善几乎所有随机起点，但仍明显劣于GroupFlow起点搜索4.610。完全均匀随机布局受锚定和ECBL可表示性限制，本版明确使用“远离参考盆地的随机合法局部起点”定义。[设计](ml/layout_refinement/experiments/versions/v035_random_start/DESIGN.md) · [P0P 结果](ml/layout_refinement/experiments/versions/v035_random_start/RESULTS.md)
-
-v036 按 GoodFloorplan/Hybrid RL+GA 的交互形式实现长程单路径 accept/reject。24例中 raw 长游走为4.375104，Q安全门为4.429459；扩到48例后 raw/Q 门为4.665097/4.664852，旧256快评分beam为4.880946。但同为1024快评分的 beam 为4.669277，与长游走基本持平；同为256快评分的64×4长游走反而回退1.47%。因此本版确认论文式接受/拒绝链路可运行但未超过等预算beam，不替换默认入口；1024快评分beam保留为下一项待验收的预算改进。[设计](ml/layout_refinement/experiments/versions/v036_local_walk/DESIGN.md) · [P0Q 结果](ml/layout_refinement/experiments/versions/v036_local_walk/RESULTS.md)
-
-v037 在独立种子、24个纯reference-perturbation validation初值上比较256/512/1024快评分raw beam，全程不导入GroupFlow。256/512/1024的加权Cost为1.698888/1.655249/1.649633，1024相对256改善2.899%，逐例14胜/9平/1负；三组均实际使用28 LP。与v036的48例GroupFlow对照共同支持扩大快候选覆盖，但本版没有直接改动公开optimizer的10秒预算，部署时限验证仍是下一步。[设计](ml/layout_refinement/experiments/versions/v037_fast_budget/DESIGN.md) · [P0R 结果](ml/layout_refinement/experiments/versions/v037_fast_budget/RESULTS.md)
-
-v038 将512/1024/4096上限放回当前公开refiner的真实10秒预算中；两个独立种子共48例，24/24可行且无GroupFlow。固定预算的1024收益不能再稳定复现：合并48例的512/1024加权Cost为1.563732/1.541882，但普通平均为1.477252/1.478394，逐例仅2胜/40平/6负，优势由少数大规模题主导。4096在主种子反而比512回退0.261%。因此不修改公开默认cap，瓶颈转为screening与最终sizing的时间分配。[设计](ml/layout_refinement/experiments/versions/v038_time_budget/DESIGN.md) · [P0S 结果](ml/layout_refinement/experiments/versions/v038_time_budget/RESULTS.md)
 
 v039 重新探索 RL 在布局改进中的作用：加入全局 ECBL swap/relocate、关系动作特征、Monte-Carlo future-raw Q 与真实 post-sizing Q，并让 stock raw beam 保持不变、RL 只新增探索和入围名额。三轮独立内部验证共36例、每例40 LP；`stock + global/Q` 为3胜/30平/3负，加权Cost 1.347888→1.347497、普通均值1.512986→1.510709，但使用768而非512 fast score，收益集中且不安全。未替换默认入口，保留为后续 GNN/HyperGCN、多步 replay-Q 和 GA 研究的入口。[设计](ml/layout_refinement/experiments/versions/v039_relational_lookahead/DESIGN.md) · [论文映射](ml/layout_refinement/experiments/versions/v039_relational_lookahead/REFERENCE_NOTES.md) · [P0T 结果](ml/layout_refinement/experiments/versions/v039_relational_lookahead/RESULTS.md)
 
@@ -67,10 +51,6 @@ v042 进一步把RL动作改为论文式二元accept/reject，并把真实4-LP s
 v043 在完整合法布局精修上补齐 CBL 状态和全动作集 attention：block 级顺序/方向/覆盖/墙/虚假房间特征、受影响端点特征、归一化 query-key 打分、真实4-LP sizing 终止奖励以及 GA child 注入。训练得到6正/16零/2负；P0W 的 GA+RL 为1胜/4平/1负，但 matched GA 仍更好，因此保留为研究实现，不替换默认入口。[设计](ml/layout_refinement/experiments/versions/v043_action_attention_refinement/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v043_action_attention_refinement/RESULTS.md) · [论文差异](ml/layout_refinement/experiments/versions/v043_action_attention_refinement/REFERENCE_NOTES.md)
 
 v044 把真实 sizing 监督推进到 finalist：24个内部训练题采集624条原始标签，按 raw 前12训练288行；冻结 HyperGCN/CBL backbone，训练 residual sizing correction head，并在保留3个 raw 安全槽后从尚未入选候选中补3个。训练 top-1/top-3 为0.667/0.75，但 P0X 相对 action-only RL 六题全平，matched GA 仍更好，因此不替换默认入口。[设计](ml/layout_refinement/experiments/versions/v044_finalist_selector/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v044_finalist_selector/RESULTS.md) · [论文差异](ml/layout_refinement/experiments/versions/v044_finalist_selector/REFERENCE_NOTES.md)
-
-v045 优化 action RL 的 archive 分布：保留确定性改进轨迹，并从同一 GA child 生成允许一次 raw 回退的 stochastic 轨迹；所有节点进入 archive，推荐配置不改写 GA population。两套内部种子的 archive-only P0Y 相对单路径 action RL 均为1胜/5平/0负，第一种子加权 Cost 1.366465→1.344320；matched GA 仍使默认入口保持不变。[设计](ml/layout_refinement/experiments/versions/v045_diverse_archive/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v045_diverse_archive/RESULTS.md)
-
-v046 在 diverse archive 中插入真实 sizing probe，并让 probe 结果进入 finalist；probe使用统一28 LP会计和结果缓存。P0Z 中 probe加权Cost1.366392，diverse archive1.358490，probe相对diverse为1胜/4平/1负；静态 best-raw probe没有改变后续扩展方向，因此不替换v045 archive-only，也不替换默认入口。[设计](ml/layout_refinement/experiments/versions/v046_sizing_probe_archive/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v046_sizing_probe_archive/RESULTS.md)
 
 v047 将action policy改成GA proposal generator：合法ECBL子代直接进入population选择，proposal菜单缓存、raw安全门和matched GA预算对齐。P0AA 加权Cost1.370184，matched GA1.366268，逐例3胜/1平/2负但普通均值更差；RL接入成功但未超过传统GA，默认入口不变。[设计](ml/layout_refinement/experiments/versions/v047_rl_proposal_ga/DESIGN.md) · [结果](ml/layout_refinement/experiments/versions/v047_rl_proposal_ga/RESULTS.md)
 
@@ -200,82 +180,6 @@ project/
 │   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   ├── v024_groupflow_ppo/
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v024_groupflow_ppo__my_optimizer__cases_all100__20261123_012121_052775_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   ├── v025_groupflow_annealed/
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v025_groupflow_annealed__my_optimizer__cases_0-49-99__20261123_024057_664698_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   ├── v026_groupflow_adapted_ppo/
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v026_groupflow_adapted_ppo__my_optimizer__cases_0-49-99__20261123_035333_272168_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   ├── v027_groupflow_sizing_first/
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v027_groupflow_sizing_first__my_optimizer__cases_0-49-99__20261123_043716_611758_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   ├── v028_soft_observation_ppo/
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v028_soft_observation_ppo__my_optimizer__cases_0-49-99__20261123_150108_842221_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   ├── v029_guided_topology/
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v029_guided_topology__my_optimizer__cases_0-49-99__20261123_165254_237277_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   ├── v030_calibrated_quality/
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v030_calibrated_quality__my_optimizer__cases_0-49-99__20261123_185329_784431_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   ├── v031_bounded_quality/
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v031_bounded_quality__my_optimizer__cases_0-49-99__20261123_185412_699427_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
 │   │   │   │   ├── v032_deferred_quality/
 │   │   │   │   │   ├── runs/
 │   │   │   │   │   │   ├── v032_deferred_quality__my_optimizer__cases_0-49-99__20261123_185452_064784_seed20261011/
@@ -289,48 +193,6 @@ project/
 │   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   ├── v033_budgeted_quality/
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v033_budgeted_quality__my_optimizer__cases_0-49-99__20261123_235851_125938_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   ├── v034_selection_ppo/
-│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   ├── v035_graph_ppo/
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v035_graph_ppo__my_optimizer__cases_0-49-99__20261124_024003_019494_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   ├── v036_graph_advantage/
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v036_graph_advantage__my_optimizer__cases_0-49-99__20261124_024041_918268_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       ├── diagnostics.json  官方逐例线长、面积和硬软违反
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   ├── v037_operator_q/
-│   │   │   │   │   ├── runs/
-│   │   │   │   │   │   └── v037_operator_q__my_optimizer__cases_0-49-99__20261125_201057_056359_seed20261011/
-│   │   │   │   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
-│   │   │   │   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
-│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
 │   │   │   │   ├── v038_operator_q/
 │   │   │   │   │   ├── runs/
@@ -645,10 +507,6 @@ project/
 │   │   │       │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
 │   │   │       │   ├── topology_ablation.py  不限时比较拓扑搜索与等次数尺寸重启
 │   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
-│   │   │       ├── v009_pretrained_direct/
-│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │       │   └── validate.py  合成验证、运行指标和源码指纹记录
 │   │   │       ├── v010_soft_observation/
 │   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
@@ -750,15 +608,6 @@ project/
 │   │   │       │   ├── cases.py  合成输入和内部训练初值适配
 │   │   │       │   ├── runtime.py  该模块对应的数据、模型或几何实现
 │   │   │       │   └── train.py  该模块对应的数据、模型或几何实现
-│   │   │       ├── v021_coverage_graph_ppo/
-│   │   │       │   ├── runs/
-│   │   │       │   │   └── 20261127_p0c_dev/
-│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │       │   ├── audit_p0c.py  固定LP比较stock/coverage raw与普通/强化Actor的P0C审计
-│   │   │       │   └── coverage.py  多样几何入围窗口和可配置强Actor图搜索控制
 │   │   │       ├── v022_structural_actor_ppo/
 │   │   │       │   ├── runs/
 │   │   │       │   │   └── 20261124_p0d_dev/
@@ -795,34 +644,6 @@ project/
 │   │   │       │   ├── environment.py  拓扑候选、原始布局与策略观测提取
 │   │   │       │   ├── guide.py  该模块对应的数据、模型或几何实现
 │   │   │       │   └── train_cross.py  跨菜单pairwise/listwise Actor训练和检查点选择
-│   │   │       ├── v025_entropy_ablation/
-│   │   │       │   ├── runs/
-│   │   │       │   │   └── 20261124_entropy_ablation/
-│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │       │   └── audit_entropy.py  不同PPO熵系数的排序、策略熵和固定LP最终布局审计
-│   │   │       ├── v026_local_multislot_actor/
-│   │   │       │   ├── runs/
-│   │   │       │   │   └── 20261124_multislot/
-│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │       │   ├── audit_p0g.py  同一局部Actor的1/2/3个最终入围名额固定LP审计
-│   │   │       │   └── guide.py  该模块对应的数据、模型或几何实现
-│   │   │       ├── v027_deep_rank_supervision/
-│   │   │       │   ├── runs/
-│   │   │       │   │   └── 20261124_deep_rank/
-│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │       │   ├── audit_p0h.py  raw、局部、浅层和深层跨菜单入围固定LP审计
-│   │   │       │   ├── collect_deep.py  跨深度父菜单的深层排序标签采集入口
-│   │   │       │   ├── deep_labels.py  多父节点深度监督、来源覆盖和真实post-sizing候选标签
-│   │   │       │   └── train_deep.py  浅层与深层标签合并的跨菜单质量排序训练
 │   │   │       ├── v028_cache_oracle/
 │   │   │       │   ├── runs/
 │   │   │       │   │   └── 20261124_cache_oracle/
@@ -856,15 +677,6 @@ project/
 │   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
 │   │   │       │   └── audit_p0k.py  等实际LP的raw优先、随机拓扑与纯尺寸控制审计
-│   │   │       ├── v031_balanced_search/
-│   │   │       │   ├── runs/
-│   │   │       │   │   └── 20261124_balanced_search/
-│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │       │   ├── audit_p0l.py  等28LP的多父节点扩展与粗筛精评对照
-│   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
 │   │   │       ├── v032_context_ranker/
 │   │   │       │   ├── runs/
 │   │   │       │   │   └── 20261124_context_ranker/
@@ -899,41 +711,6 @@ project/
 │   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
 │   │   │       │   └── audit_p0o.py  GroupFlow初值、固定尺寸及拓扑/Q搜索的等LP放大对照
-│   │   │       ├── v035_random_start/
-│   │   │       │   ├── runs/
-│   │   │       │   │   └── 20261124_random_start/
-│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │       │   ├── audit_p0p.py  GroupFlow、参考搜索和16/64步随机起点等LP对照
-│   │   │       │   └── random_start.py  无目标硬合法ECBL随机游走起点生成
-│   │   │       ├── v036_local_walk/
-│   │   │       │   ├── runs/
-│   │   │       │   │   └── 20261124_local_walk/
-│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │       │   ├── REFERENCE_NOTES.md  该主题的协议、来源、实施及复现说明
-│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │       │   ├── audit_p0q.py  该模块对应的数据、模型或几何实现
-│   │   │       │   └── walk.py  该模块对应的数据、模型或几何实现
-│   │   │       ├── v037_fast_budget/
-│   │   │       │   ├── runs/
-│   │   │       │   │   └── 20261124_fast_budget/
-│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │       │   └── audit_p0r.py  该模块对应的数据、模型或几何实现
-│   │   │       ├── v038_time_budget/
-│   │   │       │   ├── runs/
-│   │   │       │   │   └── 20261124_time_budget/
-│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
-│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │       │   └── audit_p0s.py  该模块对应的数据、模型或几何实现
 │   │   │       ├── v039_relational_lookahead/
 │   │   │       │   ├── runs/
 │   │   │       │   │   ├── p0t_full_20261125/
@@ -1056,24 +833,6 @@ project/
 │   │   │       │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
 │   │   │       │   ├── selector.py  该模块对应的数据、模型或几何实现
 │   │   │       │   └── train.py  该模块对应的数据、模型或几何实现
-│   │   │       ├── v045_diverse_archive/
-│   │   │       │   ├── .gitignore  数据、权重和完整输出的忽略规则
-│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │       │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
-│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │       │   ├── __init__.py  该模块对应的数据、模型或几何实现
-│   │   │       │   ├── audit_p0y.py  该模块对应的数据、模型或几何实现
-│   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
-│   │   │       ├── v046_sizing_probe_archive/
-│   │   │       │   ├── .gitignore  数据、权重和完整输出的忽略规则
-│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │       │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
-│   │   │       │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │       │   ├── __init__.py  该模块对应的数据、模型或几何实现
-│   │   │       │   ├── audit_p0z.py  该模块对应的数据、模型或几何实现
-│   │   │       │   └── search.py  拓扑搜索入口、跨轮状态和评分调度
 │   │   │       ├── v047_rl_proposal_ga/
 │   │   │       │   ├── .gitignore  数据、权重和完整输出的忽略规则
 │   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
@@ -1364,7 +1123,6 @@ project/
 │   ├── test_action_attention_refinement.py  对应算法与接口的自动检查
 │   ├── test_annealed_sizing.py  对应算法与接口的自动检查
 │   ├── test_axis_slack_q.py  对应算法与接口的自动检查
-│   ├── test_balanced_search.py  对应算法与接口的自动检查
 │   ├── test_bounded_quality.py  对应算法与接口的自动检查
 │   ├── test_budgeted_guided.py  对应算法与接口的自动检查
 │   ├── test_cache_oracle.py  对应算法与接口的自动检查
@@ -1372,17 +1130,12 @@ project/
 │   ├── test_contact_a_oracle.py  对应算法与接口的自动检查
 │   ├── test_context_ranker.py  对应算法与接口的自动检查
 │   ├── test_control_baselines.py  对应算法与接口的自动检查
-│   ├── test_coverage_graph_ppo.py  对应算法与接口的自动检查
 │   ├── test_cross_menu_ranker.py  对应算法与接口的自动检查
 │   ├── test_data_split.py  对应算法与接口的自动检查
-│   ├── test_deep_rank_supervision.py  对应算法与接口的自动检查
 │   ├── test_deferred_quality.py  对应算法与接口的自动检查
-│   ├── test_diverse_archive.py  对应算法与接口的自动检查
 │   ├── test_ecbl_ppo.py  对应算法与接口的自动检查
-│   ├── test_entropy_ablation.py  对应算法与接口的自动检查
 │   ├── test_exact_geometry.py  对应算法与接口的自动检查
 │   ├── test_experiment_store.py  对应算法与接口的自动检查
-│   ├── test_fast_budget.py  对应算法与接口的自动检查
 │   ├── test_final_geometry.py  对应算法与接口的自动检查
 │   ├── test_finalist_selector.py  对应算法与接口的自动检查
 │   ├── test_fixed_rooms.py  对应算法与接口的自动检查
@@ -1394,10 +1147,7 @@ project/
 │   ├── test_groupflow_scale.py  对应算法与接口的自动检查
 │   ├── test_guided_topology.py  对应算法与接口的自动检查
 │   ├── test_hypergraph_ga_rl.py  对应算法与接口的自动检查
-│   ├── test_local_multislot_actor.py  对应算法与接口的自动检查
-│   ├── test_local_walk.py  对应算法与接口的自动检查
 │   ├── test_operator_q.py  对应算法与接口的自动检查
-│   ├── test_random_start.py  对应算法与接口的自动检查
 │   ├── test_rank_supervised_actor_ppo.py  对应算法与接口的自动检查
 │   ├── test_reference_ecbl_slots.py  对应算法与接口的自动检查
 │   ├── test_reference_graph_ppo.py  对应算法与接口的自动检查
@@ -1412,11 +1162,9 @@ project/
 │   ├── test_shared_geometry_budget.py  对应算法与接口的自动检查
 │   ├── test_sizing_aware_accept_reject.py  对应算法与接口的自动检查
 │   ├── test_sizing_first.py  对应算法与接口的自动检查
-│   ├── test_sizing_probe_archive.py  对应算法与接口的自动检查
 │   ├── test_soft_observation.py  对应算法与接口的自动检查
 │   ├── test_structural_actor_ppo.py  对应算法与接口的自动检查
 │   ├── test_tail_supervision.py  对应算法与接口的自动检查
-│   ├── test_time_budget.py  对应算法与接口的自动检查
 │   ├── test_timed_contact_repair.py  对应算法与接口的自动检查
 │   ├── test_topology_a_q.py  对应算法与接口的自动检查
 │   ├── test_topology_a_ranker.py  对应算法与接口的自动检查

@@ -1,8 +1,0 @@
-{
-  "reference": {
-    "path": "../../../../layout_refinement/experiments/versions/v013_calibrated_quality/checkpoints/references_20261123.npz"
-  },
-  "operator_q": {
-    "path": "../../../../layout_refinement/experiments/versions/v048_operator_q/checkpoints/operator_q_20261125/model.pt"
-  }
-}

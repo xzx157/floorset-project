@@ -25,7 +25,7 @@
 
 ## 官方基本验收
 
-98 项测试通过。v027 在官方公开验证的 0、49、99 三例均硬合法，保存后的重评分一致。120 块的用例 99 完成了初始拓扑和首个轮末拓扑的尺寸搜索，累计 1,034 次试探与 32 次 LP。[逐例报告](../../../../initial_placement/experiments/versions/v027_groupflow_sizing_first/runs/v027_groupflow_sizing_first__my_optimizer__cases_0-49-99__20261123_043716_611758_seed20261011/summary.json)
+98 项测试通过。v027 在官方公开验证的 0、49、99 三例均硬合法，保存后的重评分一致。120 块的用例 99 完成了初始拓扑和首个轮末拓扑的尺寸搜索，累计 1,034 次试探与 32 次 LP。[逐例报告](https://github.com/xzx157/floorset-project/blob/b036e0d0e45362270e3d5bbb729bf3ed556ee33c/project/ml/initial_placement/experiments/versions/v027_groupflow_sizing_first/runs/v027_groupflow_sizing_first__my_optimizer__cases_0-49-99__20261123_043716_611758_seed20261011/summary.json)
 
 本机 `experiments/benchmarks/sizing-first-20261123/` 中的 `internal_10s.json`、`large_30s.json` 和 `large_2s.json` 保存逐例数据。新版和固定拓扑的 `sizing_passes` 列出每次评价的可用时间、预留时间、实际耗时和 LP 次数。
 

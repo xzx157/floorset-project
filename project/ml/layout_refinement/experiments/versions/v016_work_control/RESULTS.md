@@ -40,7 +40,7 @@
 
 87 项检查（6 项新增、81 项回归）全部通过，包含真实 LP 前缀对齐、单调性、无未来耗时输入、旧目标权重拒绝和零时间回退。144 个真实候选的前缀成本也全部单调不增。主机原生 CIM 负载查询同样拒绝访问，保留进程 CPU 与实际操作计数，不推断历史速度变化原因。[完整验收与指纹](VALIDATION.json)
 
-公开前已经冻结算法、权重及“不替换 v032”的采用决定。新 v033 仅为可评测实验入口；公开 0/49/99 三例 3/3 硬合法、3/3 保存坐标重评分一致，本地 R=1 Cost 为 3.698851，完整 solve 分别 2.280/5.193/13.388 秒。公开结果不用于重新选择权重或更改采用决定。[采用记录](SELECTION.json) · [官方入口与验收](../../../../initial_placement/experiments/versions/v033_budgeted_quality/RESULTS.md)
+公开前已经冻结算法、权重及“不替换 v032”的采用决定。新 v033 仅为可评测实验入口；公开 0/49/99 三例 3/3 硬合法、3/3 保存坐标重评分一致，本地 R=1 Cost 为 3.698851，完整 solve 分别 2.280/5.193/13.388 秒。公开结果不用于重新选择权重或更改采用决定。[采用记录](SELECTION.json) · [官方入口与验收](https://github.com/xzx157/floorset-project/blob/b036e0d0e45362270e3d5bbb729bf3ed556ee33c/project/ml/initial_placement/experiments/versions/v033_budgeted_quality/RESULTS.md)
 
 复现固定工作对照：
 

@@ -44,6 +44,8 @@ v051 在 v050 终局检查贴边及分组连通残余，符合触发条件时用
 
 沿用原54,829,419参数Transformer第10轮权重；新增两个小型岭回归仅在3000训练例拟合，1024个干净内部例只验证。高精度QP避免接受墙钟中断的中间坐标；联合精修在固定/预放置和面积检查下调整MIB共享形状，代理余量允许线长/面积取舍。代理取舍有估计风险，实测无退化不保证所有未知参考下无退化。公开长期选择偏差仍存在。[数据协议](../../docs/DATA_PROTOCOL.md)
 
+早期集成入口和对应的评测记录可从清理前的索引查阅。[初始布局历史评测索引](https://github.com/xzx157/floorset-project/blob/b036e0d0e45362270e3d5bbb729bf3ed556ee33c/project/ml/initial_placement/experiments/INDEX.md)
+
 ## 文件介绍
 
 | 文件 | 职责 |
@@ -118,34 +120,9 @@ v051 在 v050 终局检查贴边及分组连通残余，符合触发条件时用
 | [my_optimizer.py（v038）](experiments/versions/v038_operator_q/my_optimizer.py)、[DESIGN.md（v038）](experiments/versions/v038_operator_q/DESIGN.md) | GroupFlow 与 v048 算子 Q 的统一评测适配 |
 | [CHECKPOINTS.json（v038）](experiments/versions/v038_operator_q/CHECKPOINTS.json)、[SELECTION.json（v038）](experiments/versions/v038_operator_q/SELECTION.json) | 输入参考模型与训练策略路径、权重和入口冻结指纹 |
 | [RESULTS.md（v038）](experiments/versions/v038_operator_q/RESULTS.md) | 官方公开样例和传统基线比较 |
-| [my_optimizer.py（v036）](experiments/versions/v036_graph_advantage/my_optimizer.py)、[DESIGN.md（v036）](experiments/versions/v036_graph_advantage/DESIGN.md) | 原 v032 推理类加载控制变量训练 Actor，基线计算仅在训练时发生 |
-| [CHECKPOINTS.json（v036）](experiments/versions/v036_graph_advantage/CHECKPOINTS.json) | v019 Actor 与原参考、原入围模型的位置 |
-| [RESULTS.md（v036）](experiments/versions/v036_graph_advantage/RESULTS.md)、[RESULTS.md（v035）](experiments/versions/v035_graph_ppo/RESULTS.md) | 内部对照与不采用决定，公开基本合法性及完整 solve 时间 |
-| [my_optimizer.py（v035）](experiments/versions/v035_graph_ppo/my_optimizer.py)、[DESIGN.md（v035）](experiments/versions/v035_graph_ppo/DESIGN.md) | 保持 v032 拓扑搜索与精评实现，只替换对齐训练后的 Actor 权重 |
-| [CHECKPOINTS.json（v035）](experiments/versions/v035_graph_ppo/CHECKPOINTS.json) | 重训图搜索 Actor、原参考模型、原入围预测模型的本地路径 |
-| [my_optimizer.py（v034）](experiments/versions/v034_selection_ppo/my_optimizer.py)、[DESIGN.md（v034）](experiments/versions/v034_selection_ppo/DESIGN.md) | 已停止的职责迁移实验入口，未作公开验收或替换原策略 |
-| [CHECKPOINTS.json（v034）](experiments/versions/v034_selection_ppo/CHECKPOINTS.json) | 新 PPO 和原参考模型的本地权重，加载时校验预算与候选池契约 |
-| [my_optimizer.py（v033）](experiments/versions/v033_budgeted_quality/my_optimizer.py)、[DESIGN.md（v033）](experiments/versions/v033_budgeted_quality/DESIGN.md) | 限制初值精评并按计划 LP 档位预测、选择不同拓扑的独立实验入口 |
-| [CHECKPOINTS.json（v033）](experiments/versions/v033_budgeted_quality/CHECKPOINTS.json) | 冻结 Actor、参考模型和新增预算条件树的本地路径 |
-| [RESULTS.md（v033）](experiments/versions/v033_budgeted_quality/RESULTS.md) | 保留实验入口的内部证据、公开合法性和完整 solve 计时 |
 | [README.md](README.md) | 当前接口、源码、产物及修改位置 |
 | [requirements-test.txt](requirements-test.txt) | 旧初始布局测试的 OSQP 0.6 兼容依赖 |
 | [my_optimizer.py（v023）](experiments/versions/v023_topology_ppo/my_optimizer.py) | v020 合法初值与 ECBL PPO 轮末评价的两阶段入口 |
-| [my_optimizer.py（v028）](experiments/versions/v028_soft_observation_ppo/my_optimizer.py) | GroupFlow 合法初值与 13/36 维软约束观测 PPO 的集成入口 |
-| [CHECKPOINTS.json（v028）](experiments/versions/v028_soft_observation_ppo/CHECKPOINTS.json) | v010 本地 v2 策略文件位置 |
-| [DESIGN.md（v028）](experiments/versions/v028_soft_observation_ppo/DESIGN.md) | 观测升级、10 秒第二阶段预算及短训练验收边界 |
-| [my_optimizer.py（v029）](experiments/versions/v029_guided_topology/my_optimizer.py) | GroupFlow 与大候选池、延迟尺寸精评的拓扑搜索入口 |
-| [CHECKPOINTS.json（v029）](experiments/versions/v029_guided_topology/CHECKPOINTS.json) | 与 v028 相同的冻结 Actor 文件，便于比较推理分配 |
-| [DESIGN.md（v029）](experiments/versions/v029_guided_topology/DESIGN.md) | v4 搜索预算、来源与统一验收命令 |
-| [RESULTS.md（v029）](experiments/versions/v029_guided_topology/RESULTS.md) | 公开基本验收 3/3 合法；内部加权回退使本版保留为实验入口 |
-| [my_optimizer.py（v030）](experiments/versions/v030_calibrated_quality/my_optimizer.py) | GroupFlow 与统一质量目标的集成入口；关闭未通过布局对照的回归预测 |
-| [CHECKPOINTS.json（v030）](experiments/versions/v030_calibrated_quality/CHECKPOINTS.json) | 冻结 Actor 与参考尺度模型的位置 |
-| [DESIGN.md（v030）](experiments/versions/v030_calibrated_quality/DESIGN.md) | 预测参考、统一评价链、监督边界及公开验收命令 |
-| [RESULTS.md（v030）](experiments/versions/v030_calibrated_quality/RESULTS.md) | 统一目标的内部证据与公开基本验收 |
-| [my_optimizer.py（v031）](experiments/versions/v031_bounded_quality/my_optimizer.py) | 校准目标与有界优化后质量预测的官方入口 |
-| [CHECKPOINTS.json（v031）](experiments/versions/v031_bounded_quality/CHECKPOINTS.json) | Actor、原参考模型与有界树模型的本地位置 |
-| [DESIGN.md（v031）](experiments/versions/v031_bounded_quality/DESIGN.md) | 仅替换质量先验，保留统一目标及预算 |
-| [RESULTS.md（v031）](experiments/versions/v031_bounded_quality/RESULTS.md) | 内部回退及公开基本合法性，未采用为推荐 |
 | [my_optimizer.py（v032）](experiments/versions/v032_deferred_quality/my_optimizer.py) | 原始评分构图后批量预测入围，优先精评原始最优 |
 | [CHECKPOINTS.json（v032）](experiments/versions/v032_deferred_quality/CHECKPOINTS.json) | 复用冻结 Actor、参考模型和树模型，无新增拟合 |
 | [DESIGN.md（v032）](experiments/versions/v032_deferred_quality/DESIGN.md) | 避免预测改变候选分布及统一公开验收 |
