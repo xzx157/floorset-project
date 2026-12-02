@@ -1,0 +1,17 @@
+{
+  "scope": "Select measured routes by pre-solve residual counts. Replay omits the final gate's own small cost.",
+  "selected_group_ids": [
+    "de7fa580dc8ef8f4:65",
+    "f64ebdc632280dbf:94",
+    "d17208012afe4417:92",
+    "e360103701ec50b1:38"
+  ],
+  "solve_seconds": 32.86535199999889,
+  "weighted_r1": 1.20450712555909,
+  "cost_by_assumed_base_runtime_ratio": {
+    "0.2": 0.843154987891363,
+    "0.3": 0.8435732812765138,
+    "0.5": 0.9793579192171314,
+    "1.0": 1.2057310309092735
+  }
+}

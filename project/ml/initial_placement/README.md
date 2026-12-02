@@ -22,6 +22,8 @@ v049 限制位置 QP 整段耗时，按残余约束和估计质量缺口触发�
 
 v050 从 v049 的合法布局恢复 ECBL 墙图，对残留贴边和分组问题尝试一次局部房间交换。官方公开百题配对中修复一项贴边违反，含时 Cost 从 0.719838 降到 0.719668，100/100 硬合法。[设计](experiments/versions/v050_ecbl_slot_search/DESIGN.md) · [编解码回归与含时评估](experiments/versions/v050_ecbl_slot_search/RESULTS.md)
 
+v051 在 v050 终局检查贴边及分组连通残余，符合触发条件时用一次精确 HPWL 锥规划联合调整位置和尺寸。公开百题中布局分持平，含时 Cost 由 0.797744 升至 0.797758，当前含时优先版本仍为 v050。[设计](experiments/versions/v051_residual_cone/DESIGN.md) · [验证结果](experiments/versions/v051_residual_cone/RESULTS.md)
+
 ## 测试依赖
 
 旧初始布局测试使用 OSQP 0.6 API。若全量测试在导入 `osqp` 时失败，从仓库根目录执行：
@@ -42,6 +44,9 @@ v050 从 v049 的合法布局恢复 ECBL 墙图，对残留贴边和分组问题
 
 | 文件 | 职责 |
 |---|---|
+| [my_optimizer.py（v051）](experiments/versions/v051_residual_cone/my_optimizer.py)、[geometry.py（v051）](experiments/versions/v051_residual_cone/geometry.py) | 官方入口、残余触发和额外锥规划验收 |
+| [audit.py（v051）](experiments/versions/v051_residual_cone/audit.py)、[DESIGN.md（v051）](experiments/versions/v051_residual_cone/DESIGN.md)、[CHECKPOINTS.json（v051）](experiments/versions/v051_residual_cone/CHECKPOINTS.json)、[SELECTION.json（v051）](experiments/versions/v051_residual_cone/SELECTION.json)、[RESULTS.md（v051）](experiments/versions/v051_residual_cone/RESULTS.md) | 内部预算比较、算法依据、冻结配置和复现 |
+| [my_optimizer.py（v051 计时探针）](experiments/versions/v051_residual_cone/timing_probe/my_optimizer.py)、[report.py（v051 计时探针）](experiments/versions/v051_residual_cone/timing_probe/report.py)、[DESIGN.md（v051 计时探针）](experiments/versions/v051_residual_cone/timing_probe/DESIGN.md)、[CHECKPOINTS.json（v051 计时探针）](experiments/versions/v051_residual_cone/timing_probe/CHECKPOINTS.json) | 同一 v050 终局的逐题配对与官方重评分 |
 | [my_optimizer.py（v050）](experiments/versions/v050_ecbl_slot_search/my_optimizer.py)、[slots.py（v050）](experiments/versions/v050_ecbl_slot_search/slots.py)、[search.py（v050）](experiments/versions/v050_ecbl_slot_search/search.py) | 官方入口、容差内参考墙图和受保护的局部房间交换 |
 | [audit.py（v050）](experiments/versions/v050_ecbl_slot_search/audit.py)、[DESIGN.md（v050）](experiments/versions/v050_ecbl_slot_search/DESIGN.md)、[CHECKPOINTS.json（v050）](experiments/versions/v050_ecbl_slot_search/CHECKPOINTS.json)、[SELECTION.json（v050）](experiments/versions/v050_ecbl_slot_search/SELECTION.json)、[RESULTS.md（v050）](experiments/versions/v050_ecbl_slot_search/RESULTS.md) | 内部回归、冻结权重预算和公开配对复现 |
 | [my_optimizer.py（v050 计时探针）](experiments/versions/v050_ecbl_slot_search/timing_probe/my_optimizer.py)、[report.py（v050 计时探针）](experiments/versions/v050_ecbl_slot_search/timing_probe/report.py)、[DESIGN.md（v050 计时探针）](experiments/versions/v050_ecbl_slot_search/timing_probe/DESIGN.md)、[CHECKPOINTS.json（v050 计时探针）](experiments/versions/v050_ecbl_slot_search/timing_probe/CHECKPOINTS.json) | 同一 v049 终局的逐题计时、官方重评分和 Alpha 参考重算 |

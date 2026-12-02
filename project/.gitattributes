@@ -68,3 +68,7 @@
 /ml/initial_placement/experiments/versions/v050_ecbl_slot_search/**/*.json -text -whitespace
 /ml/initial_placement/experiments/versions/v050_ecbl_slot_search/**/*.md -text -whitespace
 /ml/initial_placement/experiments/versions/v050_ecbl_slot_search/timing_probe/*.py -text -whitespace
+# Preserve the direct v051 measurements and paired timing sources.
+/ml/initial_placement/experiments/versions/v051_residual_cone/**/*.json -text -whitespace
+/ml/initial_placement/experiments/versions/v051_residual_cone/**/*.md -text -whitespace
+/ml/initial_placement/experiments/versions/v051_residual_cone/timing_probe/*.py -text -whitespace

@@ -1,0 +1,58 @@
+{
+  "decision": "One standard exact HPWL cone pass when at least two boundary/group residuals include a boundary miss.",
+  "primary_metric": "Paired Cost with pinned official Alpha historical per-case time medians",
+  "official_public_used_for_training_or_selection": false,
+  "official_test": {
+    "cases": "0-99",
+    "seed": 20261011,
+    "cpu_threads": 2,
+    "device": "cpu",
+    "comparator": "shared v050 result"
+  },
+  "budget": {
+    "max_seconds": 0.14,
+    "setup_seconds": 0.025,
+    "seconds_per_block": 0.0011,
+    "solve_fraction": 0.055,
+    "minimum_boundary": 1,
+    "minimum_residual": 2
+  },
+  "internal_evidence": {
+    "project/ml/initial_placement/experiments/versions/v051_residual_cone/runs/20261202_development12/summary.json": "5877915a75a54e6c483c805cf36975743610fc94fa56aa99e2fd95eb63528d10",
+    "project/ml/initial_placement/experiments/versions/v051_residual_cone/runs/20261202_internal24/summary.json": "ca7dad6ef8a5b26d50b6e4f323fcf73619551f432e0ad819f3e70fdc75e8d378",
+    "project/ml/initial_placement/experiments/versions/v051_residual_cone/runs/20261202_residual9/summary.json": "4709f635ace5ccccfa1231139ce67068e1cb9c18157a6d5eaa0fd0e7972c0c53",
+    "project/ml/initial_placement/experiments/versions/v051_residual_cone/runs/20261202_residual9/gate_replay.json": "089e710f9f0b3531af25062b68cc08c35a2980f98bd1e7e6e6db4eef6f2f1718",
+    "project/ml/initial_placement/experiments/versions/v051_residual_cone/runs/20261202_topology_ablation/summary.json": "b77a6e977d403d67af61edba5eb641a7a86fd2962c9cabceacd95da720944d85"
+  },
+  "baseline_selection_sha256": "f483368743a1d29024f7fb8407e0074449c77938b7e014f69149c720d65a44dc",
+  "checkpoint_sha256": "1e86dd404d9c73c05cae7e4857dbbc9b269393b5276ecf2302ea16975a468393",
+  "checkpoint_sha256_by_role": {
+    "stage_one": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+  },
+  "source_sha256": {
+    "project/ml/initial_placement/experiments/versions/v051_residual_cone/audit.py": "916958820d098b94ac07b2f0c4311f67c862b9045714bf9c7fb56a1d711133b3",
+    "project/ml/initial_placement/experiments/versions/v051_residual_cone/geometry.py": "2da8810c4a33aac9087e4e3cb4ace5b3e22898e56f411f8875b7996dd2241660",
+    "project/ml/initial_placement/experiments/versions/v051_residual_cone/my_optimizer.py": "4b48e6b818d100da679ae846eccec55be6b013968bc410e24a1a274531494d1b",
+    "project/ml/initial_placement/experiments/versions/v051_residual_cone/timing_probe/my_optimizer.py": "d757790c5a095c8bb747a7cc579f72da00625b2450ab6d14b037fe12d95bac3a",
+    "project/ml/initial_placement/experiments/versions/v051_residual_cone/timing_probe/report.py": "76692155da089e53ac5f2b770259b33ace896634dbf3451f647fa8164d97b995"
+  },
+  "evaluation_interface_correction": {
+    "changed_sources": [
+      "geometry.py",
+      "timing_probe/my_optimizer.py",
+      "timing_probe/report.py"
+    ],
+    "reason": "Convert serialized neural rectangles to float64 arrays and reconcile the paired probe records.",
+    "retried_cases": [
+      11,
+      12,
+      18,
+      53,
+      54,
+      61,
+      75,
+      89
+    ],
+    "policy_and_budget_from_internal_only": true
+  }
+}
