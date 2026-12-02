@@ -1,0 +1,28 @@
+{
+  "decision": "choose stage-one v020 geometry; topology integration remains experimental",
+  "optimizer": "project/ml/initial_placement/experiments/versions/v040_v020_contacts/my_optimizer.py",
+  "candidate_final_geometry": "v020 polished QP plus shape/frame neighborhood",
+  "rejected_as_final_geometry": "v048 operator search plus v050 contact repair",
+  "official_public_used_for_training_or_selection": false,
+  "internal_evidence": [
+    "runs/20261125_internal_12/summary.json",
+    "runs/20261125_internal_24/summary.json",
+    "runs/20261125_internal_24_fastA/summary.json"
+  ],
+  "combined_36": {
+    "geometry_a_weighted_cost": 1.1705479768868103,
+    "geometry_b_weighted_cost": 1.20498761862246,
+    "geometry_a_vs_b_wins_ties_losses": [32, 2, 2],
+    "topology_geometry_a_weighted_cost": 1.1692495625373334,
+    "topology_geometry_b_weighted_cost": 1.213232377155117,
+    "topology_geometry_a_vs_b_wins_ties_losses": [33, 2, 1]
+  },
+  "near_equal_time_24": {
+    "geometry_a_seconds": 5.6778954999754205,
+    "geometry_b_seconds": 4.49272579990793,
+    "geometry_a_weighted_cost": 1.1352923438079048,
+    "geometry_b_weighted_cost": 1.1632341306255456,
+    "geometry_a_vs_b_wins_ties_losses": [20, 2, 2]
+  },
+  "rationale": "Stage-one v020 geometry wins decisively against the second-stage operator stack under both default and compressed budgets. The current raw topology screen degrades final layouts and topology-plus-A is not statistically better than direct A, so production topology integration waits for a final-geometry-aware topology scorer."
+}

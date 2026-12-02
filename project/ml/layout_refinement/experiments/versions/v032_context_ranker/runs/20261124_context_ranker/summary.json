@@ -1,0 +1,22 @@
+{
+  "status": "context_ranker_not_adopted",
+  "groupflow_used": false,
+  "offline": {
+    "context_weighted_top1_regret": 0.0378591638,
+    "context_pairwise_accuracy": 0.8132765957,
+    "context_top6_recall": 0.5833333333
+  },
+  "p0m_primary": {
+    "pairs": 18,
+    "current": 1.8241282940196852,
+    "context1": 1.822705695012786,
+    "context2": 1.8191595694279585,
+    "context2_wins_ties_losses": [6, 9, 3]
+  },
+  "p0m_fresh": {
+    "pairs": 36,
+    "current": 1.6124327332672233,
+    "context2": 1.6123442589263757,
+    "context2_wins_ties_losses": [3, 30, 3]
+  }
+}

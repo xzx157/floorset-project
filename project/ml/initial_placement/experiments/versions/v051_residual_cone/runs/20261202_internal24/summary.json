@@ -1,0 +1,1362 @@
+{
+  "seed": 2026120281,
+  "per_scale": 2,
+  "scales": [
+    21,
+    29,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    101,
+    110,
+    115,
+    120
+  ],
+  "source": {
+    "initial": "transformer_legalize_only/v1",
+    "split": "validation",
+    "device": "cpu",
+    "stage_one_checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+    "legalizer_entry_sha256": "b40ec5e513e5dcec30ac7ddae9770d9d681e039518625e58f8142f4b0954e8d6",
+    "manifest_sha256": "ba49d19b72d93bf0ca5e89b889c02772f1211e087e4b4e7e71c544b43d79068a",
+    "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d"
+  },
+  "budgets": {
+    "short": {
+      "max_seconds": 0.09,
+      "setup_seconds": 0.025,
+      "seconds_per_block": 0.0011,
+      "solve_fraction": 0.035
+    },
+    "v051": {
+      "max_seconds": 0.14,
+      "setup_seconds": 0.025,
+      "seconds_per_block": 0.0011,
+      "solve_fraction": 0.055
+    }
+  },
+  "rows": [
+    {
+      "group": "e2e9e6812e55752a:3",
+      "blocks": 21,
+      "legalizer_sha256": "4be8ee416eee821cba7cf57bc9464e04154094935b9e8fc35866762154641f4b",
+      "v050": {
+        "cost": 1.4081349092288489,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 3.5897122000005766,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0013681000000360655
+        }
+      },
+      "short": {
+        "cost": 1.4081349092288489,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 3.5906536000002234,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0009281999991799239
+        }
+      },
+      "v051": {
+        "cost": 1.4081349092288489,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 3.5913727000006475,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0016519000000698725
+        }
+      }
+    },
+    {
+      "group": "e2e9e6812e55752a:29",
+      "blocks": 21,
+      "legalizer_sha256": "2e9d2f00c4480af7fd369b42a1519acc5c779247ef8e73ee8db4889f8903cfcf",
+      "v050": {
+        "cost": 1.544627233920827,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.5626619000013307,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0029002999999647727
+        }
+      },
+      "v051": {
+        "cost": 1.544627233920827,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.5637672000011662,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.001089599998522317
+        }
+      },
+      "short": {
+        "cost": 1.544627233920827,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.56361840000136,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0009485999999014894
+        }
+      }
+    },
+    {
+      "group": "de7fa580dc8ef8f4:22",
+      "blocks": 29,
+      "legalizer_sha256": "7b9a2fcc340c32ce2dabd8451884f206e00c8b0a8cf2a63e30f1cc7fd9f73ccb",
+      "v050": {
+        "cost": 1.329620949223501,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 1.0365755999991961,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0008090999999694759
+        }
+      },
+      "short": {
+        "cost": 1.329620949223501,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 1.037189299999227,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.000601499999902444
+        }
+      },
+      "v051": {
+        "cost": 1.329620949223501,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 1.03713069999867,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0005498999998962972
+        }
+      }
+    },
+    {
+      "group": "de7fa580dc8ef8f4:52",
+      "blocks": 29,
+      "legalizer_sha256": "143e6531d7705e40e16434376bed7ab244036fa6f60970e04889b5ae04f1b8dc",
+      "v050": {
+        "cost": 1.4593835252423253,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.7475693999986106,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0008432000013272045
+        }
+      },
+      "v051": {
+        "cost": 1.4593835252423253,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.7481583999979193,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0005713999998988584
+        }
+      },
+      "short": {
+        "cost": 1.4593835252423253,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.7481109000000288,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0005366999994294019
+        }
+      }
+    },
+    {
+      "group": "f64ebdc632280dbf:43",
+      "blocks": 40,
+      "legalizer_sha256": "5affdd66a1f5254dcd32b02f76a759301d6c6da27674f352fb27148b7f5c92f8",
+      "v050": {
+        "cost": 1.2840254166877414,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 0.8704661999981909,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0012060000008204952
+        }
+      },
+      "short": {
+        "cost": 1.2840254166877414,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 0.871296599998459,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0008187000003090361
+        }
+      },
+      "v051": {
+        "cost": 1.2840254166877414,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 0.8712917999982892,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0008209000006900169
+        }
+      }
+    },
+    {
+      "group": "f64ebdc632280dbf:84",
+      "blocks": 40,
+      "legalizer_sha256": "a8347f2d115533c9f8dd316e951b38daa3356ada07a16f5f49c90191b2e5ed1f",
+      "v050": {
+        "cost": 1.2032674982518998,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 1.2581190999990213,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0020825000010518124
+        }
+      },
+      "v051": {
+        "cost": 1.2032674982518998,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 1.259775799999261,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0016401999982917914
+        }
+      },
+      "short": {
+        "cost": 1.2032674982518998,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 1.2595962999985204,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0014682000000902917
+        }
+      }
+    },
+    {
+      "group": "ffbbe76098a7e14a:35",
+      "blocks": 50,
+      "legalizer_sha256": "04c2106f22ab2d320958aa2ba23fbe7fadfdfd59ca125c84ccb8f5d0739dffa2",
+      "v050": {
+        "cost": 1.2618238060756062,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.9060776999976952,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.002676600000995677
+        }
+      },
+      "short": {
+        "cost": 1.2618238060756062,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.9077876999981527,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.001693100000920822
+        }
+      },
+      "v051": {
+        "cost": 1.2618238060756062,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.9081898999975238,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.00210250000054657
+        }
+      }
+    },
+    {
+      "group": "ffbbe76098a7e14a:73",
+      "blocks": 50,
+      "legalizer_sha256": "d28c62b314e483819341d1685522109cb3518b9d16187220491f27682952b464",
+      "v050": {
+        "cost": 1.3048062184291511,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.9368776999999682,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0012764000002789544
+        }
+      },
+      "v051": {
+        "cost": 1.3048062184291511,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.9377581000007922,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0008691000002727378
+        }
+      },
+      "short": {
+        "cost": 1.3048062184291511,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 0.9388926000010542,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.002005099999223603
+        }
+      }
+    },
+    {
+      "group": "a37e4e8a03ad3025:67",
+      "blocks": 60,
+      "legalizer_sha256": "237c88387eabea4a789658360f6e4eddb6b6c8a3e336952705a81330dcddfba0",
+      "v050": {
+        "cost": 1.3703740621000984,
+        "soft": [
+          0,
+          0,
+          6
+        ],
+        "seconds": 1.7967715999984648,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.002016100001128507
+        }
+      },
+      "short": {
+        "cost": 1.3703740621000984,
+        "soft": [
+          0,
+          0,
+          6
+        ],
+        "seconds": 1.797827899999902,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0010387000002083369
+        }
+      },
+      "v051": {
+        "cost": 1.3703740621000984,
+        "soft": [
+          0,
+          0,
+          6
+        ],
+        "seconds": 1.79767339999853,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0008956000001489883
+        }
+      }
+    },
+    {
+      "group": "a37e4e8a03ad3025:71",
+      "blocks": 60,
+      "legalizer_sha256": "1f03a5e40e5c396bd4509f7297b1253366fd31495405df93545003ad6d4e6584",
+      "v050": {
+        "cost": 1.310230827342303,
+        "soft": [
+          0,
+          0,
+          6
+        ],
+        "seconds": 1.302383699998245,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.001758799999151961
+        }
+      },
+      "v051": {
+        "cost": 1.310230827342303,
+        "soft": [
+          0,
+          0,
+          6
+        ],
+        "seconds": 1.3036549999978888,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.001258300000699819
+        }
+      },
+      "short": {
+        "cost": 1.310230827342303,
+        "soft": [
+          0,
+          0,
+          6
+        ],
+        "seconds": 1.3037983999984135,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0014068000000406755
+        }
+      }
+    },
+    {
+      "group": "ee57b2e5ab5ed432:16",
+      "blocks": 70,
+      "legalizer_sha256": "e42c34dc8abb90f3cb32fb4b79a7dc0b7e090b79568527b096bddef7b10d16c0",
+      "v050": {
+        "cost": 1.099550484705145,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 2.501561400002174,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0021117000014783116
+        }
+      },
+      "short": {
+        "cost": 1.099550484705145,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 2.502982600002724,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.001408700001775287
+        }
+      },
+      "v051": {
+        "cost": 1.099550484705145,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 2.5037026000027254,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0021340999992389698
+        }
+      }
+    },
+    {
+      "group": "ee57b2e5ab5ed432:31",
+      "blocks": 70,
+      "legalizer_sha256": "719382d5d6c80e49ec6bc1bc828379e0a00e7d1eee660ad7a29cf6bd441328b9",
+      "v050": {
+        "cost": 1.1250089552836595,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 1.5760020000016084,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0020190000013826648
+        }
+      },
+      "v051": {
+        "cost": 1.1250089552836595,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 1.5776936000020214,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0016782000002422137
+        }
+      },
+      "short": {
+        "cost": 1.1250089552836595,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 1.577325500002189,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0013151999992260244
+        }
+      }
+    },
+    {
+      "group": "d17208012afe4417:55",
+      "blocks": 80,
+      "legalizer_sha256": "ccdf20bdda854b21267bb225cf518ca8142a3ce21995fed1507b1e843825e2cb",
+      "v050": {
+        "cost": 1.200311805287026,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 3.1408948999996937,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0021720999993704027
+        }
+      },
+      "short": {
+        "cost": 1.200311805287026,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 3.142968899999687,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.002059999998891726
+        }
+      },
+      "v051": {
+        "cost": 1.200311805287026,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 3.1432203999993362,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0023159000011219177
+        }
+      }
+    },
+    {
+      "group": "d17208012afe4417:75",
+      "blocks": 80,
+      "legalizer_sha256": "03ebfa9d55a7bf59551724b3213a6c9cb0bc7a18eddbfd9e00d91aee1dfd1824",
+      "v050": {
+        "cost": 1.1849996623437768,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 1.681373800001893,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0030863000010867836
+        }
+      },
+      "v051": {
+        "cost": 1.1849996623437768,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 1.6839622000006784,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0025742999987414805
+        }
+      },
+      "short": {
+        "cost": 1.1849996623437768,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 1.6832857000008516,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0019044999990001088
+        }
+      }
+    },
+    {
+      "group": "ea6eeb09ef3f11f8:41",
+      "blocks": 90,
+      "legalizer_sha256": "a796f4465c49a78fe861fdae60d7756ce92df5d724725b7fabbe447a7a397182",
+      "v050": {
+        "cost": 1.1392444166717692,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 3.811881000001449,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0027295999989291886
+        }
+      },
+      "short": {
+        "cost": 1.1392444166717692,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 3.813576100001228,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0016814000009617303
+        }
+      },
+      "v051": {
+        "cost": 1.1392444166717692,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 3.813397100000657,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0015103999994607875
+        }
+      }
+    },
+    {
+      "group": "ea6eeb09ef3f11f8:92",
+      "blocks": 90,
+      "legalizer_sha256": "815aad80ab630f89764fddb532d33bb163cc556323ceff00e69d6de98fe532b0",
+      "v050": {
+        "cost": 1.1128817906850672,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 3.779731799999354,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.005045899999458925
+        }
+      },
+      "v051": {
+        "cost": 1.1128817906850672,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 3.783459000000221,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0037080000001878943
+        }
+      },
+      "short": {
+        "cost": 1.1128817906850672,
+        "soft": [
+          0,
+          0,
+          3
+        ],
+        "seconds": 3.7827259999994567,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.002984800001286203
+        }
+      }
+    },
+    {
+      "group": "e360103701ec50b1:5",
+      "blocks": 101,
+      "legalizer_sha256": "f15137468e36a53a7481d92edc6aa8d1820c5bbb3902f479906b48e2ec81a215",
+      "v050": {
+        "cost": 1.1482224458617842,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 2.2656958999996277,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0037807999997312436
+        }
+      },
+      "short": {
+        "cost": 1.1482224458617842,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 2.2681030000003375,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0023881999986770097
+        }
+      },
+      "v051": {
+        "cost": 1.1482224458617842,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 2.2687460999986797,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0030416999998124084
+        }
+      }
+    },
+    {
+      "group": "e360103701ec50b1:71",
+      "blocks": 101,
+      "legalizer_sha256": "2c8f8b932a4e33c777cf0237267db5cd80d93b9f905be7c8f80f6820e33a9ad8",
+      "v050": {
+        "cost": 1.1510894561707783,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 2.3660005000019737,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.00510990000111633
+        }
+      },
+      "v051": {
+        "cost": 1.1510894561707783,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 2.369355500002712,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.00333409999984724
+        }
+      },
+      "short": {
+        "cost": 1.1510894561707783,
+        "soft": [
+          0,
+          0,
+          4
+        ],
+        "seconds": 2.369292500001393,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.003280199998698663
+        }
+      }
+    },
+    {
+      "group": "f6cf8c38b10ada90:47",
+      "blocks": 110,
+      "legalizer_sha256": "39d7c8adcbcb49637e718f03d3d1fddf7088f5697e2e3a66f8b917c5ffb614b3",
+      "v050": {
+        "cost": 1.0666015020723691,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 2.6140636000018276,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.004691500000262749
+        }
+      },
+      "short": {
+        "cost": 1.0666015020723691,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 2.6167352000029496,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0026549000012892066
+        }
+      },
+      "v051": {
+        "cost": 1.0666015020723691,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 2.616586100002678,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.002514700001484016
+        }
+      }
+    },
+    {
+      "group": "f6cf8c38b10ada90:53",
+      "blocks": 110,
+      "legalizer_sha256": "0fe1af92bfa80538bd902d95bceebf01d89c7b9ab8beb359baf8af1e2573096e",
+      "v050": {
+        "cost": 1.1199736412634087,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 7.024595000000772,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.0034278000002814224
+        }
+      },
+      "v051": {
+        "cost": 1.1199736412634087,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 7.0267234000020835,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.002113100001224666
+        }
+      },
+      "short": {
+        "cost": 1.1199736412634087,
+        "soft": [
+          0,
+          0,
+          2
+        ],
+        "seconds": 7.02649460000066,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0018934999989141943
+        }
+      }
+    },
+    {
+      "group": "e650752d9e7dfbc4:21",
+      "blocks": 115,
+      "legalizer_sha256": "bd36e1293ea58779ed60b0613e998cb06e28955c6807cfa64ed98a27ec51d365",
+      "v050": {
+        "cost": 1.155955802319776,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 2.7356223999995564,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.006731299999955809
+        }
+      },
+      "short": {
+        "cost": 1.155955802319776,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 2.7392897000008816,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0036485999989963602
+        }
+      },
+      "v051": {
+        "cost": 1.155955802319776,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 2.7384277999990445,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0027961999985564034
+        }
+      }
+    },
+    {
+      "group": "e650752d9e7dfbc4:65",
+      "blocks": 115,
+      "legalizer_sha256": "16b9b76d243c599cc2fd61efdbea09210916e969717c81cebd4f01e1629ee41c",
+      "v050": {
+        "cost": 2.272391045896812,
+        "soft": [
+          20,
+          0,
+          4
+        ],
+        "seconds": 8.127157699998861,
+        "search": {
+          "trials": 2,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 240,
+          "soft_before": [
+            20,
+            0,
+            4
+          ],
+          "seconds": 0.04555919999984326,
+          "soft_after": [
+            20,
+            0,
+            4
+          ]
+        }
+      },
+      "v051": {
+        "cost": 2.272391045896812,
+        "soft": [
+          20,
+          0,
+          4
+        ],
+        "seconds": 8.276417799999763,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "assembly_budget",
+          "seconds": 0.14920800000072632,
+          "soft_before": [
+            20,
+            0,
+            4
+          ],
+          "soft_after": [
+            20,
+            0,
+            4
+          ]
+        }
+      },
+      "short": {
+        "cost": 2.272391045896812,
+        "soft": [
+          20,
+          0,
+          4
+        ],
+        "seconds": 8.2840174999983,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "assembly_budget",
+          "seconds": 0.15681729999960226,
+          "soft_before": [
+            20,
+            0,
+            4
+          ],
+          "soft_after": [
+            20,
+            0,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "group": "f4481a3f3dd4177c:46",
+      "blocks": 120,
+      "legalizer_sha256": "306d103fedf8b3d4d88f24141fda08fbba7779c14410be571a26397d90d62393",
+      "v050": {
+        "cost": 1.1512462720687588,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 2.792001199999504,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.005546800000956864
+        }
+      },
+      "short": {
+        "cost": 1.1512462720687588,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 2.794681199999104,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0026662000000214903
+        }
+      },
+      "v051": {
+        "cost": 1.1512462720687588,
+        "soft": [
+          0,
+          0,
+          5
+        ],
+        "seconds": 2.7952794000011636,
+        "search": {
+          "attempted": false,
+          "accepted": false,
+          "seconds": 0.0032701000000088243
+        }
+      }
+    },
+    {
+      "group": "f4481a3f3dd4177c:108",
+      "blocks": 120,
+      "legalizer_sha256": "bf27880ada502c319c8ec8a80b2e720b861d987cc0b575adf6f6a4420bd85f59",
+      "v050": {
+        "cost": 1.34712166059032,
+        "soft": [
+          0,
+          3,
+          3
+        ],
+        "seconds": 6.816587100001925,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 240,
+          "soft_before": [
+            0,
+            3,
+            3
+          ],
+          "seconds": 0.06198919999951613,
+          "soft_after": [
+            0,
+            3,
+            3
+          ]
+        }
+      },
+      "v051": {
+        "cost": 1.34712166059032,
+        "soft": [
+          0,
+          3,
+          3
+        ],
+        "seconds": 6.979315700002189,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "MaxTime",
+          "seconds": 0.1626851999990322,
+          "soft_before": [
+            0,
+            3,
+            3
+          ],
+          "soft_after": [
+            0,
+            3,
+            3
+          ]
+        }
+      },
+      "short": {
+        "cost": 1.34712166059032,
+        "soft": [
+          0,
+          3,
+          3
+        ],
+        "seconds": 6.928642400001991,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "assembly_budget",
+          "seconds": 0.11200660000031348,
+          "soft_before": [
+            0,
+            3,
+            3
+          ],
+          "soft_after": [
+            0,
+            3,
+            3
+          ]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "v050": {
+      "weighted_r1": 1.3330390441583966,
+      "seconds": 64.24038340000152,
+      "cost_by_assumed_base_runtime_ratio": {
+        "0.2": 0.9331273309108774,
+        "0.3": 0.9331273309108774,
+        "0.5": 1.0827641580540832,
+        "1.0": 1.3330390441583966
+      },
+      "soft_violations": [
+        20,
+        3,
+        95
+      ],
+      "accepted": 0,
+      "r1_wins": 0
+    },
+    "short": {
+      "weighted_r1": 1.3330390441583966,
+      "seconds": 64.5488926000071,
+      "cost_by_assumed_base_runtime_ratio": {
+        "0.2": 0.9331273309108774,
+        "0.3": 0.933461087688312,
+        "0.5": 1.085470932755939,
+        "1.0": 1.3363714747107698
+      },
+      "soft_violations": [
+        20,
+        3,
+        95
+      ],
+      "accepted": 0,
+      "r1_wins": 0
+    },
+    "v051": {
+      "weighted_r1": 1.3330390441583966,
+      "seconds": 64.59505970000464,
+      "cost_by_assumed_base_runtime_ratio": {
+        "0.2": 0.9331273309108774,
+        "0.3": 0.9338242959399264,
+        "0.5": 1.0858996522621365,
+        "1.0": 1.3368992903357166
+      },
+      "soft_violations": [
+        20,
+        3,
+        95
+      ],
+      "accepted": 0,
+      "r1_wins": 0
+    }
+  }
+}

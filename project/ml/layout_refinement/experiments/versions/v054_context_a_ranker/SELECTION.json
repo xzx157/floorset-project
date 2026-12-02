@@ -1,0 +1,33 @@
+{
+  "decision": "select 1024 raw beam plus context2 for integration after separate end-to-end timing and internal acceptance",
+  "model": "v032 ContextRanker reused unchanged",
+  "labels": "final v020 A official R=1 cost",
+  "topology_budget": {
+    "fast_scores": 1024,
+    "policy": "raw beam, no policy guidance",
+    "source_versions": ["v037_fast_budget", "v038_time_budget"]
+  },
+  "slots": "raw 4 + context 2",
+  "official_public_used_for_training_or_selection": false,
+  "development_validation_1024": {
+    "groups": 22,
+    "direct_weighted_cost": 1.1312016536685485,
+    "raw_best_weighted_cost": 1.131091173655922,
+    "context1_weighted_cost": 1.1304527928302763,
+    "context2_weighted_cost": 1.1304527322760864,
+    "oracle_weighted_cost": 1.1302769213597708
+  },
+  "frozen_holdout_1024": {
+    "split": "training",
+    "groups": 21,
+    "candidates": 252,
+    "direct_weighted_cost": 1.2066162104349045,
+    "raw_best_weighted_cost": 1.2024333655931283,
+    "context1_weighted_cost": 1.2023804527355935,
+    "context2_weighted_cost": 1.2022219510839545,
+    "context2_wins_ties_losses_vs_direct": [12, 9, 0],
+    "oracle_weighted_cost": 1.2020573076507333,
+    "context2_improvement_percent": 0.36418036762213074
+  },
+  "rationale": "The selected raw beam cap matches the best pre-v020 fixed-work topology strategy. Reused context2 improves over context1 and oracle-recovery without holdout regressions. Integration still needs a real end-to-end entrypoint, full time accounting and acceptance before replacing v040."
+}

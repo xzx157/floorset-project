@@ -1,0 +1,24 @@
+{
+  "group": "e1ff59c7d32d9d8f:7",
+  "blocks": 85,
+  "budget": {
+    "max_topology_trials": 16384,
+    "max_fast_scores": 256,
+    "max_expansions": 256,
+    "max_sizing_evaluations": 7,
+    "max_geometry_calls": 28,
+    "max_seconds": 10.0,
+    "geometry_max_seconds": 0.5,
+    "seed": 2026112521
+  },
+  "result": {
+    "value": 4.179654556644968,
+    "feasible": true,
+    "solve_seconds": 1.701499600079842,
+    "search_seconds": 0.9277926000067964,
+    "lp_calls": 28,
+    "candidates": 399,
+    "scored": 256,
+    "stop": "completed"
+  }
+}

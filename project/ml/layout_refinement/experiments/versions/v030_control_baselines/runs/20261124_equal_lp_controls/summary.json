@@ -1,0 +1,38 @@
+{
+  "status": "priority_topology_control_supported",
+  "groupflow_used": false,
+  "equal_actual_lp": 28,
+  "cases": 6,
+  "random_topology_trials": 30,
+  "aggregate": {
+    "priority_raw": {
+      "weighted_official": 1.824128294019686,
+      "wins": 6,
+      "ties": 0,
+      "losses": 0
+    },
+    "priority_actor": {
+      "weighted_official": 1.8741025179273008,
+      "wins_vs_priority_raw": 0,
+      "ties_vs_priority_raw": 20,
+      "losses_vs_priority_raw": 10
+    },
+    "random_topology": {
+      "weighted_official": 2.0104826183823046,
+      "wins_vs_priority_raw": 0,
+      "ties_vs_priority_raw": 5,
+      "losses_vs_priority_raw": 25
+    },
+    "sizing_only": {
+      "weighted_official": 2.2142150386034802,
+      "wins_vs_priority_raw": 0,
+      "ties_vs_priority_raw": 0,
+      "losses_vs_priority_raw": 6
+    }
+  },
+  "relative_to_priority_raw_percent": {
+    "priority_actor": 2.7396222114,
+    "random_topology": 10.2160755345,
+    "sizing_only": 21.3848305441
+  }
+}

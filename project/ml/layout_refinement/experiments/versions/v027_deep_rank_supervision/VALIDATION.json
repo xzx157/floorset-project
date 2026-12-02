@@ -1,0 +1,39 @@
+{
+  "status": "deep_rank_not_adopted",
+  "groupflow_used": false,
+  "data": {
+    "training_groups": 18,
+    "training_menus": 108,
+    "training_labels": 1296,
+    "validation_groups": 12,
+    "validation_menus": 72,
+    "validation_labels": 864
+  },
+  "ranking": {
+    "combined_validation_groups": 22,
+    "weighted_top1_regret": 0.0149934439,
+    "pairwise_accuracy": 0.8128922957
+  },
+  "p0h": {
+    "pairs": 18,
+    "raw": 1.8241282940,
+    "local": 1.8240060612,
+    "shallow_cross": 1.8241282940,
+    "deep_cross": 1.8241282940,
+    "deep_hybrid": 1.8240060612
+  },
+  "checks": {
+    "deep_rank_contracts": {
+      "passed": 3,
+      "failed": 0
+    },
+    "full_regression_excluding_legacy_osqp_imports": {
+      "passed": 226,
+      "failed": 0
+    }
+  },
+  "artifacts": {
+    "results": "RESULTS.md",
+    "summary": "runs/20261124_deep_rank/summary.json"
+  }
+}

@@ -19,6 +19,16 @@ export CUDA_CACHE_PATH="$COURSE_DIR/cache/cuda" MPLCONFIGDIR="$COURSE_DIR/cache/
 export NUMBA_CACHE_DIR="$COURSE_DIR/cache/numba" TMPDIR="$COURSE_DIR/tmp"
 ```
 
+Windows CPU 本地测试环境可用以下命令安装。
+
+```powershell
+python -m venv project/.venv
+$python = '.\project\.venv\Scripts\python.exe'
+& $python -m pip install torch==2.14.1+cpu --index-url https://download.pytorch.org/whl/cpu
+& $python -m pip install -r project/docs/environment-windows-cpu.txt
+& $python -m pip check
+```
+
 库与模型初始化不计solve，全部候选和合法化计入实际solve。公开100例数据应位于原仓库根目录LiteTensorDataTest/config_21..120，保持原始尺寸和约束。
 
 ## 评测与已保存结果

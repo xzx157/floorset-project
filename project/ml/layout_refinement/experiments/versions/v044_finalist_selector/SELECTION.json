@@ -1,0 +1,7 @@
+{
+  "adopt_as_default": false,
+  "default_unchanged": "v032_deferred_quality",
+  "reason": "Real sizing labels, top-12 aligned supervision, residual calibration and finalist exploration were implemented, but selector P0X tied action-only RL and did not beat matched raw-budget GA.",
+  "public_data_used_for_selection": false,
+  "selector": "checkpoints/finalist_selector_v7_20261125.pt"
+}

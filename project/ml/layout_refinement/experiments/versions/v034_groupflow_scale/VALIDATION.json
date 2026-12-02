@@ -1,0 +1,39 @@
+{
+  "status": "groupflow_scale_comparison_complete",
+  "groupflow_used": true,
+  "groupflow_role": "initial_placement_comparator_only",
+  "cases": 24,
+  "per_scale": 4,
+  "sample_seed": 20261125,
+  "actual_lp": {
+    "groupflow": 0,
+    "fixed_sizing": 28,
+    "topology_raw": 28,
+    "q_limited": 28
+  },
+  "aggregate": {
+    "groupflow": 5.0827867938,
+    "fixed_sizing": 4.8121725102,
+    "topology_raw": 4.6098077653,
+    "q_limited": 4.6098118236
+  },
+  "topology_raw_vs_groupflow": {
+    "relative_percent": -9.3055059690,
+    "wins_ties_losses": [23, 0, 1],
+    "feasible": 24
+  },
+  "checks": {
+    "groupflow_scale_contracts": {
+      "passed": 2,
+      "failed": 0
+    },
+    "full_regression_excluding_legacy_osqp_imports": {
+      "passed": 240,
+      "failed": 0
+    }
+  },
+  "artifacts": {
+    "results": "RESULTS.md",
+    "summary": "runs/20261124_groupflow_scale/summary.json"
+  }
+}

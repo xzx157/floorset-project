@@ -1,0 +1,55 @@
+{
+  "relevant_unit_tests": {
+    "passed": 121,
+    "modules": [
+      "project.tests.test_ecbl_ppo",
+      "project.tests.test_annealed_sizing",
+      "project.tests.test_bounded_quality",
+      "project.tests.test_budgeted_guided",
+      "project.tests.test_calibrated_quality",
+      "project.tests.test_deferred_quality",
+      "project.tests.test_floorset_ppo_training",
+      "project.tests.test_guided_topology",
+      "project.tests.test_soft_observation",
+      "project.tests.test_work_control",
+      "project.tests.test_selection_ppo",
+      "project.tests.test_graph_ppo",
+      "project.tests.test_graph_advantage",
+      "project.tests.test_fixed_rooms"
+    ]
+  },
+  "extra_unavailable_check": {
+    "module": "project.tests.test_shape_neighborhood",
+    "reason": "ModuleNotFoundError: osqp; unrelated frozen first-stage QP branch; no environment changes"
+  },
+  "public_acceptance": {
+    "summary": "project\\ml\\initial_placement\\experiments\\versions\\v036_graph_advantage\\runs\\v036_graph_advantage__my_optimizer__cases_0-49-99__20261124_024041_918268_seed20261011\\summary.json",
+    "summary_sha256": "fb5f498a2ad3cc78cb2f304b53b8d47e76395a7637eb89a4556e314641545e85",
+    "cases": [
+      0,
+      49,
+      99
+    ],
+    "feasible": 3,
+    "rescore_consistent": 3,
+    "official_runtime_factor": 1.0,
+    "cost": 3.6716124941198576,
+    "full_solve_seconds": [
+      5.443447828292847,
+      8.885743141174316,
+      15.128580808639526
+    ],
+    "separate_constructor_seconds": 0.01326029998017475,
+    "constructor_timing_note": "Separate post-acceptance constructor measurement; Python module import excluded; not the exact initialization of the public run"
+  },
+  "checkpoint_sha256": {
+    "refinement": "03115578e96b73a590eedf8066fe90b72bc44340515845fc7e553e4679eb53c3",
+    "references": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "post_sizing": "b7f1069b1fae8ed70d6dfb0d25bf00aa79f9bf19610b99d28ab573532548c23a"
+  },
+  "selection_sha256": "089eee2fbf23d64a0a0f66c223518d6d3ce59eac6eed3c2ef5338dbffb36c541",
+  "public_changed_selection": false,
+  "source_sha256": {
+    "train.py": "d1e230d8876cb519a1b9012235852c7bbf3fa47ee18638ff27472e3f6e2c28b3"
+  }
+}

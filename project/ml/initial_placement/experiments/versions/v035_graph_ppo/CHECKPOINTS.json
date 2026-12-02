@@ -1,0 +1,5 @@
+{
+  "refinement": {"path": "../../../../layout_refinement/experiments/versions/v018_graph_ppo/checkpoints/retrain_20261124/final.npz"},
+  "references": {"path": "../../../../layout_refinement/experiments/versions/v013_calibrated_quality/checkpoints/references_20261123.npz"},
+  "post_sizing": {"path": "../../../../layout_refinement/experiments/versions/v014_bounded_quality/checkpoints/post_sizing_forest_20261123.npz"}
+}

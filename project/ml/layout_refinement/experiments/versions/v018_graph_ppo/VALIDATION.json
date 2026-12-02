@@ -1,0 +1,57 @@
+{
+  "relevant_unit_tests": {
+    "passed": 121,
+    "modules": [
+      "project.tests.test_ecbl_ppo",
+      "project.tests.test_annealed_sizing",
+      "project.tests.test_bounded_quality",
+      "project.tests.test_budgeted_guided",
+      "project.tests.test_calibrated_quality",
+      "project.tests.test_deferred_quality",
+      "project.tests.test_floorset_ppo_training",
+      "project.tests.test_guided_topology",
+      "project.tests.test_soft_observation",
+      "project.tests.test_work_control",
+      "project.tests.test_selection_ppo",
+      "project.tests.test_graph_ppo",
+      "project.tests.test_graph_advantage",
+      "project.tests.test_fixed_rooms"
+    ]
+  },
+  "extra_unavailable_check": {
+    "module": "project.tests.test_shape_neighborhood",
+    "reason": "ModuleNotFoundError: osqp; unrelated frozen first-stage QP branch; no environment changes"
+  },
+  "public_acceptance": {
+    "summary": "project\\ml\\initial_placement\\experiments\\versions\\v035_graph_ppo\\runs\\v035_graph_ppo__my_optimizer__cases_0-49-99__20261124_024003_019494_seed20261011\\summary.json",
+    "summary_sha256": "9dec2f4a537318e47f9efb8ae98de87f81dfb0def0d1b55d45f162879e2c4b85",
+    "cases": [
+      0,
+      49,
+      99
+    ],
+    "feasible": 3,
+    "rescore_consistent": 3,
+    "official_runtime_factor": 1.0,
+    "cost": 3.658211622037036,
+    "full_solve_seconds": [
+      6.878105878829956,
+      9.65738582611084,
+      14.978815793991089
+    ],
+    "separate_constructor_seconds": 0.009968600003048778,
+    "constructor_timing_note": "Separate post-acceptance constructor measurement; Python module import excluded; not the exact initialization of the public run"
+  },
+  "checkpoint_sha256": {
+    "refinement": "79f9fab51fa042f989cf17ca6381af35e278ddba361d304940066788f116c793",
+    "references": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "post_sizing": "b7f1069b1fae8ed70d6dfb0d25bf00aa79f9bf19610b99d28ab573532548c23a"
+  },
+  "selection_sha256": "c26e0d6cc436f9612f5ee814214d9b5721b906584cc9cebb9e5318642a6a9fe3",
+  "public_changed_selection": false,
+  "source_sha256": {
+    "inference.py": "041d0b38e1085ad1430835108c1cae91f9b7b376971382e15c03bd76c1ad99cd",
+    "rollout.py": "2d06f17ee641c399315cda53fdbc597d72e6b79c36e020072b569ac5981ce0fd",
+    "train.py": "01530791a02400592fcd71c866482b0ac35e662121cbb546c02d0116d0c0e492"
+  }
+}

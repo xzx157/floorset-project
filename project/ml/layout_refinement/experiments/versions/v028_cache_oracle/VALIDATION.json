@@ -1,0 +1,28 @@
+{
+  "status": "coverage_gap_identified",
+  "groupflow_used": false,
+  "p0i": {
+    "pairs": 18,
+    "basket_candidates_per_case": 32,
+    "evaluated_candidates": 576,
+    "raw_top6_weighted_official": 1.8241282940,
+    "actor_top6_weighted_official": 1.8241282940,
+    "sampled_oracle_weighted_official": 1.8238679306,
+    "raw_top6_misses": 2,
+    "outside_raw6_improves": 2
+  },
+  "checks": {
+    "cache_oracle_contracts": {
+      "passed": 3,
+      "failed": 0
+    },
+    "full_regression_excluding_legacy_osqp_imports": {
+      "passed": 226,
+      "failed": 0
+    }
+  },
+  "artifacts": {
+    "results": "RESULTS.md",
+    "summary": "runs/20261124_cache_oracle/summary.json"
+  }
+}

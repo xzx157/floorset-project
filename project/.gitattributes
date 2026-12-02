@@ -2,6 +2,12 @@
 /traditional/experiments/versions/*/my_optimizer.py -text -whitespace
 /ml/initial_placement/experiments/versions/*/*.py -text -whitespace
 /ml/initial_placement/experiments/versions/*/PROXY_CALIBRATION.json -text
+/ml/initial_placement/experiments/versions/v046_uncapped_geometry/CHECKPOINTS.json -text -whitespace
+/ml/initial_placement/experiments/versions/v046_uncapped_geometry/SELECTION.json -text -whitespace
+/ml/initial_placement/experiments/versions/v046_uncapped_geometry/DESIGN.md -text -whitespace
+/ml/initial_placement/experiments/versions/v047_public_uncapped_topology/CHECKPOINTS.json -text -whitespace
+/ml/initial_placement/experiments/versions/v047_public_uncapped_topology/SELECTION.json -text -whitespace
+/ml/initial_placement/experiments/versions/v047_public_uncapped_topology/DESIGN.md -text -whitespace
 /docs/official/alpha_median_runtimes.csv -text -whitespace
 # Preserve new experiment evidence and archived scoring bytes on Windows too.
 /ml/initial_placement/experiments/versions/v00[6-9]_*/**/*.json -text -whitespace
@@ -41,3 +47,28 @@
 /scripts/benchmark_deferred_quality.py -text -whitespace
 /scripts/ablate_deferred_quality.py -text -whitespace
 /ml/layout_refinement/experiments/versions/*/SELECTION.json -text -whitespace
+/scripts/benchmark_work_control.py -text -whitespace
+/scripts/collect_budgeted_quality.py -text -whitespace
+/scripts/fit_budgeted_quality.py -text -whitespace
+/scripts/benchmark_budgeted_quality.py -text -whitespace
+/scripts/analyze_work_control.py -text -whitespace
+/ml/layout_refinement/experiments/versions/v016_work_control/*.json -text -whitespace
+/scripts/collect_selection_ppo.py -text -whitespace
+/scripts/evaluate_selection_ppo.py -text -whitespace
+/scripts/benchmark_selection_ppo.py -text -whitespace
+/scripts/summarize_selection_ppo.py -text -whitespace
+/scripts/compare_selection_previous.py -text -whitespace
+/scripts/benchmark_graph_ppo.py -text -whitespace
+/ml/layout_refinement/experiments/versions/v018_graph_ppo/*.json -text -whitespace
+/ml/layout_refinement/experiments/versions/v019_graph_advantage/*.json -text -whitespace
+/scripts/benchmark_graph_advantage.py -text -whitespace
+/scripts/summarize_graph_retraining.py -text -whitespace
+/ml/layout_refinement/experiments/versions/v017_selection_ppo/*.json -text -whitespace
+# Preserve the v050 evidence and paired timing probe bytes across checkouts.
+/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/**/*.json -text -whitespace
+/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/**/*.md -text -whitespace
+/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/timing_probe/*.py -text -whitespace
+# Preserve the direct v051 measurements and paired timing sources.
+/ml/initial_placement/experiments/versions/v051_residual_cone/**/*.json -text -whitespace
+/ml/initial_placement/experiments/versions/v051_residual_cone/**/*.md -text -whitespace
+/ml/initial_placement/experiments/versions/v051_residual_cone/timing_probe/*.py -text -whitespace

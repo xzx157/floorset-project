@@ -1,0 +1,2109 @@
+{
+  "cases": 6,
+  "source": "audited_internal_validation",
+  "scales": [
+    21
+  ],
+  "per_scale": 1,
+  "seed": 2026112511,
+  "data_manifest_sha256": "ba49d19b72d93bf0ca5e89b889c02772f1211e087e4b4e7e71c544b43d79068a",
+  "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d",
+  "checkpoints": {
+    "stage_one": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+    "operator_q": "ab446030003d64dea20564f0471a4425192bc7ad80b9582418fcc9a581f946b2",
+    "reference": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f"
+  },
+  "topology_config": {
+    "expansions": 8,
+    "frontier_limit": 16,
+    "candidate_pool": 32,
+    "guided_swaps": 16,
+    "children_per_expansion": 8,
+    "max_topology_trials": 512,
+    "max_fast_scores": 256,
+    "max_seconds": 0.2,
+    "extend_factor": 2.0,
+    "seed": 2026112511
+  },
+  "summary": {
+    "legalize": {
+      "weighted": 1.1568077783958501,
+      "mean": 1.2965440162693103,
+      "feasible": 6,
+      "soft": {
+        "boundary": 3,
+        "grouping": 2,
+        "mib": 26
+      }
+    },
+    "topology": {
+      "weighted": 1.2473755426766988,
+      "mean": 1.3824680238439677,
+      "feasible": 6,
+      "soft": {
+        "boundary": 2,
+        "grouping": 13,
+        "mib": 26
+      }
+    },
+    "geometry_a": {
+      "weighted": 1.1606769550695242,
+      "mean": 1.2563771523909122,
+      "feasible": 6,
+      "soft": {
+        "boundary": 1,
+        "grouping": 2,
+        "mib": 26
+      },
+      "wins_ties_losses_vs_topology": [
+        6,
+        0,
+        0
+      ]
+    },
+    "geometry_b": {
+      "weighted": 1.1912383489234921,
+      "mean": 1.2909638650677533,
+      "feasible": 6,
+      "soft": {
+        "boundary": 3,
+        "grouping": 3,
+        "mib": 26
+      },
+      "wins_ties_losses_vs_topology": [
+        6,
+        0,
+        0
+      ]
+    }
+  },
+  "geometry_a_vs_b": [
+    5,
+    1,
+    0
+  ],
+  "rows": [
+    {
+      "group": "e2e9e6812e55752a:57",
+      "blocks": 21,
+      "legalize_seconds": 1.2329103999072686,
+      "topology_seconds": 0.18184380000457168,
+      "legalize": {
+        "cost": 1.3791961637508134,
+        "feasible": true,
+        "wire": 17.906587163923582,
+        "area": 7262.507727742195,
+        "wire_gap": 0.0030039324867635934,
+        "area_gap": -0.015920362094553504,
+        "boundary": 0,
+        "grouping": 0,
+        "mib": 4
+      },
+      "topology": {
+        "cost": 1.617949011890087,
+        "feasible": true,
+        "wire": 17.894376137050358,
+        "area": 7262.507733106613,
+        "wire_gap": 0.002319954693484203,
+        "area_gap": -0.015920361367667595,
+        "boundary": 0,
+        "grouping": 2,
+        "mib": 4
+      },
+      "geometry_a": {
+        "cost": 1.3771277643359572,
+        "feasible": true,
+        "wire": 17.831261840836234,
+        "area": 7246.7838406562805,
+        "wire_gap": -0.0012152743660453112,
+        "area_gap": -0.018050970100775,
+        "boundary": 0,
+        "grouping": 0,
+        "mib": 4
+      },
+      "geometry_b": {
+        "cost": 1.3791961639185084,
+        "feasible": true,
+        "wire": 17.90658716827154,
+        "area": 7262.507733106613,
+        "wire_gap": 0.00300393273030624,
+        "area_gap": -0.015920361367667595,
+        "boundary": 0,
+        "grouping": 0,
+        "mib": 4
+      },
+      "geometry_a_seconds": 0.10432220005895942,
+      "geometry_b_seconds": 0.07456039998214692,
+      "legalize_diagnostics": {
+        "route": "physics17_group1_boundary1_step1",
+        "candidates": 7,
+        "input_quality_proxy": 1.596851631291906,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 3,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.014711900032125413,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.021221700008027256,
+                "outputs": 2
+              }
+            ]
+          },
+          {
+            "seed": 17,
+            "continuous_seconds": 0.05910840001888573,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.021488699945621192,
+                "outputs": 2
+              }
+            ]
+          },
+          {
+            "seed": 41,
+            "continuous_seconds": 0.06829079997260123,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.01930079993326217,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 1.2329103999072686,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+      },
+      "topology_diagnostics": {
+        "config": {
+          "expansions": 8,
+          "frontier_limit": 16,
+          "candidate_pool": 32,
+          "guided_swaps": 16,
+          "children_per_expansion": 8,
+          "max_topology_trials": 512,
+          "max_fast_scores": 256,
+          "max_seconds": 0.2,
+          "extend_factor": 2.0,
+          "seed": 2026112511
+        },
+        "initial_cost": 2.7443116888349803,
+        "best_cost": 2.7443116888349803,
+        "changed": true,
+        "expansions": 8,
+        "topology_trials": 422,
+        "fast_scores": 256,
+        "seconds": 0.18184380000457168,
+        "unique_topologies": 257
+      },
+      "geometry_a_diagnostics": {
+        "polish": {
+          "accepted": 1,
+          "quality_multiplier_bound": 0.8527252873397615,
+          "original_primitives": [
+            17.89437613705037,
+            7262.507733106613,
+            6
+          ],
+          "final_primitives": [
+            17.906587163820877,
+            7262.507727742195,
+            4
+          ],
+          "seconds": 0.016302900039590895,
+          "budget": 0.016800000000000002,
+          "budget_scope": "Legacy nominal budget; at most four accurate conic QPs, each with 0.5-second native safety cap"
+        },
+        "neighborhood": {
+          "accepted": 3,
+          "proxy_risk_accepted": 1,
+          "predicted_wire": 18.017041349793548,
+          "predicted_area": 7416.4423131441445,
+          "original_primitives": [
+            17.906587163820877,
+            7262.507727742195,
+            4
+          ],
+          "final_primitives": [
+            17.831261840836234,
+            7246.7838406562805,
+            4
+          ],
+          "quality_multiplier_bound": 1.0,
+          "budget": 0.126,
+          "seconds": 0.07141179998870939,
+          "stages": [
+            {
+              "mode": 0,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 3,
+              "all_boundary": true,
+              "all_contacts": true,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 2,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.007093939156455,
+              "proxy_risk_accepted": true
+            },
+            {
+              "mode": 7,
+              "statuses": [
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 2,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 6,
+              "statuses": [
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 2,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 4,
+              "statuses": [
+                "PrimalInfeasible"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": false,
+              "shape_discovery": {
+                "mode": 4,
+                "statuses": [
+                  "PrimalInfeasible"
+                ],
+                "cuts": 1,
+                "all_boundary": true,
+                "all_contacts": false
+              },
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 3,
+              "statuses": [
+                "Solved"
+              ],
+              "cuts": 1,
+              "all_boundary": false,
+              "all_contacts": true,
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 1,
+              "statuses": [
+                "PrimalInfeasible"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": true,
+              "shape_discovery": {
+                "mode": 1,
+                "statuses": [
+                  "PrimalInfeasible"
+                ],
+                "cuts": 1,
+                "all_boundary": true,
+                "all_contacts": true
+              },
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 5,
+              "statuses": [
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 2,
+              "all_boundary": false,
+              "all_contacts": true,
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            }
+          ]
+        },
+        "seconds": 0.08775860001333058
+      },
+      "geometry_b_diagnostics": {
+        "operator": {
+          "objective_id": "predicted_reference_gap/v1/9445afb716c875275c8489f79a509c14fdfbc9590182ad729400b383c0ec1eb6",
+          "initial_energy": 0.5017778294008438,
+          "after_root_energy": 0.42177782940133196,
+          "best_energy": 0.34178241030277257,
+          "steps": 27,
+          "trials": 1107,
+          "scored": 934,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 1,
+            "wire": 7,
+            "compact": 7,
+            "shape": 4,
+            "swap": 8
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0799954190985594,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 2,
+          "stop": "exhausted",
+          "seconds": 0.06270579993724823
+        },
+        "contact": {
+          "initial": [
+            17.906587168271532,
+            7262.507733106613,
+            4
+          ],
+          "trials": 0,
+          "lp_calls": 0,
+          "passes": [
+            {
+              "targets": 0,
+              "trials": 0,
+              "ejection_trials": 0,
+              "accepted": false
+            }
+          ],
+          "best": [
+            17.906587168271532,
+            7262.507733106613,
+            4
+          ],
+          "seconds": 0.0012495999690145254
+        },
+        "seconds": 0.06402400007937104
+      }
+    },
+    {
+      "group": "f64ebdc632280dbf:94",
+      "blocks": 40,
+      "legalize_seconds": 0.29478180001024157,
+      "topology_seconds": 0.17599350004456937,
+      "legalize": {
+        "cost": 1.662136498959002,
+        "feasible": true,
+        "wire": 13.067631867126082,
+        "area": 12845.956696487496,
+        "wire_gap": 0.1003456306942523,
+        "area_gap": 0.004218003165063768,
+        "boundary": 3,
+        "grouping": 1,
+        "mib": 4
+      },
+      "topology": {
+        "cost": 1.5707637072699234,
+        "feasible": true,
+        "wire": 13.082656909956572,
+        "area": 12845.956696487496,
+        "wire_gap": 0.10161079797150897,
+        "area_gap": 0.004218003165063768,
+        "boundary": 2,
+        "grouping": 1,
+        "mib": 4
+      },
+      "geometry_a": {
+        "cost": 1.3926213400343075,
+        "feasible": true,
+        "wire": 12.980949415412205,
+        "area": 12780.020698785782,
+        "wire_gap": 0.09304662977571736,
+        "area_gap": -0.0009364681999857832,
+        "boundary": 1,
+        "grouping": 0,
+        "mib": 4
+      },
+      "geometry_b": {
+        "cost": 1.5558943678395798,
+        "feasible": true,
+        "wire": 12.845916908263215,
+        "area": 12845.956696487496,
+        "wire_gap": 0.08167636538857413,
+        "area_gap": 0.004218003165063768,
+        "boundary": 3,
+        "grouping": 0,
+        "mib": 4
+      },
+      "geometry_a_seconds": 0.2744167000055313,
+      "geometry_b_seconds": 0.06089520000386983,
+      "legalize_diagnostics": {
+        "route": "physics0_group0_boundary0_step1",
+        "candidates": 7,
+        "input_quality_proxy": 1.5951630237757344,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 3,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.017209899961017072,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.009599599987268448,
+                "outputs": 0
+              },
+              {
+                "group": false,
+                "boundary": true,
+                "seconds": 0.010486599989235401,
+                "outputs": 0
+              },
+              {
+                "group": false,
+                "boundary": false,
+                "seconds": 0.02260639995802194,
+                "outputs": 2
+              }
+            ]
+          },
+          {
+            "seed": 17,
+            "continuous_seconds": 0.049604799947701395,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.006960100028663874,
+                "outputs": 0
+              },
+              {
+                "group": false,
+                "boundary": true,
+                "seconds": 0.019330300041474402,
+                "outputs": 0
+              },
+              {
+                "group": false,
+                "boundary": false,
+                "seconds": 0.042902200017124414,
+                "outputs": 2
+              }
+            ]
+          },
+          {
+            "seed": 41,
+            "continuous_seconds": 0.050125000067055225,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.016440500039607286,
+                "outputs": 0
+              },
+              {
+                "group": false,
+                "boundary": true,
+                "seconds": 0.021823300048708916,
+                "outputs": 0
+              },
+              {
+                "group": false,
+                "boundary": false,
+                "seconds": 0.03751309996005148,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.29478180001024157,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+      },
+      "topology_diagnostics": {
+        "config": {
+          "expansions": 8,
+          "frontier_limit": 16,
+          "candidate_pool": 32,
+          "guided_swaps": 16,
+          "children_per_expansion": 8,
+          "max_topology_trials": 512,
+          "max_fast_scores": 256,
+          "max_seconds": 0.2,
+          "extend_factor": 2.0,
+          "seed": 2026112511
+        },
+        "initial_cost": 2.4635486197190577,
+        "best_cost": 2.461557630847235,
+        "changed": true,
+        "expansions": 8,
+        "topology_trials": 512,
+        "fast_scores": 98,
+        "seconds": 0.17599350004456937,
+        "unique_topologies": 99
+      },
+      "geometry_a_diagnostics": {
+        "polish": {
+          "accepted": 4,
+          "quality_multiplier_bound": 1.0,
+          "original_primitives": [
+            13.082656909956567,
+            12845.956696487496,
+            7
+          ],
+          "final_primitives": [
+            13.081244795108253,
+            12845.956696487496,
+            7
+          ],
+          "seconds": 0.02575510006863624,
+          "budget": 0.032,
+          "budget_scope": "Legacy nominal budget; at most four accurate conic QPs, each with 0.5-second native safety cap"
+        },
+        "neighborhood": {
+          "accepted": 5,
+          "proxy_risk_accepted": 1,
+          "predicted_wire": 12.862814381827294,
+          "predicted_area": 12848.034545780136,
+          "original_primitives": [
+            13.081244795108253,
+            12845.956696487496,
+            7
+          ],
+          "final_primitives": [
+            12.980949415412207,
+            12780.020698785782,
+            5
+          ],
+          "quality_multiplier_bound": 0.8920030614530944,
+          "budget": 0.24,
+          "seconds": 0.240308600012213,
+          "stages": [
+            {
+              "mode": 0,
+              "statuses": [
+                "PrimalInfeasible"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": true,
+              "shape_discovery": {
+                "mode": 0,
+                "statuses": [
+                  "PrimalInfeasible"
+                ],
+                "cuts": 1,
+                "all_boundary": true,
+                "all_contacts": true
+              },
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 2,
+              "statuses": [
+                "Solved",
+                "AlmostSolved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 7,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 6,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "AlmostSolved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 4,
+              "statuses": [
+                "PrimalInfeasible"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": false,
+              "shape_discovery": {
+                "mode": 4,
+                "statuses": [
+                  "PrimalInfeasible"
+                ],
+                "cuts": 1,
+                "all_boundary": true,
+                "all_contacts": false
+              },
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 3,
+              "statuses": [
+                "PrimalInfeasible"
+              ],
+              "cuts": 1,
+              "all_boundary": false,
+              "all_contacts": true,
+              "shape_discovery": {
+                "mode": 3,
+                "statuses": [
+                  "Solved"
+                ],
+                "cuts": 1,
+                "all_boundary": false,
+                "all_contacts": true
+              },
+              "area_restoration": {
+                "mode": 3,
+                "statuses": [
+                  "Solved"
+                ],
+                "cuts": 1,
+                "all_boundary": false,
+                "all_contacts": true
+              },
+              "accepted": true,
+              "quality_bound": 0.9122341038359497,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 1,
+              "statuses": [
+                "PrimalInfeasible"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": true,
+              "shape_discovery": {
+                "mode": 1,
+                "statuses": [
+                  "PrimalInfeasible"
+                ],
+                "cuts": 1,
+                "all_boundary": true,
+                "all_contacts": true
+              },
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 5,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": true,
+              "accepted": true,
+              "quality_bound": 1.0067380644925596,
+              "proxy_risk_accepted": true
+            }
+          ]
+        },
+        "seconds": 0.26612819998990744
+      },
+      "geometry_b_diagnostics": {
+        "operator": {
+          "objective_id": "predicted_reference_gap/v1/2ed6191e5054c4af25186927a630cbc0a18199418db673e82bb858a9dd10e0c5",
+          "initial_energy": 0.42127835175119205,
+          "after_root_energy": 0.42127835175119205,
+          "best_energy": 0.4211655331973263,
+          "steps": 36,
+          "trials": 2170,
+          "scored": 1912,
+          "accepted": 3,
+          "operator_calls": {
+            "boundary": 3,
+            "grouping": 1,
+            "wire": 1,
+            "compact": 1,
+            "shape": 19,
+            "swap": 11
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.00010266607566206121,
+            "wire": 6.943992827967982e-07,
+            "compact": 0.0,
+            "shape": 9.45807892088757e-06,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.04854170000180602
+        },
+        "contact": {
+          "initial": [
+            12.845916908263215,
+            12845.956696487496,
+            7
+          ],
+          "trials": 231,
+          "lp_calls": 0,
+          "passes": [
+            {
+              "targets": 2,
+              "trials": 231,
+              "ejection_trials": 228,
+              "accepted": false
+            }
+          ],
+          "best": [
+            12.845916908263215,
+            12845.956696487496,
+            7
+          ],
+          "seconds": 0.004315800033509731
+        },
+        "seconds": 0.05290529993362725
+      }
+    },
+    {
+      "group": "a37e4e8a03ad3025:5",
+      "blocks": 60,
+      "legalize_seconds": 0.18493849993683398,
+      "topology_seconds": 0.2014762000180781,
+      "legalize": {
+        "cost": 1.2370950844673394,
+        "feasible": true,
+        "wire": 42.59371398816027,
+        "area": 19932.112869501114,
+        "wire_gap": -0.004595306786093755,
+        "area_gap": -0.003892410319784413,
+        "boundary": 0,
+        "grouping": 0,
+        "mib": 5
+      },
+      "topology": {
+        "cost": 1.2908735360540096,
+        "feasible": true,
+        "wire": 42.676658989286146,
+        "area": 19932.112886700175,
+        "wire_gap": -0.002656902367491459,
+        "area_gap": -0.0038924094602611047,
+        "boundary": 0,
+        "grouping": 1,
+        "mib": 5
+      },
+      "geometry_a": {
+        "cost": 1.2370950844673394,
+        "feasible": true,
+        "wire": 41.88073032286691,
+        "area": 19772.799278140068,
+        "wire_gap": -0.021257560911553154,
+        "area_gap": -0.011854109038477358,
+        "boundary": 0,
+        "grouping": 0,
+        "mib": 5
+      },
+      "geometry_b": {
+        "cost": 1.2370950844673394,
+        "feasible": true,
+        "wire": 42.63536683577564,
+        "area": 19932.112886700175,
+        "wire_gap": -0.003621889910223472,
+        "area_gap": -0.0038924094602611047,
+        "boundary": 0,
+        "grouping": 0,
+        "mib": 5
+      },
+      "geometry_a_seconds": 0.4327631000196561,
+      "geometry_b_seconds": 0.08855359989684075,
+      "legalize_diagnostics": {
+        "route": "physics0_group1_boundary1_step1",
+        "candidates": 3,
+        "input_quality_proxy": 1.2472553151533032,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 1,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.018385800067335367,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.03634049999527633,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.18493849993683398,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+      },
+      "topology_diagnostics": {
+        "config": {
+          "expansions": 8,
+          "frontier_limit": 16,
+          "candidate_pool": 32,
+          "guided_swaps": 16,
+          "children_per_expansion": 8,
+          "max_topology_trials": 512,
+          "max_fast_scores": 256,
+          "max_seconds": 0.2,
+          "extend_factor": 2.0,
+          "seed": 2026112511
+        },
+        "initial_cost": 2.1212785385644577,
+        "best_cost": 2.1212785385644577,
+        "changed": true,
+        "expansions": 3,
+        "topology_trials": 379,
+        "fast_scores": 77,
+        "seconds": 0.2014762000180781,
+        "unique_topologies": 78
+      },
+      "geometry_a_diagnostics": {
+        "polish": {
+          "accepted": 4,
+          "quality_multiplier_bound": 0.9583394886604754,
+          "original_primitives": [
+            42.67665898928615,
+            19932.112886700175,
+            6
+          ],
+          "final_primitives": [
+            42.592923675506086,
+            19932.112869501114,
+            5
+          ],
+          "seconds": 0.04584779997821897,
+          "budget": 0.048,
+          "budget_scope": "Legacy nominal budget; at most four accurate conic QPs, each with 0.5-second native safety cap"
+        },
+        "neighborhood": {
+          "accepted": 4,
+          "proxy_risk_accepted": 2,
+          "predicted_wire": 42.77963347052417,
+          "predicted_area": 20095.190241701497,
+          "original_primitives": [
+            42.592923675506086,
+            19932.112869501114,
+            5
+          ],
+          "final_primitives": [
+            41.88073032286694,
+            19772.799278140068,
+            5
+          ],
+          "quality_multiplier_bound": 1.0,
+          "budget": 0.36,
+          "seconds": 0.36891439999453723,
+          "stages": [
+            {
+              "mode": 0,
+              "statuses": [
+                "Solved"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": true,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 2,
+              "statuses": [
+                "Solved",
+                "AlmostSolved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "AlmostSolved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0015048654665757,
+              "proxy_risk_accepted": true
+            },
+            {
+              "mode": 7,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.003925049532132,
+              "proxy_risk_accepted": true
+            },
+            {
+              "mode": 6,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 4,
+              "statuses": [
+                "PrimalInfeasible"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": false,
+              "shape_discovery": {
+                "mode": 4,
+                "statuses": [
+                  "PrimalInfeasible"
+                ],
+                "cuts": 1,
+                "all_boundary": true,
+                "all_contacts": false
+              },
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 3,
+              "statuses": [
+                "AlmostSolved"
+              ],
+              "cuts": 1,
+              "all_boundary": false,
+              "all_contacts": true,
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 1,
+              "statuses": [
+                "PrimalInfeasible"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": true,
+              "shape_discovery": {
+                "mode": 1,
+                "statuses": [
+                  "PrimalInfeasible"
+                ],
+                "cuts": 1,
+                "all_boundary": true,
+                "all_contacts": true
+              },
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 5,
+              "statuses": [
+                "Solved",
+                "AlmostSolved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 4,
+              "all_boundary": false,
+              "all_contacts": true,
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            }
+          ]
+        },
+        "seconds": 0.4148418999975547
+      },
+      "geometry_b_diagnostics": {
+        "operator": {
+          "objective_id": "predicted_reference_gap/v1/3d6ed77d0cefad86fe73e18fe0f944180ae2d0b122ef1ebd999648a7dbf10761",
+          "initial_energy": 0.2766902050931517,
+          "after_root_energy": 0.2341370136044571,
+          "best_energy": 0.23413091706878536,
+          "steps": 36,
+          "trials": 1225,
+          "scored": 605,
+          "accepted": 2,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 4,
+            "shape": 5,
+            "swap": 27
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 4.6050253665885776e-08,
+            "shape": 6.050485418074292e-06,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.07134220004081726
+        },
+        "contact": {
+          "initial": [
+            42.6353668357757,
+            19932.112886700175,
+            5
+          ],
+          "trials": 0,
+          "lp_calls": 0,
+          "passes": [
+            {
+              "targets": 0,
+              "trials": 0,
+              "ejection_trials": 0,
+              "accepted": false
+            }
+          ],
+          "best": [
+            42.6353668357757,
+            19932.112886700175,
+            5
+          ],
+          "seconds": 0.0011086000595241785
+        },
+        "seconds": 0.07249759999103844
+      }
+    },
+    {
+      "group": "d17208012afe4417:93",
+      "blocks": 80,
+      "legalize_seconds": 0.2880489999661222,
+      "topology_seconds": 0.20067499997094274,
+      "legalize": {
+        "cost": 1.2072771912785885,
+        "feasible": true,
+        "wire": 139.11355222123805,
+        "area": 25340.44014903438,
+        "wire_gap": 0.00637490562375975,
+        "area_gap": -0.0015587017716950063,
+        "boundary": 0,
+        "grouping": 0,
+        "mib": 5
+      },
+      "topology": {
+        "cost": 1.2531205973561503,
+        "feasible": true,
+        "wire": 139.17799056648624,
+        "area": 25340.44014903438,
+        "wire_gap": 0.006841065337046116,
+        "area_gap": -0.0015587017716950063,
+        "boundary": 0,
+        "grouping": 1,
+        "mib": 5
+      },
+      "geometry_a": {
+        "cost": 1.2034412789899398,
+        "feasible": true,
+        "wire": 137.52186041284432,
+        "area": 25282.03853244578,
+        "wire_gap": -0.00513970720782753,
+        "area_gap": -0.003859789895753412,
+        "boundary": 0,
+        "grouping": 0,
+        "mib": 5
+      },
+      "geometry_b": {
+        "cost": 1.2070310959700146,
+        "feasible": true,
+        "wire": 139.05701713387114,
+        "area": 25340.44014903438,
+        "wire_gap": 0.005965919638535089,
+        "area_gap": -0.0015587017716950063,
+        "boundary": 0,
+        "grouping": 0,
+        "mib": 5
+      },
+      "geometry_a_seconds": 0.5936987000750378,
+      "geometry_b_seconds": 0.22597579995635897,
+      "legalize_diagnostics": {
+        "route": "physics0_group1_boundary1_step1",
+        "candidates": 3,
+        "input_quality_proxy": 1.2396527875942278,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 1,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.02801869995892048,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.06994389998726547,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.2880489999661222,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+      },
+      "topology_diagnostics": {
+        "config": {
+          "expansions": 8,
+          "frontier_limit": 16,
+          "candidate_pool": 32,
+          "guided_swaps": 16,
+          "children_per_expansion": 8,
+          "max_topology_trials": 512,
+          "max_fast_scores": 256,
+          "max_seconds": 0.2,
+          "extend_factor": 2.0,
+          "seed": 2026112511
+        },
+        "initial_cost": 2.0797899660262784,
+        "best_cost": 2.0797899660262784,
+        "changed": true,
+        "expansions": 6,
+        "topology_trials": 227,
+        "fast_scores": 184,
+        "seconds": 0.20067499997094274,
+        "unique_topologies": 185
+      },
+      "geometry_a_diagnostics": {
+        "polish": {
+          "accepted": 4,
+          "quality_multiplier_bound": 0.9636404443012863,
+          "original_primitives": [
+            139.17799056648633,
+            25340.44014903438,
+            6
+          ],
+          "final_primitives": [
+            139.04576136326634,
+            25340.440134661272,
+            5
+          ],
+          "seconds": 0.05559100001119077,
+          "budget": 0.064,
+          "budget_scope": "Legacy nominal budget; at most four accurate conic QPs, each with 0.5-second native safety cap"
+        },
+        "neighborhood": {
+          "accepted": 2,
+          "proxy_risk_accepted": 0,
+          "predicted_wire": 138.37205423642382,
+          "predicted_area": 25474.734549828034,
+          "original_primitives": [
+            139.04576136326634,
+            25340.440134661272,
+            5
+          ],
+          "final_primitives": [
+            137.5218604128442,
+            25282.03853244578,
+            5
+          ],
+          "quality_multiplier_bound": 1.0,
+          "budget": 0.48,
+          "seconds": 0.48963970004115254,
+          "stages": [
+            {
+              "mode": 0,
+              "statuses": [
+                "AlmostSolved"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": true,
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 2,
+              "statuses": [
+                "Solved",
+                "AlmostSolved",
+                "Solved",
+                "AlmostSolved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 7,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "AlmostSolved",
+                "AlmostSolved",
+                "AlmostSolved"
+              ],
+              "cuts": 5,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 6,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 4,
+              "statuses": [
+                "PrimalInfeasible"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": false,
+              "shape_discovery": {
+                "mode": 4,
+                "statuses": [
+                  "InsufficientProgress"
+                ],
+                "cuts": 1,
+                "all_boundary": true,
+                "all_contacts": false
+              },
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 3,
+              "statuses": [
+                "AlmostSolved"
+              ],
+              "cuts": 1,
+              "all_boundary": false,
+              "all_contacts": true,
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 1,
+              "statuses": [
+                "PrimalInfeasible"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": true,
+              "shape_discovery": {
+                "mode": 1,
+                "statuses": [
+                  "InsufficientProgress"
+                ],
+                "cuts": 1,
+                "all_boundary": true,
+                "all_contacts": true
+              },
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 5,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "AlmostSolved"
+              ],
+              "cuts": 3,
+              "all_boundary": false,
+              "all_contacts": true,
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            }
+          ]
+        },
+        "seconds": 0.5453132000984624
+      },
+      "geometry_b_diagnostics": {
+        "operator": {
+          "objective_id": "predicted_reference_gap/v1/1fdcac7a18caf82fad6caaaae1f275afb7070eb7b49f5abc728a87168e774386",
+          "initial_energy": 0.2731720301733198,
+          "after_root_energy": 0.23590380714538725,
+          "best_energy": 0.23568200546311918,
+          "steps": 36,
+          "trials": 1536,
+          "scored": 1450,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 3,
+            "compact": 29,
+            "shape": 0,
+            "swap": 4
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.00022180168226806907,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 3,
+          "stop": "calls",
+          "seconds": 0.17523599998094141
+        },
+        "contact": {
+          "initial": [
+            139.05701713387097,
+            25340.44014903438,
+            5
+          ],
+          "trials": 0,
+          "lp_calls": 0,
+          "passes": [
+            {
+              "targets": 0,
+              "trials": 0,
+              "ejection_trials": 0,
+              "accepted": false
+            }
+          ],
+          "best": [
+            139.05701713387097,
+            25340.44014903438,
+            5
+          ],
+          "seconds": 0.0015475000254809856
+        },
+        "seconds": 0.17684210010338575
+      }
+    },
+    {
+      "group": "e360103701ec50b1:63",
+      "blocks": 101,
+      "legalize_seconds": 0.5526763999368995,
+      "topology_seconds": 0.20069010008592159,
+      "legalize": {
+        "cost": 1.1353989954321755,
+        "feasible": true,
+        "wire": 122.06340167810258,
+        "area": 29606.95916234126,
+        "wire_gap": -0.0002851732552481898,
+        "area_gap": -0.005944159201542446,
+        "boundary": 0,
+        "grouping": 1,
+        "mib": 3
+      },
+      "topology": {
+        "cost": 1.3333900411763502,
+        "feasible": true,
+        "wire": 122.58962678898827,
+        "area": 29606.95915103163,
+        "wire_gap": 0.00402467751349538,
+        "area_gap": -0.005944159581264057,
+        "boundary": 0,
+        "grouping": 6,
+        "mib": 3
+      },
+      "geometry_a": {
+        "cost": 1.1720216441981532,
+        "feasible": true,
+        "wire": 120.80611969399249,
+        "area": 29599.14977216875,
+        "wire_gap": -0.01058247304891275,
+        "area_gap": -0.006206360053426393,
+        "boundary": 0,
+        "grouping": 2,
+        "mib": 3
+      },
+      "geometry_b": {
+        "cost": 1.1729616648402792,
+        "feasible": true,
+        "wire": 122.2940787234017,
+        "area": 29606.95915103163,
+        "wire_gap": 0.0016041011644779698,
+        "area_gap": -0.005944159581264057,
+        "boundary": 0,
+        "grouping": 2,
+        "mib": 3
+      },
+      "geometry_a_seconds": 0.7440291999373585,
+      "geometry_b_seconds": 0.23805310006719083,
+      "legalize_diagnostics": {
+        "route": "physics0_group0_boundary1_step1_contact_repair",
+        "candidates": 3,
+        "input_quality_proxy": 1.1539314340057831,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 1,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.034404799924232066,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.010600500041618943,
+                "outputs": 0
+              },
+              {
+                "group": false,
+                "boundary": true,
+                "seconds": 0.201456299982965,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.5526763999368995,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+      },
+      "topology_diagnostics": {
+        "config": {
+          "expansions": 8,
+          "frontier_limit": 16,
+          "candidate_pool": 32,
+          "guided_swaps": 16,
+          "children_per_expansion": 8,
+          "max_topology_trials": 512,
+          "max_fast_scores": 256,
+          "max_seconds": 0.2,
+          "extend_factor": 2.0,
+          "seed": 2026112511
+        },
+        "initial_cost": 2.1885087258819667,
+        "best_cost": 2.188490652370038,
+        "changed": true,
+        "expansions": 3,
+        "topology_trials": 209,
+        "fast_scores": 82,
+        "seconds": 0.20069010008592159,
+        "unique_topologies": 83
+      },
+      "geometry_a_diagnostics": {
+        "polish": {
+          "accepted": 2,
+          "quality_multiplier_bound": 0.8807476526076742,
+          "original_primitives": [
+            122.58962678898831,
+            29606.95915103163,
+            9
+          ],
+          "final_primitives": [
+            122.0582007117107,
+            29606.959144974826,
+            5
+          ],
+          "seconds": 0.07556619995739311,
+          "budget": 0.08080000000000001,
+          "budget_scope": "Legacy nominal budget; at most four accurate conic QPs, each with 0.5-second native safety cap"
+        },
+        "neighborhood": {
+          "accepted": 3,
+          "proxy_risk_accepted": 0,
+          "predicted_wire": 122.14245405847315,
+          "predicted_area": 29475.088656123702,
+          "original_primitives": [
+            122.0582007117107,
+            29606.959144974826,
+            5
+          ],
+          "final_primitives": [
+            120.80611969399247,
+            29599.14977216875,
+            5
+          ],
+          "quality_multiplier_bound": 1.0,
+          "budget": 0.606,
+          "seconds": 0.607127399998717,
+          "stages": [
+            {
+              "mode": 0,
+              "statuses": [
+                "PrimalInfeasible"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": true,
+              "shape_discovery": {
+                "mode": 0,
+                "statuses": [
+                  "PrimalInfeasible"
+                ],
+                "cuts": 1,
+                "all_boundary": true,
+                "all_contacts": true
+              },
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 2,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "AlmostSolved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 7,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 6,
+              "statuses": [
+                "AlmostSolved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 4,
+              "statuses": [
+                "PrimalInfeasible"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": false,
+              "shape_discovery": {
+                "mode": 4,
+                "statuses": [
+                  "PrimalInfeasible"
+                ],
+                "cuts": 1,
+                "all_boundary": true,
+                "all_contacts": false
+              },
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 3,
+              "statuses": [
+                "PrimalInfeasible"
+              ],
+              "cuts": 1,
+              "all_boundary": false,
+              "all_contacts": true,
+              "shape_discovery": {
+                "mode": 3,
+                "statuses": [
+                  "PrimalInfeasible"
+                ],
+                "cuts": 1,
+                "all_boundary": false,
+                "all_contacts": true
+              },
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            }
+          ]
+        },
+        "seconds": 0.6827906999969855
+      },
+      "geometry_b_diagnostics": {
+        "operator": {
+          "objective_id": "predicted_reference_gap/v1/73787175f75ff75aeb3db2406fcf277b23fa3c3963b8dd4d4b5fa0af9751ea2b",
+          "initial_energy": 0.30899027707077914,
+          "after_root_energy": 0.21374582987232316,
+          "best_energy": 0.18199042349452008,
+          "steps": 36,
+          "trials": 2241,
+          "scored": 2018,
+          "accepted": 1,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 4,
+            "wire": 0,
+            "compact": 3,
+            "shape": 19,
+            "swap": 10
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.03175540637780308,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 2,
+          "stop": "calls",
+          "seconds": 0.16312629997264594
+        },
+        "contact": {
+          "initial": [
+            122.29407872340131,
+            29606.95915103163,
+            5
+          ],
+          "trials": 256,
+          "lp_calls": 0,
+          "passes": [
+            {
+              "targets": 8,
+              "trials": 256,
+              "ejection_trials": 256,
+              "accepted": false
+            }
+          ],
+          "best": [
+            122.29407872340131,
+            29606.95915103163,
+            5
+          ],
+          "seconds": 0.012251000036485493
+        },
+        "seconds": 0.17565079999621958
+      }
+    },
+    {
+      "group": "f4481a3f3dd4177c:16",
+      "blocks": 120,
+      "legalize_seconds": 0.5195816000923514,
+      "topology_seconds": 0.20148149994201958,
+      "legalize": {
+        "cost": 1.158160163727943,
+        "feasible": true,
+        "wire": 1238.8634116704136,
+        "area": 38521.35917544365,
+        "wire_gap": -0.0006691895485660757,
+        "area_gap": 0.003813919881267734,
+        "boundary": 0,
+        "grouping": 0,
+        "mib": 5
+      },
+      "topology": {
+        "cost": 1.228711249317285,
+        "feasible": true,
+        "wire": 1242.5816165654326,
+        "area": 38521.359249433386,
+        "wire_gap": 0.0023301053504201927,
+        "area_gap": 0.0038139218093390524,
+        "boundary": 0,
+        "grouping": 2,
+        "mib": 5
+      },
+      "geometry_a": {
+        "cost": 1.155955802319776,
+        "feasible": true,
+        "wire": 1228.0765305405505,
+        "area": 37629.828587174416,
+        "wire_gap": -0.009370441486594244,
+        "area_gap": -0.019418147565487542,
+        "boundary": 0,
+        "grouping": 0,
+        "mib": 5
+      },
+      "geometry_b": {
+        "cost": 1.1936048133707993,
+        "feasible": true,
+        "wire": 1242.575734917944,
+        "area": 38521.359249433386,
+        "wire_gap": 0.0023253609116901013,
+        "area_gap": 0.0038139218093390524,
+        "boundary": 0,
+        "grouping": 1,
+        "mib": 5
+      },
+      "geometry_a_seconds": 0.9836774000432342,
+      "geometry_b_seconds": 0.4529554999899119,
+      "legalize_diagnostics": {
+        "route": "physics0_group1_boundary1_step1",
+        "candidates": 3,
+        "input_quality_proxy": 1.2184405777769418,
+        "nonnegative": true,
+        "maximum_workers": 2,
+        "starts": 1,
+        "stages": [
+          {
+            "seed": 0,
+            "continuous_seconds": 0.045199699932709336,
+            "repair_seconds": [
+              {
+                "group": true,
+                "boundary": true,
+                "seconds": 0.21736300003249198,
+                "outputs": 2
+              }
+            ]
+          }
+        ],
+        "seconds": 0.5195816000923514,
+        "continuous_optimizer": "compiled analytic L-BFGS-B",
+        "legalizer": "Clarabel SOC area cones",
+        "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+      },
+      "topology_diagnostics": {
+        "config": {
+          "expansions": 8,
+          "frontier_limit": 16,
+          "candidate_pool": 32,
+          "guided_swaps": 16,
+          "children_per_expansion": 8,
+          "max_topology_trials": 512,
+          "max_fast_scores": 256,
+          "max_seconds": 0.2,
+          "extend_factor": 2.0,
+          "seed": 2026112511
+        },
+        "initial_cost": 2.0565025513204067,
+        "best_cost": 2.0565025513204067,
+        "changed": true,
+        "expansions": 3,
+        "topology_trials": 173,
+        "fast_scores": 80,
+        "seconds": 0.20148149994201958,
+        "unique_topologies": 81
+      },
+      "geometry_a_diagnostics": {
+        "polish": {
+          "accepted": 4,
+          "quality_multiplier_bound": 0.9436773000056001,
+          "original_primitives": [
+            1242.5816165654358,
+            38521.359249433386,
+            7
+          ],
+          "final_primitives": [
+            1238.8550304785524,
+            38521.35917544365,
+            5
+          ],
+          "seconds": 0.15018620004411787,
+          "budget": 0.096,
+          "budget_scope": "Legacy nominal budget; at most four accurate conic QPs, each with 0.5-second native safety cap"
+        },
+        "neighborhood": {
+          "accepted": 4,
+          "proxy_risk_accepted": 0,
+          "predicted_wire": 1214.576731002375,
+          "predicted_area": 38196.31864076132,
+          "original_primitives": [
+            1238.8550304785524,
+            38521.35917544365,
+            5
+          ],
+          "final_primitives": [
+            1228.0765305405503,
+            37629.828587174416,
+            5
+          ],
+          "quality_multiplier_bound": 1.0,
+          "budget": 0.72,
+          "seconds": 0.7283855999121442,
+          "stages": [
+            {
+              "mode": 0,
+              "statuses": [
+                "Solved"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": true,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 2,
+              "statuses": [
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 7,
+              "statuses": [
+                "AlmostSolved",
+                "Solved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 5,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 6,
+              "statuses": [
+                "Solved",
+                "AlmostSolved",
+                "AlmostSolved",
+                "Solved",
+                "Solved",
+                "Solved"
+              ],
+              "cuts": 6,
+              "all_boundary": false,
+              "all_contacts": false,
+              "accepted": true,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 4,
+              "statuses": [
+                "PrimalInfeasible"
+              ],
+              "cuts": 1,
+              "all_boundary": true,
+              "all_contacts": false,
+              "shape_discovery": {
+                "mode": 4,
+                "statuses": [
+                  "PrimalInfeasible"
+                ],
+                "cuts": 1,
+                "all_boundary": true,
+                "all_contacts": false
+              },
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            },
+            {
+              "mode": 3,
+              "statuses": [
+                "AlmostSolved"
+              ],
+              "cuts": 1,
+              "all_boundary": false,
+              "all_contacts": true,
+              "accepted": false,
+              "quality_bound": 1.0,
+              "proxy_risk_accepted": false
+            }
+          ]
+        },
+        "seconds": 0.8787024000193924
+      },
+      "geometry_b_diagnostics": {
+        "operator": {
+          "objective_id": "predicted_reference_gap/v1/c5a0920392310cc2d1a3d272595b9988f8690a802e0f27ec9149ce7a2575dd00",
+          "initial_energy": 0.2373796196842216,
+          "after_root_energy": 0.2083917003643242,
+          "best_energy": 0.2083917003643242,
+          "steps": 36,
+          "trials": 858,
+          "scored": 11,
+          "accepted": 0,
+          "operator_calls": {
+            "boundary": 0,
+            "grouping": 0,
+            "wire": 0,
+            "compact": 0,
+            "shape": 0,
+            "swap": 36
+          },
+          "operator_gains": {
+            "boundary": 0.0,
+            "grouping": 0.0,
+            "wire": 0.0,
+            "compact": 0.0,
+            "shape": 0.0,
+            "swap": 0.0
+          },
+          "lp_calls": 2,
+          "stop": "calls",
+          "seconds": 0.313810299965553
+        },
+        "contact": {
+          "initial": [
+            1242.575734917944,
+            38521.359249433386,
+            6
+          ],
+          "trials": 256,
+          "lp_calls": 0,
+          "passes": [
+            {
+              "targets": 8,
+              "trials": 256,
+              "ejection_trials": 255,
+              "accepted": false
+            }
+          ],
+          "best": [
+            1242.575734917944,
+            38521.359249433386,
+            6
+          ],
+          "seconds": 0.01912750001065433
+        },
+        "seconds": 0.3330571000697091
+      }
+    }
+  ]
+}

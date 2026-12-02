@@ -1,0 +1,7 @@
+{
+  "adopt_as_default": false,
+  "default_unchanged": "v032_deferred_quality",
+  "recommended_rl_archive_variant": false,
+  "reason": "Real sizing probes were charged and cached correctly, but probing only the best raw candidate did not improve over v045 diverse archive and used one finalist sizing slot.",
+  "public_data_used_for_selection": false
+}

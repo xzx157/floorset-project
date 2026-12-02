@@ -1,0 +1,2952 @@
+{
+  "cases": 12,
+  "per_scale": 2,
+  "sample_seed": 20261252,
+  "skip_count": 0,
+  "skipped": {},
+  "elapsed_seconds": 108.49544089997653,
+  "aggregate": {
+    "stock_raw": {
+      "weighted_official": 1.2421727001097576,
+      "mean_official": 1.4755449991139378,
+      "wins_vs_stock": 0,
+      "ties_vs_stock": 12,
+      "losses_vs_stock": 0,
+      "feasible": 12,
+      "max_lp": 40,
+      "min_lp": 40,
+      "mean_fast_scores": 512.0,
+      "mean_seconds": 2.7990321583347395
+    },
+    "stock_q": {
+      "weighted_official": 1.2422640561517826,
+      "mean_official": 1.478367946270917,
+      "wins_vs_stock": 0,
+      "ties_vs_stock": 11,
+      "losses_vs_stock": 1,
+      "feasible": 12,
+      "max_lp": 40,
+      "min_lp": 40,
+      "mean_fast_scores": 512.0,
+      "mean_seconds": 2.773927308327984
+    },
+    "extra_global_q": {
+      "weighted_official": 1.241785986168149,
+      "mean_official": 1.4635953458909094,
+      "wins_vs_stock": 1,
+      "ties_vs_stock": 11,
+      "losses_vs_stock": 0,
+      "feasible": 12,
+      "max_lp": 40,
+      "min_lp": 40,
+      "mean_fast_scores": 768.0,
+      "mean_seconds": 3.3095746333128773
+    }
+  },
+  "rows": [
+    {
+      "group": "f4481a3f3dd4177c:8",
+      "blocks": 120,
+      "perturb_steps": 4,
+      "stock_raw": 1.2249481918373117,
+      "stock_raw_record": {
+        "method": "stock_raw",
+        "official_cost": 1.2249481918373117,
+        "feasible": true,
+        "raw_calibrated_cost": 1.2477406455967006,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 8.191914699971676,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.2478072166023548,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2478542151148713,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2478870306444516,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2480360910147923,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2481008877865984,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2482240850655892,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2482988933491748,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2483965056578323,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2483458918616905,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 4
+          }
+        ]
+      },
+      "stock_q": 1.2249481918373117,
+      "stock_q_record": {
+        "method": "stock_q",
+        "official_cost": 1.2249481918373117,
+        "feasible": true,
+        "raw_calibrated_cost": 1.2477406455967006,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 7.942515900009312,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.2478072166023548,
+            "q_score": -69.63848876953125,
+            "q_spread": 15.307625770568848,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2478542151148713,
+            "q_score": -2.5718796253204346,
+            "q_spread": 3.1405696868896484,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2478870306444516,
+            "q_score": -13.350964546203613,
+            "q_spread": 5.960328102111816,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2480360910147923,
+            "q_score": -4.323208332061768,
+            "q_spread": 3.9589004516601562,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2481008877865984,
+            "q_score": -78.06818389892578,
+            "q_spread": 20.673330307006836,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2482240850655892,
+            "q_score": -2.8579835891723633,
+            "q_spread": 2.92828369140625,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2482988933491748,
+            "q_score": -46.74196243286133,
+            "q_spread": 13.472467422485352,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2516647098874902,
+            "q_score": 6.933479309082031,
+            "q_spread": 1.622422695159912,
+            "depth": 1
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2483965056578323,
+            "q_score": -76.25699615478516,
+            "q_spread": 20.025127410888672,
+            "depth": 5
+          }
+        ]
+      },
+      "extra_global_q": 1.2249481918373117,
+      "extra_global_q_record": {
+        "method": "extra_global_q",
+        "official_cost": 1.2249481918373117,
+        "feasible": true,
+        "raw_calibrated_cost": 1.2477406455967006,
+        "fast_scores": 768,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 9.101830199942924,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.2478072166023548,
+            "q_score": -69.63848876953125,
+            "q_spread": 15.307625770568848,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2478542151148713,
+            "q_score": -2.5718796253204346,
+            "q_spread": 3.1405696868896484,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2478870306444516,
+            "q_score": -13.350964546203613,
+            "q_spread": 5.960328102111816,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2480360910147923,
+            "q_score": -4.323208332061768,
+            "q_spread": 3.9589004516601562,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2481008877865984,
+            "q_score": -78.06818389892578,
+            "q_spread": 20.673330307006836,
+            "depth": 5
+          },
+          {
+            "source": "global",
+            "raw_cost": 1.2482988933491748,
+            "q_score": -46.7483024597168,
+            "q_spread": 13.47186279296875,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2516647098874902,
+            "q_score": 6.933479309082031,
+            "q_spread": 1.622422695159912,
+            "depth": 1
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2482240850655892,
+            "q_score": -2.8579835891723633,
+            "q_spread": 2.92828369140625,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2483458918616905,
+            "q_score": -1.5991445779800415,
+            "q_spread": 2.525297164916992,
+            "depth": 4
+          }
+        ]
+      }
+    },
+    {
+      "group": "e2e9e6812e55752a:27",
+      "blocks": 21,
+      "perturb_steps": 4,
+      "stock_raw": 1.5189021045436863,
+      "stock_raw_record": {
+        "method": "stock_raw",
+        "official_cost": 1.5189021045436863,
+        "feasible": true,
+        "raw_calibrated_cost": 1.5181539218780458,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 0.9303413999732584,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.5181539218780458,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5181539218780458,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5181539218780458,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5181539218780458,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5181539218780458,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5218757398620486,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5268861692767117,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5268861692767117,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5356184166753775,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          }
+        ]
+      },
+      "stock_q": 1.5189021045436863,
+      "stock_q_record": {
+        "method": "stock_q",
+        "official_cost": 1.5189021045436863,
+        "feasible": true,
+        "raw_calibrated_cost": 1.5181539218780458,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 0.9649216999532655,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.5181539218780458,
+            "q_score": 49.466583251953125,
+            "q_spread": 3.4973294734954834,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5181539218780458,
+            "q_score": -3.4075114727020264,
+            "q_spread": 15.604970932006836,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5181539218780458,
+            "q_score": 18.966419219970703,
+            "q_spread": 13.189867973327637,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5181539218780458,
+            "q_score": 42.77446365356445,
+            "q_spread": 9.108431816101074,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5181539218780458,
+            "q_score": 43.76848220825195,
+            "q_spread": 10.386314392089844,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5218757398620486,
+            "q_score": 18.98347282409668,
+            "q_spread": 14.569944381713867,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5268861692767117,
+            "q_score": 13.294955253601074,
+            "q_spread": 14.181412696838379,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6595787605448145,
+            "q_score": 49.66093826293945,
+            "q_spread": 1.8438557386398315,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5268861692767117,
+            "q_score": 12.573094367980957,
+            "q_spread": 17.03349494934082,
+            "depth": 7
+          }
+        ]
+      },
+      "extra_global_q": 1.5189021045436863,
+      "extra_global_q_record": {
+        "method": "extra_global_q",
+        "official_cost": 1.5189021045436863,
+        "feasible": true,
+        "raw_calibrated_cost": 1.5181539218780458,
+        "fast_scores": 768,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 1.1958991999272257,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.5181539218780458,
+            "q_score": 49.466583251953125,
+            "q_spread": 3.4973294734954834,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5181539218780458,
+            "q_score": -3.4075114727020264,
+            "q_spread": 15.604970932006836,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5181539218780458,
+            "q_score": 18.966419219970703,
+            "q_spread": 13.189867973327637,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5181539218780458,
+            "q_score": 42.77446365356445,
+            "q_spread": 9.108431816101074,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5181539218780458,
+            "q_score": 43.76848220825195,
+            "q_spread": 10.386314392089844,
+            "depth": 7
+          },
+          {
+            "source": "global",
+            "raw_cost": 1.8038028753355806,
+            "q_score": -9.624741554260254,
+            "q_spread": 8.442195892333984,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6595787605448145,
+            "q_score": 49.66093826293945,
+            "q_spread": 1.8438557386398315,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5218757398620486,
+            "q_score": 18.98347282409668,
+            "q_spread": 14.569944381713867,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5268861692767117,
+            "q_score": 13.294955253601074,
+            "q_spread": 14.181412696838379,
+            "depth": 6
+          }
+        ]
+      }
+    },
+    {
+      "group": "d17208012afe4417:53",
+      "blocks": 80,
+      "perturb_steps": 2,
+      "stock_raw": 1.298058342433417,
+      "stock_raw_record": {
+        "method": "stock_raw",
+        "official_cost": 1.298058342433417,
+        "feasible": true,
+        "raw_calibrated_cost": 1.298710891610588,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 2.52629780001007,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 2
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 3
+          }
+        ]
+      },
+      "stock_q": 1.298058342433417,
+      "stock_q_record": {
+        "method": "stock_q",
+        "official_cost": 1.298058342433417,
+        "feasible": true,
+        "raw_calibrated_cost": 1.298710891610588,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 2.40385060000699,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": 27.078466415405273,
+            "q_spread": 3.962754487991333,
+            "depth": 2
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": -6.0913987159729,
+            "q_spread": 5.498904228210449,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": 16.910249710083008,
+            "q_spread": 3.6767847537994385,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": -25.09046173095703,
+            "q_spread": 12.84752368927002,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": -7.358421325683594,
+            "q_spread": 6.53543758392334,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": -35.33794021606445,
+            "q_spread": 13.314725875854492,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": 19.11906623840332,
+            "q_spread": 4.414493083953857,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": 26.68999481201172,
+            "q_spread": 2.8467462062835693,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": 11.136506080627441,
+            "q_spread": 6.118564605712891,
+            "depth": 3
+          }
+        ]
+      },
+      "extra_global_q": 1.298058342433417,
+      "extra_global_q_record": {
+        "method": "extra_global_q",
+        "official_cost": 1.298058342433417,
+        "feasible": true,
+        "raw_calibrated_cost": 1.298710891610588,
+        "fast_scores": 768,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 2.8256442000856623,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": 27.078466415405273,
+            "q_spread": 3.962754487991333,
+            "depth": 2
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": -6.0913987159729,
+            "q_spread": 5.498904228210449,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": 16.910249710083008,
+            "q_spread": 3.6767847537994385,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": -25.09046173095703,
+            "q_spread": 12.84752368927002,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": -7.358421325683594,
+            "q_spread": 6.53543758392334,
+            "depth": 3
+          },
+          {
+            "source": "global",
+            "raw_cost": 2.233888139782806,
+            "q_score": 31.050979614257812,
+            "q_spread": 2.3632161617279053,
+            "depth": 1
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": 26.68999481201172,
+            "q_spread": 2.8467462062835693,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": -35.33794021606445,
+            "q_spread": 13.314725875854492,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3564220827074627,
+            "q_score": 19.11906623840332,
+            "q_spread": 4.414493083953857,
+            "depth": 3
+          }
+        ]
+      }
+    },
+    {
+      "group": "f64ebdc632280dbf:46",
+      "blocks": 40,
+      "perturb_steps": 8,
+      "stock_raw": 1.2944223270482627,
+      "stock_raw_record": {
+        "method": "stock_raw",
+        "official_cost": 1.2944223270482627,
+        "feasible": true,
+        "raw_calibrated_cost": 1.3562563171112678,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 1.6066280999220908,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.357730776692046,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3580660640431155,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3633392195556995,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3646194076630127,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.368703817234586,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3702278505266658,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3755924482055522,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3765068682901476,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3833954992611142,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 7
+          }
+        ]
+      },
+      "stock_q": 1.2944223270482627,
+      "stock_q_record": {
+        "method": "stock_q",
+        "official_cost": 1.2944223270482627,
+        "feasible": true,
+        "raw_calibrated_cost": 1.3562563171112678,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 1.5834330000216141,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.357730776692046,
+            "q_score": -8.375439643859863,
+            "q_spread": 24.443370819091797,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3580660640431155,
+            "q_score": 33.14247131347656,
+            "q_spread": 13.488773345947266,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3633392195556995,
+            "q_score": -6.953250885009766,
+            "q_spread": 26.02118492126465,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3646194076630127,
+            "q_score": -6.825955867767334,
+            "q_spread": 17.11337661743164,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.368703817234586,
+            "q_score": -1.1010032892227173,
+            "q_spread": 24.247737884521484,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3702278505266658,
+            "q_score": -5.644347667694092,
+            "q_spread": 24.607969284057617,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3755924482055522,
+            "q_score": -0.5148410797119141,
+            "q_spread": 22.036035537719727,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.6528517135910383,
+            "q_score": 33.0903434753418,
+            "q_spread": 1.10172700881958,
+            "depth": 1
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3765068682901476,
+            "q_score": 5.402482509613037,
+            "q_spread": 21.564023971557617,
+            "depth": 8
+          }
+        ]
+      },
+      "extra_global_q": 1.2944223270482627,
+      "extra_global_q_record": {
+        "method": "extra_global_q",
+        "official_cost": 1.2944223270482627,
+        "feasible": true,
+        "raw_calibrated_cost": 1.3562563171112678,
+        "fast_scores": 768,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 2.2519095999887213,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.357730776692046,
+            "q_score": -8.375439643859863,
+            "q_spread": 24.443370819091797,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3580660640431155,
+            "q_score": 33.14247131347656,
+            "q_spread": 13.488773345947266,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3633392195556995,
+            "q_score": -6.953250885009766,
+            "q_spread": 26.02118492126465,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3646194076630127,
+            "q_score": -6.825955867767334,
+            "q_spread": 17.11337661743164,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.368703817234586,
+            "q_score": -1.1010032892227173,
+            "q_spread": 24.247737884521484,
+            "depth": 8
+          },
+          {
+            "source": "global",
+            "raw_cost": 1.5589449813134242,
+            "q_score": 40.52842330932617,
+            "q_spread": 6.888752460479736,
+            "depth": 5
+          },
+          {
+            "source": "global",
+            "raw_cost": 1.6759317858177554,
+            "q_score": 39.97511672973633,
+            "q_spread": 6.547881603240967,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3702278505266658,
+            "q_score": -5.644347667694092,
+            "q_spread": 24.607969284057617,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.3755924482055522,
+            "q_score": -0.5148410797119141,
+            "q_spread": 22.036035537719727,
+            "depth": 7
+          }
+        ]
+      }
+    },
+    {
+      "group": "e360103701ec50b1:38",
+      "blocks": 101,
+      "perturb_steps": 4,
+      "stock_raw": 1.2034412789899398,
+      "stock_raw_record": {
+        "method": "stock_raw",
+        "official_cost": 1.2034412789899398,
+        "feasible": true,
+        "raw_calibrated_cost": 1.2289540320149144,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 3.4709308000747114,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.2754163883922789,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2755167512091663,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2755941739375567,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2756056439947365,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.275694536754444,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.275706006811624,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.275949745080128,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.276534716918493,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.276050107897015,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          }
+        ]
+      },
+      "stock_q": 1.2034412789899398,
+      "stock_q_record": {
+        "method": "stock_q",
+        "official_cost": 1.2034412789899398,
+        "feasible": true,
+        "raw_calibrated_cost": 1.2289540320149144,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 3.561969400034286,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.2754163883922789,
+            "q_score": -48.477603912353516,
+            "q_spread": 11.221245765686035,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2755167512091663,
+            "q_score": -46.06220626831055,
+            "q_spread": 14.558806419372559,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2755941739375567,
+            "q_score": -50.54705810546875,
+            "q_spread": 10.925158500671387,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2756056439947365,
+            "q_score": -5.136828422546387,
+            "q_spread": 4.252448558807373,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.275694536754444,
+            "q_score": -48.982177734375,
+            "q_spread": 9.249129295349121,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.275706006811624,
+            "q_score": -4.170639514923096,
+            "q_spread": 3.6745927333831787,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.275949745080128,
+            "q_score": -42.89289474487305,
+            "q_spread": 20.15464210510254,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.276256568551388,
+            "q_score": 16.350141525268555,
+            "q_spread": 3.479719638824463,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.276534716918493,
+            "q_score": -71.11605072021484,
+            "q_spread": 20.382888793945312,
+            "depth": 6
+          }
+        ]
+      },
+      "extra_global_q": 1.2034412789899398,
+      "extra_global_q_record": {
+        "method": "extra_global_q",
+        "official_cost": 1.2034412789899398,
+        "feasible": true,
+        "raw_calibrated_cost": 1.2289540320149144,
+        "fast_scores": 768,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 4.327940799994394,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.2754163883922789,
+            "q_score": -48.477603912353516,
+            "q_spread": 11.221245765686035,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2755167512091663,
+            "q_score": -46.06220626831055,
+            "q_spread": 14.558806419372559,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2755941739375567,
+            "q_score": -50.54705810546875,
+            "q_spread": 10.925158500671387,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.2756056439947365,
+            "q_score": -5.136828422546387,
+            "q_spread": 4.252448558807373,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.275694536754444,
+            "q_score": -48.982177734375,
+            "q_spread": 9.249129295349121,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.276256568551388,
+            "q_score": 16.350141525268555,
+            "q_spread": 3.479719638824463,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5624064969098326,
+            "q_score": 4.211580276489258,
+            "q_spread": 0.6931336522102356,
+            "depth": 2
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.275949745080128,
+            "q_score": -42.89289474487305,
+            "q_spread": 20.15464210510254,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.275706006811624,
+            "q_score": -4.170639514923096,
+            "q_spread": 3.6745927333831787,
+            "depth": 5
+          }
+        ]
+      }
+    },
+    {
+      "group": "d17208012afe4417:7",
+      "blocks": 80,
+      "perturb_steps": 4,
+      "stock_raw": 1.3257809176591753,
+      "stock_raw_record": {
+        "method": "stock_raw",
+        "official_cost": 1.3257809176591753,
+        "feasible": true,
+        "raw_calibrated_cost": 1.3418068796103881,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 3.057115799980238,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.4471548512047108,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4476172621998218,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4477349667771946,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.447838658912873,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4481945752387533,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4481973777723054,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4483010699079841,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4922390847535207,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.448385144600468,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          }
+        ]
+      },
+      "stock_q": 1.3257809176591753,
+      "stock_q_record": {
+        "method": "stock_q",
+        "official_cost": 1.3257809176591753,
+        "feasible": true,
+        "raw_calibrated_cost": 1.3418068796103881,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 3.0473807000089437,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.4471548512047108,
+            "q_score": -7.642610549926758,
+            "q_spread": 9.743908882141113,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4476172621998218,
+            "q_score": 18.649398803710938,
+            "q_spread": 1.928952693939209,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4477349667771946,
+            "q_score": -17.803865432739258,
+            "q_spread": 13.31299877166748,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.447838658912873,
+            "q_score": -14.606884956359863,
+            "q_spread": 10.597102165222168,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4481945752387533,
+            "q_score": -31.134859085083008,
+            "q_spread": 15.878776550292969,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4481973777723054,
+            "q_score": -16.96986198425293,
+            "q_spread": 11.563767433166504,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4483010699079841,
+            "q_score": -13.450286865234375,
+            "q_spread": 8.73416519165039,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.7732119346756874,
+            "q_score": 23.001474380493164,
+            "q_spread": 0.7593547105789185,
+            "depth": 2
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4922390847535207,
+            "q_score": 11.085597038269043,
+            "q_spread": 6.371670246124268,
+            "depth": 5
+          }
+        ]
+      },
+      "extra_global_q": 1.3257809176591753,
+      "extra_global_q_record": {
+        "method": "extra_global_q",
+        "official_cost": 1.3257809176591753,
+        "feasible": true,
+        "raw_calibrated_cost": 1.3418068796103881,
+        "fast_scores": 768,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 3.7071265999693424,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.4471548512047108,
+            "q_score": -7.642610549926758,
+            "q_spread": 9.743908882141113,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4476172621998218,
+            "q_score": 18.649398803710938,
+            "q_spread": 1.928952693939209,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4477349667771946,
+            "q_score": -17.803865432739258,
+            "q_spread": 13.31299877166748,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.447838658912873,
+            "q_score": -14.606884956359863,
+            "q_spread": 10.597102165222168,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4481945752387533,
+            "q_score": -31.134859085083008,
+            "q_spread": 15.878776550292969,
+            "depth": 6
+          },
+          {
+            "source": "global",
+            "raw_cost": 1.5010406981220856,
+            "q_score": 4.527003765106201,
+            "q_spread": 1.9437079429626465,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.7732119346756874,
+            "q_score": 23.001474380493164,
+            "q_spread": 0.7593547105789185,
+            "depth": 2
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4922390847535207,
+            "q_score": 11.085597038269043,
+            "q_spread": 6.371670246124268,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4481973777723054,
+            "q_score": -16.96986198425293,
+            "q_spread": 11.563767433166504,
+            "depth": 5
+          }
+        ]
+      }
+    },
+    {
+      "group": "a37e4e8a03ad3025:70",
+      "blocks": 60,
+      "perturb_steps": 8,
+      "stock_raw": 1.3897806108547943,
+      "stock_raw_record": {
+        "method": "stock_raw",
+        "official_cost": 1.3897806108547943,
+        "feasible": true,
+        "raw_calibrated_cost": 1.3699008270136217,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 1.2961734000127763,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.5067822900523495,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          }
+        ]
+      },
+      "stock_q": 1.3897806108547943,
+      "stock_q_record": {
+        "method": "stock_q",
+        "official_cost": 1.3897806108547943,
+        "feasible": true,
+        "raw_calibrated_cost": 1.3699008270136217,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 1.3158908999757841,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.5067822900523495,
+            "q_score": 27.441198348999023,
+            "q_spread": 3.523801326751709,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": 5.54901647567749,
+            "q_spread": 5.3985137939453125,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": -4.744714260101318,
+            "q_spread": 9.912416458129883,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": 31.299468994140625,
+            "q_spread": 2.227437973022461,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": -17.57501983642578,
+            "q_spread": 10.6511869430542,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": -2.556157112121582,
+            "q_spread": 10.403053283691406,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": -13.29842472076416,
+            "q_spread": 10.926069259643555,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6431591142394617,
+            "q_score": 48.999759674072266,
+            "q_spread": 4.8481574058532715,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": -1.9012361764907837,
+            "q_spread": 8.478923797607422,
+            "depth": 8
+          }
+        ]
+      },
+      "extra_global_q": 1.3897806108547943,
+      "extra_global_q_record": {
+        "method": "extra_global_q",
+        "official_cost": 1.3897806108547943,
+        "feasible": true,
+        "raw_calibrated_cost": 1.3699008270136217,
+        "fast_scores": 768,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 1.6247735999058932,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.5067822900523495,
+            "q_score": 27.441198348999023,
+            "q_spread": 3.523801326751709,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": 5.54901647567749,
+            "q_spread": 5.3985137939453125,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": -4.744714260101318,
+            "q_spread": 9.912416458129883,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": 31.299468994140625,
+            "q_spread": 2.227437973022461,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": -17.57501983642578,
+            "q_spread": 10.6511869430542,
+            "depth": 8
+          },
+          {
+            "source": "global",
+            "raw_cost": 2.0163487090682475,
+            "q_score": 10.259970664978027,
+            "q_spread": 2.5520219802856445,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6431591142394617,
+            "q_score": 48.999759674072266,
+            "q_spread": 4.8481574058532715,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": -2.556157112121582,
+            "q_spread": 10.403053283691406,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6021370343116197,
+            "q_score": -13.29842472076416,
+            "q_spread": 10.926069259643555,
+            "depth": 8
+          }
+        ]
+      }
+    },
+    {
+      "group": "a37e4e8a03ad3025:86",
+      "blocks": 60,
+      "perturb_steps": 8,
+      "stock_raw": 2.4406747811549354,
+      "stock_raw_record": {
+        "method": "stock_raw",
+        "official_cost": 2.4406747811549354,
+        "feasible": true,
+        "raw_calibrated_cost": 2.376735866173206,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 1.1495477000717074,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 2.5914285211818493,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.624159226023196,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.626196282018859,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.6324108536667734,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.6359059043035087,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.636236796542209,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.6374466217414985,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.6444987648420395,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.644008805806526,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 7
+          }
+        ]
+      },
+      "stock_q": 2.4745501470386855,
+      "stock_q_record": {
+        "method": "stock_q",
+        "official_cost": 2.4745501470386855,
+        "feasible": true,
+        "raw_calibrated_cost": 2.408507287065259,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 1.1524046000558883,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 2.5914285211818493,
+            "q_score": 36.0909309387207,
+            "q_spread": 3.9515364170074463,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.624159226023196,
+            "q_score": 31.005645751953125,
+            "q_spread": 6.524526119232178,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.626196282018859,
+            "q_score": 33.42318344116211,
+            "q_spread": 4.532439231872559,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.6324108536667734,
+            "q_score": 24.62183952331543,
+            "q_spread": 7.630247116088867,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.6359059043035087,
+            "q_score": 23.27329444885254,
+            "q_spread": 9.307540893554688,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.636236796542209,
+            "q_score": 31.099016189575195,
+            "q_spread": 4.61008358001709,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.6374466217414985,
+            "q_score": 25.113487243652344,
+            "q_spread": 6.642953872680664,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.6766639338968647,
+            "q_score": 36.026798248291016,
+            "q_spread": 5.085439682006836,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.6444987648420395,
+            "q_score": 30.63520622253418,
+            "q_spread": 5.1095757484436035,
+            "depth": 8
+          }
+        ]
+      },
+      "extra_global_q": 2.297278942478596,
+      "extra_global_q_record": {
+        "method": "extra_global_q",
+        "official_cost": 2.297278942478596,
+        "feasible": true,
+        "raw_calibrated_cost": 2.239771852858908,
+        "fast_scores": 768,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 1.4257780999178067,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 2.5914285211818493,
+            "q_score": 36.0909309387207,
+            "q_spread": 3.9515364170074463,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.624159226023196,
+            "q_score": 31.005645751953125,
+            "q_spread": 6.524526119232178,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.626196282018859,
+            "q_score": 33.42318344116211,
+            "q_spread": 4.532439231872559,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.6324108536667734,
+            "q_score": 24.62183952331543,
+            "q_spread": 7.630247116088867,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.6359059043035087,
+            "q_score": 23.27329444885254,
+            "q_spread": 9.307540893554688,
+            "depth": 8
+          },
+          {
+            "source": "global",
+            "raw_cost": 2.761516129470209,
+            "q_score": 38.92832565307617,
+            "q_spread": 2.4467525482177734,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.6766639338968647,
+            "q_score": 36.026798248291016,
+            "q_spread": 5.085439682006836,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.636236796542209,
+            "q_score": 31.099016189575195,
+            "q_spread": 4.61008358001709,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.6374466217414985,
+            "q_score": 25.113487243652344,
+            "q_spread": 6.642953872680664,
+            "depth": 7
+          }
+        ]
+      }
+    },
+    {
+      "group": "e2e9e6812e55752a:24",
+      "blocks": 21,
+      "perturb_steps": 2,
+      "stock_raw": 1.4690491938490167,
+      "stock_raw_record": {
+        "method": "stock_raw",
+        "official_cost": 1.4690491938490167,
+        "feasible": true,
+        "raw_calibrated_cost": 1.4737951346024392,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 0.8997739999322221,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.4737951346024392,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 2
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4899013662211475,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5974940914348892,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6179026712187596,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6240354842691567,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6279537341045902,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.7357837042917692,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.7468913759881322,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.7636617543128275,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 3
+          }
+        ]
+      },
+      "stock_q": 1.4690491938490167,
+      "stock_q_record": {
+        "method": "stock_q",
+        "official_cost": 1.4690491938490167,
+        "feasible": true,
+        "raw_calibrated_cost": 1.4737951346024392,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 0.8868747999658808,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.4737951346024392,
+            "q_score": 15.52587604522705,
+            "q_spread": 5.650830268859863,
+            "depth": 2
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4899013662211475,
+            "q_score": 2.9711475372314453,
+            "q_spread": 7.157039642333984,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5974940914348892,
+            "q_score": 30.09880256652832,
+            "q_spread": 7.9352192878723145,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6179026712187596,
+            "q_score": 2.439652442932129,
+            "q_spread": 11.421510696411133,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6240354842691567,
+            "q_score": 32.99848175048828,
+            "q_spread": 6.827467918395996,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6279537341045902,
+            "q_score": -6.681625843048096,
+            "q_spread": 17.294889450073242,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.7357837042917692,
+            "q_score": 14.440150260925293,
+            "q_spread": 7.445702075958252,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.227519993888291,
+            "q_score": 26.454084396362305,
+            "q_spread": 2.0217463970184326,
+            "depth": 1
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.7468913759881322,
+            "q_score": -39.91746139526367,
+            "q_spread": 14.095568656921387,
+            "depth": 3
+          }
+        ]
+      },
+      "extra_global_q": 1.4690491938490167,
+      "extra_global_q_record": {
+        "method": "extra_global_q",
+        "official_cost": 1.4690491938490167,
+        "feasible": true,
+        "raw_calibrated_cost": 1.4737951346024392,
+        "fast_scores": 768,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 1.0685341999633238,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.4737951346024392,
+            "q_score": 15.52587604522705,
+            "q_spread": 5.650830268859863,
+            "depth": 2
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4899013662211475,
+            "q_score": 2.9711475372314453,
+            "q_spread": 7.157039642333984,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.5974940914348892,
+            "q_score": 30.09880256652832,
+            "q_spread": 7.9352192878723145,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6179026712187596,
+            "q_score": 2.439652442932129,
+            "q_spread": 11.421510696411133,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6240354842691567,
+            "q_score": 32.99848175048828,
+            "q_spread": 6.827467918395996,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.227519993888291,
+            "q_score": 26.454084396362305,
+            "q_spread": 2.0217463970184326,
+            "depth": 1
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.2663156637390105,
+            "q_score": 15.350537300109863,
+            "q_spread": 4.649493217468262,
+            "depth": 2
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.6279537341045902,
+            "q_score": -6.681625843048096,
+            "q_spread": 17.294889450073242,
+            "depth": 3
+          },
+          {
+            "source": "global",
+            "raw_cost": 1.730504352296163,
+            "q_score": -14.907652854919434,
+            "q_spread": 19.84680938720703,
+            "depth": 3
+          }
+        ]
+      }
+    },
+    {
+      "group": "e360103701ec50b1:58",
+      "blocks": 101,
+      "perturb_steps": 2,
+      "stock_raw": 1.1331484530668263,
+      "stock_raw_record": {
+        "method": "stock_raw",
+        "official_cost": 1.1331484530668263,
+        "feasible": true,
+        "raw_calibrated_cost": 1.144136049878986,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 3.0487374999793246,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.1443644513446924,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1443763147435226,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1443763147440036,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.144388178142834,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1444095322744345,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1444996940903982,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1445376569693007,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1455104556491162,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1445495203686118,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          }
+        ]
+      },
+      "stock_q": 1.1331484530668263,
+      "stock_q_record": {
+        "method": "stock_q",
+        "official_cost": 1.1331484530668263,
+        "feasible": true,
+        "raw_calibrated_cost": 1.144136049878986,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 3.043558899895288,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.1443644513446924,
+            "q_score": 1.3231474161148071,
+            "q_spread": 12.015758514404297,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1443763147435226,
+            "q_score": -10.206672668457031,
+            "q_spread": 14.979657173156738,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1443763147440036,
+            "q_score": -34.24762725830078,
+            "q_spread": 16.456375122070312,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.144388178142834,
+            "q_score": -9.155118942260742,
+            "q_spread": 13.62912654876709,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1444095322744345,
+            "q_score": -32.4842643737793,
+            "q_spread": 15.478119850158691,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1444996940903982,
+            "q_score": -35.75984573364258,
+            "q_spread": 17.431194305419922,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1445376569693007,
+            "q_score": -58.63572311401367,
+            "q_spread": 26.697853088378906,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4044634712765165,
+            "q_score": 22.448396682739258,
+            "q_spread": 4.073482513427734,
+            "depth": 2
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1455104556491162,
+            "q_score": -27.91118049621582,
+            "q_spread": 17.017757415771484,
+            "depth": 6
+          }
+        ]
+      },
+      "extra_global_q": 1.1331484530668263,
+      "extra_global_q_record": {
+        "method": "extra_global_q",
+        "official_cost": 1.1331484530668263,
+        "feasible": true,
+        "raw_calibrated_cost": 1.144136049878986,
+        "fast_scores": 768,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 3.7048387000104412,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.1443644513446924,
+            "q_score": 1.3231474161148071,
+            "q_spread": 12.015758514404297,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1443763147435226,
+            "q_score": -10.206672668457031,
+            "q_spread": 14.979657173156738,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1443763147440036,
+            "q_score": -34.24762725830078,
+            "q_spread": 16.456375122070312,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.144388178142834,
+            "q_score": -9.155118942260742,
+            "q_spread": 13.62912654876709,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1444095322744345,
+            "q_score": -32.4842643737793,
+            "q_spread": 15.478119850158691,
+            "depth": 5
+          },
+          {
+            "source": "global",
+            "raw_cost": 1.1451355722239516,
+            "q_score": -32.4510383605957,
+            "q_spread": 12.705699920654297,
+            "depth": 3
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4044634712765165,
+            "q_score": 22.448396682739258,
+            "q_spread": 4.073482513427734,
+            "depth": 2
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1445376569693007,
+            "q_score": -58.63572311401367,
+            "q_spread": 26.697853088378906,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.1444996940903982,
+            "q_score": -35.75984573364258,
+            "q_spread": 17.431194305419922,
+            "depth": 5
+          }
+        ]
+      }
+    },
+    {
+      "group": "f4481a3f3dd4177c:76",
+      "blocks": 120,
+      "perturb_steps": 2,
+      "stock_raw": 1.274350583912691,
+      "stock_raw_record": {
+        "method": "stock_raw",
+        "official_cost": 1.274350583912691,
+        "feasible": true,
+        "raw_calibrated_cost": 1.2655075421218898,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 6.464823200018145,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 6
+          }
+        ]
+      },
+      "stock_q": 1.274350583912691,
+      "stock_q_record": {
+        "method": "stock_q",
+        "official_cost": 1.274350583912691,
+        "feasible": true,
+        "raw_calibrated_cost": 1.2655075421218898,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 6.461243800004013,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": -16.82093620300293,
+            "q_spread": 9.946002960205078,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": 3.0861854553222656,
+            "q_spread": 7.970702648162842,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": -22.569114685058594,
+            "q_spread": 11.229398727416992,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": -31.59742546081543,
+            "q_spread": 10.126870155334473,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": -34.52793884277344,
+            "q_spread": 13.353249549865723,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": -44.731964111328125,
+            "q_spread": 15.230095863342285,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": -24.64353370666504,
+            "q_spread": 10.831953048706055,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.4030629434358826,
+            "q_score": 13.679272651672363,
+            "q_spread": 2.4768199920654297,
+            "depth": 1
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": -21.74585723876953,
+            "q_spread": 10.595638275146484,
+            "depth": 6
+          }
+        ]
+      },
+      "extra_global_q": 1.274350583912691,
+      "extra_global_q_record": {
+        "method": "extra_global_q",
+        "official_cost": 1.274350583912691,
+        "feasible": true,
+        "raw_calibrated_cost": 1.2655075421218898,
+        "fast_scores": 768,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 7.286728800041601,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": -16.82093620300293,
+            "q_spread": 9.946002960205078,
+            "depth": 5
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": 3.0861854553222656,
+            "q_spread": 7.970702648162842,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": -22.569114685058594,
+            "q_spread": 11.229398727416992,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": -31.59742546081543,
+            "q_spread": 10.126870155334473,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": -34.52793884277344,
+            "q_spread": 13.353249549865723,
+            "depth": 6
+          },
+          {
+            "source": "global",
+            "raw_cost": 1.4030629434358826,
+            "q_score": 10.426258087158203,
+            "q_spread": 2.2702343463897705,
+            "depth": 1
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.352108289437129,
+            "q_score": 13.204132080078125,
+            "q_spread": 3.382758378982544,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": -44.731964111328125,
+            "q_spread": 15.230095863342285,
+            "depth": 6
+          },
+          {
+            "source": "stock",
+            "raw_cost": 1.301153317609603,
+            "q_score": -24.64353370666504,
+            "q_spread": 10.831953048706055,
+            "depth": 6
+          }
+        ]
+      }
+    },
+    {
+      "group": "f64ebdc632280dbf:9",
+      "blocks": 40,
+      "perturb_steps": 8,
+      "stock_raw": 2.133983204017196,
+      "stock_raw_record": {
+        "method": "stock_raw",
+        "official_cost": 2.133983204017196,
+        "feasible": true,
+        "raw_calibrated_cost": 2.1176707496735823,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 0.9461015000706539,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 2.443452041596211,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.5249535688914104,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.5469069050704727,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.547361896490349,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.547475643921695,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.548101257439581,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.558509186473283,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.5614666306621343,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.5593212970271977,
+            "q_score": null,
+            "q_spread": null,
+            "depth": 8
+          }
+        ]
+      },
+      "stock_q": 2.133983204017196,
+      "stock_q_record": {
+        "method": "stock_q",
+        "official_cost": 2.133983204017196,
+        "feasible": true,
+        "raw_calibrated_cost": 2.1176707496735823,
+        "fast_scores": 512,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 0.9230834000045434,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 2.443452041596211,
+            "q_score": 8.386000633239746,
+            "q_spread": 9.046689987182617,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.5249535688914104,
+            "q_score": 6.081899166107178,
+            "q_spread": 17.58397674560547,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.5469069050704727,
+            "q_score": 13.376124382019043,
+            "q_spread": 16.022415161132812,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.547361896490349,
+            "q_score": 19.49638557434082,
+            "q_spread": 8.085986137390137,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.547475643921695,
+            "q_score": 16.730791091918945,
+            "q_spread": 13.849091529846191,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.548101257439581,
+            "q_score": 16.394113540649414,
+            "q_spread": 10.4894380569458,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.558509186473283,
+            "q_score": 6.612753391265869,
+            "q_spread": 12.282548904418945,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.6447628965865206,
+            "q_score": 51.9925651550293,
+            "q_spread": 4.582106590270996,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.5614666306621343,
+            "q_score": 18.5306396484375,
+            "q_spread": 10.075035095214844,
+            "depth": 8
+          }
+        ]
+      },
+      "extra_global_q": 2.133983204017196,
+      "extra_global_q_record": {
+        "method": "extra_global_q",
+        "official_cost": 2.133983204017196,
+        "feasible": true,
+        "raw_calibrated_cost": 2.1176707496735823,
+        "fast_scores": 768,
+        "lp_calls": 40,
+        "sizing_evaluations": 10,
+        "stop_reason": "completed",
+        "elapsed_seconds": 1.1938916000071913,
+        "global_swap": 0,
+        "global_relocate": 0,
+        "shortlist": [
+          {
+            "source": "stock",
+            "raw_cost": 2.443452041596211,
+            "q_score": 8.386000633239746,
+            "q_spread": 9.046689987182617,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.5249535688914104,
+            "q_score": 6.081899166107178,
+            "q_spread": 17.58397674560547,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.5469069050704727,
+            "q_score": 13.376124382019043,
+            "q_spread": 16.022415161132812,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.547361896490349,
+            "q_score": 19.49638557434082,
+            "q_spread": 8.085986137390137,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.547475643921695,
+            "q_score": 16.730791091918945,
+            "q_spread": 13.849091529846191,
+            "depth": 8
+          },
+          {
+            "source": "global",
+            "raw_cost": 2.6387510909090475,
+            "q_score": 0.8886082768440247,
+            "q_spread": 5.720030784606934,
+            "depth": 4
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.6447628965865206,
+            "q_score": 51.9925651550293,
+            "q_spread": 4.582106590270996,
+            "depth": 7
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.548101257439581,
+            "q_score": 16.394113540649414,
+            "q_spread": 10.4894380569458,
+            "depth": 8
+          },
+          {
+            "source": "stock",
+            "raw_cost": 2.558509186473283,
+            "q_score": 6.612753391265869,
+            "q_spread": 12.282548904418945,
+            "depth": 8
+          }
+        ]
+      }
+    }
+  ]
+}

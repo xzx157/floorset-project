@@ -1,0 +1,74 @@
+{
+  "status": "fast_budget_1024_supported",
+  "groupflow_used": false,
+  "cases": 24,
+  "per_scale": 4,
+  "sample_seed": 20261260,
+  "skip_count": 0,
+  "actual_lp_per_case": 28,
+  "fast_budgets": [
+    256,
+    512,
+    1024
+  ],
+  "aggregate": {
+    "beam_256": {
+      "weighted_official": 1.6988878995329524,
+      "mean": 1.8911782053134107,
+      "wins_vs_baseline": 0,
+      "ties_vs_baseline": 24,
+      "losses_vs_baseline": 0
+    },
+    "beam_512": {
+      "weighted_official": 1.6552492428893553,
+      "mean": 1.8179680831840423,
+      "wins_vs_baseline": 13,
+      "ties_vs_baseline": 10,
+      "losses_vs_baseline": 1
+    },
+    "beam_1024": {
+      "weighted_official": 1.649633470867988,
+      "mean": 1.7866493005465818,
+      "wins_vs_baseline": 14,
+      "ties_vs_baseline": 9,
+      "losses_vs_baseline": 1
+    }
+  },
+  "relative_to_beam_256_percent": {
+    "beam_512": -2.5687,
+    "beam_1024": -2.8992
+  },
+  "per_scale_mean": {
+    "21": {
+      "beam_256": 2.2495,
+      "beam_512": 2.1082,
+      "beam_1024": 2.0679
+    },
+    "40": {
+      "beam_256": 1.496,
+      "beam_512": 1.496,
+      "beam_1024": 1.4936
+    },
+    "60": {
+      "beam_256": 2.036,
+      "beam_512": 1.9501,
+      "beam_1024": 1.9168
+    },
+    "80": {
+      "beam_256": 2.118,
+      "beam_512": 2.0135,
+      "beam_1024": 1.918
+    },
+    "101": {
+      "beam_256": 1.7831,
+      "beam_512": 1.7109,
+      "beam_1024": 1.6945
+    },
+    "120": {
+      "beam_256": 1.6645,
+      "beam_512": 1.6291,
+      "beam_1024": 1.6291
+    }
+  },
+  "elapsed_seconds": 780.4023295000661
+}

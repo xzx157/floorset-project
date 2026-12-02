@@ -1,0 +1,2 @@
+# Legacy initial-placement tests use the OSQP 0.6 Python API.
+osqp==0.6.7

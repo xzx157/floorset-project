@@ -1,0 +1,517 @@
+{
+  "cases": 12,
+  "source": "audited_internal_validation",
+  "data_manifest_sha256": "ba49d19b72d93bf0ca5e89b889c02772f1211e087e4b4e7e71c544b43d79068a",
+  "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d",
+  "per_scale": 2,
+  "seed": 2026112504,
+  "device": "cpu",
+  "initialization_seconds": 5.619145400007255,
+  "checkpoint_sha256": "ef4a23a6f17f42fda95674bcc48bf1821f09093ccb54426678c356002d8472b7",
+  "checkpoint_sha256_by_role": {
+    "stage_one": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+    "reference": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "operator_q": "ab446030003d64dea20564f0471a4425192bc7ad80b9582418fcc9a581f946b2"
+  },
+  "weighted": {
+    "v020": 1.1673000602226788,
+    "v039": 1.1672886631254824
+  },
+  "mean": {
+    "v020": 1.2574639913691197,
+    "v039": 1.2571330611090958
+  },
+  "feasible": {
+    "v020": 12,
+    "v039": 12
+  },
+  "wins_ties_losses": [
+    3,
+    9,
+    0
+  ],
+  "stage_one_seconds": 11.895001000259072,
+  "stage_two_seconds": 1.2684017998399213,
+  "rows": [
+    {
+      "group": "e2e9e6812e55752a:85",
+      "blocks": 21,
+      "v020": 1.3926832843901966,
+      "v039": 1.3926832843901966,
+      "v020_feasible": true,
+      "v039_feasible": true,
+      "stage_one_seconds": 0.9504158000927418,
+      "stage_two_seconds": 0.053958000033162534,
+      "positions_changed": false,
+      "stage_two": {
+        "objective_id": "predicted_reference_gap/v1/6e1df704181b7c153b545563c276065189995e8af3e914f571613dd643ef59a6",
+        "initial_energy": 0.33445676601458446,
+        "after_root_energy": 0.33445676601458446,
+        "best_energy": 0.33445676601458446,
+        "steps": 25,
+        "trials": 1128,
+        "scored": 982,
+        "accepted": 0,
+        "operator_calls": {
+          "boundary": 0,
+          "grouping": 0,
+          "wire": 7,
+          "compact": 7,
+          "shape": 4,
+          "swap": 7
+        },
+        "operator_gains": {
+          "boundary": 0.0,
+          "grouping": 0.0,
+          "wire": 0.0,
+          "compact": 0.0,
+          "shape": 0.0,
+          "swap": 0.0
+        },
+        "lp_calls": 4,
+        "stop": "exhausted",
+        "seconds": 0.05394650006201118
+      }
+    },
+    {
+      "group": "e2e9e6812e55752a:2",
+      "blocks": 21,
+      "v020": 1.3771277643359572,
+      "v039": 1.3771277643359572,
+      "v020_feasible": true,
+      "v039_feasible": true,
+      "stage_one_seconds": 0.2380731999874115,
+      "stage_two_seconds": 0.03355989989358932,
+      "positions_changed": false,
+      "stage_two": {
+        "objective_id": "predicted_reference_gap/v1/41e9cebcfd463902f04beaa20d82f3e38171b0f2d6571ac34f60b8621b17281e",
+        "initial_energy": 0.34172579499735056,
+        "after_root_energy": 0.34172579499735056,
+        "best_energy": 0.34172579499735056,
+        "steps": 25,
+        "trials": 1032,
+        "scored": 891,
+        "accepted": 0,
+        "operator_calls": {
+          "boundary": 0,
+          "grouping": 0,
+          "wire": 7,
+          "compact": 7,
+          "shape": 4,
+          "swap": 7
+        },
+        "operator_gains": {
+          "boundary": 0.0,
+          "grouping": 0.0,
+          "wire": 0.0,
+          "compact": 0.0,
+          "shape": 0.0,
+          "swap": 0.0
+        },
+        "lp_calls": 2,
+        "stop": "exhausted",
+        "seconds": 0.03354770003352314
+      }
+    },
+    {
+      "group": "f64ebdc632280dbf:104",
+      "blocks": 40,
+      "v020": 1.420985401309265,
+      "v039": 1.4194056610105592,
+      "v020_feasible": true,
+      "v039_feasible": true,
+      "stage_one_seconds": 0.4557401000056416,
+      "stage_two_seconds": 0.043063399964012206,
+      "positions_changed": true,
+      "stage_two": {
+        "objective_id": "predicted_reference_gap/v1/09528492df874a2dcac9b390921a5156d44d3b06ff0facc20242c610e3930f2f",
+        "initial_energy": 0.4126368821962752,
+        "after_root_energy": 0.4126368821962752,
+        "best_energy": 0.4114585285125572,
+        "steps": 36,
+        "trials": 1764,
+        "scored": 1285,
+        "accepted": 2,
+        "operator_calls": {
+          "boundary": 0,
+          "grouping": 0,
+          "wire": 0,
+          "compact": 1,
+          "shape": 14,
+          "swap": 21
+        },
+        "operator_gains": {
+          "boundary": 0.0,
+          "grouping": 0.0,
+          "wire": 0.0,
+          "compact": 0.0,
+          "shape": 0.001178353683717992,
+          "swap": 0.0
+        },
+        "lp_calls": 3,
+        "stop": "calls",
+        "seconds": 0.04305049998220056
+      }
+    },
+    {
+      "group": "f64ebdc632280dbf:57",
+      "blocks": 40,
+      "v020": 1.3056051720649522,
+      "v039": 1.3056051720649522,
+      "v020_feasible": true,
+      "v039_feasible": true,
+      "stage_one_seconds": 0.39169369998853654,
+      "stage_two_seconds": 0.051569600007496774,
+      "positions_changed": true,
+      "stage_two": {
+        "objective_id": "predicted_reference_gap/v1/af8e73096cb210695d65cb3876c9b99c28b68c9c2dbadde1fd9d7b05e9951207",
+        "initial_energy": 0.3332560006942683,
+        "after_root_energy": 0.3332560006942683,
+        "best_energy": 0.3331588926124103,
+        "steps": 36,
+        "trials": 1869,
+        "scored": 1801,
+        "accepted": 1,
+        "operator_calls": {
+          "boundary": 0,
+          "grouping": 0,
+          "wire": 12,
+          "compact": 13,
+          "shape": 8,
+          "swap": 3
+        },
+        "operator_gains": {
+          "boundary": 0.0,
+          "grouping": 0.0,
+          "wire": 9.710808185803277e-05,
+          "compact": 0.0,
+          "shape": 0.0,
+          "swap": 0.0
+        },
+        "lp_calls": 4,
+        "stop": "calls",
+        "seconds": 0.05155660002492368
+      }
+    },
+    {
+      "group": "a37e4e8a03ad3025:34",
+      "blocks": 60,
+      "v020": 1.311122658070972,
+      "v039": 1.3090889760878264,
+      "v020_feasible": true,
+      "v039_feasible": true,
+      "stage_one_seconds": 0.74895420006942,
+      "stage_two_seconds": 0.0866686999797821,
+      "positions_changed": true,
+      "stage_two": {
+        "objective_id": "predicted_reference_gap/v1/3835ef78d591a5e534444fb49ad4fd31a18a6e6fe28d1bbe20d70d251ad21c3a",
+        "initial_energy": 0.2771505140527144,
+        "after_root_energy": 0.2771505140527144,
+        "best_energy": 0.27713039264093625,
+        "steps": 36,
+        "trials": 1600,
+        "scored": 1532,
+        "accepted": 1,
+        "operator_calls": {
+          "boundary": 0,
+          "grouping": 0,
+          "wire": 26,
+          "compact": 7,
+          "shape": 0,
+          "swap": 3
+        },
+        "operator_gains": {
+          "boundary": 0.0,
+          "grouping": 0.0,
+          "wire": 2.0121411778151188e-05,
+          "compact": 0.0,
+          "shape": 0.0,
+          "swap": 0.0
+        },
+        "lp_calls": 4,
+        "stop": "calls",
+        "seconds": 0.08665170008316636
+      }
+    },
+    {
+      "group": "a37e4e8a03ad3025:5",
+      "blocks": 60,
+      "v020": 1.2370950844673394,
+      "v039": 1.2370950844673394,
+      "v020_feasible": true,
+      "v039_feasible": true,
+      "stage_one_seconds": 0.5914640000555664,
+      "stage_two_seconds": 0.06890229997225106,
+      "positions_changed": true,
+      "stage_two": {
+        "objective_id": "predicted_reference_gap/v1/3d6ed77d0cefad86fe73e18fe0f944180ae2d0b122ef1ebd999648a7dbf10761",
+        "initial_energy": 0.23396297640244507,
+        "after_root_energy": 0.23396275460124713,
+        "best_energy": 0.23396275460124713,
+        "steps": 36,
+        "trials": 1627,
+        "scored": 1175,
+        "accepted": 0,
+        "operator_calls": {
+          "boundary": 0,
+          "grouping": 0,
+          "wire": 0,
+          "compact": 5,
+          "shape": 11,
+          "swap": 20
+        },
+        "operator_gains": {
+          "boundary": 0.0,
+          "grouping": 0.0,
+          "wire": 0.0,
+          "compact": 0.0,
+          "shape": 0.0,
+          "swap": 0.0
+        },
+        "lp_calls": 3,
+        "stop": "calls",
+        "seconds": 0.0688844999531284
+      }
+    },
+    {
+      "group": "d17208012afe4417:82",
+      "blocks": 80,
+      "v020": 1.2169800637894996,
+      "v039": 1.2166223229510629,
+      "v020_feasible": true,
+      "v039_feasible": true,
+      "stage_one_seconds": 0.8245244999416173,
+      "stage_two_seconds": 0.13412379997316748,
+      "positions_changed": true,
+      "stage_two": {
+        "objective_id": "predicted_reference_gap/v1/f8c557bb0b8be9330c6de8ba7f29e196d5c9b896e1daf346a7ce33ad6c3e402f",
+        "initial_energy": 0.2278246824735865,
+        "after_root_energy": 0.2278246824735865,
+        "best_energy": 0.22743476606979837,
+        "steps": 36,
+        "trials": 850,
+        "scored": 29,
+        "accepted": 1,
+        "operator_calls": {
+          "boundary": 0,
+          "grouping": 0,
+          "wire": 0,
+          "compact": 0,
+          "shape": 0,
+          "swap": 36
+        },
+        "operator_gains": {
+          "boundary": 0.0,
+          "grouping": 0.0,
+          "wire": 0.0,
+          "compact": 0.0,
+          "shape": 0.0,
+          "swap": 0.00038991640378813197
+        },
+        "lp_calls": 3,
+        "stop": "calls",
+        "seconds": 0.1341022999258712
+      }
+    },
+    {
+      "group": "d17208012afe4417:107",
+      "blocks": 80,
+      "v020": 1.1720216441981532,
+      "v039": 1.1720216441981532,
+      "v020_feasible": true,
+      "v039_feasible": true,
+      "stage_one_seconds": 0.8069471000926569,
+      "stage_two_seconds": 0.1364661999978125,
+      "positions_changed": false,
+      "stage_two": {
+        "objective_id": "predicted_reference_gap/v1/008a069223fc75166c6c7e757c00b0933cb9ac8f9f21d36d142a24d098aed0ea",
+        "initial_energy": 0.18447199656114693,
+        "after_root_energy": 0.18447199656114693,
+        "best_energy": 0.18447199656114693,
+        "steps": 36,
+        "trials": 1051,
+        "scored": 452,
+        "accepted": 0,
+        "operator_calls": {
+          "boundary": 0,
+          "grouping": 0,
+          "wire": 0,
+          "compact": 10,
+          "shape": 0,
+          "swap": 26
+        },
+        "operator_gains": {
+          "boundary": 0.0,
+          "grouping": 0.0,
+          "wire": 0.0,
+          "compact": 0.0,
+          "shape": 0.0,
+          "swap": 0.0
+        },
+        "lp_calls": 3,
+        "stop": "calls",
+        "seconds": 0.1364500999916345
+      }
+    },
+    {
+      "group": "e360103701ec50b1:41",
+      "blocks": 101,
+      "v020": 1.172410709375594,
+      "v039": 1.172410709375594,
+      "v020_feasible": true,
+      "v039_feasible": true,
+      "stage_one_seconds": 1.1208678999682888,
+      "stage_two_seconds": 0.12719809997361153,
+      "positions_changed": false,
+      "stage_two": {
+        "objective_id": "predicted_reference_gap/v1/cc9ceac50535bd3b6043a65c38c609ce79a51d57fdc2bea413400f9939f4b5af",
+        "initial_energy": 0.1718196491392752,
+        "after_root_energy": 0.1718196491392752,
+        "best_energy": 0.1718196491392752,
+        "steps": 36,
+        "trials": 933,
+        "scored": 190,
+        "accepted": 0,
+        "operator_calls": {
+          "boundary": 0,
+          "grouping": 0,
+          "wire": 0,
+          "compact": 4,
+          "shape": 0,
+          "swap": 32
+        },
+        "operator_gains": {
+          "boundary": 0.0,
+          "grouping": 0.0,
+          "wire": 0.0,
+          "compact": 0.0,
+          "shape": 0.0,
+          "swap": 0.0
+        },
+        "lp_calls": 2,
+        "stop": "calls",
+        "seconds": 0.12717849994078279
+      }
+    },
+    {
+      "group": "e360103701ec50b1:40",
+      "blocks": 101,
+      "v020": 1.1505363752074507,
+      "v039": 1.1505363752074507,
+      "v020_feasible": true,
+      "v039_feasible": true,
+      "stage_one_seconds": 1.792269799974747,
+      "stage_two_seconds": 0.08632140001282096,
+      "positions_changed": false,
+      "stage_two": {
+        "objective_id": "predicted_reference_gap/v1/c0e54099735813dabd820ad0dcf550f71afcf09a432cc1ebf27b7bb15e375730",
+        "initial_energy": 0.17044665762678424,
+        "after_root_energy": 0.17044665762678424,
+        "best_energy": 0.17044665762678424,
+        "steps": 36,
+        "trials": 925,
+        "scored": 185,
+        "accepted": 0,
+        "operator_calls": {
+          "boundary": 0,
+          "grouping": 0,
+          "wire": 0,
+          "compact": 4,
+          "shape": 0,
+          "swap": 32
+        },
+        "operator_gains": {
+          "boundary": 0.0,
+          "grouping": 0.0,
+          "wire": 0.0,
+          "compact": 0.0,
+          "shape": 0.0,
+          "swap": 0.0
+        },
+        "lp_calls": 1,
+        "stop": "calls",
+        "seconds": 0.08629920007660985
+      }
+    },
+    {
+      "group": "f4481a3f3dd4177c:3",
+      "blocks": 120,
+      "v020": 1.179434744324949,
+      "v039": 1.179434744324949,
+      "v020_feasible": true,
+      "v039_feasible": true,
+      "stage_one_seconds": 2.594692900078371,
+      "stage_two_seconds": 0.1721222000196576,
+      "positions_changed": false,
+      "stage_two": {
+        "objective_id": "predicted_reference_gap/v1/86caa2ad29bc01f45e0b57499ae4503eb7d95f22c7a1bca841fa830622760141",
+        "initial_energy": 0.20001456699733458,
+        "after_root_energy": 0.20001456699733458,
+        "best_energy": 0.20001456699733458,
+        "steps": 36,
+        "trials": 858,
+        "scored": 7,
+        "accepted": 0,
+        "operator_calls": {
+          "boundary": 0,
+          "grouping": 0,
+          "wire": 0,
+          "compact": 0,
+          "shape": 0,
+          "swap": 36
+        },
+        "operator_gains": {
+          "boundary": 0.0,
+          "grouping": 0.0,
+          "wire": 0.0,
+          "compact": 0.0,
+          "shape": 0.0,
+          "swap": 0.0
+        },
+        "lp_calls": 1,
+        "stop": "calls",
+        "seconds": 0.17209299991372973
+      }
+    },
+    {
+      "group": "f4481a3f3dd4177c:61",
+      "blocks": 120,
+      "v020": 1.1535649948951077,
+      "v039": 1.1535649948951077,
+      "v020_feasible": true,
+      "v039_feasible": true,
+      "stage_one_seconds": 1.3793578000040725,
+      "stage_two_seconds": 0.2744482000125572,
+      "positions_changed": false,
+      "stage_two": {
+        "objective_id": "predicted_reference_gap/v1/355b90e1fed4f9c8b3d3dd8058ab9d6bc27b25bd5bfdd47658e4ec4a1f9fe9b0",
+        "initial_energy": 0.16453188982625497,
+        "after_root_energy": 0.16453188982625497,
+        "best_energy": 0.16453188982625497,
+        "steps": 36,
+        "trials": 854,
+        "scored": 8,
+        "accepted": 0,
+        "operator_calls": {
+          "boundary": 0,
+          "grouping": 0,
+          "wire": 0,
+          "compact": 0,
+          "shape": 0,
+          "swap": 36
+        },
+        "operator_gains": {
+          "boundary": 0.0,
+          "grouping": 0.0,
+          "wire": 0.0,
+          "compact": 0.0,
+          "shape": 0.0,
+          "swap": 0.0
+        },
+        "lp_calls": 2,
+        "stop": "calls",
+        "seconds": 0.2744149999925867
+      }
+    }
+  ]
+}

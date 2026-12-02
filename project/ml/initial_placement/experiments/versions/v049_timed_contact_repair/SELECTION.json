@@ -1,0 +1,57 @@
+{
+  "decision": "Bound position QP and apply legacy shape search only for residual violations or sufficient predicted gap.",
+  "primary_metric": "Cost with fixed official public Alpha per-case time medians",
+  "official_public_used_for_training_or_selection": false,
+  "official_test": {
+    "cases": "0-99",
+    "seed": 20261011,
+    "cpu_threads": 2,
+    "device": "cpu",
+    "comparator": "v048_exact_geometry"
+  },
+  "budget": {
+    "qp_setup_seconds": 0.012,
+    "qp_seconds_per_block": 0.0014,
+    "exact_from_v048": true,
+    "extra_shape_seconds_per_block": 0.0018,
+    "shape_cost_gap": 0.007,
+    "repair_max_seconds": 0.045,
+    "repair_max_solve_fraction": 0.035,
+    "repair_rounds": 2,
+    "repair_targets_per_round": 12
+  },
+  "internal_evidence": {
+    "project/ml/initial_placement/experiments/versions/v049_timed_contact_repair/runs/20261202_internal36/summary.json": "4d4c879ce57199d42572e65cda65e1c4b268e3170c799cb56b6da62c9e9f0d4c"
+  },
+  "source_sha256": {
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/conic.py": "569b1ee4f0aa765f871f02ce79a81181c6578fe7f6d7abea5a1c3c6ad553f5cf",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/contact_repair.py": "66e78ff8bd7b7946058d6dc89002e293075587134a4d96369f073e585acf10c3",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/continuous.py": "90c24b7f4aa089ce81a69395f58154b30cc0d10b689076fcb806c761beb5b8af",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/geometry.py": "6dc11a9f2fba1248e0b39b5606fe00f657c84364f188878daea738e4df4d5402",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/input.py": "dba65e715bccf55fd6c290fe2787b407d67aae0bf69895cc8952722b36a925c2",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/kernels.py": "197bd80b157e7fd7fc172311df1c93a5fdb50824a9dbfe4737b62b854e4f618f",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/legalize.py": "b766b26759cbad5808b7a0a4f03395372685247b5ab76d005d46c7e7ae8691e1",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/loss.py": "e759bd45efd8033963069f409f99e0c5de3b2d31e91e64437e2cd4dd73c9bc90",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/model.py": "449eb33e9acd5641cd6ad1d4185cdd93ef1f1d70796086b0525e76b3a1febd1e",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/my_optimizer.py": "ead8e6c5686f60fd20f972b6b431e01390cbb5c743769ab95e54af44ba8b24d7",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/neighborhood.py": "805c580c3f5c43dee782193193dafa4bf7b1bf16982b975e60960d2f51e0e583",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/output.py": "4096a45d271f39b3d290b227182c4194542c3ef4e17cc0e0b0266acf1a83ff95",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/polish.py": "eb8529820de6e541f651a7bb9fb171a74c605681c780eafc5fc01e6c2f18a071",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/proxy.py": "7bd372f015450b224b86aa48f22acad5cfd38b50c4acd24ce12277762373b134",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/PROXY_CALIBRATION.json": "7a72e5ef254d144b9a50d91566996260f4cd4bde2768c9d58609ba3a2f462dea",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/scanline.py": "e82a4694050ac2aee471d330d7d1b0609ceeb978ce3e81c804f561489ff678c5",
+    "project/ml/initial_placement/experiments/versions/v020_refined_reference/topology.py": "50e1e88fec786adb1883485cf6e774010d7a01b9194592990d89b439f6400f17",
+    "project/ml/initial_placement/experiments/versions/v044_shared_geometry_budget/polish.py": "c11d98f95c3f13649de0d69d8a05dfafb68d67919129c1f0d989205038da7ee5",
+    "project/ml/initial_placement/experiments/versions/v048_exact_geometry/geometry.py": "f09648f701fc02b0740bead72a275d815b03ddd0fbb2e68109ac0002b53491f7",
+    "project/ml/initial_placement/experiments/versions/v048_exact_geometry/sweep.py": "5ca574eea935eec41a9ed3db466db7288d6bd9aed83bc4447973cf14f4690e27",
+    "project/ml/initial_placement/experiments/versions/v049_timed_contact_repair/audit.py": "7c2facc37f5afc169c00faf443c4f819c58ca6e5877b40415e9117fd5c6a6279",
+    "project/ml/initial_placement/experiments/versions/v049_timed_contact_repair/geometry.py": "0de0e500449e541cd314ff1444f5ce5c35f0cac63e7494038031dfee244ef877",
+    "project/ml/initial_placement/experiments/versions/v049_timed_contact_repair/my_optimizer.py": "15fa542c3121c4c47259929d4b84880af1209898b4ae9efc641f0a16ae81da29",
+    "project/ml/initial_placement/experiments/versions/v049_timed_contact_repair/repair.py": "9a548d19693e852c68c012d3fc1f0c59eab135db28bd4f5e60a8687a567f3472",
+    "project/ml/layout_refinement/experiments/versions/v052_legalize_topology_geometry_ab/pipeline.py": "b40ec5e513e5dcec30ac7ddae9770d9d681e039518625e58f8142f4b0954e8d6"
+  },
+  "checkpoint_sha256": "1e86dd404d9c73c05cae7e4857dbbc9b269393b5276ecf2302ea16975a468393",
+  "checkpoint_sha256_by_role": {
+    "stage_one": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+  }
+}

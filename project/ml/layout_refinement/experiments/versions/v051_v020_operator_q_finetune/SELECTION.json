@@ -1,0 +1,22 @@
+{
+  "decision": "research candidate; do not replace v040 default",
+  "optimizer": "project/ml/initial_placement/experiments/versions/v040_v020_contacts/my_optimizer.py",
+  "parent_operator_q": "v048_operator_q/checkpoints/operator_q_20261125/model.pt",
+  "candidate_operator_q": "v051_v020_operator_q_finetune/checkpoints/20261125_v020_ft/model.pt",
+  "training_initial": "v020_refined_reference",
+  "official_public_used_for_training_or_selection": false,
+  "internal_evidence": [
+    "runs/20261125_internal_24_rerun/summary.json",
+    "runs/20261125_unseen_24/summary.json"
+  ],
+  "combined": {
+    "cases": 48,
+    "v020_weighted_cost": 1.300342513285895,
+    "parent_weighted_cost": 1.2847691198479962,
+    "finetuned_weighted_cost": 1.2846714468919904,
+    "finetuned_vs_parent_percent": 0.007602374192911723,
+    "finetuned_vs_parent_wins_ties_losses": [11, 34, 3],
+    "finite_hard_feasible": 48
+  },
+  "rationale": "The fine-tuned policy improves both internal cohorts relative to the selected v048 parent, but the weighted gain is only 0.0076% and is concentrated in a few cases. Keep v040 and v050 as the default; v051 is retained for further distribution-specific training or integration experiments."
+}

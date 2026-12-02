@@ -74,7 +74,7 @@ def main():
                     selected=members[start:start+8]
                     if len(selected)>1:flags[selected,2]=next_id;next_id+=1
         if args.mib_policy == 'compatible-partition':
-            from project.ml.initial_placement.experiments.versions.v005_neural_physics.geometry import shared_shapes
+            from project.ml.initial_placement.experiments.versions.v020_refined_reference.geometry import shared_shapes
             original=flags[:,2].clone()
             side=np.sqrt(areas.numpy())
             rectangles=np.column_stack((np.zeros((n,2)),side,side))

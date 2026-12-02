@@ -1,0 +1,57 @@
+{
+  "status": "experimental_not_adopted",
+  "public_data_used": false,
+  "tests": {
+    "passed": 266,
+    "errors": 4,
+    "error_note": "Full discovery reached 270 tests; four unrelated initial-placement tests could not import because the project .venv lacks optional osqp. All v043 and related refinement tests passed.",
+    "new_modules": [
+      "test_action_attention_refinement"
+    ]
+  },
+  "training": {
+    "cases": 6,
+    "ga_children_per_case": 4,
+    "episodes": 24,
+    "steps_per_episode": 5,
+    "warmstart_menus": 60,
+    "ppo_updates": 8,
+    "ranking_loss_weight": 0.5,
+    "terminal_rewards": {
+      "positive": 6,
+      "zero": 16,
+      "negative": 2,
+      "mean": 1.231781915
+    }
+  },
+  "checkpoint": {
+    "path": "checkpoints/action_attention_policy_v3_20261125.pt",
+    "sha256": "282504163b14da99e1960a2f4fac785f63adb70aa910631bfe3b5293a841d31a"
+  },
+  "p0w": {
+    "split": "validation",
+    "cases": 6,
+    "lp_cap": 28,
+    "ga_rl_improvement_only_population": {
+      "ga_raw_weighted": 1.2409562284,
+      "ga_rl_weighted": 1.2410382956,
+      "matched_ga_weighted": 1.2327767341,
+      "wins_ties_losses_vs_ga_raw": [1, 4, 1],
+      "p0w_sha256": "ca6c6f20319eb77218f1dce7e88db7b4e344dc297fffb350b93c53e101e6a30e"
+    },
+    "ga_rl_archive_only": {
+      "ga_raw_weighted": 1.2409562284,
+      "ga_rl_weighted": 1.2410386174,
+      "matched_ga_weighted": 1.2327767341,
+      "wins_ties_losses_vs_ga_raw": [0, 5, 1],
+      "p0w_sha256": "c36d66a87ff2060659a822584bee95ed9096304d748954ebf84af55d610afc69"
+    }
+  },
+  "artifacts": {
+    "design": "DESIGN.md",
+    "results": "RESULTS.md",
+    "reference_notes": "REFERENCE_NOTES.md",
+    "selection": "SELECTION.json",
+    "audit": "audit_p0w.py"
+  }
+}

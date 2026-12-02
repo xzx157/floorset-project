@@ -1,0 +1,13 @@
+{
+  "checkpoint": "checkpoints/retrain_20261124/final.npz",
+  "checkpoint_sha256": "03115578e96b73a590eedf8066fe90b72bc44340515845fc7e553e4679eb53c3",
+  "adopt_as_default": false,
+  "default_unchanged": "v032_deferred_quality",
+  "reason": "Limited internal samples and one training seed; experimental checkpoints are preserved without replacing the reference entry.",
+  "policy_role": "original topology search ranking",
+  "inference_implementation": "unchanged v015 GuidedTopologyRefiner",
+  "public_data_used_for_selection": false,
+  "source_sha256": {
+    "train.py": "d1e230d8876cb519a1b9012235852c7bbf3fa47ee18638ff27472e3f6e2c28b3"
+  }
+}

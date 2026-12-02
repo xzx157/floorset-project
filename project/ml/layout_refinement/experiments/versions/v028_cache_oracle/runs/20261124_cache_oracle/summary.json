@@ -1,0 +1,23 @@
+{
+  "status": "coverage_gap_identified",
+  "groupflow_used": false,
+  "pairs": 18,
+  "validated_cases": 6,
+  "basket_size": 32,
+  "evaluated_candidates": 576,
+  "aggregate": {
+    "raw6": 1.8241282940196852,
+    "actor6": 1.8241282940196852,
+    "basket_oracle": 1.8238679306425254
+  },
+  "coverage": {
+    "raw6_misses_oracle": 2,
+    "outside_raw6_improves": 2,
+    "actor6_matches_oracle": 16,
+    "actor6_beats_raw6": 0,
+    "oracle_basket_source": {
+      "raw": 16,
+      "raw_span": 2
+    }
+  }
+}

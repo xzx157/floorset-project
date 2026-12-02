@@ -1,0 +1,33 @@
+{
+  "status": "experimental_do_not_replace_v032",
+  "decision_frozen_before_public": true,
+  "reason": "The independent budget-conditioned candidate ranking did not improve; retain the new allocator and forecast as an experimental entry. Timed results are separate evidence and do not select model weights.",
+  "ppo_retrained": false,
+  "ppo_training_version": "v010_soft_observation",
+  "unit_tests_passed": 87,
+  "source_sha256": {
+    "project\\ml\\layout_refinement\\experiments\\versions\\v016_work_control\\engine.py": "9ca238742e28e98f81d43a21852d14050239d9b742176db9f4c9081af1017d92",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v016_work_control\\greedy.py": "bcee250d8cbef17f04d08e9d0a721cf16297e42bf5cabae33312393d5e303f3b",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v016_work_control\\model.py": "d719d54084cb6db7e9dc67a45032bd56361d5407e43c39058484e110ce1039dc",
+    "project\\ml\\layout_refinement\\experiments\\versions\\v016_work_control\\sizing.py": "642e20f689e4d9fe535d9249abdf8c20a025c419fae7524faeaa2172fae2d02d",
+    "project\\ml\\initial_placement\\experiments\\versions\\v033_budgeted_quality\\my_optimizer.py": "7a30f9c02109a6532746780a1e6aa28f95c1e4d3b3f516907298477f697352d2"
+  },
+  "checkpoint_sha256": {
+    "actor": "8b91138141e8f84bc55f8524cc20c22bf21a727b3c49e48dadc9511a9edea092",
+    "references": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "budget_model": "a01621c04c790c5414549b552d73f5444b8cfe26a8351137d6b9869270c73060"
+  },
+  "entry_config": {
+    "initial_cap": 4,
+    "initial_time_fraction": 0.25,
+    "final_cap": 16,
+    "fast_scores": 512,
+    "screen_fraction": 0.35,
+    "max_seconds": 10.0,
+    "max_sizing_evaluations": 7
+  },
+  "evidence": {
+    "fixed_work_sha256": "2dbfaac477adbaee84395c5613a8274bccc9402c6be946c5d84c4bd5a0bdba70",
+    "model_report_sha256": "d37f05c2f291041234cecdee1c93f864cec3ff87a49039fb348ab9c0975c1672"
+  }
+}

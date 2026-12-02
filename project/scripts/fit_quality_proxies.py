@@ -16,7 +16,7 @@ from project.ml.initial_placement.transformer_dataset import LayoutDataset
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--version',default='v017_reference_guided')
+    parser.add_argument('--version',default='v020_refined_reference')
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
     if args.output.exists() or not args.output.resolve().is_relative_to(ROOT/'project'):

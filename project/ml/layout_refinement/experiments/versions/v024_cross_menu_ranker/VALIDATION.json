@@ -1,0 +1,41 @@
+{
+  "status": "cross_menu_not_adopted",
+  "groupflow_used": false,
+  "post_quality_model_used": false,
+  "ranking_validation": {
+    "groups": 12,
+    "candidates_per_group": 24,
+    "uniform_pairwise_regret": 0.0059087519,
+    "uniform_pairwise_accuracy": 0.7846,
+    "uniform_both_regret": 0.0059029308,
+    "uniform_both_accuracy": 0.7899
+  },
+  "p0f": {
+    "pairs": 18,
+    "raw": 1.8241282940,
+    "local_pairwise": 1.8240060612,
+    "cross_actor_1": 1.8241282940,
+    "cross_actor_2": 1.8241282940,
+    "hybrid": 1.8240060612
+  },
+  "checks": {
+    "cross_menu_contracts": {
+      "passed": 4,
+      "failed": 0
+    },
+    "all_non_osqp_regression": {
+      "passed": 210,
+      "failed": 0,
+      "excluded_legacy_osqp_modules": [
+        "test_transformer.py",
+        "test_shape_neighborhood.py",
+        "test_fast_kernels.py",
+        "test_guarded_polish.py"
+      ]
+    }
+  },
+  "artifacts": {
+    "results": "RESULTS.md",
+    "summary": "runs/20261124_cross_menu_dev/summary.json"
+  }
+}

@@ -1,0 +1,381 @@
+{
+  "cases": 96,
+  "validation_groups": [
+    "e2e9e6812e55752a:67",
+    "e2e9e6812e55752a:73",
+    "e2e9e6812e55752a:77",
+    "e2e9e6812e55752a:104",
+    "de1e37202b10ccde:54",
+    "de1e37202b10ccde:59",
+    "de1e37202b10ccde:66",
+    "de1e37202b10ccde:76",
+    "f2e41cea45f6b684:47",
+    "f2e41cea45f6b684:71",
+    "f2e41cea45f6b684:74",
+    "f2e41cea45f6b684:92",
+    "f72765a66d1deb88:2",
+    "f72765a66d1deb88:21",
+    "f72765a66d1deb88:92",
+    "f72765a66d1deb88:109",
+    "c33bf28e4aa0e9b4:16",
+    "c33bf28e4aa0e9b4:18",
+    "c33bf28e4aa0e9b4:26",
+    "c33bf28e4aa0e9b4:92",
+    "f8140922b525caba:12",
+    "f8140922b525caba:40",
+    "f8140922b525caba:43",
+    "f8140922b525caba:89",
+    "5f6f8a070f3c73dc:3",
+    "5f6f8a070f3c73dc:10",
+    "5f6f8a070f3c73dc:15",
+    "5f6f8a070f3c73dc:39",
+    "de7bcdd83816e224:4",
+    "de7bcdd83816e224:31",
+    "de7bcdd83816e224:61",
+    "de7bcdd83816e224:85",
+    "c211db6fa51363f0:36",
+    "c211db6fa51363f0:88",
+    "c211db6fa51363f0:92",
+    "c211db6fa51363f0:107",
+    "a37e4e8a03ad3025:6",
+    "a37e4e8a03ad3025:25",
+    "a37e4e8a03ad3025:34",
+    "a37e4e8a03ad3025:100",
+    "e07dde9a496e0de0:17",
+    "e07dde9a496e0de0:41",
+    "e07dde9a496e0de0:79",
+    "e07dde9a496e0de0:96",
+    "e8f4b87d3615936a:46",
+    "e8f4b87d3615936a:63",
+    "e8f4b87d3615936a:76",
+    "e8f4b87d3615936a:81",
+    "c88462441d827fa9:2",
+    "c88462441d827fa9:6",
+    "c88462441d827fa9:79",
+    "c88462441d827fa9:110",
+    "ff69d111db7353ee:32",
+    "ff69d111db7353ee:39",
+    "ff69d111db7353ee:46",
+    "ff69d111db7353ee:69",
+    "de06436db68ce938:28",
+    "de06436db68ce938:54",
+    "de06436db68ce938:87",
+    "de06436db68ce938:99",
+    "981892d5391e1578:9",
+    "981892d5391e1578:25",
+    "981892d5391e1578:44",
+    "981892d5391e1578:52",
+    "ea6eeb09ef3f11f8:17",
+    "ea6eeb09ef3f11f8:35",
+    "ea6eeb09ef3f11f8:40",
+    "ea6eeb09ef3f11f8:82",
+    "c998d2d210a3aa94:13",
+    "c998d2d210a3aa94:17",
+    "c998d2d210a3aa94:69",
+    "c998d2d210a3aa94:83",
+    "c6811a8f6e8bb74c:13",
+    "c6811a8f6e8bb74c:18",
+    "c6811a8f6e8bb74c:47",
+    "c6811a8f6e8bb74c:104",
+    "c87a3d96685d7e51:7",
+    "c87a3d96685d7e51:36",
+    "c87a3d96685d7e51:54",
+    "c87a3d96685d7e51:77",
+    "efaf22fc7e4e7b98:11",
+    "efaf22fc7e4e7b98:30",
+    "efaf22fc7e4e7b98:92",
+    "efaf22fc7e4e7b98:105",
+    "de3b8fb72afda4ba:9",
+    "de3b8fb72afda4ba:21",
+    "de3b8fb72afda4ba:31",
+    "de3b8fb72afda4ba:44",
+    "ddcf54e145738502:20",
+    "ddcf54e145738502:45",
+    "ddcf54e145738502:74",
+    "ddcf54e145738502:94",
+    "f4481a3f3dd4177c:3",
+    "f4481a3f3dd4177c:40",
+    "f4481a3f3dd4177c:57",
+    "f4481a3f3dd4177c:73"
+  ],
+  "source": {
+    "initial": "transformer_legalize_only/v1",
+    "split": "validation",
+    "device": "cpu",
+    "stage_one_checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+    "legalizer_entry_sha256": "b40ec5e513e5dcec30ac7ddae9770d9d681e039518625e58f8142f4b0954e8d6",
+    "manifest_sha256": "ba49d19b72d93bf0ca5e89b889c02772f1211e087e4b4e7e71c544b43d79068a",
+    "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d"
+  },
+  "fit_summary_sha256": "19e2e66a40fa42114b713e55503ada49e6a2d03f7a104476191c5d0ee4635c9c",
+  "training_replay_sha256": "9d02f443900dc2b2ec550234349219a84d412ec59e38bfc947064eea14bbbbaa",
+  "validation_replay_sha256": "35be6c5c6ffddd0f35f5f759310f083f05efc8e121b235da63eb7b2635641fb7",
+  "figure_sha256": "4878ff241a50c147f10907c10d26b2ecaeecc59baea2184f96b8a7e87f7003c7",
+  "selected": "mlp8_72",
+  "summary": {
+    "direct": {
+      "weighted": 1.2161486829926662,
+      "relative_cost_vs_greedy_percent": -0.01108261734787952,
+      "ci95_vs_greedy_percent": [
+        -0.07565980450239151,
+        0.05509394371501384
+      ],
+      "wins_ties_losses_vs_greedy": [
+        16,
+        66,
+        14
+      ]
+    },
+    "menu_stop": {
+      "weighted": 1.2167091670511538,
+      "relative_cost_vs_greedy_percent": 0.03499907891355569,
+      "ci95_vs_greedy_percent": [
+        0.004666645523516699,
+        0.07008170932062185
+      ],
+      "wins_ties_losses_vs_greedy": [
+        1,
+        89,
+        6
+      ]
+    },
+    "greedy_one": {
+      "weighted": 1.2162834790365133,
+      "relative_cost_vs_greedy_percent": 0.0,
+      "ci95_vs_greedy_percent": [
+        0.0,
+        0.0
+      ],
+      "wins_ties_losses_vs_greedy": [
+        0,
+        96,
+        0
+      ]
+    },
+    "greedy_two": {
+      "weighted": 1.2160362187084492,
+      "relative_cost_vs_greedy_percent": -0.02032916933640827,
+      "ci95_vs_greedy_percent": [
+        -0.07153031151272082,
+        0.016305000849253792
+      ],
+      "wins_ties_losses_vs_greedy": [
+        5,
+        89,
+        2
+      ]
+    },
+    "oracle_one": {
+      "weighted": 1.2156274418911,
+      "relative_cost_vs_greedy_percent": -0.053937848924257015,
+      "ci95_vs_greedy_percent": [
+        -0.16137583006677725,
+        0.0
+      ],
+      "wins_ties_losses_vs_greedy": [
+        2,
+        94,
+        0
+      ]
+    },
+    "oracle_two": {
+      "weighted": 1.215296142577587,
+      "relative_cost_vs_greedy_percent": -0.08117650826832135,
+      "ci95_vs_greedy_percent": [
+        -0.18811092590203693,
+        -0.000327609081642033
+      ],
+      "wins_ties_losses_vs_greedy": [
+        4,
+        92,
+        0
+      ]
+    },
+    "ridge_72": {
+      "weighted": 1.2167091670511538,
+      "relative_cost_vs_greedy_percent": 0.03499907891355569,
+      "ci95_vs_greedy_percent": [
+        0.004666645523516699,
+        0.07008170932062185
+      ],
+      "wins_ties_losses_vs_greedy": [
+        1,
+        89,
+        6
+      ],
+      "capacity": "ridge",
+      "fit_cases": 72,
+      "calibration": {
+        "threshold": null,
+        "weighted": 1.3121342204109965,
+        "moves": 0
+      },
+      "sha256": "00d79ec77c94fba00039b14dbbcfa51032a8fd84cc428c2cf0542b612db22969",
+      "pairs": 10,
+      "positive_pairs": 5,
+      "negative_pairs": 1,
+      "params": 23,
+      "supported": [
+        "boundary",
+        "grouping"
+      ],
+      "target_cap_percent": 0.5331698093991125,
+      "validation_moves": 0
+    },
+    "mlp8_72": {
+      "weighted": 1.2164548553494376,
+      "relative_cost_vs_greedy_percent": 0.014090162028668196,
+      "ci95_vs_greedy_percent": [
+        -0.00037891012315882183,
+        0.03407481975159943
+      ],
+      "wins_ties_losses_vs_greedy": [
+        1,
+        92,
+        3
+      ],
+      "capacity": "mlp8",
+      "fit_cases": 72,
+      "calibration": {
+        "threshold": 1.005516754637309,
+        "weighted": 1.3115018233915814,
+        "moves": 2
+      },
+      "sha256": "8f5e0fa75ca974806e95513b49b9ae88e24332ab1c3d059c800d7ae34af13f8b",
+      "pairs": 10,
+      "positive_pairs": 5,
+      "negative_pairs": 1,
+      "params": 193,
+      "supported": [
+        "boundary",
+        "grouping"
+      ],
+      "target_cap_percent": 0.5331698093991125,
+      "validation_moves": 3
+    },
+    "ridge_144": {
+      "weighted": 1.2167091670511538,
+      "relative_cost_vs_greedy_percent": 0.03499907891355569,
+      "ci95_vs_greedy_percent": [
+        0.004666645523516699,
+        0.07008170932062185
+      ],
+      "wins_ties_losses_vs_greedy": [
+        1,
+        89,
+        6
+      ],
+      "capacity": "ridge",
+      "fit_cases": 144,
+      "calibration": {
+        "threshold": null,
+        "weighted": 1.3121342204109965,
+        "moves": 0
+      },
+      "sha256": "7e4b4ce72031b2386d9248a1b2792c90488ac44c44f138669f33a365d6f7d044",
+      "pairs": 20,
+      "positive_pairs": 9,
+      "negative_pairs": 5,
+      "params": 23,
+      "supported": [
+        "boundary",
+        "grouping"
+      ],
+      "target_cap_percent": 0.7346009958422848,
+      "validation_moves": 0
+    },
+    "mlp8_144": {
+      "weighted": 1.216587087904238,
+      "relative_cost_vs_greedy_percent": 0.024962015266805082,
+      "ci95_vs_greedy_percent": [
+        0.0,
+        0.05728038617686836
+      ],
+      "wins_ties_losses_vs_greedy": [
+        1,
+        92,
+        3
+      ],
+      "capacity": "mlp8",
+      "fit_cases": 144,
+      "calibration": {
+        "threshold": 0.6235756212960617,
+        "weighted": 1.3121300935403033,
+        "moves": 2
+      },
+      "sha256": "4e024cb8404bc72ebb135d3f9790ad29c181126260229c552fd68c7ac82b29cb",
+      "pairs": 20,
+      "positive_pairs": 9,
+      "negative_pairs": 5,
+      "params": 193,
+      "supported": [
+        "boundary",
+        "grouping"
+      ],
+      "target_cap_percent": 0.7346009958422848,
+      "validation_moves": 3
+    },
+    "ridge_216": {
+      "weighted": 1.2167091670511538,
+      "relative_cost_vs_greedy_percent": 0.03499907891355569,
+      "ci95_vs_greedy_percent": [
+        0.004666645523516699,
+        0.07008170932062185
+      ],
+      "wins_ties_losses_vs_greedy": [
+        1,
+        89,
+        6
+      ],
+      "capacity": "ridge",
+      "fit_cases": 216,
+      "calibration": {
+        "threshold": null,
+        "weighted": 1.3121342204109965,
+        "moves": 0
+      },
+      "sha256": "0133d45558601f65de39d66eb880f26f9de153d57f775638b80e481defeb052d",
+      "pairs": 40,
+      "positive_pairs": 21,
+      "negative_pairs": 9,
+      "params": 23,
+      "supported": [
+        "boundary",
+        "grouping"
+      ],
+      "target_cap_percent": 1.0781405260909283,
+      "validation_moves": 0
+    },
+    "mlp8_216": {
+      "weighted": 1.2167091670511538,
+      "relative_cost_vs_greedy_percent": 0.03499907891355569,
+      "ci95_vs_greedy_percent": [
+        0.004666645523516699,
+        0.07008170932062185
+      ],
+      "wins_ties_losses_vs_greedy": [
+        1,
+        89,
+        6
+      ],
+      "capacity": "mlp8",
+      "fit_cases": 216,
+      "calibration": {
+        "threshold": null,
+        "weighted": 1.3121342204109965,
+        "moves": 0
+      },
+      "sha256": "cb64ce4c0302635d5b96b455d2dfa444ca5e42c4fc8bc06036e529b61a11f860",
+      "pairs": 40,
+      "positive_pairs": 21,
+      "negative_pairs": 9,
+      "params": 193,
+      "supported": [
+        "boundary",
+        "grouping"
+      ],
+      "target_cap_percent": 1.0781405260909283,
+      "validation_moves": 0
+    }
+  }
+}

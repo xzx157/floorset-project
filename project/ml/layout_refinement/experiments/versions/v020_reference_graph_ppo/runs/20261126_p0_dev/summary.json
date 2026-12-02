@@ -1,0 +1,38 @@
+{
+  "status": "p0b_not_accepted",
+  "scope": "reference-only internal development smoke",
+  "groupflow_used": false,
+  "cases": 6,
+  "blocks": [21, 40, 60, 80, 101, 120],
+  "p0b_search_seeds": [20261127, 20261128, 20261129],
+  "configuration": {
+    "fast_scores": 256,
+    "proposals": 32,
+    "lp_trials": 4,
+    "oracle_candidates": 12,
+    "top_k": 6,
+    "official_runtime_factor": 1.0
+  },
+  "p0a": {
+    "raw_top1": 1.6177598604,
+    "raw_topk": 1.5770011190,
+    "random_topk": 1.6179341201,
+    "oracle_topk": 1.5770011190
+  },
+  "p0b": {
+    "raw": 1.5732379141,
+    "actor": 1.5787306421,
+    "random": 1.5622502133,
+    "oracle": 1.5429399312,
+    "actor_vs_raw_percent": 0.3479,
+    "oracle_gain_vs_actor_percent": 2.2671,
+    "graph_changed": 18,
+    "final_changed": 12,
+    "pairs": 18
+  },
+  "hashes": {
+    "baseline_actor": "c518fd62ea8ee6ac7f49f2b4240dff648649b0842c3a8e4ca00483a321a91031",
+    "trained_actor": "013ca33a4276f9f8196927eceb669629dc3a5cfa514c06ade534b8ef089c9d05",
+    "reference_model": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f"
+  }
+}

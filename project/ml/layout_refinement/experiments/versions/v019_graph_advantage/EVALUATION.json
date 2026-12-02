@@ -1,0 +1,183 @@
+{
+  "source": {
+    "version": "v002_groupflow",
+    "optimizer_sha256": "e1c8a335059285c8625fc5b2002eaa842a531ac56109ae7769418c0fbecb9f44",
+    "split": "validation",
+    "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d"
+  },
+  "seeds": [
+    0
+  ],
+  "sample_seed": 2026112408,
+  "per_scale": 2,
+  "fixed": true,
+  "policy_sha256": {
+    "v032": "8b91138141e8f84bc55f8524cc20c22bf21a727b3c49e48dadc9511a9edea092",
+    "v018": "79f9fab51fa042f989cf17ca6381af35e278ddba361d304940066788f116c793",
+    "v019": "03115578e96b73a590eedf8066fe90b72bc44340515845fc7e553e4679eb53c3"
+  },
+  "reference_sha256": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+  "forest_sha256": "b7f1069b1fae8ed70d6dfb0d25bf00aa79f9bf19610b99d28ab573532548c23a",
+  "inference_implementation": "unchanged_v015_GuidedTopologyRefiner",
+  "source_sha256": "8999b4a540affc809879a2cc9496b08e13d529c0cfd8475fbaa72ff64167ffdd",
+  "aggregate": {
+    "v032": {
+      "cost": 4.058951734773834,
+      "runs": 12,
+      "feasible": 12,
+      "lp_calls": 1344,
+      "size_trials": 43428,
+      "fast_scores": 49152,
+      "fixed_complete": 12,
+      "seconds": 157.0464898000355
+    },
+    "no_actor": {
+      "cost": 4.023666531388918,
+      "runs": 12,
+      "feasible": 12,
+      "lp_calls": 1344,
+      "size_trials": 43428,
+      "fast_scores": 49152,
+      "fixed_complete": 12,
+      "seconds": 157.40878120012349
+    },
+    "v018": {
+      "cost": 4.01774817793707,
+      "runs": 12,
+      "feasible": 12,
+      "lp_calls": 1344,
+      "size_trials": 43428,
+      "fast_scores": 49152,
+      "fixed_complete": 12,
+      "seconds": 159.99656410014722
+    },
+    "v019": {
+      "cost": 4.061788943801311,
+      "runs": 12,
+      "feasible": 12,
+      "lp_calls": 1344,
+      "size_trials": 43428,
+      "fast_scores": 49152,
+      "fixed_complete": 12,
+      "seconds": 163.11676559998887
+    }
+  },
+  "pairs": [
+    {
+      "baseline": "v032",
+      "candidate": "v019",
+      "relative_percent": 0.06990004348093048,
+      "wins": 2,
+      "ties": 8,
+      "losses": 2,
+      "problem_clusters": 12,
+      "bootstrap95_relative_percent": [
+        -0.01822543439241514,
+        0.1490335568187101
+      ]
+    },
+    {
+      "baseline": "no_actor",
+      "candidate": "v019",
+      "relative_percent": 0.947454569482753,
+      "wins": 5,
+      "ties": 5,
+      "losses": 2,
+      "problem_clusters": 12,
+      "bootstrap95_relative_percent": [
+        -1.6653361837499265,
+        2.6125684364438557
+      ]
+    },
+    {
+      "baseline": "v018",
+      "candidate": "v019",
+      "relative_percent": 1.096155456085679,
+      "wins": 1,
+      "ties": 6,
+      "losses": 5,
+      "problem_clusters": 12,
+      "bootstrap95_relative_percent": [
+        7.067608926214497e-05,
+        2.824903531294466
+      ]
+    }
+  ],
+  "summary_sha256": "684390d8239f7e3a0d3b13a575a3b4c48adce1b6eee76c08c9c582016da487e9",
+  "initial_shared": true,
+  "evaluation_groups": [
+    "a37e4e8a03ad3025f5023a7dee850c8051893014452135fab5af3dfa6e81347b:30",
+    "a37e4e8a03ad3025f5023a7dee850c8051893014452135fab5af3dfa6e81347b:62",
+    "d17208012afe4417412c7f79e36e20f54b4a8bc2f21513deebaedfa440327f2e:39",
+    "d17208012afe4417412c7f79e36e20f54b4a8bc2f21513deebaedfa440327f2e:98",
+    "e2e9e6812e55752af73d9152226cebb41f0ce722041a96335174ffa76e7b7d79:44",
+    "e2e9e6812e55752af73d9152226cebb41f0ce722041a96335174ffa76e7b7d79:67",
+    "e360103701ec50b173cf737289ae4d3fd4d91f5737b626f1510c436e77874f8d:6",
+    "e360103701ec50b173cf737289ae4d3fd4d91f5737b626f1510c436e77874f8d:83",
+    "f4481a3f3dd4177cdcc0ad4ab9fcf87de0f06c155b399d684762cb33dcebce24:0",
+    "f4481a3f3dd4177cdcc0ad4ab9fcf87de0f06c155b399d684762cb33dcebce24:33",
+    "f64ebdc632280dbf5632975226431902cfe47e77a08b6cb14a1a47d56a99f2f3:29",
+    "f64ebdc632280dbf5632975226431902cfe47e77a08b6cb14a1a47d56a99f2f3:85"
+  ],
+  "training_group_overlap": 0,
+  "overlap_with_prior_test_groups": {
+    "graph_ppo_fixed_20261124": 1,
+    "graph_ppo_timed_20261124": 0,
+    "selection_v017_vs_v032_20261124": 0
+  },
+  "nonoverlapping_subset": {
+    "note": "Post-hoc overlap audit; primary results retain all preregistered cases. This subset excludes the three listed earlier evaluations, not every historical validation use.",
+    "runs": 11,
+    "aggregate": {
+      "v032": 4.44787439778274,
+      "no_actor": 4.361172594566521,
+      "v018": 4.447833275671405,
+      "v019": 4.452605009528231
+    },
+    "pairs": [
+      {
+        "baseline": "v032",
+        "candidate": "v019",
+        "relative_percent": 0.10635668461880243,
+        "wins": 2,
+        "ties": 7,
+        "losses": 2,
+        "problem_clusters": 11,
+        "bootstrap95_relative_percent": [
+          -0.05446439994249957,
+          0.2611717862143165
+        ]
+      },
+      {
+        "baseline": "no_actor",
+        "candidate": "v019",
+        "relative_percent": 2.09650989450918,
+        "wins": 4,
+        "ties": 5,
+        "losses": 2,
+        "problem_clusters": 11,
+        "bootstrap95_relative_percent": [
+          -2.794531979885954,
+          2.715251828176003
+        ]
+      },
+      {
+        "baseline": "v018",
+        "candidate": "v019",
+        "relative_percent": 0.10728221048497133,
+        "wins": 1,
+        "ties": 6,
+        "losses": 4,
+        "problem_clusters": 11,
+        "bootstrap95_relative_percent": [
+          -0.05353157820306653,
+          0.280768027401126
+        ]
+      }
+    ]
+  },
+  "graph_changes_vs_v032": {
+    "v018": 10,
+    "v019": 11
+  }
+}

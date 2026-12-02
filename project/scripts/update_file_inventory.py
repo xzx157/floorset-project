@@ -76,6 +76,45 @@ DESCRIPTIONS = {
     'select_checkpoint.py': '干净内部验证集上的检查点复核',
     'audit_data_split.py': '原始样本级重复/共享几何及公开重合审计',
     'audit_ppo.py': '冻结策略、梯度、动作分布与等预算随机对照的内部审计',
+    'audit_p0.py': '无GroupFlow参考初值的候选oracle、动作收益和多搜索种子P0审计',
+    'audit_p0c.py': '固定LP比较stock/coverage raw与普通/强化Actor的P0C审计',
+    'audit_p0d.py': '固定LP比较raw、旧Actor和结构观测新Actor的P0D审计',
+    'audit_p0e.py': '固定LP比较raw、旧Actor、排序监督Actor和监督后PPO的P0E审计',
+    'audit_p0f.py': '固定LP比较raw、局部Actor、跨菜单1/2名额和混合入围的P0F审计',
+    'audit_entropy.py': '不同PPO熵系数的排序、策略熵和固定LP最终布局审计',
+    'audit_p0g.py': '同一局部Actor的1/2/3个最终入围名额固定LP审计',
+    'coverage.py': '多样几何入围窗口和可配置强Actor图搜索控制',
+    'deep_labels.py': '多父节点深度监督、来源覆盖和真实post-sizing候选标签',
+    'collect_deep.py': '跨深度父菜单的深层排序标签采集入口',
+    'train_deep.py': '浅层与深层标签合并的跨菜单质量排序训练',
+    'audit_p0h.py': 'raw、局部、浅层和深层跨菜单入围固定LP审计',
+    'basket.py': 'raw/Actor/动作来源/深度/分位确定性候选入篮',
+    'audit_p0i.py': '固定搜索图的32候选sampled oracle覆盖审计',
+    'tail_data.py': '完整raw缓存分位候选及真实post-sizing标签',
+    'collect_tail.py': '训练与验证尾部候选标签采集入口',
+    'tail_ranking.py': '保留全缓存raw排名的硬负样本pairwise训练',
+    'train_tail.py': '尾部硬负样本Actor训练和验证选择',
+    'tail_value.py': '显式全缓存raw排名恢复评分与校准分类器',
+    'train_tail_value.py': '尾部恢复评分拟合和独立验证',
+    'train_tail_classifier.py': '尾部恢复概率训练与阈值校准',
+    'audit_p0j.py': 'raw、直接Actor及尾部恢复模型的固定LP审计',
+    'audit_p0k.py': '等实际LP的raw优先、随机拓扑与纯尺寸控制审计',
+    'audit_p0l.py': '等28LP的多父节点扩展与粗筛精评对照',
+    'audit_p0m.py': 'raw、Actor、线性和上下文神经候选恢复对照',
+    'ranker.py': '候选上下文神经MLP、排序训练和验证指标',
+    'trajectory.py': '连续局部搜索邻居精评、即时奖励和状态转移',
+    'q_model.py': '候选Q网络、replay、目标网络和Bellman训练',
+    'audit_p0n.py': 'raw、Q最终名额与Q控制图搜索固定LP审计',
+    'audit_p0o.py': 'GroupFlow初值、固定尺寸及拓扑/Q搜索的等LP放大对照',
+    'random_start.py': '无目标硬合法ECBL随机游走起点生成',
+    'audit_p0p.py': 'GroupFlow、参考搜索和16/64步随机起点等LP对照',
+    'observation.py': 'v3菜单结构Actor观测、v2迁移和raw边际奖励',
+    'labels.py': '参考扰动菜单的候选分层选择和真实post-sizing标签',
+    'ranking.py': 'pairwise/listwise Actor梯度、更新和排序验证指标',
+    'train_ranker.py': '按内部验证菜单选择post-sizing排序监督检查点',
+    'finetune_ppo.py': '从排序监督Actor继续raw边际PPO微调',
+    'cross_ranking.py': '同题跨菜单候选标签、训练和排序验证指标',
+    'train_cross.py': '跨菜单pairwise/listwise Actor训练和检查点选择',
     'benchmark_soft_observation.py': '旧新PPO同初值、预算和种子的内部布局效果对照',
     'plot_soft_observation.py': '配对布局的最大改善、最大回退与大规模图示',
     'SOFT_OBSERVATION_EVALUATION_20261123.md': '新版PPO双种子质量、软约束、时间与布局对照结果',
@@ -92,6 +131,30 @@ DESCRIPTIONS = {
     'fit_bounded_post_quality.py': '训练整题留出选择有界树预测及分歧惩罚',
     'benchmark_bounded_quality.py': '校准原始评分与有界质量预测的配对内部对照',
     'benchmark_deferred_quality.py': '原始前沿搜索后预测入围的配对内部对照',
+    'engine.py': '固定工作量搜索、LP前缀及限时预算调度',
+    'benchmark_work_control.py': '固定拓扑、无Actor和Actor搜索的等实际LP多题对照',
+    'collect_budgeted_quality.py': '完整拓扑、原始几何及1/2/4/8/16次LP前缀采集',
+    'fit_budgeted_quality.py': '按完整训练题选择预算条件树模型并独立验证',
+    'benchmark_budgeted_quality.py': '旧入口、预算调度及预算预测的重复限时比较',
+    'analyze_work_control.py': '多种子配对成本与按原始题聚类的bootstrap统计',
+    'RL_QUALITY_BUDGET_V2.md': '计划LP数条件输入、前缀目标和实际工作量计数协议',
+    'FIXED_WORK.json': '三方法等实际LP量对照、聚类区间和完整性审计',
+    'TIMED_WORK.json': '独立限时对照、实际LP量及配对聚类统计',
+    'collect_selection_ppo.py': '全候选真实LP结果和无未来标签输入的选择PPO训练表',
+    'evaluate_selection_ppo.py': '训练内选权重后独立对照原始、随机、监督与PPO选择',
+    'benchmark_selection_ppo.py': '新PPO、监督热启动及原始排序的实际等LP布局对照',
+    'summarize_selection_ppo.py': '真实几何监督、PPO交互及成对布局的完整性汇总',
+    'compare_selection_previous.py': '补齐v017与原v032的同初值同实际工作量直接对照',
+    'benchmark_graph_ppo.py': '原推理实现内比较旧Actor、关闭Actor及重训拓扑Actor',
+    'benchmark_graph_advantage.py': '新题比较原Actor、关闭Actor及两轮同职责重训权重',
+    'summarize_graph_retraining.py': '核验物理工作量及源指纹，汇总模型与公开前冻结决定',
+    'GRAPH_PPO_RETRAIN_20261124.md': '纠正PPO职责迁移，汇总原拓扑Actor重训、对照及局限',
+    'test_graph_advantage.py': '训练控制变量不改变期望策略梯度的精确枚举检查',
+    'rollout.py': '按原分支图规则采样排名并以真实最终布局奖励训练',
+    'RL_GRAPH_TRAINING_V1.md': '保持13/36输入和拓扑搜索职责的图排名PPO训练协议',
+    'simulator.py': '仅在动作执行后揭示结果的反事实选择环境',
+    'RL_SELECTION_PPO_V1.md': '精评选择Actor/Critic、历史最优奖励及缓存交互计数协议',
+    'PPO_RETRAIN_20261124.md': '现有PPO失效原因、新任务对齐及独立重训方案',
     'ablate_deferred_quality.py': '相同拓扑缓存与固定LP/尺寸次数的质量预测隔离复核',
     'features.py': '允许输入与精评前原始拓扑的显式质量特征',
     'models.py': '质量回归/树集成模型及严格权重模式',
@@ -109,6 +172,104 @@ DESCRIPTIONS = {
 
 
 def describe(path):
+    if 'v055_topology_a_q' in path.parts:
+        roles = {
+            'cases.py': '冻结 Transformer 合法化输出及内部数据审计',
+            'search.py': 'ECBL 前沿调度和拓扑候选在 A 后的验收',
+            'policy.py': '训练动作支持掩码和有限步拟合 Q',
+            'train.py': '反事实拓扑展开和真实 A 回报拟合',
+            'audit.py': '同合法化初值、等预算调度对照和 A 耗时计入',
+        }
+        if path.name in roles:
+            return roles[path.name]
+    if path.name == 'RL_SEARCH_V7.md':
+        return 'Transformer 合法化、拓扑调度和终局几何 A 的交接协议'
+    if 'v054_context_a_ranker' in path.parts:
+        roles = {
+            'collection.py': '复用 CrossMenuEnvironment 与 45 维 Actor 特征，以 A Cost 标注拓扑候选',
+            'train.py': '复用 v032 ContextRanker 和 raw 安全槽，在 1024 beam 上训练 A-Cost 排序',
+            'evaluate.py': '冻结 holdout 上的原 ContextRanker 离线与端到端评价',
+            'SELECTION.json': '1024 beam + context2 集成候选、复用关系与未公开验收边界',
+        }
+        if path.name in roles:
+            return roles[path.name]
+    if 'v053_topology_a_ranker' in path.parts:
+        roles = {
+            'collection.py': '自建 v011 拓扑候选池与 A 最终 Cost 标签采集',
+            'ranker.py': '未复用已有 RL 的残差 MLP、线性模型和根安全门失败基线',
+            'train.py': '自建拓扑 A-Cost 排序器训练与冻结验证',
+            'evaluate.py': '自建排序器的新训练分片 holdout 评价',
+            'RESULTS.md': '自建 MLP top-1 回退与 oracle 空间分析',
+            'SELECTION.json': '自建排序器不采用并转向 v054 的决定',
+        }
+        if path.name in roles:
+            return roles[path.name]
+    if 'v052_legalize_topology_geometry_ab' in path.parts:
+        roles = {
+            'pipeline.py': 'Transformer 仅合法化、ECBL 拓扑筛选及两套最终几何器',
+            'audit.py': '相同合法化/拓扑输入上的 v020 与 v048+v050 几何 A/B',
+            'SELECTION.json': '最终几何选择、近等时预算与暂缓拓扑集成的决定',
+        }
+        if path.name in roles:
+            return roles[path.name]
+    if 'v051_v020_operator_q_finetune' in path.parts:
+        roles = {
+            'train.py': '从 v048 已选 Q 继续训练 v020 六邻域反事实转移',
+            'audit.py': 'v020、v048 父策略与 v051 微调策略的同初值配对',
+            'CHECKPOINTS.json': 'v020、父 Q、参考尺度与微调 Q 的角色和指纹',
+            'SELECTION.json': '48 题内部证据与不替换 v040 默认入口的决定',
+        }
+        if path.name in roles:
+            return roles[path.name]
+    if 'v049_axis_slack_q' in path.parts:
+        roles = {
+            'lp.py': '单轴位置、共享尺寸与线长的稀疏 LP',
+            'search.py': '单轴动作掩码、硬约束与参考无关质量验收',
+            'cases.py': '内部审计分片及冻结 v020 合法初值',
+            'policy.py': '横纵轴对称特征和拟合动作价值',
+            'train.py': '真实训练目标的反事实转移与离线拟合 Q',
+            'audit.py': '同初值固定顺序、一步模型及多步 Q 消融',
+        }
+        if path.name in roles:
+            return roles[path.name]
+    if 'v050_residual_contacts' in path.parts:
+        roles = {
+            'search.py': '贴边与分组接触面的自由区间、单块和双块重插入',
+            'audit.py': '同 v020 初值下单独修复和 v039 后续修复的配对',
+        }
+        if path.name in roles:
+            return roles[path.name]
+    if path.name == 'RL_SEARCH_V6.md':
+        return 'v020 残余贴边、分组、单轴精修及质量守卫'
+    if 'v048_operator_q' in path.parts:
+        roles = {
+            'moves.py': '实际矩形的扫描线落位、交换、线长和软违反评分',
+            'search.py': '固定 room LP 起点、邻域预算、状态转移及调度消融',
+            'policy.py': '掩码算子价值网络及冻结权重加载',
+            'cases.py': '受审计内部原始分片与 GroupFlow 初值',
+            'rewards.py': '用训练分片参考尺度重算已采集的奖励',
+            'train.py': '全可用邻域反事实回放与拟合 Q',
+            'audit.py': '同初值的调度消融与旧 ECBL 搜索对照',
+        }
+        if path.name in roles:
+            return roles[path.name]
+    if path.name == 'RL_SEARCH_V5.md':
+        return '实际矩形邻域、固定 room 初始 LP 和算子 Q 预算协议'
+    if path.name == 'requirements-test.txt':
+        return 'OSQP 0.6 compatibility dependency for legacy initial-placement tests'
+    if 'v018_graph_ppo' in path.parts or 'v019_graph_advantage' in path.parts:
+        roles={'train.py':'保留拓扑Actor职责、对齐实际搜索及最终尺寸评价的PPO训练',
+            'inference.py':'原GuidedTopologyRefiner与新奖励权重元数据的严格加载',
+            'rollout.py':'完整候选随机排序、原拓扑搜索规则与真实末端尺寸评价'}
+        if path.name in roles:return roles[path.name]
+    if 'v017_selection_ppo' in path.parts:
+        roles={'features.py':'Grouping/MIB/边界及墙松弛统计与预算上下文',
+            'policy.py':'94/178维选择Actor/Critic与严格新权重格式',
+            'train.py':'纯PPO、监督热启动及热启动后PPO的整题留出训练',
+            'search.py':'统一候选池、原始最佳保护和PPO真实精评调度'}
+        if path.name in roles:return roles[path.name]
+    if 'v016_work_control' in path.parts and path.name == 'model.py':
+        return '计划LP预算条件树模型的角色与目标加载校验'
     if path.name in DESCRIPTIONS: return DESCRIPTIONS[path.name]
     if path.name.startswith('test_'): return '对应算法与接口的自动检查'
     if path.suffix == '.json': return '具名实验、审计或性能证据与指纹'

@@ -1,0 +1,402 @@
+{
+  "source": {
+    "initial": "v002_groupflow",
+    "initial_sha256": "e1c8a335059285c8625fc5b2002eaa842a531ac56109ae7769418c0fbecb9f44",
+    "split": "validation",
+    "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d",
+    "dataset_manifest_sha256": "ba49d19b72d93bf0ca5e89b889c02772f1211e087e4b4e7e71c544b43d79068a"
+  },
+  "scales": [
+    21,
+    29,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    101,
+    110,
+    115,
+    120
+  ],
+  "per_scale": 3,
+  "seed": 2026112502,
+  "operator_config": {
+    "calls": 36,
+    "trials_per_call": 128,
+    "trial_budget": 2400,
+    "targets": 3,
+    "max_seconds": 3.0,
+    "root_lp": 4
+  },
+  "checkpoint_sha256": {
+    "reference": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "myopic": "0dc0fa9e0391b7cf02bb4d0c69e132202b003dc8a50af6999cf19ed9a7e4e8c0",
+    "q": "ab446030003d64dea20564f0471a4425192bc7ad80b9582418fcc9a581f946b2",
+    "stock_parent": "c518fd62ea8ee6ac7f49f2b4240dff648649b0842c3a8e4ca00483a321a91031",
+    "proposal_policy": "282504163b14da99e1960a2f4fac785f63adb70aa910631bfe3b5293a841d31a",
+    "proposal_selector": "b94bc9261b3d11f353bb458bcbae0c07762f8c871d08266f20efc5b6af903a6a"
+  },
+  "initialization_seconds": 0.27384679997339845,
+  "cases": 36,
+  "aggregate": {
+    "groupflow": {
+      "weighted_cost": 4.689109269841333,
+      "mean_cost": 3.6956975297131245,
+      "feasible": 36,
+      "mean_solve_seconds": 1.2614320333329185,
+      "mean_search_seconds": 0.0,
+      "mean_lp": 0.0,
+      "mean_candidates": 0.0,
+      "mean_scored": 0.0,
+      "mean_operator_calls": 0.0,
+      "operator_calls": {
+        "boundary": 0,
+        "grouping": 0,
+        "wire": 0,
+        "compact": 0,
+        "shape": 0,
+        "swap": 0
+      },
+      "win_tie_loss": {
+        "cycle": [
+          0,
+          0,
+          36
+        ],
+        "adaptive": [
+          0,
+          0,
+          36
+        ],
+        "myopic": [
+          0,
+          0,
+          36
+        ],
+        "q": [
+          0,
+          0,
+          36
+        ],
+        "stock_raw": [
+          0,
+          2,
+          34
+        ],
+        "proposal_ga": [
+          0,
+          5,
+          31
+        ]
+      }
+    },
+    "cycle": {
+      "weighted_cost": 4.042189376402634,
+      "mean_cost": 3.2356611855569453,
+      "feasible": 36,
+      "mean_solve_seconds": 1.457576799992239,
+      "mean_search_seconds": 0.19614476665932065,
+      "mean_lp": 3.611111111111111,
+      "mean_candidates": 2271.5833333333335,
+      "mean_scored": 2162.5555555555557,
+      "mean_operator_calls": 34.111111111111114,
+      "operator_calls": {
+        "boundary": 209,
+        "grouping": 118,
+        "wire": 303,
+        "compact": 206,
+        "shape": 199,
+        "swap": 193
+      },
+      "win_tie_loss": {
+        "groupflow": [
+          36,
+          0,
+          0
+        ],
+        "adaptive": [
+          15,
+          2,
+          19
+        ],
+        "myopic": [
+          17,
+          0,
+          19
+        ],
+        "q": [
+          16,
+          0,
+          20
+        ],
+        "stock_raw": [
+          26,
+          0,
+          10
+        ],
+        "proposal_ga": [
+          27,
+          0,
+          9
+        ]
+      }
+    },
+    "adaptive": {
+      "weighted_cost": 4.0342455583558205,
+      "mean_cost": 3.234832547768848,
+      "feasible": 36,
+      "mean_solve_seconds": 1.456252563883835,
+      "mean_search_seconds": 0.19482053055091658,
+      "mean_lp": 3.611111111111111,
+      "mean_candidates": 2266.6388888888887,
+      "mean_scored": 2178.1388888888887,
+      "mean_operator_calls": 33.583333333333336,
+      "operator_calls": {
+        "boundary": 371,
+        "grouping": 119,
+        "wire": 209,
+        "compact": 161,
+        "shape": 194,
+        "swap": 155
+      },
+      "win_tie_loss": {
+        "groupflow": [
+          36,
+          0,
+          0
+        ],
+        "cycle": [
+          19,
+          2,
+          15
+        ],
+        "myopic": [
+          21,
+          0,
+          15
+        ],
+        "q": [
+          16,
+          0,
+          20
+        ],
+        "stock_raw": [
+          25,
+          0,
+          11
+        ],
+        "proposal_ga": [
+          28,
+          0,
+          8
+        ]
+      }
+    },
+    "myopic": {
+      "weighted_cost": 4.1378764119447276,
+      "mean_cost": 3.257676214745571,
+      "feasible": 36,
+      "mean_solve_seconds": 1.4585292999917228,
+      "mean_search_seconds": 0.19709726665880428,
+      "mean_lp": 3.611111111111111,
+      "mean_candidates": 2213.25,
+      "mean_scored": 2148.222222222222,
+      "mean_operator_calls": 32.47222222222222,
+      "operator_calls": {
+        "boundary": 249,
+        "grouping": 229,
+        "wire": 312,
+        "compact": 40,
+        "shape": 225,
+        "swap": 114
+      },
+      "win_tie_loss": {
+        "groupflow": [
+          36,
+          0,
+          0
+        ],
+        "cycle": [
+          19,
+          0,
+          17
+        ],
+        "adaptive": [
+          15,
+          0,
+          21
+        ],
+        "q": [
+          15,
+          0,
+          21
+        ],
+        "stock_raw": [
+          26,
+          0,
+          10
+        ],
+        "proposal_ga": [
+          28,
+          0,
+          8
+        ]
+      }
+    },
+    "q": {
+      "weighted_cost": 3.998618934518199,
+      "mean_cost": 3.22425477574501,
+      "feasible": 36,
+      "mean_solve_seconds": 1.4604629749923737,
+      "mean_search_seconds": 0.19903094165945528,
+      "mean_lp": 3.611111111111111,
+      "mean_candidates": 2078.0833333333335,
+      "mean_scored": 1927.138888888889,
+      "mean_operator_calls": 33.44444444444444,
+      "operator_calls": {
+        "boundary": 356,
+        "grouping": 121,
+        "wire": 240,
+        "compact": 91,
+        "shape": 125,
+        "swap": 271
+      },
+      "win_tie_loss": {
+        "groupflow": [
+          36,
+          0,
+          0
+        ],
+        "cycle": [
+          20,
+          0,
+          16
+        ],
+        "adaptive": [
+          20,
+          0,
+          16
+        ],
+        "myopic": [
+          21,
+          0,
+          15
+        ],
+        "stock_raw": [
+          29,
+          0,
+          7
+        ],
+        "proposal_ga": [
+          28,
+          0,
+          8
+        ]
+      }
+    },
+    "stock_raw": {
+      "weighted_cost": 4.357264831189578,
+      "mean_cost": 3.412214417092499,
+      "feasible": 36,
+      "mean_solve_seconds": 2.806419216662309,
+      "mean_search_seconds": 1.5449871833293907,
+      "mean_lp": 28.0,
+      "mean_candidates": 411.94444444444446,
+      "mean_scored": 256.0,
+      "mean_operator_calls": 0.0,
+      "operator_calls": {
+        "boundary": 0,
+        "grouping": 0,
+        "wire": 0,
+        "compact": 0,
+        "shape": 0,
+        "swap": 0
+      },
+      "win_tie_loss": {
+        "groupflow": [
+          34,
+          2,
+          0
+        ],
+        "cycle": [
+          10,
+          0,
+          26
+        ],
+        "adaptive": [
+          11,
+          0,
+          25
+        ],
+        "myopic": [
+          10,
+          0,
+          26
+        ],
+        "q": [
+          7,
+          0,
+          29
+        ],
+        "proposal_ga": [
+          25,
+          2,
+          9
+        ]
+      }
+    },
+    "proposal_ga": {
+      "weighted_cost": 4.454736600668941,
+      "mean_cost": 3.470278325574938,
+      "feasible": 36,
+      "mean_solve_seconds": 3.754817472224305,
+      "mean_search_seconds": 2.4933854388913863,
+      "mean_lp": 28.0,
+      "mean_candidates": 0.0,
+      "mean_scored": 129.30555555555554,
+      "mean_operator_calls": 0.0,
+      "operator_calls": {
+        "boundary": 0,
+        "grouping": 0,
+        "wire": 0,
+        "compact": 0,
+        "shape": 0,
+        "swap": 0
+      },
+      "win_tie_loss": {
+        "groupflow": [
+          31,
+          5,
+          0
+        ],
+        "cycle": [
+          9,
+          0,
+          27
+        ],
+        "adaptive": [
+          8,
+          0,
+          28
+        ],
+        "myopic": [
+          8,
+          0,
+          28
+        ],
+        "q": [
+          8,
+          0,
+          28
+        ],
+        "stock_raw": [
+          9,
+          2,
+          25
+        ]
+      }
+    }
+  }
+}

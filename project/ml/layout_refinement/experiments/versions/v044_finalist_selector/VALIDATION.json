@@ -1,0 +1,57 @@
+{
+  "status": "experimental_not_adopted",
+  "public_data_used": false,
+  "tests": {
+    "passed": 270,
+    "errors": 4,
+    "error_note": "Full discovery reached 274 tests; four unrelated initial-placement tests require the optional osqp dependency, which is absent from the project .venv. All v044 and related refinement tests passed.",
+    "new_modules": [
+      "test_finalist_selector"
+    ]
+  },
+  "labels": {
+    "local_labels": 336,
+    "archive_labels": 288,
+    "combined_raw": 624,
+    "training_rows_after_top12": 288,
+    "local_sha256": "6a30f064339decda7ae609d6ecf38b6756743d21ee02e9ca85350573ae2e6f44",
+    "archive_sha256": "340da0cfabd9733302a5835f241d2b2178fe67afb5e5252519938c3c56e975ab"
+  },
+  "selector": {
+    "path": "checkpoints/finalist_selector_v7_20261125.pt",
+    "sha256": "b94bc9261b3d11f353bb458bcbae0c07762f8c871d08266f20efc5b6af903a6a",
+    "backbone_frozen": true,
+    "score_parameterization": "log_raw_ratio_plus_sizing_correction",
+    "ranking_metrics": {
+      "top1": 0.6666666667,
+      "top3": 0.75,
+      "top5": 0.875,
+      "mean_best_rank": 1.4166666667
+    }
+  },
+  "p0x": {
+    "split": "validation",
+    "cases": 6,
+    "lp_cap": 28,
+    "weighted_official": {
+      "stock": 1.3635990751,
+      "ga_raw": 1.3678614551,
+      "action_rl": 1.3901021408,
+      "selector": 1.3901021408,
+      "matched_ga": 1.3473253023
+    },
+    "selector_vs_action_rl": [0, 6, 0],
+    "selector_vs_matched_ga": [0, 2, 4],
+    "run_sha256": "fa873a32c837bc2b61683bd0ec102d6eaa944909ce88b6a0ac9ae44e5a2e1f15"
+  },
+  "artifacts": {
+    "design": "DESIGN.md",
+    "results": "RESULTS.md",
+    "reference_notes": "REFERENCE_NOTES.md",
+    "selection": "SELECTION.json",
+    "local_collector": "collect.py",
+    "archive_collector": "collect_archive.py",
+    "trainer": "train.py",
+    "audit": "audit_p0x.py"
+  }
+}

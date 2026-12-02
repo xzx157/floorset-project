@@ -1,0 +1,11 @@
+{
+  "stage_one": {
+    "path": "../../../../initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt",
+    "sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+  },
+  "custom_ranker": {
+    "path": "checkpoints/conservative_v2/topology_ranker.pt",
+    "sha256": "ad0d193222d82a34d51f8a9f2f3a5631a6db497dbd8e0b2ef55609f08ced2768"
+  },
+  "status": "not adopted"
+}

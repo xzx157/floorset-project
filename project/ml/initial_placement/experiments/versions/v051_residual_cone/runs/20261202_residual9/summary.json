@@ -1,0 +1,1085 @@
+{
+  "seed": 2026120251,
+  "per_scale": 3,
+  "scales": [
+    21,
+    29,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    101,
+    110,
+    115,
+    120
+  ],
+  "source": {
+    "initial": "transformer_legalize_only/v1",
+    "split": "validation",
+    "device": "cpu",
+    "stage_one_checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+    "legalizer_entry_sha256": "b40ec5e513e5dcec30ac7ddae9770d9d681e039518625e58f8142f4b0954e8d6",
+    "manifest_sha256": "ba49d19b72d93bf0ca5e89b889c02772f1211e087e4b4e7e71c544b43d79068a",
+    "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d"
+  },
+  "budgets": {
+    "short": {
+      "max_seconds": 0.09,
+      "setup_seconds": 0.025,
+      "seconds_per_block": 0.0011,
+      "solve_fraction": 0.035
+    },
+    "v051": {
+      "max_seconds": 0.14,
+      "setup_seconds": 0.025,
+      "seconds_per_block": 0.0011,
+      "solve_fraction": 0.055
+    },
+    "wide": {
+      "max_seconds": 0.22,
+      "setup_seconds": 0.032,
+      "seconds_per_block": 0.0016,
+      "solve_fraction": 0.075
+    }
+  },
+  "rows": [
+    {
+      "group": "de7fa580dc8ef8f4:65",
+      "blocks": 29,
+      "legalizer_sha256": "8fa2c6abfdcaf428e4ff176e639fdda108337d1887b8f9d7dfb2d978f2fe0924",
+      "v050": {
+        "cost": 1.4318088840145817,
+        "soft": [
+          1,
+          1,
+          4
+        ],
+        "seconds": 3.4018492000013794,
+        "search": {
+          "trials": 38,
+          "feasible": 11,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 42,
+          "soft_before": [
+            1,
+            1,
+            4
+          ],
+          "seconds": 0.03559070000119391,
+          "soft_after": [
+            1,
+            1,
+            4
+          ]
+        }
+      },
+      "short": {
+        "cost": 1.4318088840145817,
+        "soft": [
+          1,
+          1,
+          4
+        ],
+        "seconds": 3.4448296000009577,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "Solved",
+          "seconds": 0.0429405000013503,
+          "soft_before": [
+            1,
+            1,
+            4
+          ],
+          "soft_after": [
+            1,
+            1,
+            4
+          ]
+        }
+      },
+      "v051": {
+        "cost": 1.4318088840145817,
+        "soft": [
+          1,
+          1,
+          4
+        ],
+        "seconds": 3.4426177000023017,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "Solved",
+          "seconds": 0.04073400000015681,
+          "soft_before": [
+            1,
+            1,
+            4
+          ],
+          "soft_after": [
+            1,
+            1,
+            4
+          ]
+        }
+      },
+      "wide": {
+        "cost": 1.4318088840145817,
+        "soft": [
+          1,
+          1,
+          4
+        ],
+        "seconds": 3.437802600001305,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "Solved",
+          "seconds": 0.035928199999034405,
+          "soft_before": [
+            1,
+            1,
+            4
+          ],
+          "soft_after": [
+            1,
+            1,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "group": "f64ebdc632280dbf:94",
+      "blocks": 40,
+      "legalizer_sha256": "f2116fe51a2dafd37323932af46762a72d44f001e950bc8ab070d5c9c5db007e",
+      "v050": {
+        "cost": 1.5551749906134757,
+        "soft": [
+          2,
+          1,
+          4
+        ],
+        "seconds": 1.460198800001308,
+        "search": {
+          "trials": 36,
+          "feasible": 20,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 61,
+          "soft_before": [
+            2,
+            1,
+            4
+          ],
+          "seconds": 0.0400924000005034,
+          "soft_after": [
+            2,
+            1,
+            4
+          ]
+        }
+      },
+      "wide": {
+        "cost": 1.4652210308896734,
+        "soft": [
+          1,
+          1,
+          4
+        ],
+        "seconds": 1.505004700000427,
+        "search": {
+          "attempted": true,
+          "accepted": true,
+          "status": "Solved",
+          "seconds": 0.0447755999994115,
+          "soft_before": [
+            2,
+            1,
+            4
+          ],
+          "soft_after": [
+            1,
+            1,
+            4
+          ],
+          "timed_bound": 0.9530559158830962
+        }
+      },
+      "v051": {
+        "cost": 1.4652210308896734,
+        "soft": [
+          1,
+          1,
+          4
+        ],
+        "seconds": 1.507242600000609,
+        "search": {
+          "attempted": true,
+          "accepted": true,
+          "status": "Solved",
+          "seconds": 0.04701959999874816,
+          "soft_before": [
+            2,
+            1,
+            4
+          ],
+          "soft_after": [
+            1,
+            1,
+            4
+          ],
+          "timed_bound": 0.9534820113004506
+        }
+      },
+      "short": {
+        "cost": 1.4652210308896734,
+        "soft": [
+          1,
+          1,
+          4
+        ],
+        "seconds": 1.5027244000011706,
+        "search": {
+          "attempted": true,
+          "accepted": true,
+          "status": "Solved",
+          "seconds": 0.042501600000832696,
+          "soft_before": [
+            2,
+            1,
+            4
+          ],
+          "soft_after": [
+            1,
+            1,
+            4
+          ],
+          "timed_bound": 0.9526236700704346
+        }
+      }
+    },
+    {
+      "group": "a37e4e8a03ad3025:52",
+      "blocks": 60,
+      "legalizer_sha256": "012b42d89ae958c8f40c038dacb83b204d8e355c89b6638c101c68b618141823",
+      "v050": {
+        "cost": 1.3891376351905484,
+        "soft": [
+          0,
+          1,
+          6
+        ],
+        "seconds": 1.8781608999997843,
+        "search": {
+          "trials": 38,
+          "feasible": 11,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 86,
+          "soft_before": [
+            0,
+            1,
+            6
+          ],
+          "seconds": 0.04046659999949043,
+          "soft_after": [
+            0,
+            1,
+            6
+          ]
+        }
+      },
+      "short": {
+        "cost": 1.3891376351905484,
+        "soft": [
+          0,
+          1,
+          6
+        ],
+        "seconds": 1.9488621999989846,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "Solved",
+          "seconds": 0.07066780000059225,
+          "soft_before": [
+            0,
+            1,
+            6
+          ],
+          "soft_after": [
+            0,
+            1,
+            6
+          ]
+        }
+      },
+      "v051": {
+        "cost": 1.3891376351905484,
+        "soft": [
+          0,
+          1,
+          6
+        ],
+        "seconds": 1.9518197999987024,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "Solved",
+          "seconds": 0.07363280000026862,
+          "soft_before": [
+            0,
+            1,
+            6
+          ],
+          "soft_after": [
+            0,
+            1,
+            6
+          ]
+        }
+      },
+      "wide": {
+        "cost": 1.3891376351905484,
+        "soft": [
+          0,
+          1,
+          6
+        ],
+        "seconds": 1.967279200000121,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "Solved",
+          "seconds": 0.08908100000007835,
+          "soft_before": [
+            0,
+            1,
+            6
+          ],
+          "soft_after": [
+            0,
+            1,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "group": "d17208012afe4417:92",
+      "blocks": 80,
+      "legalizer_sha256": "be764012db8e68670c92e2cd3b36c1e0561385cfb2b7c092e9f7d1a1ed2f3d18",
+      "v050": {
+        "cost": 1.296470847412372,
+        "soft": [
+          1,
+          1,
+          5
+        ],
+        "seconds": 3.81931220000115,
+        "search": {
+          "trials": 39,
+          "feasible": 6,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 119,
+          "soft_before": [
+            1,
+            1,
+            5
+          ],
+          "seconds": 0.04523620000145456,
+          "soft_after": [
+            1,
+            1,
+            5
+          ]
+        }
+      },
+      "wide": {
+        "cost": 1.296470847412372,
+        "soft": [
+          1,
+          1,
+          5
+        ],
+        "seconds": 3.9627456000016537,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "Solved",
+          "seconds": 0.1433956999990187,
+          "soft_before": [
+            1,
+            1,
+            5
+          ],
+          "soft_after": [
+            1,
+            1,
+            5
+          ]
+        }
+      },
+      "v051": {
+        "cost": 1.296470847412372,
+        "soft": [
+          1,
+          1,
+          5
+        ],
+        "seconds": 3.945171200000914,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "AlmostSolved",
+          "seconds": 0.12583559999984573,
+          "soft_before": [
+            1,
+            1,
+            5
+          ],
+          "soft_after": [
+            1,
+            1,
+            5
+          ]
+        }
+      },
+      "short": {
+        "cost": 1.296470847412372,
+        "soft": [
+          1,
+          1,
+          5
+        ],
+        "seconds": 3.919456800002081,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "MaxTime",
+          "seconds": 0.10010739999961515,
+          "soft_before": [
+            1,
+            1,
+            5
+          ],
+          "soft_after": [
+            1,
+            1,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "group": "ea6eeb09ef3f11f8:46",
+      "blocks": 90,
+      "legalizer_sha256": "c33e440bf9646eaa614a4f60d4d698256a4a6491d84330f15584a73a1c91d05c",
+      "v050": {
+        "cost": 1.139584984207293,
+        "soft": [
+          0,
+          1,
+          2
+        ],
+        "seconds": 2.0233728000002884,
+        "search": {
+          "trials": 48,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 142,
+          "soft_before": [
+            0,
+            1,
+            2
+          ],
+          "seconds": 0.030965199999627657,
+          "soft_after": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "short": {
+        "cost": 1.139584984207293,
+        "soft": [
+          0,
+          1,
+          2
+        ],
+        "seconds": 2.1006921000007424,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "MaxTime",
+          "seconds": 0.07728320000023814,
+          "soft_before": [
+            0,
+            1,
+            2
+          ],
+          "soft_after": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "v051": {
+        "cost": 1.139584984207293,
+        "soft": [
+          0,
+          1,
+          2
+        ],
+        "seconds": 2.151749100001325,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "Solved",
+          "seconds": 0.1283397999995941,
+          "soft_before": [
+            0,
+            1,
+            2
+          ],
+          "soft_after": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "wide": {
+        "cost": 1.139584984207293,
+        "soft": [
+          0,
+          1,
+          2
+        ],
+        "seconds": 2.1523379999998724,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "Solved",
+          "seconds": 0.1289319000006799,
+          "soft_before": [
+            0,
+            1,
+            2
+          ],
+          "soft_after": [
+            0,
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "group": "e360103701ec50b1:38",
+      "blocks": 101,
+      "legalizer_sha256": "a6e3b3594bf1ded8c6636827c3610e12d3d314ef6ec2e1d8053fa8c3780d3b43",
+      "v050": {
+        "cost": 1.292700067161056,
+        "soft": [
+          1,
+          1,
+          4
+        ],
+        "seconds": 5.928679999997257,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 166,
+          "soft_before": [
+            1,
+            1,
+            4
+          ],
+          "seconds": 0.05123800000001211,
+          "soft_after": [
+            1,
+            1,
+            4
+          ]
+        }
+      },
+      "wide": {
+        "cost": 1.2364726044299978,
+        "soft": [
+          0,
+          1,
+          4
+        ],
+        "seconds": 6.117512299997543,
+        "search": {
+          "attempted": true,
+          "accepted": true,
+          "status": "AlmostSolved",
+          "seconds": 0.18878729999960342,
+          "soft_before": [
+            1,
+            1,
+            4
+          ],
+          "soft_after": [
+            0,
+            1,
+            4
+          ],
+          "timed_bound": 0.9727452374279534
+        }
+      },
+      "v051": {
+        "cost": 1.2364726044299978,
+        "soft": [
+          0,
+          1,
+          4
+        ],
+        "seconds": 6.102917099997285,
+        "search": {
+          "attempted": true,
+          "accepted": true,
+          "status": "AlmostSolved",
+          "seconds": 0.1742030999994313,
+          "soft_before": [
+            1,
+            1,
+            4
+          ],
+          "soft_after": [
+            0,
+            1,
+            4
+          ],
+          "timed_bound": 0.9720489412027427
+        }
+      },
+      "short": {
+        "cost": 1.292700067161056,
+        "soft": [
+          1,
+          1,
+          4
+        ],
+        "seconds": 6.0265481999977055,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "MaxTime",
+          "seconds": 0.09773850000055972,
+          "soft_before": [
+            1,
+            1,
+            4
+          ],
+          "soft_after": [
+            1,
+            1,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "group": "e360103701ec50b1:99",
+      "blocks": 101,
+      "legalizer_sha256": "ef8ba907928519224ea666f337e7101738af1a737f708ec8630a0b7f7aa2eab5",
+      "v050": {
+        "cost": 1.212571306306607,
+        "soft": [
+          0,
+          2,
+          4
+        ],
+        "seconds": 4.486528299999918,
+        "search": {
+          "trials": 8,
+          "feasible": 1,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 161,
+          "soft_before": [
+            0,
+            2,
+            4
+          ],
+          "seconds": 0.04582029999983206,
+          "soft_after": [
+            0,
+            2,
+            4
+          ]
+        }
+      },
+      "short": {
+        "cost": 1.212571306306607,
+        "soft": [
+          0,
+          2,
+          4
+        ],
+        "seconds": 4.5878140999993775,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "MaxTime",
+          "seconds": 0.1012403999993694,
+          "soft_before": [
+            0,
+            2,
+            4
+          ],
+          "soft_after": [
+            0,
+            2,
+            4
+          ]
+        }
+      },
+      "v051": {
+        "cost": 1.212571306306607,
+        "soft": [
+          0,
+          2,
+          4
+        ],
+        "seconds": 4.632599900000059,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "Solved",
+          "seconds": 0.14603410000017902,
+          "soft_before": [
+            0,
+            2,
+            4
+          ],
+          "soft_after": [
+            0,
+            2,
+            4
+          ]
+        }
+      },
+      "wide": {
+        "cost": 1.212571306306607,
+        "soft": [
+          0,
+          2,
+          4
+        ],
+        "seconds": 4.630299399999785,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "Solved",
+          "seconds": 0.143732500000624,
+          "soft_before": [
+            0,
+            2,
+            4
+          ],
+          "soft_after": [
+            0,
+            2,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "group": "e650752d9e7dfbc4:88",
+      "blocks": 115,
+      "legalizer_sha256": "ea3985bfe97ef0d956d6322c8b1ded268c133fbe46cd1ee4730e18d8ee727efc",
+      "v050": {
+        "cost": 1.2146616797614993,
+        "soft": [
+          0,
+          1,
+          5
+        ],
+        "seconds": 6.680908100001034,
+        "search": {
+          "trials": 24,
+          "feasible": 2,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_improvement",
+          "slots": 189,
+          "soft_before": [
+            0,
+            1,
+            5
+          ],
+          "seconds": 0.047273000000132015,
+          "soft_after": [
+            0,
+            1,
+            5
+          ]
+        }
+      },
+      "wide": {
+        "cost": 1.2146616797614993,
+        "soft": [
+          0,
+          1,
+          5
+        ],
+        "seconds": 6.921234999999797,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "AlmostSolved",
+          "seconds": 0.24023549999947136,
+          "soft_before": [
+            0,
+            1,
+            5
+          ],
+          "soft_after": [
+            0,
+            1,
+            5
+          ]
+        }
+      },
+      "v051": {
+        "cost": 1.2146616797614993,
+        "soft": [
+          0,
+          1,
+          5
+        ],
+        "seconds": 6.8363647000023775,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "MaxTime",
+          "seconds": 0.15540970000074594,
+          "soft_before": [
+            0,
+            1,
+            5
+          ],
+          "soft_after": [
+            0,
+            1,
+            5
+          ]
+        }
+      },
+      "short": {
+        "cost": 1.2146616797614993,
+        "soft": [
+          0,
+          1,
+          5
+        ],
+        "seconds": 6.830526800000371,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "assembly_budget",
+          "seconds": 0.14959619999899587,
+          "soft_before": [
+            0,
+            1,
+            5
+          ],
+          "soft_after": [
+            0,
+            1,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "group": "f4481a3f3dd4177c:82",
+      "blocks": 120,
+      "legalizer_sha256": "8a98ab1303c98a1f5d26afad0dcd78f2f901bbb4278975e817edc6e7d2ef18ed",
+      "v050": {
+        "cost": 1.189952087226817,
+        "soft": [
+          1,
+          0,
+          5
+        ],
+        "seconds": 2.798433299996759,
+        "search": {
+          "trials": 0,
+          "feasible": 0,
+          "soft_improvements": 0,
+          "accepted": false,
+          "reason": "no_target",
+          "seconds": 0.006615899999815156
+        }
+      },
+      "short": {
+        "cost": 1.189952087226817,
+        "soft": [
+          1,
+          0,
+          5
+        ],
+        "seconds": 2.919850599995698,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "assembly_budget",
+          "seconds": 0.12137210000037157,
+          "soft_before": [
+            1,
+            0,
+            5
+          ],
+          "soft_after": [
+            1,
+            0,
+            5
+          ]
+        }
+      },
+      "v051": {
+        "cost": 1.189952087226817,
+        "soft": [
+          1,
+          0,
+          5
+        ],
+        "seconds": 2.9634159999968688,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "assembly_budget",
+          "seconds": 0.16495010000107868,
+          "soft_before": [
+            1,
+            0,
+            5
+          ],
+          "soft_after": [
+            1,
+            0,
+            5
+          ]
+        }
+      },
+      "wide": {
+        "cost": 1.189952087226817,
+        "soft": [
+          1,
+          0,
+          5
+        ],
+        "seconds": 3.025895999997374,
+        "search": {
+          "attempted": true,
+          "accepted": false,
+          "status": "MaxTime",
+          "seconds": 0.22743230000014591,
+          "soft_before": [
+            1,
+            0,
+            5
+          ],
+          "soft_after": [
+            1,
+            0,
+            5
+          ]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "v050": {
+      "weighted_r1": 1.2098153554293156,
+      "seconds": 32.47744359999888,
+      "cost_by_assumed_base_runtime_ratio": {
+        "0.2": 0.846870748800521,
+        "0.3": 0.846870748800521,
+        "0.5": 0.9826754215960324,
+        "1.0": 1.2098153554293156
+      },
+      "soft_violations": [
+        6,
+        9,
+        39
+      ],
+      "accepted": 0,
+      "r1_wins": 0
+    },
+    "short": {
+      "weighted_r1": 1.2097632273230638,
+      "seconds": 33.28130479999709,
+      "cost_by_assumed_base_runtime_ratio": {
+        "0.2": 0.8468342591261446,
+        "0.3": 0.8509884900811454,
+        "0.5": 0.9919235975861455,
+        "1.0": 1.2212011956331736
+      },
+      "soft_violations": [
+        5,
+        9,
+        39
+      ],
+      "accepted": 1,
+      "r1_wins": 1
+    },
+    "v051": {
+      "weighted_r1": 1.20450712555909,
+      "seconds": 33.53389810000044,
+      "cost_by_assumed_base_runtime_ratio": {
+        "0.2": 0.843154987891363,
+        "0.3": 0.8498626755014541,
+        "0.5": 0.9906112806272153,
+        "1.0": 1.219585543940649
+      },
+      "soft_violations": [
+        4,
+        9,
+        39
+      ],
+      "accepted": 2,
+      "r1_wins": 2
+    },
+    "wide": {
+      "weighted_r1": 1.20450712555909,
+      "seconds": 33.72011279999788,
+      "cost_by_assumed_base_runtime_ratio": {
+        "0.2": 0.843154987891363,
+        "0.3": 0.8532988504922681,
+        "0.5": 0.9946164195683794,
+        "1.0": 1.2245164483727335
+      },
+      "soft_violations": [
+        4,
+        9,
+        39
+      ],
+      "accepted": 2,
+      "r1_wins": 2
+    }
+  }
+}

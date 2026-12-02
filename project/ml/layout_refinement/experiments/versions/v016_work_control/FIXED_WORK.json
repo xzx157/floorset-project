@@ -1,0 +1,116 @@
+{
+  "aggregate": {
+    "fixed": {
+      "cost": 3.966373902984563,
+      "feasible": 24,
+      "runs": 24,
+      "lp_calls": 2688,
+      "size_trials": 86856,
+      "fixed_complete": 24,
+      "wall_seconds": 151.35439929994754,
+      "cpu_seconds": 165.171875
+    },
+    "heuristic": {
+      "cost": 3.7862460096947665,
+      "feasible": 24,
+      "runs": 24,
+      "lp_calls": 2688,
+      "size_trials": 86856,
+      "fixed_complete": 24,
+      "wall_seconds": 168.97080810001353,
+      "cpu_seconds": 183.53125
+    },
+    "actor": {
+      "cost": 3.801584175165408,
+      "feasible": 24,
+      "runs": 24,
+      "lp_calls": 2688,
+      "size_trials": 86856,
+      "fixed_complete": 24,
+      "wall_seconds": 172.55660390015692,
+      "cpu_seconds": 186.203125
+    }
+  },
+  "pairs": [
+    {
+      "baseline": "fixed",
+      "candidate": "heuristic",
+      "relative_percent": -4.5413745071854255,
+      "wins": 20,
+      "ties": 0,
+      "losses": 4,
+      "problem_clusters": 12,
+      "bootstrap95_relative_percent": [
+        -9.02765031457585,
+        -2.6803713706585515
+      ]
+    },
+    {
+      "baseline": "fixed",
+      "candidate": "actor",
+      "relative_percent": -4.15466952561272,
+      "wins": 20,
+      "ties": 0,
+      "losses": 4,
+      "problem_clusters": 12,
+      "bootstrap95_relative_percent": [
+        -8.245312925047521,
+        -2.718195157324763
+      ]
+    },
+    {
+      "baseline": "heuristic",
+      "candidate": "actor",
+      "relative_percent": 0.40510218911733453,
+      "wins": 8,
+      "ties": 4,
+      "losses": 12,
+      "problem_clusters": 12,
+      "bootstrap95_relative_percent": [
+        -0.34634020430720935,
+        1.0714594243853492
+      ]
+    }
+  ],
+  "source_summary_sha256": "2638f598d7cafd3d76f420d388c93eed75a1a9c8fa76a50bedd20ba220f4d01d",
+  "analyzer_sha256": "2cf5958235ea443033d76eec24df4be1270b108086ee59f287ef3a93b7342b5c",
+  "fixed_work_audit": {
+    "all_complete": true,
+    "lp_counts": {
+      "fixed": [
+        112
+      ],
+      "heuristic": [
+        112
+      ],
+      "actor": [
+        112
+      ]
+    },
+    "size_trial_counts": {
+      "fixed": [
+        3619
+      ],
+      "heuristic": [
+        3619
+      ],
+      "actor": [
+        3619
+      ]
+    },
+    "fast_score_counts": {
+      "fixed": [],
+      "heuristic": [
+        512
+      ],
+      "actor": [
+        512
+      ]
+    },
+    "censored_prefix_passes": {
+      "fixed": 0,
+      "heuristic": 0,
+      "actor": 0
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "adopt_as_default": false,
+  "default_unchanged": "v032_deferred_quality",
+  "reason": "The complete legal action-set attention, CBL state features, GA child injection and real sizing terminal rewards were implemented, but P0W did not produce a robust improvement over GA raw or the matched raw-budget GA baseline.",
+  "public_data_used_for_selection": false,
+  "variant": "action_attention_policy_v3",
+  "checkpoint": "checkpoints/action_attention_policy_v3_20261125.pt"
+}

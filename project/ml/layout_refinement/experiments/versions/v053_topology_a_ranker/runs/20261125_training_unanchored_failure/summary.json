@@ -1,0 +1,972 @@
+{
+  "training_groups": 22,
+  "training_candidates": 264,
+  "validation_groups": 19,
+  "validation_candidates": 228,
+  "train_split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d",
+  "validation_split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d",
+  "training_cases": [
+    {
+      "group": "71e2bfb31a3b67de:31",
+      "blocks": 21,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 1.0244201999157667,
+      "label_seconds": 0.5625062998151407,
+      "expansions": 8,
+      "unique_topologies": 222,
+      "topology_trials": 512,
+      "fast_scores": 221,
+      "seconds": 0.1704411000246182
+    },
+    {
+      "group": "71e2bfb31a3b67de:69",
+      "blocks": 21,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 0.08668619999662042,
+      "label_seconds": 0.5767199001275003,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 328,
+      "fast_scores": 256,
+      "seconds": 0.15236039995215833
+    },
+    {
+      "group": "2bcd94ffa8adaf20:37",
+      "blocks": 29,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 0.12259779998566955,
+      "label_seconds": 0.7877069999231026,
+      "expansions": 8,
+      "unique_topologies": 148,
+      "topology_trials": 512,
+      "fast_scores": 147,
+      "seconds": 0.17133360006846488
+    },
+    {
+      "group": "b9eaceca53f9d593:19",
+      "blocks": 29,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 0.11842160008382052,
+      "label_seconds": 0.7584248998900875,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 383,
+      "fast_scores": 256,
+      "seconds": 0.17492160003166646
+    },
+    {
+      "group": "2467a0f3c3198b99:28",
+      "blocks": 40,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 0.1413334000390023,
+      "label_seconds": 1.0702776000835001,
+      "expansions": 8,
+      "unique_topologies": 119,
+      "topology_trials": 512,
+      "fast_scores": 118,
+      "seconds": 0.2022432000376284
+    },
+    {
+      "group": "d7fc217294fa5874:79",
+      "blocks": 40,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 0.15067649993579835,
+      "label_seconds": 1.1015212001511827,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 355,
+      "fast_scores": 256,
+      "seconds": 0.21373409999068826
+    },
+    {
+      "group": "3f9b99edf3cc82c1:104",
+      "blocks": 50,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 0.1585276999976486,
+      "label_seconds": 1.3837604997679591,
+      "expansions": 8,
+      "unique_topologies": 200,
+      "topology_trials": 512,
+      "fast_scores": 199,
+      "seconds": 0.27884859999176115
+    },
+    {
+      "group": "b79df4c316259681:42",
+      "blocks": 50,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 0.1611652000574395,
+      "label_seconds": 1.38064730016049,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 303,
+      "fast_scores": 256,
+      "seconds": 0.22352620004676282
+    },
+    {
+      "group": "19b35934741c1979:2",
+      "blocks": 60,
+      "candidates": 12,
+      "root_index": 4,
+      "legalize_seconds": 0.24972429999615997,
+      "label_seconds": 1.6343838996253908,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 363,
+      "fast_scores": 256,
+      "seconds": 0.24749330000486225
+    },
+    {
+      "group": "3b14a32333c3174d:16",
+      "blocks": 60,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 0.40044370002578944,
+      "label_seconds": 1.6482269000262022,
+      "expansions": 8,
+      "unique_topologies": 140,
+      "topology_trials": 512,
+      "fast_scores": 139,
+      "seconds": 0.2893276000395417
+    },
+    {
+      "group": "58b4f4eda4705ac1:77",
+      "blocks": 70,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 0.6378999999724329,
+      "label_seconds": 1.9991654000477865,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 444,
+      "fast_scores": 256,
+      "seconds": 0.3544014999642968
+    },
+    {
+      "group": "6d470ce40a20ba29:54",
+      "blocks": 70,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 0.6289610000094399,
+      "label_seconds": 2.034811199642718,
+      "expansions": 8,
+      "unique_topologies": 89,
+      "topology_trials": 512,
+      "fast_scores": 88,
+      "seconds": 0.27575599995907396
+    },
+    {
+      "group": "21b9b557e7898183:85",
+      "blocks": 80,
+      "skipped": {
+        "error": "reference geometry would displace a preplaced block",
+        "seconds": 0.0046252000611275434
+      }
+    },
+    {
+      "group": "b422aae1ee229be5:65",
+      "blocks": 80,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 0.6534694000147283,
+      "label_seconds": 2.362816800014116,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 475,
+      "fast_scores": 256,
+      "seconds": 0.4425646000308916
+    },
+    {
+      "group": "813c35d536c60a85:1",
+      "blocks": 90,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 0.33262620004825294,
+      "label_seconds": 3.0580695999087766,
+      "expansions": 8,
+      "unique_topologies": 251,
+      "topology_trials": 512,
+      "fast_scores": 250,
+      "seconds": 0.4893138000043109
+    },
+    {
+      "group": "b3f12982c2953a53:52",
+      "blocks": 90,
+      "skipped": {
+        "error": "reference geometry would displace a preplaced block",
+        "seconds": 0.005553200026042759
+      }
+    },
+    {
+      "group": "4f07f5a2e2c55c43:71",
+      "blocks": 101,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 1.4092898999806494,
+      "label_seconds": 3.2584129001479596,
+      "expansions": 8,
+      "unique_topologies": 115,
+      "topology_trials": 512,
+      "fast_scores": 114,
+      "seconds": 0.41680190002080053
+    },
+    {
+      "group": "b65f97455463e6d2:14",
+      "blocks": 101,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 1.2907982000615448,
+      "label_seconds": 3.1135592000791803,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 402,
+      "fast_scores": 256,
+      "seconds": 0.4140620999969542
+    },
+    {
+      "group": "61afc0947fe868ba:10",
+      "blocks": 110,
+      "candidates": 12,
+      "root_index": 6,
+      "legalize_seconds": 0.5524986999807879,
+      "label_seconds": 3.4456014001043513,
+      "expansions": 8,
+      "unique_topologies": 250,
+      "topology_trials": 436,
+      "fast_scores": 249,
+      "seconds": 0.5004211000632495
+    },
+    {
+      "group": "66595d2eb3f1f5c3:85",
+      "blocks": 110,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 0.9689091000473127,
+      "label_seconds": 3.4296146996784955,
+      "expansions": 8,
+      "unique_topologies": 240,
+      "topology_trials": 494,
+      "fast_scores": 239,
+      "seconds": 0.5010056000901386
+    },
+    {
+      "group": "0f3146ba891965fa:69",
+      "blocks": 115,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 1.336485999985598,
+      "label_seconds": 3.6840649000369012,
+      "expansions": 8,
+      "unique_topologies": 121,
+      "topology_trials": 512,
+      "fast_scores": 120,
+      "seconds": 0.4733942999737337
+    },
+    {
+      "group": "1621eb666741ae03:22",
+      "blocks": 115,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 1.4225586000829935,
+      "label_seconds": 3.602266800124198,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 377,
+      "fast_scores": 256,
+      "seconds": 0.46758630010299385
+    },
+    {
+      "group": "12c76901da21cdfa:12",
+      "blocks": 120,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 0.5584878999507055,
+      "label_seconds": 4.096933300141245,
+      "expansions": 6,
+      "unique_topologies": 171,
+      "topology_trials": 457,
+      "fast_scores": 170,
+      "seconds": 0.5005421000532806
+    },
+    {
+      "group": "d48d8add361a55f5:89",
+      "blocks": 120,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 0.4860036000609398,
+      "label_seconds": 3.8039828001055866,
+      "expansions": 8,
+      "unique_topologies": 149,
+      "topology_trials": 512,
+      "fast_scores": 148,
+      "seconds": 0.48527279996778816
+    }
+  ],
+  "validation_cases": [
+    {
+      "group": "e2e9e6812e55752a:21",
+      "blocks": 21,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 0.09794000000692904,
+      "label_seconds": 0.5727377000730485,
+      "expansions": 8,
+      "unique_topologies": 241,
+      "topology_trials": 512,
+      "fast_scores": 240,
+      "seconds": 0.17415510001592338
+    },
+    {
+      "group": "e2e9e6812e55752a:83",
+      "blocks": 21,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 0.09765030001290143,
+      "label_seconds": 0.5896504999836907,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 475,
+      "fast_scores": 256,
+      "seconds": 0.16389129997696728
+    },
+    {
+      "group": "de7fa580dc8ef8f4:5",
+      "blocks": 29,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 0.20522110001184046,
+      "label_seconds": 0.7634162999456748,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 509,
+      "fast_scores": 256,
+      "seconds": 0.20305699994787574
+    },
+    {
+      "group": "de7fa580dc8ef8f4:16",
+      "blocks": 29,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 0.20471390010789037,
+      "label_seconds": 0.80655349988956,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 303,
+      "fast_scores": 256,
+      "seconds": 0.16083900001831353
+    },
+    {
+      "group": "f64ebdc632280dbf:20",
+      "blocks": 40,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 0.14621680008713156,
+      "label_seconds": 1.0533395999809727,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 356,
+      "fast_scores": 256,
+      "seconds": 0.21888880000915378
+    },
+    {
+      "group": "f64ebdc632280dbf:57",
+      "blocks": 40,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 0.13977609993889928,
+      "label_seconds": 1.065233799861744,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 458,
+      "fast_scores": 256,
+      "seconds": 0.21227949997410178
+    },
+    {
+      "group": "ffbbe76098a7e14a:71",
+      "blocks": 50,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 0.16848989995196462,
+      "label_seconds": 1.3649800998391584,
+      "expansions": 8,
+      "unique_topologies": 107,
+      "topology_trials": 512,
+      "fast_scores": 106,
+      "seconds": 0.20920390007086098
+    },
+    {
+      "group": "ffbbe76098a7e14a:92",
+      "blocks": 50,
+      "skipped": {
+        "error": "reference geometry would displace a preplaced block",
+        "seconds": 0.0029217000119388103
+      }
+    },
+    {
+      "group": "a37e4e8a03ad3025:5",
+      "blocks": 60,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 0.19772329996339977,
+      "label_seconds": 1.6277749999426305,
+      "expansions": 8,
+      "unique_topologies": 108,
+      "topology_trials": 512,
+      "fast_scores": 107,
+      "seconds": 0.2549148000543937
+    },
+    {
+      "group": "a37e4e8a03ad3025:38",
+      "blocks": 60,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 0.2466162999626249,
+      "label_seconds": 1.6851669996976852,
+      "expansions": 8,
+      "unique_topologies": 250,
+      "topology_trials": 512,
+      "fast_scores": 249,
+      "seconds": 0.35319020005408674
+    },
+    {
+      "group": "ee57b2e5ab5ed432:63",
+      "blocks": 70,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 0.5661145000485703,
+      "label_seconds": 1.9336998001672328,
+      "expansions": 8,
+      "unique_topologies": 214,
+      "topology_trials": 512,
+      "fast_scores": 213,
+      "seconds": 0.4265980999916792
+    },
+    {
+      "group": "ee57b2e5ab5ed432:97",
+      "blocks": 70,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 0.45561419997829944,
+      "label_seconds": 1.8901826000073925,
+      "expansions": 8,
+      "unique_topologies": 173,
+      "topology_trials": 512,
+      "fast_scores": 172,
+      "seconds": 0.38574729999527335
+    },
+    {
+      "group": "d17208012afe4417:3",
+      "blocks": 80,
+      "skipped": {
+        "error": "reference geometry would displace a preplaced block",
+        "seconds": 0.005765200010500848
+      }
+    },
+    {
+      "group": "d17208012afe4417:60",
+      "blocks": 80,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 0.3026953999651596,
+      "label_seconds": 2.3103896998800337,
+      "expansions": 8,
+      "unique_topologies": 171,
+      "topology_trials": 512,
+      "fast_scores": 170,
+      "seconds": 0.4463361999951303
+    },
+    {
+      "group": "ea6eeb09ef3f11f8:10",
+      "blocks": 90,
+      "skipped": {
+        "error": "reference geometry would displace a preplaced block",
+        "seconds": 0.00504329998511821
+      }
+    },
+    {
+      "group": "ea6eeb09ef3f11f8:19",
+      "blocks": 90,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 0.8735715999500826,
+      "label_seconds": 2.553012500051409,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 300,
+      "fast_scores": 256,
+      "seconds": 0.3033251001033932
+    },
+    {
+      "group": "e360103701ec50b1:8",
+      "blocks": 101,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 1.1323472999501973,
+      "label_seconds": 2.9517615000950173,
+      "expansions": 8,
+      "unique_topologies": 126,
+      "topology_trials": 512,
+      "fast_scores": 125,
+      "seconds": 0.44845240004360676
+    },
+    {
+      "group": "e360103701ec50b1:24",
+      "blocks": 101,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 0.4816451999358833,
+      "label_seconds": 3.105061799986288,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 346,
+      "fast_scores": 256,
+      "seconds": 0.4218905000016093
+    },
+    {
+      "group": "f6cf8c38b10ada90:44",
+      "blocks": 110,
+      "candidates": 12,
+      "root_index": 8,
+      "legalize_seconds": 0.5420341999270022,
+      "label_seconds": 3.647598100011237,
+      "expansions": 8,
+      "unique_topologies": 247,
+      "topology_trials": 344,
+      "fast_scores": 246,
+      "seconds": 0.5004947000415996
+    },
+    {
+      "group": "f6cf8c38b10ada90:87",
+      "blocks": 110,
+      "candidates": 12,
+      "root_index": 6,
+      "legalize_seconds": 1.203294500010088,
+      "label_seconds": 3.5397476999787614,
+      "expansions": 7,
+      "unique_topologies": 197,
+      "topology_trials": 362,
+      "fast_scores": 196,
+      "seconds": 0.5008995999814942
+    },
+    {
+      "group": "e650752d9e7dfbc4:37",
+      "blocks": 115,
+      "skipped": {
+        "error": "reference geometry would displace a preplaced block",
+        "seconds": 0.013671100023202598
+      }
+    },
+    {
+      "group": "e650752d9e7dfbc4:52",
+      "blocks": 115,
+      "skipped": {
+        "error": "reference geometry would displace a preplaced block",
+        "seconds": 0.011446199961937964
+      }
+    },
+    {
+      "group": "f4481a3f3dd4177c:57",
+      "blocks": 120,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 0.537420199951157,
+      "label_seconds": 4.2442535002483055,
+      "expansions": 8,
+      "unique_topologies": 257,
+      "topology_trials": 319,
+      "fast_scores": 256,
+      "seconds": 0.4253053000429645
+    },
+    {
+      "group": "f4481a3f3dd4177c:86",
+      "blocks": 120,
+      "candidates": 12,
+      "root_index": 0,
+      "legalize_seconds": 1.6174195000203326,
+      "label_seconds": 4.471020399942063,
+      "expansions": 7,
+      "unique_topologies": 224,
+      "topology_trials": 376,
+      "fast_scores": 223,
+      "seconds": 0.5016990998992696
+    }
+  ],
+  "train_config": {
+    "epochs": 240,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "residual_penalty": 0.001,
+    "hidden": 64,
+    "seed": 2026112515
+  },
+  "topology_config": {
+    "expansions": 8,
+    "frontier_limit": 16,
+    "candidate_pool": 32,
+    "guided_swaps": 16,
+    "children_per_expansion": 8,
+    "max_topology_trials": 512,
+    "max_fast_scores": 256,
+    "max_seconds": 0.5,
+    "extend_factor": 2.0,
+    "seed": 2026112515
+  },
+  "collection_config": {
+    "pool_size": 12,
+    "raw_top": 8,
+    "extent_factor": []
+  },
+  "geometry_a_budget": {
+    "polish_factor": 0.0004,
+    "shape_factor": 0.0015
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.197148092768409
+    },
+    {
+      "epoch": 20,
+      "loss": 0.2808842225508256
+    },
+    {
+      "epoch": 40,
+      "loss": 0.18349951547993856
+    },
+    {
+      "epoch": 60,
+      "loss": 0.14456272480840032
+    },
+    {
+      "epoch": 80,
+      "loss": 0.12060508377511393
+    },
+    {
+      "epoch": 100,
+      "loss": 0.1048713858154687
+    },
+    {
+      "epoch": 120,
+      "loss": 0.09825925376604903
+    },
+    {
+      "epoch": 140,
+      "loss": 0.09044238814914768
+    },
+    {
+      "epoch": 160,
+      "loss": 0.0808649282394485
+    },
+    {
+      "epoch": 180,
+      "loss": 0.07497488385574384
+    },
+    {
+      "epoch": 200,
+      "loss": 0.06621007502756336
+    },
+    {
+      "epoch": 220,
+      "loss": 0.061806741170585155
+    },
+    {
+      "epoch": 240,
+      "loss": 0.06314171969213268
+    }
+  ],
+  "results": {
+    "metrics": {
+      "groups": 19,
+      "candidates": 228,
+      "comparable_groups": 19,
+      "pairwise_accuracy": 0.29669340795292626,
+      "spearman": -0.3870516519913099,
+      "weighted_top1_regret": 0.4962517336732171,
+      "mean_top1_regret": 0.5077908460312833
+    },
+    "summary": {
+      "direct": {
+        "weighted_cost": 1.1635171631023016,
+        "mean_cost": 1.2760451760136446
+      },
+      "raw_best": {
+        "weighted_cost": 1.163364472693538,
+        "mean_cost": 1.2756518404028143,
+        "wins_ties_losses_vs_direct": [
+          3,
+          13,
+          3
+        ]
+      },
+      "ranker_top1": {
+        "weighted_cost": 1.6592750324228465,
+        "mean_cost": 1.780009068446252,
+        "wins_ties_losses_vs_direct": [
+          1,
+          3,
+          15
+        ]
+      },
+      "ranker_top2": {
+        "weighted_cost": 1.2277113472293755,
+        "mean_cost": 1.4244764216793306,
+        "wins_ties_losses_vs_direct": [
+          3,
+          6,
+          10
+        ]
+      },
+      "ranker_top4": {
+        "weighted_cost": 1.1635463809002289,
+        "mean_cost": 1.2775517221376067,
+        "wins_ties_losses_vs_direct": [
+          7,
+          10,
+          2
+        ]
+      },
+      "oracle": {
+        "weighted_cost": 1.1630232987496294,
+        "mean_cost": 1.2722182224149685
+      }
+    },
+    "rows": [
+      {
+        "group": "e2e9e6812e55752a:21",
+        "blocks": 21,
+        "candidates": 12,
+        "direct": 1.4509207537380917,
+        "raw_best": 1.4509207537380917,
+        "ranker_top1": 2.9036364265640286,
+        "oracle": 1.4503427211494353,
+        "ranker_rank": 11,
+        "ranker_top2": 2.4486190395651617,
+        "ranker_top4": 1.4503427211494353
+      },
+      {
+        "group": "e2e9e6812e55752a:83",
+        "blocks": 21,
+        "candidates": 12,
+        "direct": 1.3771277643359572,
+        "raw_best": 1.3771277643359572,
+        "ranker_top1": 1.6456633822741251,
+        "oracle": 1.3771277643359572,
+        "ranker_rank": 10,
+        "ranker_top2": 1.584754292792849,
+        "ranker_top4": 1.3771277643359572
+      },
+      {
+        "group": "de7fa580dc8ef8f4:5",
+        "blocks": 29,
+        "candidates": 12,
+        "direct": 1.7301458614056207,
+        "raw_best": 1.7301458614056207,
+        "ranker_top1": 1.672051617231246,
+        "oracle": 1.672051617231246,
+        "ranker_rank": 0,
+        "ranker_top2": 1.672051617231246,
+        "ranker_top4": 1.672051617231246
+      },
+      {
+        "group": "de7fa580dc8ef8f4:16",
+        "blocks": 29,
+        "candidates": 12,
+        "direct": 1.4465739574853287,
+        "raw_best": 1.4465739574853287,
+        "ranker_top1": 2.7729939228705223,
+        "oracle": 1.4458531595908282,
+        "ranker_rank": 11,
+        "ranker_top2": 1.4465739574853287,
+        "ranker_top4": 1.4458531595908282
+      },
+      {
+        "group": "f64ebdc632280dbf:20",
+        "blocks": 40,
+        "candidates": 12,
+        "direct": 1.3150700693644226,
+        "raw_best": 1.3150700693644226,
+        "ranker_top1": 1.4155513539729485,
+        "oracle": 1.314971121809529,
+        "ranker_rank": 4,
+        "ranker_top2": 1.4155513539729485,
+        "ranker_top4": 1.4072420113804875
+      },
+      {
+        "group": "f64ebdc632280dbf:57",
+        "blocks": 40,
+        "candidates": 12,
+        "direct": 1.306144405891896,
+        "raw_best": 1.306144405891896,
+        "ranker_top1": 1.6811895019433076,
+        "oracle": 1.306144405891896,
+        "ranker_rank": 10,
+        "ranker_top2": 1.30810521039631,
+        "ranker_top4": 1.306144405891896
+      },
+      {
+        "group": "ffbbe76098a7e14a:71",
+        "blocks": 50,
+        "candidates": 12,
+        "direct": 1.2762198151653752,
+        "raw_best": 1.2762198151653752,
+        "ranker_top1": 1.5966333743139858,
+        "oracle": 1.2762198151653752,
+        "ranker_rank": 11,
+        "ranker_top2": 1.5825145824540359,
+        "ranker_top4": 1.2762198151653752
+      },
+      {
+        "group": "a37e4e8a03ad3025:5",
+        "blocks": 60,
+        "candidates": 12,
+        "direct": 1.2370950844673394,
+        "raw_best": 1.2370950844673394,
+        "ranker_top1": 1.2370950844673394,
+        "oracle": 1.2370950844673394,
+        "ranker_rank": 10,
+        "ranker_top2": 1.2370950844673394,
+        "ranker_top4": 1.2370950844673394
+      },
+      {
+        "group": "a37e4e8a03ad3025:38",
+        "blocks": 60,
+        "candidates": 12,
+        "direct": 1.2618238060756062,
+        "raw_best": 1.2618238060756062,
+        "ranker_top1": 1.7166700589576378,
+        "oracle": 1.2618238060756062,
+        "ranker_rank": 10,
+        "ranker_top2": 1.7166700589576378,
+        "ranker_top4": 1.2618238060756062
+      },
+      {
+        "group": "ee57b2e5ab5ed432:63",
+        "blocks": 70,
+        "candidates": 12,
+        "direct": 1.157474489964911,
+        "raw_best": 1.1521874304530524,
+        "ranker_top1": 1.9808461872435268,
+        "oracle": 1.1521252691574664,
+        "ranker_rank": 11,
+        "ranker_top2": 1.1521874304530524,
+        "ranker_top4": 1.1521874304530524
+      },
+      {
+        "group": "ee57b2e5ab5ed432:97",
+        "blocks": 70,
+        "candidates": 12,
+        "direct": 1.236565547983774,
+        "raw_best": 1.2366057470543916,
+        "ranker_top1": 1.236565547983774,
+        "oracle": 1.236463960130496,
+        "ranker_rank": 1,
+        "ranker_top2": 1.236565547983774,
+        "ranker_top4": 1.236463960130496
+      },
+      {
+        "group": "d17208012afe4417:60",
+        "blocks": 80,
+        "candidates": 12,
+        "direct": 1.211389186210534,
+        "raw_best": 1.2113242568532723,
+        "ranker_top1": 1.211389186210534,
+        "oracle": 1.2113242129577761,
+        "ranker_rank": 8,
+        "ranker_top2": 1.211389186210534,
+        "ranker_top4": 1.2113242979140584
+      },
+      {
+        "group": "ea6eeb09ef3f11f8:19",
+        "blocks": 90,
+        "candidates": 12,
+        "direct": 1.1393549045740916,
+        "raw_best": 1.1393549045740916,
+        "ranker_top1": 2.0625973455736877,
+        "oracle": 1.1393549045740916,
+        "ranker_rank": 11,
+        "ranker_top2": 1.1418372727043968,
+        "ranker_top4": 1.1406744326993967
+      },
+      {
+        "group": "e360103701ec50b1:8",
+        "blocks": 101,
+        "candidates": 12,
+        "direct": 1.4080144011433238,
+        "raw_best": 1.4057880491588077,
+        "ranker_top1": 2.0299397492472164,
+        "oracle": 1.4057880491561967,
+        "ranker_rank": 11,
+        "ranker_top2": 1.4957431005453754,
+        "ranker_top4": 1.4080144011433238
+      },
+      {
+        "group": "e360103701ec50b1:24",
+        "blocks": 101,
+        "candidates": 12,
+        "direct": 1.158992067739814,
+        "raw_best": 1.15905343079931,
+        "ranker_top1": 2.1911825460965955,
+        "oracle": 1.1535346014170016,
+        "ranker_rank": 11,
+        "ranker_top2": 1.82032574276682,
+        "ranker_top4": 1.158992067739814
+      },
+      {
+        "group": "f6cf8c38b10ada90:44",
+        "blocks": 110,
+        "candidates": 12,
+        "direct": 1.083775365481749,
+        "raw_best": 1.0837787694446568,
+        "ranker_top1": 1.442931841118416,
+        "oracle": 1.0837548820147986,
+        "ranker_rank": 11,
+        "ranker_top2": 1.0837548820147986,
+        "ranker_top4": 1.0837548820147986
+      },
+      {
+        "group": "f6cf8c38b10ada90:87",
+        "blocks": 110,
+        "candidates": 12,
+        "direct": 1.120037696066842,
+        "raw_best": 1.1200376942216808,
+        "ranker_top1": 1.9249417124449821,
+        "oracle": 1.1200376942216808,
+        "ranker_rank": 11,
+        "ranker_top2": 1.120037696066842,
+        "ranker_top4": 1.120037696066842
+      },
+      {
+        "group": "f4481a3f3dd4177c:57",
+        "blocks": 120,
+        "candidates": 12,
+        "direct": 1.16631144044593,
+        "raw_best": 1.16631144044593,
+        "ranker_top1": 1.2027557527886075,
+        "oracle": 1.16631144044593,
+        "ranker_rank": 10,
+        "ranker_top2": 1.16631144044593,
+        "ranker_top4": 1.16631144044593
+      },
+      {
+        "group": "f4481a3f3dd4177c:86",
+        "blocks": 120,
+        "candidates": 12,
+        "direct": 1.1618217267186437,
+        "raw_best": 1.1618217267186437,
+        "ranker_top1": 1.8955377091763037,
+        "oracle": 1.1618217160917494,
+        "ranker_rank": 11,
+        "ranker_top2": 1.2249645153929032,
+        "ranker_top4": 1.1618217267186437
+      }
+    ]
+  },
+  "checkpoint_sha256": "52355b36307dc057e6c5073efd10c87d0c9d362a3d1639f27ed749cbca4f6d2f"
+}

@@ -1,0 +1,53 @@
+{
+  "status": "pairwise_candidate_not_adopted",
+  "groupflow_used": false,
+  "post_quality_model_used": false,
+  "data": {
+    "training_menus": 24,
+    "training_labels": 288,
+    "validation_menus": 24,
+    "validation_labels": 288
+  },
+  "training": {
+    "pairwise": {
+      "weighted_top1_regret": 0.0105362311,
+      "pairwise_accuracy": 0.75
+    },
+    "listwise": {
+      "weighted_top1_regret": 0.0252520484,
+      "pairwise_accuracy": 0.7474
+    },
+    "pairwise_listwise": {
+      "weighted_top1_regret": 0.0106813452,
+      "pairwise_accuracy": 0.7565
+    }
+  },
+  "p0e": {
+    "pairs": 18,
+    "raw": 1.8241282940,
+    "pairwise_actor": 1.8240060612,
+    "pairwise_wins_ties_losses": [3, 15, 0],
+    "listwise_actor": 1.8683989643,
+    "ppo_graph_changed_vs_supervised": 0
+  },
+  "checks": {
+    "rank_supervised_contracts": {
+      "passed": 4,
+      "failed": 0
+    },
+    "all_non_osqp_regression": {
+      "passed": 206,
+      "failed": 0,
+      "excluded_legacy_osqp_modules": [
+        "test_transformer.py",
+        "test_shape_neighborhood.py",
+        "test_fast_kernels.py",
+        "test_guarded_polish.py"
+      ]
+    }
+  },
+  "artifacts": {
+    "results": "RESULTS.md",
+    "summary": "runs/20261124_rank_supervised_dev/summary.json"
+  }
+}

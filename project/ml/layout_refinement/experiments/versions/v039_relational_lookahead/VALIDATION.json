@@ -1,0 +1,88 @@
+{
+  "status": "experimental_not_adopted",
+  "public_data_used": false,
+  "source": {
+    "split": "FloorSet-Lite internal training and validation",
+    "future_raw_transitions": {
+      "training": 192,
+      "validation": 96
+    },
+    "post_sizing_transitions": {
+      "training": 384,
+      "validation": 192
+    }
+  },
+  "tests": {
+    "passed": 129,
+    "modules": [
+      "test_relational_lookahead",
+      "test_time_budget",
+      "test_deferred_quality",
+      "test_budgeted_guided",
+      "test_fixed_rooms",
+      "test_ecbl_ppo",
+      "test_graph_advantage",
+      "test_graph_ppo",
+      "test_calibrated_quality",
+      "test_bounded_quality",
+      "test_guided_topology",
+      "test_soft_observation",
+      "test_work_control",
+      "test_selection_ppo",
+      "test_annealed_sizing",
+      "test_floorset_ppo_training"
+    ]
+  },
+  "checkpoints": {
+    "future_raw_q": {
+      "path": "checkpoints/relational_q_fixed_20261125.pt",
+      "sha256": "958ad40542f1c43df11c537b4efcc9bf0b789102fbcb52572d467898175ee1b9"
+    },
+    "post_sizing_q": {
+      "path": "checkpoints/relational_post_q_20261125_v2.pt",
+      "sha256": "6435c4130283f15af1df2ce1a304c0488135ba11dc78721b8e30e0c13f2799b7"
+    },
+    "gain_over_raw_q": {
+      "path": "checkpoints/relational_post_q_gain_20261125.pt",
+      "sha256": "4eb3c2a040d5cbf88ab8a9a40fd69d62f18f11e1361bc322e187d51022bc2201"
+    }
+  },
+  "audit": {
+    "cases_per_seed": 12,
+    "seeds": [20261252, 20261253, 20261254],
+    "total_cases": 36,
+    "lp_per_case": 40,
+    "fast_scores": {
+      "stock_raw": 512,
+      "stock_q": 512,
+      "extra_global_q": 768
+    },
+    "aggregate": {
+      "stock_raw": {
+        "weighted_official": 1.347887814,
+        "mean_official": 1.512986002,
+        "wins_ties_losses_vs_stock": [0, 36, 0]
+      },
+      "stock_q": {
+        "weighted_official": 1.347757792,
+        "mean_official": 1.515943701,
+        "wins_ties_losses_vs_stock": [2, 30, 4]
+      },
+      "extra_global_q": {
+        "weighted_official": 1.347496608,
+        "mean_official": 1.510708759,
+        "wins_ties_losses_vs_stock": [3, 30, 3]
+      }
+    },
+    "run_sha256": {
+      "seed_20261252": "ab43f0d9b9261a4854e51ace76c94db07c25e24ee34b7c66f6d428ea7d818eed",
+      "seed_20261253": "d99ec80b0036fe017249237496eb446a318c21ef51a373bb6383e2a9aeef6994",
+      "seed_20261254": "45a7b983bff4c51cabacd2582d808af4070b8c97a10b474c8a416ae5cd0a0f41fb"
+    }
+  },
+  "artifacts": {
+    "design": "DESIGN.md",
+    "results": "RESULTS.md",
+    "reference_notes": "REFERENCE_NOTES.md"
+  }
+}

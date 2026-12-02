@@ -1,0 +1,31 @@
+{
+  "decision": "frozen experimental solver",
+  "optimizer": "project/ml/initial_placement/experiments/versions/v037_operator_q/my_optimizer.py",
+  "chosen_policy": "five fitted-Q sweeps with the input-only geometry reward",
+  "internal_evidence": [
+    "runs/20261125_internal_36/summary.json",
+    "runs/20261125_unseen_scales_36/summary.json"
+  ],
+  "budget": {
+    "calls": 36,
+    "trials_per_call": 128,
+    "trial_budget": 2400,
+    "targets": 3,
+    "max_seconds": 3.0,
+    "root_lp": 4
+  },
+  "rationale": "Both cohorts improve on ECBL raw and on the one-step model. The difference against adaptive operator allocation is small and reverses between cohorts. The true-reference reward ablation does not provide a consistent benefit.",
+  "official_public_used_for_training_or_selection": false,
+  "source_sha256": {
+    "project/ml/layout_refinement/experiments/versions/v048_operator_q/moves.py": "5d96697b227e9551c3078322a176b8f53ae9197d707127d9b16c1d0e3cfe244b",
+    "project/ml/layout_refinement/experiments/versions/v048_operator_q/search.py": "fa4ed4cebf1f489ff8d0fc8797feea8bfc7e1f1d6831aaa9436fe2e5dd3c261b",
+    "project/ml/layout_refinement/experiments/versions/v048_operator_q/policy.py": "759d958f38c2826c51c1761adf97e3b8834b526781ad0087be1803a8dbfa567d",
+    "project/ml/initial_placement/experiments/versions/v037_operator_q/my_optimizer.py": "550e3747751db001f03929705bd68544fc2892b71455868d3d11e9911327a298",
+    "project/ml/initial_placement/experiments/versions/v037_operator_q/CHECKPOINTS.json": "02f9280efa67c3b67ad84c0c1b9f1b5cf8532d7bd8bedb7e6df230c599044bd6"
+  },
+  "checkpoint_sha256": "281cf4a2ba6bea556ed594fa0abfa9a9fc48faefc96ce2d6168abd10e1ece30b",
+  "checkpoint_sha256_by_role": {
+    "reference": "37c349b1982dc3cd45afe2b16bf8b26e113b0eeaaa7b43c9991150ad4fe6fe2f",
+    "operator_q": "ab446030003d64dea20564f0471a4425192bc7ad80b9582418fcc9a581f946b2"
+  }
+}
