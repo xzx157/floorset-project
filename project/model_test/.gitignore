@@ -1,0 +1,7 @@
+runs/
+scores/
+**/run.log
+**/solutions.json
+**/result.json
+**/rescore.json
+batches/*/partial.json

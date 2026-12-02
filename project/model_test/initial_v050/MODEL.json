@@ -1,0 +1,14 @@
+{
+  "variant": "initial_v050",
+  "source_version": "v050_ecbl_slot_search",
+  "entrypoint": "project/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/my_optimizer.py",
+  "shared_checkpoint": "project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt",
+  "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+  "source_sha256": {
+    "audit.py": "96c42306d9b6d80430b0d50a3ee9d9ed27af17ccf22b6aa3789f08a43d12b83b",
+    "my_optimizer.py": "9a9301a49d1952edff96671b03a972e905dbd6cbff7c15216e9931db647e329f",
+    "search.py": "d163e6df91d6d05d77bbb0915532d435158ffff8c062ffa3667223a54ca2d777",
+    "slots.py": "455b3f360af5861b71c255467ab2287402a007d8c25b09104c3d82404b6d7004"
+  },
+  "scope": "Full original solve, CPU2 threads. Alias depends on original repository modules; weights are shared, not copied."
+}

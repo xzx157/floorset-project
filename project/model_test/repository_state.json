@@ -1,0 +1,16 @@
+{
+  "local_commit": "08606a04e241fb2b1bb3943df5512822065f32f4",
+  "origin_commit": "08606a04e241fb2b1bb3943df5512822065f32f4",
+  "branch": "main",
+  "worktree_at_start": "clean before creating project/model_test",
+  "server_commit": "c1acab18016554d31c6ddcd01bace2391f4944af",
+  "server_scope": "Read-only inspected; older than local repository, not used for this comparison",
+  "execution": "Local project/.venv, CPU 2 threads",
+  "cpu": "Intel Core Ultra 7 255H (16 cores/logical processors reported)",
+  "runtime_versions": {
+    "torch": "2.14.1+cpu",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "numba": "0.61.2"
+  }
+}

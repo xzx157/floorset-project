@@ -1,0 +1,14 @@
+{
+  "variant": "initial_v048",
+  "source_version": "v048_exact_geometry",
+  "entrypoint": "project/ml/initial_placement/experiments/versions/v048_exact_geometry/my_optimizer.py",
+  "shared_checkpoint": "project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt",
+  "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+  "source_sha256": {
+    "audit.py": "33e266d4f4f9f4ea50d5e77c9e9d57d681acaf2b5097629d1c832dba119a0bc9",
+    "geometry.py": "f09648f701fc02b0740bead72a275d815b03ddd0fbb2e68109ac0002b53491f7",
+    "my_optimizer.py": "5a0d111dab48f4b4fb4b3af052f7d5766d71dbc40051f8a89202bf22f25f01a1",
+    "sweep.py": "5ca574eea935eec41a9ed3db466db7288d6bd9aed83bc4447973cf14f4690e27"
+  },
+  "scope": "Full original solve, CPU2 threads. Alias depends on original repository modules; weights are shared, not copied."
+}

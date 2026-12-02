@@ -1,0 +1,14 @@
+{
+  "variant": "initial_v049",
+  "source_version": "v049_timed_contact_repair",
+  "entrypoint": "project/ml/initial_placement/experiments/versions/v049_timed_contact_repair/my_optimizer.py",
+  "shared_checkpoint": "project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt",
+  "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+  "source_sha256": {
+    "audit.py": "7c2facc37f5afc169c00faf443c4f819c58ca6e5877b40415e9117fd5c6a6279",
+    "geometry.py": "0de0e500449e541cd314ff1444f5ce5c35f0cac63e7494038031dfee244ef877",
+    "my_optimizer.py": "15fa542c3121c4c47259929d4b84880af1209898b4ae9efc641f0a16ae81da29",
+    "repair.py": "9a548d19693e852c68c012d3fc1f0c59eab135db28bd4f5e60a8687a567f3472"
+  },
+  "scope": "Full original solve, CPU2 threads. Alias depends on original repository modules; weights are shared, not copied."
+}

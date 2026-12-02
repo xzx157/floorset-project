@@ -1,0 +1,26 @@
+{
+  "batch": "20261202_220206",
+  "original_entrypoint": "project/ml/initial_placement/experiments/versions/v020_refined_reference/my_optimizer.py",
+  "command": [
+    "C:\\Users\\zixiang\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-B",
+    "-X",
+    "utf8",
+    "project/scripts/test_optimizer.py",
+    "--optimizer",
+    "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project\\project\\ml\\initial_placement\\experiments\\versions\\v020_refined_reference\\my_optimizer.py",
+    "--all",
+    "--threads",
+    "2",
+    "--seed",
+    "20261011",
+    "--require-feasible",
+    "--no-snapshot",
+    "--export-dir",
+    "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\workarea\\floorset-project\\project\\model_test\\final_v020\\runs\\20261202_220206",
+    "--note",
+    "model_test matched CPU comparison 20261202_220206"
+  ],
+  "shared_batch_config": "project/model_test/batches/20261202_220206/config.json",
+  "export_scope": "Original --no-snapshot output has no config.json; this metadata is assembled by the comparison driver."
+}

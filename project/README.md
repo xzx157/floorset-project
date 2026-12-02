@@ -86,6 +86,19 @@ v065 使用完整 A 的终局收益训练线性排序器，保持 raw 前两名�
 
 v066 把训练量扩为嵌套的 24、48、72 题，比较 27 与 91 系数的同目标排序器。另取 48 道内部验证题，各模型同为 174 次 A。最低点来自 24 题线性版，相对 raw 前三降 0.00167%，三组容量差异的配对区间均跨 0。[训练量和容量对照](ml/layout_refinement/experiments/versions/v066_ranker_scale/RESULTS.md)
 
+## 四种初始布局同机复跑
+
+2026-12-02在本机CPU两线程独立复跑公开100题，全部硬合法、非负且坐标重评分一致。历史验收成绩保留原口径；本次结果与旧记录分开。[四方案总表、逐题数据与复现](model_test/README.md)
+
+| 初始布局方案 | 官方本地R=1 | Alpha历史时间参考 | solve秒数 |
+|---|---:|---:|---:|
+| v020_refined_reference | 1.042169 | 0.729604 | 89.77 |
+| v048_exact_geometry | 1.036183 | 0.725415 | 75.51 |
+| v049_timed_contact_repair | 1.034792 | 0.724354 | 57.44 |
+| v050_ecbl_slot_search | 1.031450 | 0.722015 | 57.78 |
+
+Alpha列是固定历史时间参考估分，不是组织方榜单。四种方案目录分别位于project/model_test/，权重相同，原算法及归档结果未改。
+
 ## 文件介绍
 
 本轮 PPO 重训保留原 Actor 的拓扑搜索职责：v018 对齐实际候选排序与末端尺寸优化，v019 检验相对确定搜索的回报基线。v018 固定工作量对旧策略改善 0.619%，未稳定胜过无 Actor；v019 新抽样对照反而回退 0.070%。两版均完成训练及公开基本验收，121 项相关检查通过，保留 v032 为 PPO 研究默认入口。v017 的候选选择器改造已停止采用，并补齐与旧策略的直接实测。[完整报告及重复题审计](docs/GRAPH_PPO_RETRAIN_20261124.md)
@@ -1084,6 +1097,56 @@ project/
 │   │   ├── search.py  拓扑搜索入口、跨轮状态和评分调度
 │   │   └── train.py  该模块对应的数据、模型或几何实现
 │   └── README.md  目录入口、文件级介绍与修改位置
+├── model_test/
+│   ├── batches/
+│   │   └── 20261202_220206/
+│   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │       ├── resume.json  具名实验、审计或性能证据与指纹
+│   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   ├── final_v020/
+│   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
+│   │   ├── README.md  目录入口、文件级介绍与修改位置
+│   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   ├── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   ├── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   ├── initial_v048/
+│   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
+│   │   ├── README.md  目录入口、文件级介绍与修改位置
+│   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   ├── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   ├── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   ├── initial_v049/
+│   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
+│   │   ├── README.md  目录入口、文件级介绍与修改位置
+│   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   ├── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   ├── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   ├── initial_v050/
+│   │   ├── MODEL.json  源码/校准/权重指纹及冻结状态
+│   │   ├── README.md  目录入口、文件级介绍与修改位置
+│   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   ├── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   ├── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   ├── .gitignore  数据、权重和完整输出的忽略规则
+│   ├── README.md  目录入口、文件级介绍与修改位置
+│   ├── casewise_vs_v020.json  具名实验、审计或性能证据与指纹
+│   ├── comparison.csv  具名实验或官方参考的逐例表
+│   ├── comparison.json  具名实验、审计或性能证据与指纹
+│   ├── per_case_comparison.csv  具名实验或官方参考的逐例表
+│   ├── repository_state.json  具名实验、审计或性能证据与指纹
+│   └── run_comparison.py  该模块对应的数据、模型或几何实现
 ├── scripts/
 │   ├── ablate_deferred_quality.py  相同拓扑缓存与固定LP/尺寸次数的质量预测隔离复核
 │   ├── analyze_work_control.py  多种子配对成本与按原始题聚类的bootstrap统计

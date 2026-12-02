@@ -1,0 +1,41 @@
+{
+  "scope": "Independent full solves, not shared-initial-layout ablation",
+  "results": {
+    "initial_v048": {
+      "local": {
+        "wins": 69,
+        "ties": 12,
+        "losses": 19
+      },
+      "alpha": {
+        "wins": 68,
+        "ties": 12,
+        "losses": 20
+      }
+    },
+    "initial_v049": {
+      "local": {
+        "wins": 58,
+        "ties": 9,
+        "losses": 33
+      },
+      "alpha": {
+        "wins": 58,
+        "ties": 9,
+        "losses": 33
+      }
+    },
+    "initial_v050": {
+      "local": {
+        "wins": 58,
+        "ties": 9,
+        "losses": 33
+      },
+      "alpha": {
+        "wins": 59,
+        "ties": 9,
+        "losses": 32
+      }
+    }
+  }
+}
