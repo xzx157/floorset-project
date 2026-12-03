@@ -1,0 +1,19 @@
+{
+  "version": "v067_scripted_transformer",
+  "records": [
+    {
+      "experiment": "holdout_1",
+      "cases": 36,
+      "summary": {
+        "seconds": 25.678626926615834,
+        "local": 1.2851325193883347,
+        "timed_proxy": 1.0964404162511747,
+        "layout_ratio": 1.0864088705794022,
+        "eligible": false
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/holdout_1.json",
+      "raw_sha256": "9c55e00de16eb1a70f1c41df18b02d5767991492f192b32fd7675a403fa30a92"
+    }
+  ],
+  "scope": "Internal full solves only; all phases retained. Neural synthetic studies are in loop_opt/internal_evidence/network*.json. No official public score in this file."
+}

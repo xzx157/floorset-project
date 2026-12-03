@@ -1,0 +1,19 @@
+{
+  "version": "v091_position_only",
+  "records": [
+    {
+      "experiment": "terminal_cycle",
+      "cases": 60,
+      "summary": {
+        "seconds": 12.978274811990559,
+        "local": 1.2031728007592257,
+        "timed_proxy": 0.8426197643340854,
+        "layout_ratio": 1.0405323635891524,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/terminal_cycle.json",
+      "raw_sha256": "22307f1c0b8181dbf7234cfc5ec11e52f7d1f4900d6aaa4471bdc4d8c1c8e475"
+    }
+  ],
+  "scope": "Internal full solves only; all phases retained. Neural synthetic studies are in loop_opt/internal_evidence/network*.json. No official public score in this file."
+}

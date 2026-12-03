@@ -30,3 +30,14 @@ checkpoints/
 # Raw internal acceleration audits contain layouts; summaries are exported separately.
 /ml/initial_placement/experiments/versions/v05[2-8]_*/runs/*.json
 /ml/initial_placement/experiments/versions/v057_preserved_refinement/runs/smoke_official/
+
+/ml/initial_placement/experiments/versions/v059_*/runs/*.json
+/ml/initial_placement/experiments/versions/v06[0-9]_*/runs/*.json
+/ml/initial_placement/experiments/versions/v07[0-9]_*/runs/*.json
+/ml/initial_placement/experiments/versions/v069_unfrozen_transformer/runs/smoke_official/
+
+/ml/initial_placement/experiments/versions/v073_official_short/runs/smoke_official/
+
+/ml/initial_placement/experiments/versions/v08[0-9]_*/runs/
+
+/ml/initial_placement/experiments/versions/v09[0-9]_*/runs/

@@ -1,0 +1,45 @@
+{
+  "version": "v073_official_short",
+  "records": [
+    {
+      "experiment": "confidence_cycle",
+      "cases": 60,
+      "summary": {
+        "seconds": 31.628519052639604,
+        "local": 1.159663342769769,
+        "timed_proxy": 0.9247818010988259,
+        "layout_ratio": 1.004753759679104,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/confidence_cycle.json",
+      "raw_sha256": "742274d677b841cc931824e0f18a79d855c288a93e524142b73b448276d13931"
+    },
+    {
+      "experiment": "fresh_confirmation",
+      "cases": 72,
+      "summary": {
+        "seconds": 38.85866234265268,
+        "local": 1.1495898199613657,
+        "timed_proxy": 0.9037907677349505,
+        "layout_ratio": 1.0040185415018275,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/fresh_confirmation.json",
+      "raw_sha256": "49b2632e6b05681e3f6ed0829322ab931a8e443461400b5eaa16175800ecc1d3"
+    },
+    {
+      "experiment": "seed_cycle",
+      "cases": 60,
+      "summary": {
+        "seconds": 31.17160791158676,
+        "local": 1.1597046684170702,
+        "timed_proxy": 0.9238194407266437,
+        "layout_ratio": 1.0028766325851284,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/seed_cycle.json",
+      "raw_sha256": "7f5ac508eef58558314709b8e32a16cb59ab177f2dcf01b304cbf3167153e6ca"
+    }
+  ],
+  "scope": "Internal full solves only; all phases retained. Neural synthetic studies are in loop_opt/internal_evidence/network*.json. No official public score in this file."
+}

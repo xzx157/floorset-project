@@ -1,0 +1,7 @@
+{
+  "supported": false,
+  "error": "\n\nmulti_head_attention_forward(Tensor query, Tensor key, Tensor value, int embed_dim_to_check, int num_heads, Tensor? in_proj_weight, Tensor? in_proj_bias, Tensor? bias_k, Tensor? bias_v, bool add_zero_attn, float dropout_p, Tensor out_proj_weight, Tensor? out_proj_bias, bool training=True, Tensor? key_padding_mask=None, bool need_weights=True, Tensor? attn_mask=None, bool use_separate_proj_weight=False, Tensor? q_proj_weight=None, Tensor? k_proj_weight=None, Tensor? v_proj_weight=None, Tensor? static_k=None, Tensor? static_v=None, bool average_attn_weights=True, bool is_causal=False) -> ((Tensor, Tensor?)):\nExpected a value of type 'float' for argument 'dropout_p' but instead found type 'int'.\n:\n  File \"/usr/local/lib/python3.10/dist-packages/torch/nn/modules/activation.py\", line 1227\n    \n        if not self._qkv_same_embed_dim:\n            attn_output, attn_output_weights = F.multi_head_attention_forward(\n                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ <--- HERE\n                query, key, value, self.embed_dim, self.num_heads,\n                self.in_proj_weight, self.in_proj_bias,\n",
+  "raw_sha256": "70d51eb913edb909b3316d6e9a479f0e89f1f74824bee7ca3f939fe0b3cb9679",
+  "raw_server_path": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/model_test/loop_opt/runs/network.json",
+  "export_policy": "Rectangles removed; all cases, timings, metrics and failures retained."
+}

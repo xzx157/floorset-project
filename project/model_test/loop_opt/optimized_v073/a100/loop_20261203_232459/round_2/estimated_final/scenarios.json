@@ -1,0 +1,39 @@
+{
+  "label": "Estimated scenarios, not official final medians or hidden-set scores",
+  "primary_assumption": "Uniform per-case speedup, fastest published alpha top-five / fastest published final top-three",
+  "alpha_fastest_in_top_five_seconds": 96.4282608,
+  "final_fastest_in_top_three_seconds": 25.17,
+  "scores": {
+    "strict_0.20": {
+      "alpha_scale": 0.2,
+      "reference_sum_seconds": 92.81560000000002,
+      "score": 0.8548509924168639,
+      "time_floor_cases": 33
+    },
+    "primary_final_estimate": {
+      "alpha_scale": 0.26102306306451606,
+      "reference_sum_seconds": 121.1350610608545,
+      "score": 0.8129213369433408,
+      "time_floor_cases": 59
+    },
+    "scale_0.35": {
+      "alpha_scale": 0.35,
+      "reference_sum_seconds": 162.4273,
+      "score": 0.7812363490061243,
+      "time_floor_cases": 64
+    },
+    "scale_0.50": {
+      "alpha_scale": 0.5,
+      "reference_sum_seconds": 232.03900000000002,
+      "score": 0.7490071774801902,
+      "time_floor_cases": 77
+    },
+    "historical_alpha": {
+      "alpha_scale": 1.0,
+      "reference_sum_seconds": 464.07800000000003,
+      "score": 0.7245465094477612,
+      "time_floor_cases": 100
+    }
+  },
+  "source_summary_sha256": "95d8429b79f2c7d04a4b05c869307cdcd6fe3f1b50e70f9a7d0cd727478e949c"
+}

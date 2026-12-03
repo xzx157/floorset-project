@@ -1,0 +1,19 @@
+{
+  "version": "v063_single_start",
+  "records": [
+    {
+      "experiment": "screen_1",
+      "cases": 24,
+      "summary": {
+        "seconds": 15.08951520267874,
+        "local": 1.3742472723472325,
+        "timed_proxy": 1.1935429868162166,
+        "layout_ratio": 1.0802191271876789,
+        "eligible": false
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/screen_1.json",
+      "raw_sha256": "3433368d21729692d8dc64e2c91c785d0f20bc716252d8021b846ba09b2d4f57"
+    }
+  ],
+  "scope": "Internal full solves only; all phases retained. Neural synthetic studies are in loop_opt/internal_evidence/network*.json. No official public score in this file."
+}

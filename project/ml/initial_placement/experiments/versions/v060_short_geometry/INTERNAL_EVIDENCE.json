@@ -1,0 +1,84 @@
+{
+  "version": "v060_short_geometry",
+  "records": [
+    {
+      "experiment": "final_internal",
+      "cases": 36,
+      "summary": {
+        "seconds": 27.723179089836776,
+        "local": 1.3287403909119415,
+        "timed_proxy": 1.205728549045045,
+        "layout_ratio": 1.0604383217517324,
+        "eligible": false
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/final_internal.json",
+      "raw_sha256": "25e1b37e855fd4261ca3047e029b9b94133037e039ac9cb6835b7b1a9e20771e"
+    },
+    {
+      "experiment": "holdout_1",
+      "cases": 36,
+      "summary": {
+        "seconds": 16.884632226079702,
+        "local": 1.1875434341265996,
+        "timed_proxy": 0.9017028536205668,
+        "layout_ratio": 1.0039102595018923,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/holdout_1.json",
+      "raw_sha256": "9c55e00de16eb1a70f1c41df18b02d5767991492f192b32fd7675a403fa30a92"
+    },
+    {
+      "experiment": "holdout_2",
+      "cases": 36,
+      "summary": {
+        "seconds": 17.109969939105213,
+        "local": 1.1875748401535766,
+        "timed_proxy": 0.9087508109740763,
+        "layout_ratio": 1.0039366847428797,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/holdout_2.json",
+      "raw_sha256": "e4c23f10c192ff0d1cf739dbe7ad6c1d2dc0bf561605de98a45fbfbc2cfaab94"
+    },
+    {
+      "experiment": "screen_1",
+      "cases": 24,
+      "summary": {
+        "seconds": 14.36102501116693,
+        "local": 1.3005434369263096,
+        "timed_proxy": 1.0764609722978637,
+        "layout_ratio": 1.0222846532608811,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/screen_1.json",
+      "raw_sha256": "3433368d21729692d8dc64e2c91c785d0f20bc716252d8021b846ba09b2d4f57"
+    },
+    {
+      "experiment": "screen_2",
+      "cases": 24,
+      "summary": {
+        "seconds": 14.57954475004226,
+        "local": 1.3005998336118945,
+        "timed_proxy": 1.0890057497312051,
+        "layout_ratio": 1.0158838784134538,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/screen_2.json",
+      "raw_sha256": "1bfe66920df2ba179e8a56da35abf2b846c83355aed947bcdf375bb09f86102b"
+    },
+    {
+      "experiment": "screen_3",
+      "cases": 36,
+      "summary": {
+        "seconds": 17.114414105191827,
+        "local": 1.1884774768781714,
+        "timed_proxy": 0.90900777436799,
+        "layout_ratio": 1.0046589509203843,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/screen_3.json",
+      "raw_sha256": "2c520fabb539d26e291178cbd89a547eacfc77767aa1a1509432624da81ad307"
+    }
+  ],
+  "scope": "Internal full solves only; all phases retained. Neural synthetic studies are in loop_opt/internal_evidence/network*.json. No official public score in this file."
+}

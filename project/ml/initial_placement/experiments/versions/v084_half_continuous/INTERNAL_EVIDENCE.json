@@ -1,0 +1,19 @@
+{
+  "version": "v084_half_continuous",
+  "records": [
+    {
+      "experiment": "iteration_cycle",
+      "cases": 60,
+      "summary": {
+        "seconds": 19.90174991823733,
+        "local": 1.1904618599075651,
+        "timed_proxy": 0.848298196613673,
+        "layout_ratio": 1.0314665017344475,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/iteration_cycle.json",
+      "raw_sha256": "7e1919ee6a0b76c7b2c39942ad220c7a76f7919777a96e47bb59ed2a0cad28e5"
+    }
+  ],
+  "scope": "Internal full solves only; all phases retained. Neural synthetic studies are in loop_opt/internal_evidence/network*.json. No official public score in this file."
+}

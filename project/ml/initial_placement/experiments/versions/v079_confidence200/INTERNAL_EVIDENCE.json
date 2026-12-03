@@ -1,0 +1,32 @@
+{
+  "version": "v079_confidence200",
+  "records": [
+    {
+      "experiment": "confidence_cycle",
+      "cases": 60,
+      "summary": {
+        "seconds": 21.264437878504395,
+        "local": 1.1596949221835464,
+        "timed_proxy": 0.8407416225149308,
+        "layout_ratio": 1.0047811206670316,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/confidence_cycle.json",
+      "raw_sha256": "742274d677b841cc931824e0f18a79d855c288a93e524142b73b448276d13931"
+    },
+    {
+      "experiment": "confidence_endpoints",
+      "cases": 60,
+      "summary": {
+        "seconds": 20.69748957734555,
+        "local": 1.1596552815424848,
+        "timed_proxy": 0.8381192411439826,
+        "layout_ratio": 1.0029550968750547,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/confidence_endpoints.json",
+      "raw_sha256": "52d2a20f8ef027c7393ab995123551fdb5d5e10b9d7a0ea202aac4e8b5b143e4"
+    }
+  ],
+  "scope": "Internal full solves only; all phases retained. Neural synthetic studies are in loop_opt/internal_evidence/network*.json. No official public score in this file."
+}

@@ -1,0 +1,31 @@
+{
+  "version": "v093_selected_pipeline",
+  "algorithm_parent": "v083_short_continuous",
+  "constructor": "Single-config v089 constructor; model.py/output.py reused unchanged",
+  "quality_anchor": "v057_preserved_refinement",
+  "previous_public_best": "v073_official_short",
+  "layout_limit_ratio": 1.05,
+  "primary_scale": 0.26102306306451606,
+  "selection_before_public_evaluation": true,
+  "no_training": true,
+  "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+  "internal_summary": {
+    "seconds": 26.083864929154515,
+    "local": 1.1892813523713044,
+    "timed_proxy": 0.8546751860359557,
+    "layout_ratio": 1.0374737685849031,
+    "eligible": true
+  },
+  "internal_files": {
+    "fresh_confirmation.json": "49b2632e6b05681e3f6ed0829322ab931a8e443461400b5eaa16175800ecc1d3",
+    "release_confirmation.json": "089cf5cb3ef0d4c5276936e3690d9cfa98f45d449422cdb85a2ffbcaabb717db",
+    "terminal_cycle.json": "22307f1c0b8181dbf7234cfc5ec11e52f7d1f4900d6aaa4471bdc4d8c1c8e475"
+  },
+  "rejected_fresh": [
+    "v088_no_shape_neighborhood",
+    "v089_release_pipeline"
+  ],
+  "rejected_reason": "Fresh72 R1 quality ratios 1.052083 and 1.052081 exceed fixed 1.05 limit",
+  "stopping_reason": "Three further budget candidates v090/v091/v092 each failed to improve matched internal best time-inclusive cost; phase timings locate remaining work in conic legalization and geometry. Independent fresh gate rejected more aggressive geometry cuts. No claim of global optimum.",
+  "protocol": "Three variants, three complete100 rounds, rotated order, new processes, all rounds retained; candidate must pass fixed v57 quality and improve primary cost over both v57 and same-batch v73"
+}

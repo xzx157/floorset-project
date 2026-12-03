@@ -1,0 +1,32 @@
+{
+  "version": "v065_adaptive_one",
+  "records": [
+    {
+      "experiment": "holdout_1",
+      "cases": 36,
+      "summary": {
+        "seconds": 22.16237131692469,
+        "local": 1.1829154308744565,
+        "timed_proxy": 0.9320349472066598,
+        "layout_ratio": 0.9999978973833213,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/holdout_1.json",
+      "raw_sha256": "9c55e00de16eb1a70f1c41df18b02d5767991492f192b32fd7675a403fa30a92"
+    },
+    {
+      "experiment": "screen_2",
+      "cases": 24,
+      "summary": {
+        "seconds": 17.290654527954757,
+        "local": 1.2726868546620227,
+        "timed_proxy": 1.0817806623207533,
+        "layout_ratio": 0.994081365003222,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/screen_2.json",
+      "raw_sha256": "1bfe66920df2ba179e8a56da35abf2b846c83355aed947bcdf375bb09f86102b"
+    }
+  ],
+  "scope": "Internal full solves only; all phases retained. Neural synthetic studies are in loop_opt/internal_evidence/network*.json. No official public score in this file."
+}

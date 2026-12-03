@@ -1,0 +1,19 @@
+{
+  "version": "v074_first41",
+  "records": [
+    {
+      "experiment": "seed_cycle",
+      "cases": 60,
+      "summary": {
+        "seconds": 41.23041374515742,
+        "local": 1.1635588076031742,
+        "timed_proxy": 0.9961012016816838,
+        "layout_ratio": 1.0062095726290363,
+        "eligible": false
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/seed_cycle.json",
+      "raw_sha256": "7f5ac508eef58558314709b8e32a16cb59ab177f2dcf01b304cbf3167153e6ca"
+    }
+  ],
+  "scope": "Internal full solves only; all phases retained. Neural synthetic studies are in loop_opt/internal_evidence/network*.json. No official public score in this file."
+}

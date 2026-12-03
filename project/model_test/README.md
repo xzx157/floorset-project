@@ -77,3 +77,7 @@ flock -n "$COURSE_DIR/tmp/a100-model-test.lock" "$COURSE_DIR/.venv/bin/python" -
 新增 [最终时间参考情景](timing_reference/README.md) 根据官方演示稿与 Alpha 表建立明确假设的估分条件；原 Alpha 表和四方案历史结果保持。新的 [加速验收](acceleration/README.md) 配对 v050 与仅编译初始合法化的 v057，完整三轮后独立核算，结果不与上表混合。
 
 新增文件：run_acceleration_a100.py 为三轮测试驱动；summarize_acceleration.py 为600例独立复算；timing_reference/score_scenarios.py 为五种分母情景计算；timing_reference/sources.json、alpha_top5.csv、estimated_final_medians.csv 分别记录资料指纹、原 Alpha 前五表和估算分母。acceleration/README.md 列明每轮摘要、诊断、原始坐标和全部评分的文件职责。
+
+## 循环优化验收
+
+[loop_opt/README.md](loop_opt/README.md)记录固定v057质量参照、5%上限、内部版本循环和冻结后的完整三轮验收。该目录的 `GOAL.md` 是目标与停止规则，`METHOD.md` 解释加速方法，`FINAL_SELECTION.json` 固定最终内部选择；`run_final.py` 驱动三个方案各三轮完整100题，`summarize_final.py` 独立复算全部900题，`init_audit.py` 单列新进程初始化。各批次 `config.json`、`summary.json`、`comparison.json`、`monitor.json`、`per_case.csv` 和 `RESULTS.md` 分别保存指纹、全部轮次、采用检验、资源、逐题公式和完整报告。`internal_evidence/` 保留所有内部候选与失败的无坐标记录，原坐标只在服务器保留。

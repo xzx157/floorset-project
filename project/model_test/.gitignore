@@ -14,3 +14,7 @@ a100/*/partial.json
 !**/a100/**/scores/per_case.csv
 
 acceleration/a100/*/partial.json
+
+loop_opt/a100/*/partial.json
+
+loop_opt/**/*.log

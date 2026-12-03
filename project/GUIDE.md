@@ -4,7 +4,7 @@
 
 ## 环境与权重
 
-最终版本在Linux、Python3.10、单A10080GB、PyTorch2.1+CUDA12.1上验证。当前 v057 依赖见[environment-a100-v057.txt](docs/environment-a100-v057.txt)，旧 v020 环境记录仍保留于 environment-a100.txt。Windows CPU清单只用于传统对照，不代表最终版在Windows上的完整验收。
+最终版本在Linux、Python3.10、单A10080GB、PyTorch2.1+CUDA12.1上验证。当前 v073 复用已验证的 v057 环境，依赖见[environment-a100-v057.txt](docs/environment-a100-v057.txt)，旧 v020 环境记录仍保留于 environment-a100.txt。Windows CPU清单只用于传统对照，不代表最终版在Windows上的完整验收。
 
 最终权重通过[GitHub Release](https://github.com/xzx157/floorset-project/releases/tag/v020-checkpoint)提供，不进入普通Git文件历史，下载和校验见[checkpoint说明](ml/initial_placement/experiments/versions/v020_refined_reference/CHECKPOINT.md)。服务器文件为当前账户课程目录下floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt；SHA-256为eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27。独立运行需将匹配权重放入同一相对位置；只克隆代码不足以直接推理。原训练来源和恢复材料保存在课程reproducibility/training-resume/，不作为Git发行内容。
 
@@ -38,11 +38,11 @@ $python = '.\project\.venv\Scripts\python.exe'
 ```bash
 "$PYTHON" -B -m unittest discover -s project/tests -v
 "$PYTHON" -B project/scripts/test_optimizer.py \
-  --optimizer project/ml/initial_placement/experiments/versions/v057_preserved_refinement/my_optimizer.py \
+  --optimizer project/ml/initial_placement/experiments/versions/v073_official_short/my_optimizer.py \
   --case-ids 0 49 99 --require-feasible
 ```
 
-完整100例使用--all替代--case-ids。每次生成新的runs目录，不覆盖原验收。评测自动保存配置、摘要、诊断和原坐标重评分。原历史成绩不因复跑而替换；当前 v057 与 v050 的三轮正式对照在 project/model_test/acceleration/，详情见该目录 README。
+完整100例使用--all替代--case-ids。每次生成新的runs目录，不覆盖原验收。评测自动保存配置、摘要、诊断和原坐标重评分。原历史成绩不因复跑而替换；旧 v057/v050 对照保留于 project/model_test/acceleration/；当前v057/v073/v093三轮900题在 project/model_test/loop_opt/，v093质量超限未采用，详情见该目录README。
 
 score_report.py可从已有summary.json及同目录diagnostics.json、solutions.json重算Alpha参考分，使用--summary和新的--output目录。官方本地R=1与历史Alpha分分别报告，参考分不是组织方榜单成绩。最终时间情景由 model_test/timing_reference/score_scenarios.py 重算，主情景将 Alpha 分母乘0.261023，不能把估算写成真实隐藏测试分。
 
@@ -58,7 +58,7 @@ fit_quality_proxies.py固定原Transformer，3000训练例拟合双参考回归�
 
 | 文件 | 用途 |
 |---|---|
-| ml/initial_placement/SELECTED.json | 当前推荐 v057 的入口、权重与采用条件 |
+| ml/initial_placement/SELECTED.json | 当前推荐 v073 的入口、权重与5%采用条件 |
 | docs/environment-a100-v057.txt | v057 A100 实测依赖版本 |
 | model_test/run_acceleration_a100.py | 同机三轮完整配对与资源监控 |
 | model_test/summarize_acceleration.py | 600例质量和五种时间情景独立复算 |
@@ -73,8 +73,12 @@ fit_quality_proxies.py固定原Transformer，3000训练例拟合双参考回归�
 | docs/evidence/DATA_AUDIT.json | 原数据审计摘要 |
 | docs/evidence/CLEAN_SELECTION.json | 原检查点复核摘要 |
 
-临时打包、开发基准、过期版本和失效测试已从当前目录清除，历史提交7a446fa仍可追溯研究过程。保存的MODEL/config内历史路径和指纹按验收当时保留，不能将当前文件整理后的提交伪装成历史评测提交。
+临时传输包不作为发行内容；当前循环优化的可复现驱动和失败证据保存在 model_test/loop_opt，历史提交7a446fa仍可追溯早期研究过程。保存的MODEL/config内历史路径和指纹按验收当时保留，不能将当前文件整理后的提交伪装成历史评测提交。
 
 ## 第二阶段环境
 
 第二阶段协作入口及命令见[第二阶段README](ml/layout_refinement/README.md)，其LP后端要求SciPy>=1.11.4，固定依赖见[requirements-geometry.txt](ml/layout_refinement/requirements-geometry.txt)。应独立建环境，不要覆盖第一阶段历史评分所用的SciPy1.8环境。整合后的160项检查使用临时隔离SciPy1.11.4验证，正式旧成绩未重测。
+
+## 本轮完整复现
+
+先配置上面的单A100环境，再运行 `project/model_test/loop_opt/run_final.py --batch <新名>`，使用 `summarize_final.py --batch <新名>`复算全部900题，`init_audit.py --output project/model_test/loop_opt/a100/<新名>/initialization.json`另测初始化。FINAL_SELECTION.json保留候选v093的公开前选择，实际采用结果读取SELECTED.json和批次ADOPTION.json；公开验收失败的候选不能自动变为推荐版本。文件职责见loop_opt/README.md。

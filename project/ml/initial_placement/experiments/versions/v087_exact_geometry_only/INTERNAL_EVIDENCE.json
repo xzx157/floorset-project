@@ -1,0 +1,19 @@
+{
+  "version": "v087_exact_geometry_only",
+  "records": [
+    {
+      "experiment": "geometry_cycle",
+      "cases": 60,
+      "summary": {
+        "seconds": 14.153141011483967,
+        "local": 1.1813006167882503,
+        "timed_proxy": 0.8310452896203012,
+        "layout_ratio": 1.0235338240093035,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/geometry_cycle.json",
+      "raw_sha256": "b7f6578e9550687e34680af56d9d78e18e2ff7e471ded194812aebfc44034980"
+    }
+  ],
+  "scope": "Internal full solves only; all phases retained. Neural synthetic studies are in loop_opt/internal_evidence/network*.json. No official public score in this file."
+}

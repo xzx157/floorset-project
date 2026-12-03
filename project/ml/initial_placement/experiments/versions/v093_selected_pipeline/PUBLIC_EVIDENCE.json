@@ -1,0 +1,81 @@
+{
+  "status": "rejected_quality",
+  "batch": "final_loop_20261204_001813",
+  "aggregates": {
+    "local": {
+      "mean": 1.1427533770502702,
+      "minimum": 1.1427143853613688,
+      "maximum": 1.142781686338052,
+      "sample_std": 3.4899006230705444e-05
+    },
+    "seconds": {
+      "mean": 31.010778427124023,
+      "minimum": 30.454777717590332,
+      "maximum": 31.48884630203247,
+      "sample_std": 0.5214207555967506
+    },
+    "scenarios": {
+      "strict_0.20": {
+        "mean": 0.8502220823671487,
+        "minimum": 0.8455692403989448,
+        "maximum": 0.8550369651433263,
+        "sample_std": 0.004735941920719685
+      },
+      "primary_final_estimate": {
+        "mean": 0.8145772246672432,
+        "minimum": 0.8133118096892203,
+        "maximum": 0.8164490808999384,
+        "sample_std": 0.0016542206348992086
+      },
+      "scale_0.35": {
+        "mean": 0.8006223863280643,
+        "minimum": 0.8005629592322488,
+        "maximum": 0.800702392763716,
+        "sample_std": 7.19587336285787e-05
+      },
+      "scale_0.50": {
+        "mean": 0.799929002895718,
+        "minimum": 0.7999016539489632,
+        "maximum": 0.7999489407417112,
+        "sample_std": 2.4499051062681885e-05
+      },
+      "historical_alpha": {
+        "mean": 0.7999273639351893,
+        "minimum": 0.7999000697529582,
+        "maximum": 0.7999471804366364,
+        "sample_std": 2.4429304361440798e-05
+      }
+    },
+    "terms_mean": {
+      "hpwl_gap": 0.04638840912683924,
+      "area_gap": 0.03882978900985339,
+      "v_relative": 0.03206640762101597,
+      "quality_factor": 1.0426090990683463,
+      "violation_factor": 1.0798400272481965,
+      "time_factor": 0.6999999999999998,
+      "runtime_ratio": 0.07163648672459028
+    },
+    "violation_totals": {
+      "boundary_violations": 248,
+      "grouping_violations": 84,
+      "mib_violations": 0
+    }
+  },
+  "adoption": {
+    "version": "v073_official_short",
+    "quality_anchor": "v057_preserved_refinement",
+    "layout_limit_ratio": 1.05,
+    "layout_ratio": 1.0034198002746606,
+    "speed_ratio": 0.758216076654543,
+    "primary_cost_ratio": 0.927622185145298,
+    "accepted": true,
+    "reason": "Retain the previously validated best after repeated full official confirmation; final internal candidate v093 fails fixed quality limit",
+    "rejected_version": "v093_selected_pipeline",
+    "rejected_layout_ratio": 1.1077185023179454,
+    "comparison_sha256": "e293d1f906bff6721a2d2e85d4a9c4a4db5522e590b49995168a28a151bf8218",
+    "verified_cases": 900,
+    "public_training": false
+  },
+  "report": "project/model_test/loop_opt/a100/final_loop_20261204_001813/RESULTS.md",
+  "note": "All three full rounds retained. Shared weights unchanged."
+}

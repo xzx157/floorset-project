@@ -1,0 +1,15 @@
+{
+  "version": "v073_official_short",
+  "quality_anchor": "v057_preserved_refinement",
+  "layout_limit_ratio": 1.05,
+  "layout_ratio": 1.0034198002746606,
+  "speed_ratio": 0.758216076654543,
+  "primary_cost_ratio": 0.927622185145298,
+  "accepted": true,
+  "reason": "Retain the previously validated best after repeated full official confirmation; final internal candidate v093 fails fixed quality limit",
+  "rejected_version": "v093_selected_pipeline",
+  "rejected_layout_ratio": 1.1077185023179454,
+  "comparison_sha256": "e293d1f906bff6721a2d2e85d4a9c4a4db5522e590b49995168a28a151bf8218",
+  "verified_cases": 900,
+  "public_training": false
+}

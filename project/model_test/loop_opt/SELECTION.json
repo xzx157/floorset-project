@@ -1,0 +1,35 @@
+{
+  "quality_anchor": "v057_preserved_refinement",
+  "maximum_layout_ratio": 1.05,
+  "primary_time_scale": 0.26102306306451606,
+  "preferred": "v073_official_short",
+  "selected_before_public": true,
+  "require_primary_total_cost_decrease": true,
+  "final_internal_source_sha256": "25e1b37e855fd4261ca3047e029b9b94133037e039ac9cb6835b7b1a9e20771e",
+  "final_internal_summary": {
+    "v057_preserved_refinement": {
+      "seconds": 36.103382458910346,
+      "local": 1.2530105369230737,
+      "timed_proxy": 1.1945949646140968,
+      "layout_ratio": 1.0,
+      "eligible": false
+    },
+    "v060_short_geometry": {
+      "seconds": 27.723179089836776,
+      "local": 1.3287403909119415,
+      "timed_proxy": 1.205728549045045,
+      "layout_ratio": 1.0604383217517324,
+      "eligible": false
+    },
+    "v069_unfrozen_transformer": {
+      "seconds": 28.48320770263672,
+      "local": 1.2777826019483423,
+      "timed_proxy": 1.147610126792492,
+      "layout_ratio": 1.019770037278457,
+      "eligible": true
+    }
+  },
+  "notes": "v060 failed the fresh internal 5% guard and is not deployed; three later geometry budget variants did not improve the matched internal best. No public-case tuning or weight training.",
+  "implementation": "v069_unfrozen_transformer",
+  "entry_compatibility": "Expose only the final class; original validator otherwise chooses imported ConfiguredOptimizer"
+}

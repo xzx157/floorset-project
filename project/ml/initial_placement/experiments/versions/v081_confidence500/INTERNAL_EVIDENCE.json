@@ -1,0 +1,19 @@
+{
+  "version": "v081_confidence500",
+  "records": [
+    {
+      "experiment": "confidence_endpoints",
+      "cases": 60,
+      "summary": {
+        "seconds": 19.675528191961348,
+        "local": 1.1580148306585534,
+        "timed_proxy": 0.8198047835907752,
+        "layout_ratio": 1.0015363144132323,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/confidence_endpoints.json",
+      "raw_sha256": "52d2a20f8ef027c7393ab995123551fdb5d5e10b9d7a0ea202aac4e8b5b143e4"
+    }
+  ],
+  "scope": "Internal full solves only; all phases retained. Neural synthetic studies are in loop_opt/internal_evidence/network*.json. No official public score in this file."
+}

@@ -1,0 +1,15 @@
+{
+  "qp_setup": 0.0,
+  "qp_per_block": 0.0,
+  "exact_per_block": 0.0028,
+  "exact_passes": 2,
+  "shape_per_block": 0.0018,
+  "shape_gap": 0.007,
+  "start_factor": 1.15,
+  "continuous_iterations": [
+    80,
+    120,
+    140
+  ],
+  "contact_rounds": 8
+}

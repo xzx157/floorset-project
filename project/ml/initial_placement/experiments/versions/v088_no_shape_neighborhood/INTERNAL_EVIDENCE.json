@@ -1,0 +1,45 @@
+{
+  "version": "v088_no_shape_neighborhood",
+  "records": [
+    {
+      "experiment": "fresh_confirmation",
+      "cases": 72,
+      "summary": {
+        "seconds": 21.723680309019983,
+        "local": 1.2046235899164783,
+        "timed_proxy": 0.8565172318581374,
+        "layout_ratio": 1.0520834464655269,
+        "eligible": false
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/fresh_confirmation.json",
+      "raw_sha256": "49b2632e6b05681e3f6ed0829322ab931a8e443461400b5eaa16175800ecc1d3"
+    },
+    {
+      "experiment": "geometry_cycle",
+      "cases": 60,
+      "summary": {
+        "seconds": 16.684154470451176,
+        "local": 1.16245245773182,
+        "timed_proxy": 0.816798640856846,
+        "layout_ratio": 1.0072029019388364,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/geometry_cycle.json",
+      "raw_sha256": "b7f6578e9550687e34680af56d9d78e18e2ff7e471ded194812aebfc44034980"
+    },
+    {
+      "experiment": "terminal_cycle",
+      "cases": 60,
+      "summary": {
+        "seconds": 17.12957294099033,
+        "local": 1.1624573010071575,
+        "timed_proxy": 0.820751954040452,
+        "layout_ratio": 1.0053206340977614,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/terminal_cycle.json",
+      "raw_sha256": "22307f1c0b8181dbf7234cfc5ec11e52f7d1f4900d6aaa4471bdc4d8c1c8e475"
+    }
+  ],
+  "scope": "Internal full solves only; all phases retained. Neural synthetic studies are in loop_opt/internal_evidence/network*.json. No official public score in this file."
+}

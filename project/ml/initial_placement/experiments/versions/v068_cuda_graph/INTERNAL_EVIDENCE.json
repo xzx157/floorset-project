@@ -1,0 +1,5 @@
+{
+  "version": "v068_cuda_graph",
+  "records": [],
+  "scope": "Internal full solves only; all phases retained. Neural synthetic studies are in loop_opt/internal_evidence/network*.json. No official public score in this file."
+}

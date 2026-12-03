@@ -1,0 +1,7 @@
+[
+  {
+    "batch": "loop_20261203_232322",
+    "evaluated_cases": 0,
+    "error": "Nested runner ROOT used parents[2] instead of parents[3]; fixed before any evaluation. Empty accidental directories removed."
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "supported": true,
+  "compile_seconds": 0.4297159146517515,
+  "precision": "FP32",
+  "scope": "Synthetic-input network-only audit",
+  "raw_sha256": "9c62df6dbc2d770caaa10cb0c4ab1a653c3b74d46057254aac954faef2ba068a",
+  "raw_server_path": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/model_test/loop_opt/runs/network_unfrozen.json",
+  "export_policy": "Rectangles removed; all cases, timings, metrics and failures retained.",
+  "rows": [
+    {"n":21,"tokens":56,"max_abs_error":{"centers":0.0,"log_ratios":0.0,"directions":0.0,"contacts":0.0},"seconds":{"eager":0.005309119122102857,"scripted":0.0034309074282646177}},
+    {"n":70,"tokens":112,"max_abs_error":{"centers":0.0,"log_ratios":0.0,"directions":0.0,"contacts":0.0},"seconds":{"eager":0.005006284173578024,"scripted":0.003565420350059867}},
+    {"n":120,"tokens":196,"max_abs_error":{"centers":0.0,"log_ratios":0.0,"directions":0.0,"contacts":0.0},"seconds":{"eager":0.00528209786862135,"scripted":0.004775110073387623}},
+    {"n":120,"tokens":512,"max_abs_error":{"centers":0.0,"log_ratios":0.0,"directions":0.0,"contacts":0.0},"seconds":{"eager":0.006952045299112797,"scripted":0.006963870907202363}}
+  ]
+}

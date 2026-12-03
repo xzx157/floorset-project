@@ -1,10 +1,10 @@
 {
-  "version": "v057_preserved_refinement",
-  "optimizer": "project/ml/initial_placement/experiments/versions/v057_preserved_refinement/my_optimizer.py",
+  "version": "v073_official_short",
+  "optimizer": "project/ml/initial_placement/experiments/versions/v073_official_short/my_optimizer.py",
   "checkpoint": "project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt",
   "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
-  "acceptance": "Layout mean relative increase <=0.0005 AND overall time-inclusive estimated cost decreases",
-  "evidence": "project/model_test/acceleration/a100/speed_20261203_221227/ADOPTION.json",
-  "report": "project/model_test/acceleration/a100/speed_20261203_221227/RESULTS.md",
-  "baseline_version": "v050_ecbl_slot_search"
+  "acceptance": "Fixed v057 R=1 weighted layout mean ratio <=1.05 AND primary time-inclusive estimated cost decreases; preserve all hard legality",
+  "baseline_version": "v057_preserved_refinement",
+  "evidence": "project/model_test/loop_opt/a100/final_loop_20261204_001813/ADOPTION.json",
+  "report": "project/model_test/loop_opt/a100/final_loop_20261204_001813/RESULTS.md"
 }

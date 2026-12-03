@@ -1,0 +1,15 @@
+{
+  "matched_published_project_source_config_hashes": 537,
+  "project_line_endings_preserved_without_code_changes": [
+    "project/ml/initial_placement/fetch_transformer_data.py",
+    "project/scripts/audit_data_split.py",
+    "project/tests/test_groupflow.py"
+  ],
+  "source_scope": "All project Python, candidate CONFIG/CHECKPOINTS and Alpha table present in Git matched the frozen server byte hashes",
+  "server_only_historical_metadata_count": 8,
+  "server_only_metadata_note": "Untracked v024-v031 CHECKPOINTS metadata was fingerprinted on server and preserved; unused by v073 inference and not distributed. Historical full verification requires original server artifacts.",
+  "official_original_worktree_sha256": "76d8690728697eac9632654bc4b28b8fa21703082ca0490ac6bf6c2166cea797",
+  "official_git_blob_sha256": "64db37865b42baf11add62bdbf035690dca086cd4be7b5b4e58db756f20d8498",
+  "official_original_unchanged": true,
+  "official_difference": "Original server/Windows file is CRLF; Git blob LF. Normalized bytes identical. No writes outside project. New reproductions record their own original evaluator hash."
+}

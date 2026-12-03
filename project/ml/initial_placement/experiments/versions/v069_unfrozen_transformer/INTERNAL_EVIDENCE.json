@@ -1,0 +1,32 @@
+{
+  "version": "v069_unfrozen_transformer",
+  "records": [
+    {
+      "experiment": "final_internal",
+      "cases": 36,
+      "summary": {
+        "seconds": 28.48320770263672,
+        "local": 1.2777826019483423,
+        "timed_proxy": 1.147610126792492,
+        "layout_ratio": 1.019770037278457,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/final_internal.json",
+      "raw_sha256": "25e1b37e855fd4261ca3047e029b9b94133037e039ac9cb6835b7b1a9e20771e"
+    },
+    {
+      "experiment": "holdout_2",
+      "cases": 36,
+      "summary": {
+        "seconds": 16.83141165226698,
+        "local": 1.1884912465820738,
+        "timed_proxy": 0.897408548028647,
+        "layout_ratio": 1.0047113845770255,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/holdout_2.json",
+      "raw_sha256": "e4c23f10c192ff0d1cf739dbe7ad6c1d2dc0bf561605de98a45fbfbc2cfaab94"
+    }
+  ],
+  "scope": "Internal full solves only; all phases retained. Neural synthetic studies are in loop_opt/internal_evidence/network*.json. No official public score in this file."
+}

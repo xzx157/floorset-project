@@ -1,0 +1,15 @@
+{
+  "supported": true,
+  "compile_seconds": 0.3312504179775715,
+  "precision": "FP32",
+  "scope": "Synthetic-input network-only audit",
+  "raw_sha256": "d83746885c6af69b2071bbdf7e5e3f764d322753725a891c9f481263f86d354e",
+  "raw_server_path": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/model_test/loop_opt/runs/network_graph.json",
+  "export_policy": "Rectangles removed; all cases, timings, metrics and failures retained.",
+  "rows": [
+    {"n":21,"tokens":56,"max_abs_error":{"centers":1.2516975402832031e-06,"log_ratios":9.5367431640625e-07,"directions":1.3113021850585938e-05,"contacts":2.4318695068359375e-05},"seconds":{"eager":0.007028320152312517,"scripted":0.004622299410402775}},
+    {"n":70,"tokens":112,"max_abs_error":{"centers":1.4901161193847656e-06,"log_ratios":5.9604644775390625e-06,"directions":3.0040740966796875e-05,"contacts":9.1552734375e-05},"seconds":{"eager":0.006335910363122821,"scripted":0.004622041806578636}},
+    {"n":120,"tokens":196,"max_abs_error":{"centers":4.172325134277344e-05,"log_ratios":1.7881393432617188e-05,"directions":0.0004754066467285156,"contacts":0.0006110668182373047},"seconds":{"eager":0.006831241259351373,"scripted":0.004629384074360132}},
+    {"n":120,"tokens":512,"max_abs_error":{"centers":0.0,"log_ratios":0.0,"directions":0.0,"contacts":0.0},"seconds":{"eager":0.006980236666277051,"scripted":0.006685325503349304}}
+  ]
+}

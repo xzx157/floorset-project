@@ -1,0 +1,23 @@
+{
+  "sampled": 36,
+  "previously_seen": 1,
+  "strictly_new": 35,
+  "duplicate_groups": [
+    "e2e9e6812e55752a:64"
+  ],
+  "new_only_summary": {
+    "v057_preserved_refinement": {
+      "local": 1.2530069626701152,
+      "timed_proxy": 1.1945985523420142
+    },
+    "v060_short_geometry": {
+      "local": 1.3287395093914252,
+      "timed_proxy": 1.2057346351969103
+    },
+    "v069_unfrozen_transformer": {
+      "local": 1.2777799046768419,
+      "timed_proxy": 1.1476147487512416
+    }
+  },
+  "scope": "New seed does not guarantee disjoint samples; this audit discloses actual overlap, no model training."
+}

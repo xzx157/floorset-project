@@ -75,3 +75,20 @@
 
 # Preserve acceleration evidence and selection bytes.
 /ml/initial_placement/experiments/versions/v05[2-8]_*/**/*.json -text -whitespace
+
+# Preserve loop-optimization configurations and numerical evidence.
+/ml/initial_placement/experiments/versions/v059_*/**/*.json -text -whitespace
+/ml/initial_placement/experiments/versions/v06[0-9]_*/**/*.json -text -whitespace
+/ml/initial_placement/experiments/versions/v07[0-9]_*/**/*.json -text -whitespace
+
+/ml/initial_placement/experiments/versions/v08[0-9]_*/**/*.json -text -whitespace
+/model_test/loop_opt/**/*.json -text -whitespace
+/model_test/loop_opt/**/*.csv -text -whitespace
+/model_test/loop_opt/*.py -text -whitespace
+
+/ml/initial_placement/experiments/versions/v09[0-9]_*/**/*.json -text -whitespace
+
+# Preserve pre-existing server CRLF bytes included in benchmark fingerprints.
+/ml/initial_placement/fetch_transformer_data.py -text -whitespace
+/scripts/audit_data_split.py -text -whitespace
+/tests/test_groupflow.py -text -whitespace

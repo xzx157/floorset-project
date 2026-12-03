@@ -1,0 +1,15 @@
+{
+  "supported": true,
+  "compile_seconds": 0.530921308323741,
+  "precision": "FP32",
+  "scope": "Synthetic-input network-only audit",
+  "raw_sha256": "46ae8cd9ba0c6bbaf433d196bcfee27c35336d47d440856623510343373bf458",
+  "raw_server_path": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/model_test/loop_opt/runs/network_unfrozen_warm.json",
+  "export_policy": "Rectangles removed; all cases, timings, metrics and failures retained.",
+  "rows": [
+    {"n":21,"tokens":56,"max_abs_error":{"centers":0.0,"log_ratios":0.0,"directions":0.0,"contacts":0.0},"after_warmup_error":{"centers":0.0,"log_ratios":0.0,"directions":0.0,"contacts":0.0},"seconds":{"eager":0.006750814663246274,"scripted":0.004351932927966118}},
+    {"n":70,"tokens":112,"max_abs_error":{"centers":0.0,"log_ratios":0.0,"directions":0.0,"contacts":0.0},"after_warmup_error":{"centers":0.0,"log_ratios":0.0,"directions":0.0,"contacts":0.0},"seconds":{"eager":0.004954438284039497,"scripted":0.003563022566959262}},
+    {"n":120,"tokens":196,"max_abs_error":{"centers":0.0,"log_ratios":0.0,"directions":0.0,"contacts":0.0},"after_warmup_error":{"centers":0.0,"log_ratios":0.0,"directions":0.0,"contacts":0.0},"seconds":{"eager":0.00527930585667491,"scripted":0.004770641215145588}},
+    {"n":120,"tokens":512,"max_abs_error":{"centers":0.0,"log_ratios":0.0,"directions":0.0,"contacts":0.0},"after_warmup_error":{"centers":0.0,"log_ratios":0.0,"directions":0.0,"contacts":0.0},"seconds":{"eager":0.006982046272605657,"scripted":0.006944474624469876}}
+  ]
+}

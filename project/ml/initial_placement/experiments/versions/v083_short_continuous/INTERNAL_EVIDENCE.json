@@ -1,0 +1,58 @@
+{
+  "version": "v083_short_continuous",
+  "records": [
+    {
+      "experiment": "fresh_confirmation",
+      "cases": 72,
+      "summary": {
+        "seconds": 25.857024210505188,
+        "local": 1.189199959735061,
+        "timed_proxy": 0.8551941007337527,
+        "layout_ratio": 1.0386128933947538,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/fresh_confirmation.json",
+      "raw_sha256": "49b2632e6b05681e3f6ed0829322ab931a8e443461400b5eaa16175800ecc1d3"
+    },
+    {
+      "experiment": "geometry_cycle",
+      "cases": 60,
+      "summary": {
+        "seconds": 19.570512138307095,
+        "local": 1.158884427697491,
+        "timed_proxy": 0.822812272771553,
+        "layout_ratio": 1.0041113946854618,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/geometry_cycle.json",
+      "raw_sha256": "b7f6578e9550687e34680af56d9d78e18e2ff7e471ded194812aebfc44034980"
+    },
+    {
+      "experiment": "iteration_cycle",
+      "cases": 60,
+      "summary": {
+        "seconds": 19.515201481990516,
+        "local": 1.1588773864660624,
+        "timed_proxy": 0.8180897357320432,
+        "layout_ratio": 1.0041003781928155,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/iteration_cycle.json",
+      "raw_sha256": "7e1919ee6a0b76c7b2c39942ad220c7a76f7919777a96e47bb59ed2a0cad28e5"
+    },
+    {
+      "experiment": "release_confirmation",
+      "cases": 72,
+      "summary": {
+        "seconds": 25.326487035490572,
+        "local": 1.1894577674579085,
+        "timed_proxy": 0.8511324402541606,
+        "layout_ratio": 1.0376276649058784,
+        "eligible": true
+      },
+      "evidence": "project/model_test/loop_opt/internal_evidence/release_confirmation.json",
+      "raw_sha256": "089cf5cb3ef0d4c5276936e3690d9cfa98f45d449422cdb85a2ffbcaabb717db"
+    }
+  ],
+  "scope": "Internal full solves only; all phases retained. Neural synthetic studies are in loop_opt/internal_evidence/network*.json. No official public score in this file."
+}

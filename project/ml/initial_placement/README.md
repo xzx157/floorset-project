@@ -1,16 +1,41 @@
 # 第一阶段：约束到合法布局
 
-当前推荐版本为 [v057_preserved_refinement](experiments/versions/v057_preserved_refinement/DESIGN.md)，入口路径由 [SELECTED.json](SELECTED.json) 指明。训练与权重基线仍为 v020_refined_reference。其输入、神经网络、输出分别位于input.py、model.py、output.py；本阶段同时完成全部合法化与精修。公开100例均硬合法、非负且重评分一致，本地分1.042542，Alpha历史时间参考0.739267。完整原理与限制见[最终说明](../../docs/FINAL_REPORT.md)，命令见[运行指南](../../GUIDE.md)。
+当前推荐 [v073_official_short](experiments/versions/v073_official_short/DESIGN.md)，官方入口由 [SELECTED.json](SELECTED.json) 指明。输入是官方面积、连线、引脚、约束及允许固定几何，输出是原编号 `(x,y,w,h)`；本阶段完成神经预测、合法化和全部精修。训练基线仍是v020，权重未更新。[完整方法](../../model_test/loop_opt/METHOD.md) · [运行指南](../../GUIDE.md)
 
-最终权重下载与校验见[CHECKPOINT.md](experiments/versions/v020_refined_reference/CHECKPOINT.md)。
+同一单A100三轮完整100题：v057→v073，solve **70.522→53.471秒（-24.18%）**，布局R=1 Cost **1.031628→1.035156（+0.342%）**，主时间情景Cost **0.880184→0.816479（-7.24%）**。允许5%的固定均值上限，硬合法不放宽。v093虽然更快，但公开质量+10.772%，未采用。全部900次均硬合法、非负且重评分一致。[所有轮次、公式、失败与初始化](../../model_test/loop_opt/a100/final_loop_20261204_001813/RESULTS.md)
 
-## 当前加速版本
+主时间分母是Alpha逐例中位×0.2610230631的估计，不是最终隐藏中位数或排行榜成绩。原Alpha参考略升，未声称每一题都改善。之前v057采用时的0.05%条件属于历史记录；本轮5%条件只锚定v057，不能逐轮累积。
 
-v057 只编译固定工作量的初始合法化图算子，后续原 v050 的限时精修保持。三轮完整100题均值：solve 76.580→72.093秒；布局R=1 Cost 1.031610→1.031867（+0.0249%，在0.05%容差内）；主时间情景总Cost 0.898011→0.887630。原严格不增验收未过，采用决定额外要求总体含时Cost下降。[全部公式、逐题波动与证据](../../model_test/acceleration/a100/speed_20261203_221227/RESULTS.md)
+## 当前文件介绍
 
-相关文件：SELECTED.json 指向推荐入口；experiments/versions/v057_preserved_refinement/my_optimizer.py 为官方兼容入口，experiments/versions/v057_preserved_refinement/CHECKPOINTS.json 声明共享权重，experiments/versions/v057_preserved_refinement/SELECTION.json 保留公开前内部选型，experiments/versions/v057_preserved_refinement/INTERNAL_EVIDENCE.json 和 audit_fixed_stage.py 记录36题同预测坐标完全一致，experiments/versions/v057_preserved_refinement/DESIGN.md 解释实际编译依赖。experiments/versions/v052_compiled_geometry/kernels.py 与 runtime.py 提供图算子和私有依赖，experiments/versions/v053_compiled_contacts/kernels.py 提供分组树，experiments/versions/v054_eager_kernels/kernels.py 规范化检查数组。v052—v056 其他入口是内部原型，未作为当前推荐；experiments/versions/v058_monotone_terminal/audit_terminal.py 的终局追加滑动研究没有收益，未用于公开候选。全部版本原代码不覆盖。
+| 文件 | 作用 |
+|---|---|
+| SELECTED.json | 当前采用v073的入口、共享权重、固定质量参照与验收证据 |
+| experiments/versions/v073_official_short/my_optimizer.py | 仅暴露一个官方MyOptimizer类的入口 |
+| experiments/versions/v073_official_short/CONFIG.json | v069配置的留档副本；实际父类读取v069配置 |
+| experiments/versions/v073_official_short/CHECKPOINTS.json | 共享v020权重位置和角色 |
+| experiments/versions/v073_official_short/INTERNAL_EVIDENCE.json | 本版内部比较摘要与原记录哈希 |
+| experiments/versions/v073_official_short/DESIGN.md | 本版依赖、采用条件与文件说明 |
+| experiments/versions/v069_unfrozen_transformer/my_optimizer.py | 同FP32权重的未freeze脚本化和预热 |
+| experiments/versions/v069_unfrozen_transformer/CONFIG.json | 当前实际几何与初始预算配置 |
+| experiments/versions/v059_compiled_pipeline/runtime.py | 实例私有函数依赖、图算子与预算构造 |
+| experiments/versions/v059_compiled_pipeline/continuous.py | 解析梯度与三段L-BFGS-B连续优化 |
+| experiments/versions/v059_compiled_pipeline/legalize.py | 当前0/17/41多起点、锥投影及硬合法检查 |
+| experiments/versions/v056_sparse_legalization/conic.py | 跳过无效行的面积锥约束装配 |
+| experiments/versions/v052_compiled_geometry/kernels.py、runtime.py | 编译图算子和函数私有作用域 |
+| experiments/versions/v053_compiled_contacts/kernels.py、position.py | 分组/接触、保序累加与位置QP |
+| experiments/versions/v054_eager_kernels/kernels.py、runtime.py | 数组规范化和完整私有几何链 |
+| experiments/versions/v020_refined_reference/input.py | 原始模块、引脚和约束token及关系编码 |
+| experiments/versions/v020_refined_reference/model.py | 原关系Transformer数学定义与预测头 |
+| experiments/versions/v020_refined_reference/output.py | 共享形状、面积与固定几何的基础解码 |
+| experiments/versions/v020_refined_reference/CHECKPOINT.md、CHECKPOINT.json | Release下载、字节数和SHA校验 |
+| experiments/versions/v020_refined_reference/checkpoints/model.pt | 本地219389084字节的训练权重，Git忽略 |
+| train_transformer.py、transformer_dataset.py、fetch_transformer_data.py | 原审计数据获取、加载和新版本训练 |
+| experiments/INDEX.md | 历史正式运行索引；本轮逐批次证据见model_test/loop_opt |
 
-## 后续实验
+所有新候选的具体文件逐个列于[项目文件级目录](../../README.md#文件介绍)，本轮测试程序与证据逐个列于[loop_opt/README](../../model_test/loop_opt/README.md)。各候选的CONFIG、DESIGN和INTERNAL_EVIDENCE保留；v074～v093是起点/预算与发布研究，其中v093公开失败，不能作为默认入口。
+
+## 历史集成与研究
 
 实验入口 v038 将 GroupFlow 初值交给 v048，先尝试固定 room LP，再用多步 Q 调度真实矩形邻域。[内部消融](../layout_refinement/experiments/versions/v048_operator_q/RESULTS.md) · [公开验收](experiments/versions/v038_operator_q/RESULTS.md)
 
