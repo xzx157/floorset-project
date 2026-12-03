@@ -26,3 +26,7 @@ PrimeTensorData/
 checkpoints/
 /**/experiments/benchmarks/
 /ml/layout_refinement/benchmarks/
+
+# Raw internal acceleration audits contain layouts; summaries are exported separately.
+/ml/initial_placement/experiments/versions/v05[2-8]_*/runs/*.json
+/ml/initial_placement/experiments/versions/v057_preserved_refinement/runs/smoke_official/
