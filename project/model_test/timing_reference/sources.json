@@ -1,0 +1,30 @@
+{
+  "pdf": {
+    "path": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\资料\\官方原始资料\\ICCAD Presentation Slide_Problem C.pptx.pdf",
+    "sha256": "4d3e1632416e2165ac03ac1191c0810ce5e007f8712d320077d8f1ad04bcea37",
+    "pages": {
+      "17": {
+        "place": 3,
+        "score": 0.7573,
+        "total_hidden100_seconds": 31.07
+      },
+      "18": {
+        "place": 2,
+        "score": 0.753,
+        "total_hidden100_seconds": 25.17
+      },
+      "19": {
+        "place": 1,
+        "score": 0.7495,
+        "total_hidden100_seconds": 28.2
+      }
+    },
+    "page_12": "Category medians are total seconds per submission, not per testcase; hybrid median76.8s."
+  },
+  "alpha_top5": {
+    "path": "C:\\Users\\zixiang\\OneDrive\\Desktop\\final_project\\资料\\官方原始资料\\C_Alpha_Top5(20260720).csv",
+    "sha256": "daea97d686edc33efbf93effe3b8af3d0a1ad584df50014858f8f8ecd851b8e7"
+  },
+  "primary_scale": 0.26102306306451606,
+  "status": "Estimated final-time scenario; final per-case medians are not published in these sources."
+}

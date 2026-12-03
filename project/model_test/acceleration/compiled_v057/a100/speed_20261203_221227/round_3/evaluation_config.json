@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/home/zixiang/芯片设计自动化/.venv/bin/python",
+    "-B",
+    "-X",
+    "utf8",
+    "project/scripts/test_optimizer.py",
+    "--optimizer",
+    "/home/zixiang/芯片设计自动化/floorset-project/project/ml/initial_placement/experiments/versions/v057_preserved_refinement/my_optimizer.py",
+    "--all",
+    "--threads",
+    "2",
+    "--seed",
+    "20261011",
+    "--require-feasible",
+    "--no-snapshot",
+    "--export-dir",
+    "/home/zixiang/芯片设计自动化/floorset-project/project/model_test/acceleration/compiled_v057/a100/speed_20261203_221227/round_3/run",
+    "--note",
+    "Fixed A100 three-round comparison speed_20261203_221227 round 3"
+  ],
+  "round": 3,
+  "variant": "compiled_v057",
+  "batch_config": "project/model_test/acceleration/a100/speed_20261203_221227/config.json"
+}

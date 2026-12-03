@@ -71,3 +71,9 @@ flock -n "$COURSE_DIR/tmp/a100-model-test.lock" "$COURSE_DIR/.venv/bin/python" -
 所需固定包与实际版本均记录在本批config.json；启动前检查官方依赖。历史CPU运行入口run_comparison.py不用于本次A100测试。
 
 环境不合规的首次批次[a100_20261202_222144](a100/a100_20261202_222144/ENVIRONMENT_INVALIDATED.json)保留且整体不采用；合规批次为a100_20261202_222752。后者1200题从原诊断独立复算一致，700次资源采样无外来GPU进程。原官方verbose=True设置保留，solve内打印计入实际时间；运行时限会影响候选，三轮复测并非隐藏集结论。
+
+## 缩短时间基准后的加速验证
+
+新增 [最终时间参考情景](timing_reference/README.md) 根据官方演示稿与 Alpha 表建立明确假设的估分条件；原 Alpha 表和四方案历史结果保持。新的 [加速验收](acceleration/README.md) 配对 v050 与仅编译初始合法化的 v057，完整三轮后独立核算，结果不与上表混合。
+
+新增文件：run_acceleration_a100.py 为三轮测试驱动；summarize_acceleration.py 为600例独立复算；timing_reference/score_scenarios.py 为五种分母情景计算；timing_reference/sources.json、alpha_top5.csv、estimated_final_medians.csv 分别记录资料指纹、原 Alpha 前五表和估算分母。acceleration/README.md 列明每轮摘要、诊断、原始坐标和全部评分的文件职责。

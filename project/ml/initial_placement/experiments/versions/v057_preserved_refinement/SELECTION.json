@@ -1,0 +1,14 @@
+{
+  "selected_from": "v055_preserved_refinement",
+  "implementation_change": "Absolute imports for original official top-level optimizer import; same fixed-work legalization acceleration",
+  "selection_data": "Audited internal validation, seed 2026120305, 3 samples per each of 12 scales",
+  "public_role": "Final acceptance only; no algorithm or parameter updates after freezing",
+  "weights": "Frozen v020 epoch10, no training or quantization",
+  "internal_baseline_seconds": 34.64373871218413,
+  "internal_candidate_seconds": 32.45652496255934,
+  "internal_baseline_weighted_r1": 1.182119178729328,
+  "internal_candidate_weighted_r1": 1.1820868874898425,
+  "known_internal_regression_cases": 1,
+  "acceptance_quality_rule": "Mean of all three complete public100 R=1 weighted costs <= same-batch v050 mean + 1e-9; disclose casewise regressions",
+  "rejected_internal_routes": ["v054_eager_kernels", "v056_sparse_legalization"]
+}

@@ -1,8 +1,14 @@
 # 第一阶段：约束到合法布局
 
-发布基线为 v020_refined_reference。其输入、神经网络、输出分别位于input.py、model.py、output.py；本阶段同时完成全部合法化与精修。公开100例均硬合法、非负且重评分一致，本地分1.042542，Alpha历史时间参考0.739267。完整原理与限制见[最终说明](../../docs/FINAL_REPORT.md)，命令见[运行指南](../../GUIDE.md)。
+当前推荐版本为 [v057_preserved_refinement](experiments/versions/v057_preserved_refinement/DESIGN.md)，入口路径由 [SELECTED.json](SELECTED.json) 指明。训练与权重基线仍为 v020_refined_reference。其输入、神经网络、输出分别位于input.py、model.py、output.py；本阶段同时完成全部合法化与精修。公开100例均硬合法、非负且重评分一致，本地分1.042542，Alpha历史时间参考0.739267。完整原理与限制见[最终说明](../../docs/FINAL_REPORT.md)，命令见[运行指南](../../GUIDE.md)。
 
 最终权重下载与校验见[CHECKPOINT.md](experiments/versions/v020_refined_reference/CHECKPOINT.md)。
+
+## 当前加速版本
+
+v057 只编译固定工作量的初始合法化图算子，后续原 v050 的限时精修保持。三轮完整100题均值：solve 76.580→72.093秒；布局R=1 Cost 1.031610→1.031867（+0.0249%，在0.05%容差内）；主时间情景总Cost 0.898011→0.887630。原严格不增验收未过，采用决定额外要求总体含时Cost下降。[全部公式、逐题波动与证据](../../model_test/acceleration/a100/speed_20261203_221227/RESULTS.md)
+
+相关文件：SELECTED.json 指向推荐入口；experiments/versions/v057_preserved_refinement/my_optimizer.py 为官方兼容入口，experiments/versions/v057_preserved_refinement/CHECKPOINTS.json 声明共享权重，experiments/versions/v057_preserved_refinement/SELECTION.json 保留公开前内部选型，experiments/versions/v057_preserved_refinement/INTERNAL_EVIDENCE.json 和 audit_fixed_stage.py 记录36题同预测坐标完全一致，experiments/versions/v057_preserved_refinement/DESIGN.md 解释实际编译依赖。experiments/versions/v052_compiled_geometry/kernels.py 与 runtime.py 提供图算子和私有依赖，experiments/versions/v053_compiled_contacts/kernels.py 提供分组树，experiments/versions/v054_eager_kernels/kernels.py 规范化检查数组。v052—v056 其他入口是内部原型，未作为当前推荐；experiments/versions/v058_monotone_terminal/audit_terminal.py 的终局追加滑动研究没有收益，未用于公开候选。全部版本原代码不覆盖。
 
 ## 后续实验
 

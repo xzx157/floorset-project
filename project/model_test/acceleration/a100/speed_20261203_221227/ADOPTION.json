@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-03",
+  "selected_version": "v057_preserved_refinement",
+  "baseline": "v050_ecbl_slot_search",
+  "rule": "User accepted <=0.05% layout-cost mean change, provided overall time-inclusive cost decreases",
+  "maximum_layout_relative_increase": 0.0005,
+  "observed_layout_relative_increase": 0.0002490368533631937,
+  "primary_estimated_cost_before": 0.8980109369763916,
+  "primary_estimated_cost_after": 0.8876295263094761,
+  "all_five_time_scenarios_mean_decreased": true,
+  "strict_layout_nonincrease_passed": false,
+  "adopted": true,
+  "scope": "Measured public100, three rounds; estimated final-time reference, not hidden official score"
+}

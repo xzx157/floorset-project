@@ -1,0 +1,50 @@
+{
+  "label": "Public alpha fixed-historical-median reference estimate, not an organizer leaderboard entry",
+  "median_source": "https://drive.google.com/file/d/1bo0VBOLZ0yrW8OIKv3vT6gaf3bIb_aZD/view",
+  "median_sha256": "804c3432febb88a8f8ee0a8c0ede4b4598a5cf3c109d68de6a6ca86f05d211bd",
+  "official_local_score": 1.032912702853606,
+  "alpha_reference_score": 0.7254751019695367,
+  "cases": 100,
+  "feasible": 100,
+  "nonnegative_cases": 100,
+  "solve_time": {
+    "total": 75.86570024490356,
+    "mean": 0.7586570024490357,
+    "median": 0.5847617387771606,
+    "p95": 1.9379262447357168,
+    "maximum": 3.4964990615844727
+  },
+  "alpha_medians_total": 464.07800000000003,
+  "time_factor_floor_cases": 92,
+  "weighted_terms": {
+    "hpwl_gap": 0.014958846207654117,
+    "area_gap": 0.006563194204223077,
+    "v_relative": 0.010355120154006863,
+    "quality_factor": 1.0107610202059385,
+    "violation_factor": 1.0218354471116173,
+    "time_factor": 0.7021453221731565,
+    "runtime_ratio": 0.17171289409186286
+  },
+  "violation_totals": {
+    "boundary_violations": 25,
+    "grouping_violations": 14,
+    "mib_violations": 0
+  },
+  "score_stages": {
+    "quality_only": 1.0107610202059385,
+    "with_soft_penalties_runtime_neutral": 1.032912702853606,
+    "with_alpha_runtime": 0.7254751019695367,
+    "soft_penalty_effect": 0.022151682647667537,
+    "runtime_effect": -0.30743760088406935,
+    "current_layout_all_time_factors_at_floor": 0.7230388919975242,
+    "remaining_time_factor_cost": 0.0024362099720124375
+  },
+  "notes": [
+    "Weighted means of factors must not be multiplied together; the official score averages per-case products.",
+    "Library and checkpoint initialization are outside solve; all solve work is included.",
+    "Historical medians are fixed and machine differences remain. Hidden beta medians are not used."
+  ],
+  "source_run": "v050_ecbl_slot_search__my_optimizer__cases_all100__20261203_221250_041998_seed20261011",
+  "summary_sha256": "f3cdf5f214000360550f186296677bf028c9e8da60e43d5d2f2610fc49ca274d",
+  "evaluator_sha256": "76d8690728697eac9632654bc4b28b8fa21703082ca0490ac6bf6c2166cea797"
+}

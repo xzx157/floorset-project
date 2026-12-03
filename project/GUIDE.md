@@ -4,7 +4,7 @@
 
 ## 环境与权重
 
-最终版本在Linux、Python3.10、单A10080GB、PyTorch2.1+CUDA12.1上验证。依赖见[environment-a100.txt](docs/environment-a100.txt)。Windows CPU清单只用于传统对照，不代表最终版在Windows上的完整验收。
+最终版本在Linux、Python3.10、单A10080GB、PyTorch2.1+CUDA12.1上验证。当前 v057 依赖见[environment-a100-v057.txt](docs/environment-a100-v057.txt)，旧 v020 环境记录仍保留于 environment-a100.txt。Windows CPU清单只用于传统对照，不代表最终版在Windows上的完整验收。
 
 最终权重通过[GitHub Release](https://github.com/xzx157/floorset-project/releases/tag/v020-checkpoint)提供，不进入普通Git文件历史，下载和校验见[checkpoint说明](ml/initial_placement/experiments/versions/v020_refined_reference/CHECKPOINT.md)。服务器文件为当前账户课程目录下floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt；SHA-256为eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27。独立运行需将匹配权重放入同一相对位置；只克隆代码不足以直接推理。原训练来源和恢复材料保存在课程reproducibility/training-resume/，不作为Git发行内容。
 
@@ -13,7 +13,9 @@ COURSE_DIR="$HOME/芯片设计自动化"
 PYTHON="$COURSE_DIR/.venv/bin/python"
 export CUDA_VISIBLE_DEVICES=<已分配的单张GPU的UUID>
 export FLOORSET_DEVICE=cuda:0
-export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1
+# hina 已有隔离的官方依赖；新机器使用独立环境安装 environment-a100-v057.txt。
+export PYTHONPATH="$COURSE_DIR/environments/a100-official-deps"
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 NUMEXPR_NUM_THREADS=2
 export XDG_CACHE_HOME="$COURSE_DIR/cache" TORCH_HOME="$COURSE_DIR/cache/torch"
 export CUDA_CACHE_PATH="$COURSE_DIR/cache/cuda" MPLCONFIGDIR="$COURSE_DIR/cache/matplotlib"
 export NUMBA_CACHE_DIR="$COURSE_DIR/cache/numba" TMPDIR="$COURSE_DIR/tmp"
@@ -36,13 +38,13 @@ $python = '.\project\.venv\Scripts\python.exe'
 ```bash
 "$PYTHON" -B -m unittest discover -s project/tests -v
 "$PYTHON" -B project/scripts/test_optimizer.py \
-  --optimizer project/ml/initial_placement/experiments/versions/v020_refined_reference/my_optimizer.py \
+  --optimizer project/ml/initial_placement/experiments/versions/v057_preserved_refinement/my_optimizer.py \
   --case-ids 0 49 99 --require-feasible
 ```
 
-完整100例使用--all替代--case-ids。每次生成新的runs目录，不覆盖原验收。评测自动保存配置、摘要、诊断和原坐标重评分。原历史成绩不因复跑而替换；当前文档整理没有重跑公开求解。
+完整100例使用--all替代--case-ids。每次生成新的runs目录，不覆盖原验收。评测自动保存配置、摘要、诊断和原坐标重评分。原历史成绩不因复跑而替换；当前 v057 与 v050 的三轮正式对照在 project/model_test/acceleration/，详情见该目录 README。
 
-score_report.py可从已有summary.json及同目录diagnostics.json、solutions.json重算Alpha参考分，使用--summary和新的--output目录。官方本地R=1与历史Alpha分分别报告，参考分不是组织方榜单成绩。
+score_report.py可从已有summary.json及同目录diagnostics.json、solutions.json重算Alpha参考分，使用--summary和新的--output目录。官方本地R=1与历史Alpha分分别报告，参考分不是组织方榜单成绩。最终时间情景由 model_test/timing_reference/score_scenarios.py 重算，主情景将 Alpha 分母乘0.261023，不能把估算写成真实隐藏测试分。
 
 ## 数据、训练与代理
 
@@ -56,6 +58,11 @@ fit_quality_proxies.py固定原Transformer，3000训练例拟合双参考回归�
 
 | 文件 | 用途 |
 |---|---|
+| ml/initial_placement/SELECTED.json | 当前推荐 v057 的入口、权重与采用条件 |
+| docs/environment-a100-v057.txt | v057 A100 实测依赖版本 |
+| model_test/run_acceleration_a100.py | 同机三轮完整配对与资源监控 |
+| model_test/summarize_acceleration.py | 600例质量和五种时间情景独立复算 |
+| model_test/timing_reference/score_scenarios.py | 根据明确假设重算最终时间情景 |
 | scripts/test_optimizer.py | 官方完整求解、计时、诊断和坐标重评分 |
 | scripts/experiment_store.py | 版本指纹、运行保存和索引 |
 | scripts/score_report.py | 原公式与固定Alpha时间重算 |

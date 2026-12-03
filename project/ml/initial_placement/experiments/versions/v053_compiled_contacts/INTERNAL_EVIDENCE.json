@@ -1,0 +1,2753 @@
+{
+  "reports": {
+    "paired_internal.json": {
+      "seed": 2026120303,
+      "split": "internal_validation",
+      "split_audit_sha256": "f6c60e5a27e828bca50e7403590a92fc0b2344b09381d53042ffc48b0f29ec32",
+      "versions": [
+        "v050_ecbl_slot_search",
+        "v053_compiled_contacts"
+      ],
+      "summary": {
+        "v050_ecbl_slot_search": {
+          "seconds": 17.546384886838496,
+          "cost": 1.1372611083671924,
+          "worse_cases": 0,
+          "same_layouts": 24
+        },
+        "v053_compiled_contacts": {
+          "seconds": 15.824587650597095,
+          "cost": 1.1372544566280702,
+          "worse_cases": 1,
+          "same_layouts": 15
+        }
+      },
+      "rows": [
+        {
+          "group": "e2e9e6812e55752a:88",
+          "blocks": 21,
+          "results": {
+            "v050_ecbl_slot_search": {
+              "seconds": 0.19174350053071976,
+              "cost": 1.4918246976412703,
+              "diagnostics": {
+                "geometry_seconds": 0.03830741811543703,
+                "qp_seconds": 0.020275965332984924,
+                "qp_calls": 4,
+                "shape_modes": 0,
+                "shape_seconds": 0.0,
+                "exact": {
+                  "seconds": 0.016363082453608513,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0008417349308729172,
+                "repair": {
+                  "seconds": 0.00045667868107557297,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 5,
+                  "soft_after": 5,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0004347926005721092
+                },
+                "legalize_seconds": 0.15249700658023357,
+                "initialization_seconds": 12.711121714673936
+              }
+            },
+            "v053_compiled_contacts": {
+              "seconds": 0.07849722169339657,
+              "cost": 1.4918246976412703,
+              "diagnostics": {
+                "geometry_seconds": 0.0329543137922883,
+                "qp_seconds": 0.016585830599069595,
+                "qp_calls": 4,
+                "shape_modes": 0,
+                "shape_seconds": 0.0,
+                "exact": {
+                  "seconds": 0.014744463376700878,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0008992459625005722,
+                "repair": {
+                  "seconds": 0.0004486134275794029,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 5,
+                  "soft_after": 5,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.00042387936264276505
+                },
+                "legalize_seconds": 0.04459498170763254,
+                "initialization_seconds": 0.6820128476247191
+              }
+            }
+          }
+        },
+        {
+          "group": "e2e9e6812e55752a:100",
+          "blocks": 21,
+          "results": {
+            "v053_compiled_contacts": {
+              "seconds": 0.18437588773667812,
+              "cost": 1.4159859698954587,
+              "diagnostics": {
+                "geometry_seconds": 0.03552347607910633,
+                "qp_seconds": 0.01690707914531231,
+                "qp_calls": 4,
+                "shape_modes": 0,
+                "shape_seconds": 0.0,
+                "exact": {
+                  "seconds": 0.01694547478109598,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0009485753253102303,
+                "repair": {
+                  "seconds": 0.000432528555393219,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 4,
+                  "soft_after": 4,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0003676898777484894
+                },
+                "legalize_seconds": 0.14721660315990448,
+                "initialization_seconds": 0.6820128476247191
+              }
+            },
+            "v050_ecbl_slot_search": {
+              "seconds": 0.19469454884529114,
+              "cost": 1.4159859698954587,
+              "diagnostics": {
+                "geometry_seconds": 0.04854758642613888,
+                "qp_seconds": 0.024705675430595875,
+                "qp_calls": 4,
+                "shape_modes": 0,
+                "shape_seconds": 0.0,
+                "exact": {
+                  "seconds": 0.02180778980255127,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0010846424847841263,
+                "repair": {
+                  "seconds": 0.0005071023479104042,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 4,
+                  "soft_after": 4,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0004275515675544739
+                },
+                "legalize_seconds": 0.1451080683618784,
+                "initialization_seconds": 12.711121714673936
+              }
+            }
+          }
+        },
+        {
+          "group": "de7fa580dc8ef8f4:105",
+          "blocks": 29,
+          "results": {
+            "v050_ecbl_slot_search": {
+              "seconds": 0.09315326064825058,
+              "cost": 1.3806862320338231,
+              "diagnostics": {
+                "geometry_seconds": 0.04080802947282791,
+                "qp_seconds": 0.018615941517055035,
+                "qp_calls": 3,
+                "shape_modes": 0,
+                "shape_seconds": 0.0,
+                "exact": {
+                  "seconds": 0.020494552329182625,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.000894143246114254,
+                "repair": {
+                  "seconds": 0.00043513253331184387,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 5,
+                  "soft_after": 5,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0003759274259209633
+                },
+                "legalize_seconds": 0.05148193147033453,
+                "initialization_seconds": 12.711121714673936
+              }
+            },
+            "v053_compiled_contacts": {
+              "seconds": 0.08223686274141073,
+              "cost": 1.3806862320338231,
+              "diagnostics": {
+                "geometry_seconds": 0.03497274965047836,
+                "qp_seconds": 0.01508343406021595,
+                "qp_calls": 3,
+                "shape_modes": 0,
+                "shape_seconds": 0.0,
+                "exact": {
+                  "seconds": 0.018226525746285915,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0009341342374682426,
+                "repair": {
+                  "seconds": 0.00043980125337839127,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 5,
+                  "soft_after": 5,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.00037006009370088577
+                },
+                "legalize_seconds": 0.04639405757188797,
+                "initialization_seconds": 0.6820128476247191
+              }
+            }
+          }
+        },
+        {
+          "group": "de7fa580dc8ef8f4:107",
+          "blocks": 29,
+          "results": {
+            "v053_compiled_contacts": {
+              "seconds": 0.6935405572876334,
+              "cost": 1.5594583426374464,
+              "diagnostics": {
+                "geometry_seconds": 0.42096453346312046,
+                "qp_seconds": 0.03179076500236988,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.356546713039279,
+                "exact": {
+                  "seconds": 0.03033884707838297,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0010747965425252914,
+                "repair": {
+                  "seconds": 0.0007878439500927925,
+                  "targets": 2,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 7,
+                  "soft_after": 7,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 18,
+                  "feasible": 6,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_improvement",
+                  "slots": 47,
+                  "soft_before": [
+                    2,
+                    0,
+                    5
+                  ],
+                  "seconds": 0.006270758807659149,
+                  "soft_after": [
+                    2,
+                    0,
+                    5
+                  ]
+                },
+                "legalize_seconds": 0.26556217949837446,
+                "initialization_seconds": 0.6820128476247191
+              }
+            },
+            "v050_ecbl_slot_search": {
+              "seconds": 0.3713854793459177,
+              "cost": 1.5592675333202444,
+              "diagnostics": {
+                "geometry_seconds": 0.10738857463002205,
+                "qp_seconds": 0.028574819676578045,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.053910473361611366,
+                "exact": {
+                  "seconds": 0.02269769925624132,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0009850012138485909,
+                "repair": {
+                  "seconds": 0.0007333811372518539,
+                  "targets": 2,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 7,
+                  "soft_after": 7,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 16,
+                  "feasible": 7,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_improvement",
+                  "slots": 45,
+                  "soft_before": [
+                    2,
+                    0,
+                    5
+                  ],
+                  "seconds": 0.006259910762310028,
+                  "soft_after": [
+                    2,
+                    0,
+                    5
+                  ]
+                },
+                "legalize_seconds": 0.2571986373513937,
+                "initialization_seconds": 12.711121714673936
+              }
+            }
+          }
+        },
+        {
+          "group": "f64ebdc632280dbf:59",
+          "blocks": 40,
+          "results": {
+            "v050_ecbl_slot_search": {
+              "seconds": 0.204188191331923,
+              "cost": 1.2896442937324775,
+              "diagnostics": {
+                "geometry_seconds": 0.14200791250914335,
+                "qp_seconds": 0.03337217401713133,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.07666255626827478,
+                "exact": {
+                  "seconds": 0.02943373192101717,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0012810779735445976,
+                "repair": {
+                  "seconds": 0.0007584542036056519,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 4,
+                  "soft_after": 4,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0006548482924699783
+                },
+                "legalize_seconds": 0.06103273015469313,
+                "initialization_seconds": 12.711121714673936
+              }
+            },
+            "v053_compiled_contacts": {
+              "seconds": 0.1850933339446783,
+              "cost": 1.2896442937324775,
+              "diagnostics": {
+                "geometry_seconds": 0.1278841868042946,
+                "qp_seconds": 0.02449999563395977,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.07587200310081244,
+                "exact": {
+                  "seconds": 0.025065931491553783,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0013228999450802803,
+                "repair": {
+                  "seconds": 0.0007615024223923683,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 4,
+                  "soft_after": 4,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0006514992564916611
+                },
+                "legalize_seconds": 0.05605538096278906,
+                "initialization_seconds": 0.6820128476247191
+              }
+            }
+          }
+        },
+        {
+          "group": "f64ebdc632280dbf:105",
+          "blocks": 40,
+          "results": {
+            "v053_compiled_contacts": {
+              "seconds": 0.35585902724415064,
+              "cost": 1.3503132594203109,
+              "diagnostics": {
+                "geometry_seconds": 0.13079965207725763,
+                "qp_seconds": 0.02313192095607519,
+                "qp_calls": 4,
+                "shape_modes": 3,
+                "shape_seconds": 0.07840361725538969,
+                "exact": {
+                  "seconds": 0.02717333287000656,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0011586584150791168,
+                "repair": {
+                  "seconds": 0.0005664313212037086,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 4,
+                  "soft_after": 4,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.00047167763113975525
+                },
+                "legalize_seconds": 0.22407956048846245,
+                "initialization_seconds": 0.6820128476247191
+              }
+            },
+            "v050_ecbl_slot_search": {
+              "seconds": 0.37499678134918213,
+              "cost": 1.3505246147669523,
+              "diagnostics": {
+                "geometry_seconds": 0.14051148109138012,
+                "qp_seconds": 0.030562412925064564,
+                "qp_calls": 4,
+                "shape_modes": 3,
+                "shape_seconds": 0.0779827767983079,
+                "exact": {
+                  "seconds": 0.029828455299139023,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0011027473956346512,
+                "repair": {
+                  "seconds": 0.0005646655336022377,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 4,
+                  "soft_after": 4,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0004672938957810402
+                },
+                "legalize_seconds": 0.23351749870926142,
+                "initialization_seconds": 12.711121714673936
+              }
+            }
+          }
+        },
+        {
+          "group": "ffbbe76098a7e14a:15",
+          "blocks": 50,
+          "results": {
+            "v050_ecbl_slot_search": {
+              "seconds": 0.2630042703822255,
+              "cost": 1.295662800076538,
+              "diagnostics": {
+                "geometry_seconds": 0.18023412581533194,
+                "qp_seconds": 0.03517949674278498,
+                "qp_calls": 3,
+                "shape_modes": 3,
+                "shape_seconds": 0.09523152559995651,
+                "exact": {
+                  "seconds": 0.04711395129561424,
+                  "statuses": [
+                    "AlmostSolved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0014118179678916931,
+                "repair": {
+                  "seconds": 0.000735187903046608,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 5,
+                  "soft_after": 5,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0006453962996602058
+                },
+                "legalize_seconds": 0.08157593663781881,
+                "initialization_seconds": 12.711121714673936
+              }
+            },
+            "v053_compiled_contacts": {
+              "seconds": 0.2459602663293481,
+              "cost": 1.295662799106673,
+              "diagnostics": {
+                "geometry_seconds": 0.17012883350253105,
+                "qp_seconds": 0.025690344162285328,
+                "qp_calls": 3,
+                "shape_modes": 3,
+                "shape_seconds": 0.09918695129454136,
+                "exact": {
+                  "seconds": 0.0424898574128747,
+                  "statuses": [
+                    "AlmostSolved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0015111956745386124,
+                "repair": {
+                  "seconds": 0.0007592672482132912,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 5,
+                  "soft_after": 5,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0006680488586425781
+                },
+                "legalize_seconds": 0.07451476063579321,
+                "initialization_seconds": 0.6820128476247191
+              }
+            }
+          }
+        },
+        {
+          "group": "ffbbe76098a7e14a:72",
+          "blocks": 50,
+          "results": {
+            "v053_compiled_contacts": {
+              "seconds": 0.5801661796867847,
+              "cost": 1.438551009577678,
+              "diagnostics": {
+                "geometry_seconds": 0.1750939730554819,
+                "qp_seconds": 0.03576799388974905,
+                "qp_calls": 4,
+                "shape_modes": 4,
+                "shape_seconds": 0.09420711174607277,
+                "exact": {
+                  "seconds": 0.04177665803581476,
+                  "statuses": [
+                    "AlmostSolved",
+                    "AlmostSolved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0015520909801125526,
+                "repair": {
+                  "seconds": 0.0013161255046725273,
+                  "targets": 3,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 8,
+                  "soft_after": 8,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 8,
+                  "feasible": 2,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_improvement",
+                  "slots": 72,
+                  "soft_before": [
+                    3,
+                    0,
+                    5
+                  ],
+                  "seconds": 0.006769391708076,
+                  "soft_after": [
+                    3,
+                    0,
+                    5
+                  ]
+                },
+                "legalize_seconds": 0.39768973644822836,
+                "initialization_seconds": 0.6820128476247191
+              }
+            },
+            "v050_ecbl_slot_search": {
+              "seconds": 0.6523114275187254,
+              "cost": 1.438551009577678,
+              "diagnostics": {
+                "geometry_seconds": 0.1909850314259529,
+                "qp_seconds": 0.04894632752984762,
+                "qp_calls": 4,
+                "shape_modes": 3,
+                "shape_seconds": 0.09200291614979506,
+                "exact": {
+                  "seconds": 0.04676798637956381,
+                  "statuses": [
+                    "AlmostSolved",
+                    "AlmostSolved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0014350172132253647,
+                "repair": {
+                  "seconds": 0.0012626228854060173,
+                  "targets": 3,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 8,
+                  "soft_after": 8,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 8,
+                  "feasible": 2,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_improvement",
+                  "slots": 72,
+                  "soft_before": [
+                    3,
+                    0,
+                    5
+                  ],
+                  "seconds": 0.006433671340346336,
+                  "soft_after": [
+                    3,
+                    0,
+                    5
+                  ]
+                },
+                "legalize_seconds": 0.4543102076277137,
+                "initialization_seconds": 12.711121714673936
+              }
+            }
+          }
+        },
+        {
+          "group": "a37e4e8a03ad3025:33",
+          "blocks": 60,
+          "results": {
+            "v050_ecbl_slot_search": {
+              "seconds": 0.2207587966695428,
+              "cost": 1.3064993135394616,
+              "diagnostics": {
+                "geometry_seconds": 0.11736278887838125,
+                "qp_seconds": 0.05369259510189295,
+                "qp_calls": 4,
+                "shape_modes": 0,
+                "shape_seconds": 0.0,
+                "exact": {
+                  "seconds": 0.06054640933871269,
+                  "statuses": [
+                    "AlmostSolved",
+                    "AlmostSolved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0016395756974816322,
+                "repair": {
+                  "seconds": 0.0008600028231739998,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 6,
+                  "soft_after": 6,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0007431749254465103
+                },
+                "legalize_seconds": 0.10211494006216526,
+                "initialization_seconds": 12.711121714673936
+              }
+            },
+            "v053_compiled_contacts": {
+              "seconds": 0.1891381023451686,
+              "cost": 1.3064993135394616,
+              "diagnostics": {
+                "geometry_seconds": 0.094042694196105,
+                "qp_seconds": 0.037880437448620796,
+                "qp_calls": 4,
+                "shape_modes": 0,
+                "shape_seconds": 0.0,
+                "exact": {
+                  "seconds": 0.05319424904882908,
+                  "statuses": [
+                    "AlmostSolved",
+                    "AlmostSolved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.001671445555984974,
+                "repair": {
+                  "seconds": 0.0008603688329458237,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 6,
+                  "soft_after": 6,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0007564863190054893
+                },
+                "legalize_seconds": 0.0937617439776659,
+                "initialization_seconds": 0.6820128476247191
+              }
+            }
+          }
+        },
+        {
+          "group": "a37e4e8a03ad3025:88",
+          "blocks": 60,
+          "results": {
+            "v053_compiled_contacts": {
+              "seconds": 0.5869879340752959,
+              "cost": 1.3069075516821955,
+              "diagnostics": {
+                "geometry_seconds": 0.19897575676441193,
+                "qp_seconds": 0.03888719994574785,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.11279735527932644,
+                "exact": {
+                  "seconds": 0.04456578940153122,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0014976337552070618,
+                "repair": {
+                  "seconds": 0.0007277224212884903,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 6,
+                  "soft_after": 6,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0006490219384431839
+                },
+                "legalize_seconds": 0.3867354840040207,
+                "initialization_seconds": 0.6820128476247191
+              }
+            },
+            "v050_ecbl_slot_search": {
+              "seconds": 0.7099206959828734,
+              "cost": 1.3069075516821955,
+              "diagnostics": {
+                "geometry_seconds": 0.2354134228080511,
+                "qp_seconds": 0.05509806238114834,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.1263671349734068,
+                "exact": {
+                  "seconds": 0.051199822686612606,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0014059673994779587,
+                "repair": {
+                  "seconds": 0.0007143886759877205,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 6,
+                  "soft_after": 6,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0006478624418377876
+                },
+                "legalize_seconds": 0.473149586468935,
+                "initialization_seconds": 12.711121714673936
+              }
+            }
+          }
+        },
+        {
+          "group": "ee57b2e5ab5ed432:21",
+          "blocks": 70,
+          "results": {
+            "v050_ecbl_slot_search": {
+              "seconds": 1.0700655188411474,
+              "cost": 1.2567893312369471,
+              "diagnostics": {
+                "geometry_seconds": 0.31257234886288643,
+                "qp_seconds": 0.08530458994209766,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.14274688810110092,
+                "exact": {
+                  "seconds": 0.07865955773741007,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.002585833892226219,
+                "repair": {
+                  "seconds": 0.002369971014559269,
+                  "targets": 11,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 6,
+                  "soft_after": 6,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 48,
+                  "feasible": 3,
+                  "soft_improvements": 2,
+                  "accepted": true,
+                  "reason": "accepted",
+                  "slots": 105,
+                  "soft_before": [
+                    3,
+                    1,
+                    2
+                  ],
+                  "seconds": 0.016464204527437687,
+                  "action": [
+                    "swap_divider",
+                    66,
+                    61
+                  ],
+                  "soft_after": [
+                    3,
+                    0,
+                    2
+                  ],
+                  "timed_bound": 0.963262546145195
+                },
+                "legalize_seconds": 0.7403431413695216,
+                "initialization_seconds": 12.711121714673936
+              }
+            },
+            "v053_compiled_contacts": {
+              "seconds": 0.9586820881813765,
+              "cost": 1.2567893314282763,
+              "diagnostics": {
+                "geometry_seconds": 0.2656285436823964,
+                "qp_seconds": 0.05832284037023783,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.1358988108113408,
+                "exact": {
+                  "seconds": 0.06563476007431746,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0027069179341197014,
+                "repair": {
+                  "seconds": 0.0023726336658000946,
+                  "targets": 12,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 6,
+                  "soft_after": 6,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 48,
+                  "feasible": 2,
+                  "soft_improvements": 2,
+                  "accepted": true,
+                  "reason": "accepted",
+                  "slots": 102,
+                  "soft_before": [
+                    3,
+                    1,
+                    2
+                  ],
+                  "seconds": 0.015159721486270428,
+                  "action": [
+                    "swap_divider",
+                    66,
+                    61
+                  ],
+                  "soft_after": [
+                    3,
+                    0,
+                    2
+                  ],
+                  "timed_bound": 0.9633594814604803
+                },
+                "legalize_seconds": 0.677189483307302,
+                "initialization_seconds": 0.6820128476247191
+              }
+            }
+          }
+        },
+        {
+          "group": "ee57b2e5ab5ed432:40",
+          "blocks": 70,
+          "results": {
+            "v053_compiled_contacts": {
+              "seconds": 0.400316528044641,
+              "cost": 1.0942706809332539,
+              "diagnostics": {
+                "geometry_seconds": 0.26201543770730495,
+                "qp_seconds": 0.0537741482257843,
+                "qp_calls": 4,
+                "shape_modes": 3,
+                "shape_seconds": 0.1337290871888399,
+                "exact": {
+                  "seconds": 0.06954557448625565,
+                  "statuses": [
+                    "Solved",
+                    "AlmostSolved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.002689005807042122,
+                "repair": {
+                  "seconds": 0.0015777815133333206,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 2,
+                  "soft_after": 2,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0013766326010227203
+                },
+                "legalize_seconds": 0.13621572591364384,
+                "initialization_seconds": 0.6820128476247191
+              }
+            },
+            "v050_ecbl_slot_search": {
+              "seconds": 0.4555751169100404,
+              "cost": 1.0942706809332539,
+              "diagnostics": {
+                "geometry_seconds": 0.30519462656229734,
+                "qp_seconds": 0.08053723815828562,
+                "qp_calls": 4,
+                "shape_modes": 3,
+                "shape_seconds": 0.13751011714339256,
+                "exact": {
+                  "seconds": 0.08204724360257387,
+                  "statuses": [
+                    "Solved",
+                    "AlmostSolved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0026540765538811684,
+                "repair": {
+                  "seconds": 0.0015324447304010391,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 2,
+                  "soft_after": 2,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0013503581285476685
+                },
+                "legalize_seconds": 0.14837713912129402,
+                "initialization_seconds": 12.711121714673936
+              }
+            }
+          }
+        },
+        {
+          "group": "d17208012afe4417:21",
+          "blocks": 80,
+          "results": {
+            "v050_ecbl_slot_search": {
+              "seconds": 0.593166284263134,
+              "cost": 1.2551721409393686,
+              "diagnostics": {
+                "geometry_seconds": 0.39749300945550203,
+                "qp_seconds": 0.09934100788086653,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.16583560593426228,
+                "exact": {
+                  "seconds": 0.12679979670792818,
+                  "statuses": [
+                    "Solved",
+                    "AlmostSolved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.003429040312767029,
+                "repair": {
+                  "seconds": 0.001100572757422924,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 5,
+                  "soft_after": 5,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0010123196989297867
+                },
+                "legalize_seconds": 0.1938969548791647,
+                "initialization_seconds": 12.711121714673936
+              }
+            },
+            "v053_compiled_contacts": {
+              "seconds": 0.5147766033187509,
+              "cost": 1.2551721409393686,
+              "diagnostics": {
+                "geometry_seconds": 0.3346600430086255,
+                "qp_seconds": 0.06568811740726233,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.15163708943873644,
+                "exact": {
+                  "seconds": 0.1126903872936964,
+                  "statuses": [
+                    "Solved",
+                    "AlmostSolved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.00269986130297184,
+                "repair": {
+                  "seconds": 0.0011188043281435966,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 5,
+                  "soft_after": 5,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0010093571618199348
+                },
+                "legalize_seconds": 0.1783156581223011,
+                "initialization_seconds": 0.6820128476247191
+              }
+            }
+          }
+        },
+        {
+          "group": "d17208012afe4417:61",
+          "blocks": 80,
+          "results": {
+            "v053_compiled_contacts": {
+              "seconds": 0.49111943785101175,
+              "cost": 1.2120433960254957,
+              "diagnostics": {
+                "geometry_seconds": 0.3237829487770796,
+                "qp_seconds": 0.0670141139999032,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.14558153878897429,
+                "exact": {
+                  "seconds": 0.10700515657663345,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.002359837293624878,
+                "repair": {
+                  "seconds": 0.0011359350755810738,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 5,
+                  "soft_after": 5,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.001033388078212738
+                },
+                "legalize_seconds": 0.16552803199738264,
+                "initialization_seconds": 0.6820128476247191
+              }
+            },
+            "v050_ecbl_slot_search": {
+              "seconds": 0.47629433311522007,
+              "cost": 1.2120433960254957,
+              "diagnostics": {
+                "geometry_seconds": 0.332594390027225,
+                "qp_seconds": 0.07962043397128582,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.15314720291644335,
+                "exact": {
+                  "seconds": 0.09542152006179094,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.002474864013493061,
+                "repair": {
+                  "seconds": 0.0011486317962408066,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 5,
+                  "soft_after": 5,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0010406272485852242
+                },
+                "legalize_seconds": 0.14200380444526672,
+                "initialization_seconds": 12.711121714673936
+              }
+            }
+          }
+        },
+        {
+          "group": "ea6eeb09ef3f11f8:17",
+          "blocks": 90,
+          "results": {
+            "v050_ecbl_slot_search": {
+              "seconds": 0.5645533055067062,
+              "cost": 1.105909136006939,
+              "diagnostics": {
+                "geometry_seconds": 0.3810557061806321,
+                "qp_seconds": 0.0972221652045846,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.17527334857732058,
+                "exact": {
+                  "seconds": 0.10444276593625546,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.002195213921368122,
+                "repair": {
+                  "seconds": 0.0010749995708465576,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 2,
+                  "soft_after": 2,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0009786318987607956
+                },
+                "legalize_seconds": 0.18191933538764715,
+                "initialization_seconds": 12.711121714673936
+              }
+            },
+            "v053_compiled_contacts": {
+              "seconds": 0.49654998257756233,
+              "cost": 1.105909136006939,
+              "diagnostics": {
+                "geometry_seconds": 0.32986021880060434,
+                "qp_seconds": 0.06567504163831472,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.1688245264813304,
+                "exact": {
+                  "seconds": 0.0911565599963069,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0022879308089613914,
+                "repair": {
+                  "seconds": 0.0012191887944936752,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 2,
+                  "soft_after": 2,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0009904680773615837
+                },
+                "legalize_seconds": 0.16506583523005247,
+                "initialization_seconds": 0.6820128476247191
+              }
+            }
+          }
+        },
+        {
+          "group": "ea6eeb09ef3f11f8:82",
+          "blocks": 90,
+          "results": {
+            "v053_compiled_contacts": {
+              "seconds": 2.1439486360177398,
+              "cost": 1.7822932008515218,
+              "diagnostics": {
+                "geometry_seconds": 0.3808007314801216,
+                "qp_seconds": 0.09282510820776224,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.17447690945118666,
+                "exact": {
+                  "seconds": 0.10732195898890495,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.003088020719587803,
+                "repair": {
+                  "seconds": 0.0021878695115447044,
+                  "targets": 10,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 13,
+                  "soft_after": 13,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 48,
+                  "feasible": 18,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_improvement",
+                  "slots": 157,
+                  "soft_before": [
+                    10,
+                    0,
+                    3
+                  ],
+                  "seconds": 0.031415474601089954,
+                  "soft_after": [
+                    10,
+                    0,
+                    3
+                  ]
+                },
+                "legalize_seconds": 1.7309320233762264,
+                "initialization_seconds": 0.6820128476247191
+              }
+            },
+            "v050_ecbl_slot_search": {
+              "seconds": 2.4228291548788548,
+              "cost": 1.7822932008515218,
+              "diagnostics": {
+                "geometry_seconds": 0.44365887157619,
+                "qp_seconds": 0.13071039877831936,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.1815994642674923,
+                "exact": {
+                  "seconds": 0.1250470718368888,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0030257608741521835,
+                "repair": {
+                  "seconds": 0.0022015050053596497,
+                  "targets": 10,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 13,
+                  "soft_after": 13,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 48,
+                  "feasible": 18,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_improvement",
+                  "slots": 157,
+                  "soft_before": [
+                    10,
+                    0,
+                    3
+                  ],
+                  "seconds": 0.03195594158023596,
+                  "soft_after": [
+                    10,
+                    0,
+                    3
+                  ]
+                },
+                "legalize_seconds": 1.9464489640668035,
+                "initialization_seconds": 12.711121714673936
+              }
+            }
+          }
+        },
+        {
+          "group": "e360103701ec50b1:6",
+          "blocks": 101,
+          "results": {
+            "v050_ecbl_slot_search": {
+              "seconds": 2.126841740682721,
+              "cost": 1.317306913862186,
+              "diagnostics": {
+                "geometry_seconds": 0.504744490608573,
+                "qp_seconds": 0.1440766416490078,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.19340646732598543,
+                "exact": {
+                  "seconds": 0.1602731728926301,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.003545401617884636,
+                "repair": {
+                  "seconds": 0.002148975618183613,
+                  "targets": 3,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 7,
+                  "soft_after": 7,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 6,
+                  "feasible": 2,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_improvement",
+                  "slots": 157,
+                  "soft_before": [
+                    3,
+                    0,
+                    4
+                  ],
+                  "seconds": 0.015744533389806747,
+                  "soft_after": [
+                    3,
+                    0,
+                    4
+                  ]
+                },
+                "legalize_seconds": 1.605429952032864,
+                "initialization_seconds": 12.711121714673936
+              }
+            },
+            "v053_compiled_contacts": {
+              "seconds": 1.7894401885569096,
+              "cost": 1.317306913862186,
+              "diagnostics": {
+                "geometry_seconds": 0.42662100587040186,
+                "qp_seconds": 0.09548849985003471,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.18681889679282904,
+                "exact": {
+                  "seconds": 0.13767426647245884,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.003480047918856144,
+                "repair": {
+                  "seconds": 0.00209096260368824,
+                  "targets": 3,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 7,
+                  "soft_after": 7,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 6,
+                  "feasible": 2,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_improvement",
+                  "slots": 157,
+                  "soft_before": [
+                    3,
+                    0,
+                    4
+                  ],
+                  "seconds": 0.015397049486637115,
+                  "soft_after": [
+                    3,
+                    0,
+                    4
+                  ]
+                },
+                "legalize_seconds": 1.3465279629454017,
+                "initialization_seconds": 0.6820128476247191
+              }
+            }
+          }
+        },
+        {
+          "group": "e360103701ec50b1:89",
+          "blocks": 101,
+          "results": {
+            "v053_compiled_contacts": {
+              "seconds": 0.8574451552703977,
+              "cost": 1.1237700317150907,
+              "diagnostics": {
+                "geometry_seconds": 0.4120755847543478,
+                "qp_seconds": 0.07386662531644106,
+                "qp_calls": 3,
+                "shape_modes": 2,
+                "shape_seconds": 0.1950526973232627,
+                "exact": {
+                  "seconds": 0.1353247333317995,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.004398925229907036,
+                "repair": {
+                  "seconds": 0.0023173727095127106,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 4,
+                  "soft_after": 4,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0020753266289830208
+                },
+                "legalize_seconds": 0.44244812801480293,
+                "initialization_seconds": 0.6820128476247191
+              }
+            },
+            "v050_ecbl_slot_search": {
+              "seconds": 0.7799381446093321,
+              "cost": 1.1237700317150907,
+              "diagnostics": {
+                "geometry_seconds": 0.4856674475595355,
+                "qp_seconds": 0.11349078081548214,
+                "qp_calls": 3,
+                "shape_modes": 2,
+                "shape_seconds": 0.20444179605692625,
+                "exact": {
+                  "seconds": 0.15970105677843094,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0043879421427845955,
+                "repair": {
+                  "seconds": 0.0023167645558714867,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 4,
+                  "soft_after": 4,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0021437499672174454
+                },
+                "legalize_seconds": 0.2911458741873503,
+                "initialization_seconds": 12.711121714673936
+              }
+            }
+          }
+        },
+        {
+          "group": "f6cf8c38b10ada90:49",
+          "blocks": 110,
+          "results": {
+            "v050_ecbl_slot_search": {
+              "seconds": 0.9001760752871633,
+              "cost": 1.0621081546033322,
+              "diagnostics": {
+                "geometry_seconds": 0.552769809961319,
+                "qp_seconds": 0.1680672224611044,
+                "qp_calls": 4,
+                "shape_modes": 1,
+                "shape_seconds": 0.2081458130851388,
+                "exact": {
+                  "seconds": 0.16871956642717123,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 1
+                },
+                "sweep_seconds": 0.004297781735658646,
+                "repair": {
+                  "seconds": 0.0023460667580366135,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 2,
+                  "soft_after": 2,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0021710358560085297
+                },
+                "legalize_seconds": 0.34430402982980013,
+                "initialization_seconds": 12.711121714673936
+              }
+            },
+            "v053_compiled_contacts": {
+              "seconds": 0.6915220255032182,
+              "cost": 1.0621081546033322,
+              "diagnostics": {
+                "geometry_seconds": 0.45031182933598757,
+                "qp_seconds": 0.09274651575833559,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.20416237600147724,
+                "exact": {
+                  "seconds": 0.1456799814477563,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 1
+                },
+                "sweep_seconds": 0.004407918080687523,
+                "repair": {
+                  "seconds": 0.0023346180096268654,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 2,
+                  "soft_after": 2,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.002172614447772503
+                },
+                "legalize_seconds": 0.2382329786196351,
+                "initialization_seconds": 0.6820128476247191
+              }
+            }
+          }
+        },
+        {
+          "group": "f6cf8c38b10ada90:84",
+          "blocks": 110,
+          "results": {
+            "v053_compiled_contacts": {
+              "seconds": 0.6882710717618465,
+              "cost": 1.0620051097400633,
+              "diagnostics": {
+                "geometry_seconds": 0.4394660498946905,
+                "qp_seconds": 0.0936456024646759,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.2038533827289939,
+                "exact": {
+                  "seconds": 0.13484195712953806,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.004134908318519592,
+                "repair": {
+                  "seconds": 0.001943809911608696,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 2,
+                  "soft_after": 2,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.001901816576719284
+                },
+                "legalize_seconds": 0.2460988163948059,
+                "initialization_seconds": 0.6820128476247191
+              }
+            },
+            "v050_ecbl_slot_search": {
+              "seconds": 0.8165331576019526,
+              "cost": 1.062011710581104,
+              "diagnostics": {
+                "geometry_seconds": 0.5410158801823854,
+                "qp_seconds": 0.14780422486364841,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.22666891664266586,
+                "exact": {
+                  "seconds": 0.15932135935872793,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.004093880765140057,
+                "repair": {
+                  "seconds": 0.0019596917554736137,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 2,
+                  "soft_after": 2,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0020324457436800003
+                },
+                "legalize_seconds": 0.27261684741824865,
+                "initialization_seconds": 12.711121714673936
+              }
+            }
+          }
+        },
+        {
+          "group": "e650752d9e7dfbc4:20",
+          "blocks": 115,
+          "results": {
+            "v050_ecbl_slot_search": {
+              "seconds": 0.9656158480793238,
+              "cost": 1.1720216441981532,
+              "diagnostics": {
+                "geometry_seconds": 0.6319506084546447,
+                "qp_seconds": 0.1763042276725173,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.23246359173208475,
+                "exact": {
+                  "seconds": 0.21544209867715836,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.004740927368402481,
+                "repair": {
+                  "seconds": 0.0017040679231286049,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 5,
+                  "soft_after": 5,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0016801198944449425
+                },
+                "legalize_seconds": 0.3310856856405735,
+                "initialization_seconds": 12.711121714673936
+              }
+            },
+            "v053_compiled_contacts": {
+              "seconds": 0.8466904601082206,
+              "cost": 1.1720216441981532,
+              "diagnostics": {
+                "geometry_seconds": 0.5434418646618724,
+                "qp_seconds": 0.1238126065582037,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.21856002882122993,
+                "exact": {
+                  "seconds": 0.1933673406019807,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.004836936481297016,
+                "repair": {
+                  "seconds": 0.0016974927857518196,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 5,
+                  "soft_after": 5,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0016615306958556175
+                },
+                "legalize_seconds": 0.3006385276094079,
+                "initialization_seconds": 0.6820128476247191
+              }
+            }
+          }
+        },
+        {
+          "group": "e650752d9e7dfbc4:102",
+          "blocks": 115,
+          "results": {
+            "v053_compiled_contacts": {
+              "seconds": 0.8629497047513723,
+              "cost": 1.1333259943100984,
+              "diagnostics": {
+                "geometry_seconds": 0.5384450936689973,
+                "qp_seconds": 0.13298219349235296,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.2184245279058814,
+                "exact": {
+                  "seconds": 0.17807069793343544,
+                  "statuses": [
+                    "Solved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.005716599524021149,
+                "repair": {
+                  "seconds": 0.0020905407145619392,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 4,
+                  "soft_after": 4,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.002024631015956402
+                },
+                "legalize_seconds": 0.321535125374794,
+                "initialization_seconds": 0.6820128476247191
+              }
+            },
+            "v050_ecbl_slot_search": {
+              "seconds": 0.981946649029851,
+              "cost": 1.133329065207771,
+              "diagnostics": {
+                "geometry_seconds": 0.6247915411368012,
+                "qp_seconds": 0.17455249093472958,
+                "qp_calls": 3,
+                "shape_modes": 2,
+                "shape_seconds": 0.2328094830736518,
+                "exact": {
+                  "seconds": 0.20834514126181602,
+                  "statuses": [
+                    "AlmostSolved",
+                    "Solved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.0056407758966088295,
+                "repair": {
+                  "seconds": 0.0020907828584313393,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 4,
+                  "soft_after": 4,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0020300326868891716
+                },
+                "legalize_seconds": 0.3540728706866503,
+                "initialization_seconds": 12.711121714673936
+              }
+            }
+          }
+        },
+        {
+          "group": "f4481a3f3dd4177c:0",
+          "blocks": 120,
+          "results": {
+            "v050_ecbl_slot_search": {
+              "seconds": 1.0180890122428536,
+              "cost": 1.0473117915030117,
+              "diagnostics": {
+                "geometry_seconds": 0.6552913999184966,
+                "qp_seconds": 0.18460029736161232,
+                "qp_calls": 3,
+                "shape_modes": 2,
+                "shape_seconds": 0.24106379970908165,
+                "exact": {
+                  "seconds": 0.22106308303773403,
+                  "statuses": [
+                    "AlmostSolved",
+                    "AlmostSolved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.005015160888433456,
+                "repair": {
+                  "seconds": 0.002208838239312172,
+                  "targets": 1,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 1,
+                  "soft_after": 1,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0018161293119192123
+                },
+                "legalize_seconds": 0.36002247873693705,
+                "initialization_seconds": 12.711121714673936
+              }
+            },
+            "v053_compiled_contacts": {
+              "seconds": 0.9177641505375504,
+              "cost": 1.0472843415236632,
+              "diagnostics": {
+                "geometry_seconds": 0.5850149104371667,
+                "qp_seconds": 0.14730489533394575,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.23250278271734715,
+                "exact": {
+                  "seconds": 0.19661795161664486,
+                  "statuses": [
+                    "Solved",
+                    "AlmostSolved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.005185148678719997,
+                "repair": {
+                  "seconds": 0.0022069858387112617,
+                  "targets": 1,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 1,
+                  "soft_after": 1,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0017973100766539574
+                },
+                "legalize_seconds": 0.32997938338667154,
+                "initialization_seconds": 0.6820128476247191
+              }
+            }
+          }
+        },
+        {
+          "group": "f4481a3f3dd4177c:81",
+          "blocks": 120,
+          "results": {
+            "v053_compiled_contacts": {
+              "seconds": 0.9832562450319529,
+              "cost": 1.1750260558957077,
+              "diagnostics": {
+                "geometry_seconds": 0.6249422049149871,
+                "qp_seconds": 0.15856211353093386,
+                "qp_calls": 4,
+                "shape_modes": 2,
+                "shape_seconds": 0.23171330243349075,
+                "exact": {
+                  "seconds": 0.22626803535968065,
+                  "statuses": [
+                    "AlmostSolved",
+                    "AlmostSolved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.005137386731803417,
+                "repair": {
+                  "seconds": 0.0019032852724194527,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 5,
+                  "soft_after": 5,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0019091805443167686
+                },
+                "legalize_seconds": 0.3554001413285732,
+                "initialization_seconds": 0.6820128476247191
+              }
+            },
+            "v050_ecbl_slot_search": {
+              "seconds": 1.098603593185544,
+              "cost": 1.1750260558957077,
+              "diagnostics": {
+                "geometry_seconds": 0.7107183476909995,
+                "qp_seconds": 0.19336983002722263,
+                "qp_calls": 3,
+                "shape_modes": 2,
+                "shape_seconds": 0.2664705803617835,
+                "exact": {
+                  "seconds": 0.24235148075968027,
+                  "statuses": [
+                    "Solved",
+                    "AlmostSolved"
+                  ],
+                  "accepted": 2
+                },
+                "sweep_seconds": 0.005255608819425106,
+                "repair": {
+                  "seconds": 0.0018987683579325676,
+                  "targets": 0,
+                  "evaluated": 0,
+                  "moves": 0,
+                  "soft_before": 5,
+                  "soft_after": 5,
+                  "timed_bound": null
+                },
+                "fallback": false,
+                "ecbl": {
+                  "trials": 0,
+                  "feasible": 0,
+                  "soft_improvements": 0,
+                  "accepted": false,
+                  "reason": "no_target",
+                  "seconds": 0.0018776487559080124
+                },
+                "legalize_seconds": 0.38501058891415596,
+                "initialization_seconds": 12.711121714673936
+              }
+            }
+          }
+        }
+      ],
+      "raw_sha256": "2f06787a1cf0f8b2ed8b859ac834ab1096550248f96e7348ed522d46c2d6c7f6"
+    },
+    "profile.json": {
+      "version": "v053_compiled_contacts",
+      "split": "internal_validation",
+      "split_audit_sha256": "f6c60e5a27e828bca50e7403590a92fc0b2344b09381d53042ffc48b0f29ec32",
+      "profiled": true,
+      "total_seconds": 9.412649996578693,
+      "profile": "         5099419 function calls (5012065 primitive calls) in 9.410 seconds\n\n   Ordered by: cumulative time\n   List reduced from 2851 to 100 due to restriction <100>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       12    0.000    0.000    9.411    0.784 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v053_compiled_contacts/my_optimizer.py:20(solve)\n       12    0.001    0.000    9.411    0.784 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/my_optimizer.py:42(solve)\n       12    0.001    0.000    4.801    0.400 /usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py:112(decorate_context)\n       12    0.003    0.000    4.799    0.400 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/layout_refinement/experiments/versions/v052_legalize_topology_geometry_ab/pipeline.py:116(solve)\n       12    0.001    0.000    4.550    0.379 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v049_timed_contact_repair/geometry.py:39(refine)\n       12    0.002    0.000    4.464    0.372 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/legalize.py:45(legalize)\n      147    2.756    0.019    2.756    0.019 {method 'solve' of 'builtins.DefaultSolver' objects}\n       12    0.005    0.000    2.404    0.200 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/legalize.py:71(search)\n        9    0.010    0.001    2.116    0.235 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/neighborhood.py:210(refine)\n    51692    0.009    0.000    1.732    0.000 {method 'extend' of 'list' objects}\n       24    0.000    0.000    1.728    0.072 /usr/lib/python3.10/threading.py:288(wait)\n       88    1.727    0.020    1.727    0.020 {method 'acquire' of '_thread.lock' objects}\n       20    0.000    0.000    1.721    0.086 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/legalize.py:99(<genexpr>)\n       12    0.000    0.000    1.721    0.143 /usr/lib/python3.10/concurrent/futures/_base.py:614(result_iterator)\n        8    0.000    0.000    1.720    0.215 /usr/lib/python3.10/concurrent/futures/_base.py:316(_result_or_cancel)\n        8    0.000    0.000    1.720    0.215 /usr/lib/python3.10/concurrent/futures/_base.py:430(result)\n    17/16    0.263    0.015    1.711    0.107 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/conic.py:11(repair)\n       12    0.011    0.001    1.387    0.116 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v048_exact_geometry/geometry.py:300(refine_exact)\n       24    0.162    0.007    1.331    0.055 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v048_exact_geometry/geometry.py:119(_optimize)\n       19    0.296    0.016    1.249    0.066 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/neighborhood.py:45(neighborhood)\n       12    0.098    0.008    0.936    0.078 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v053_compiled_contacts/position.py:148(polish)\n      263    0.002    0.000    0.707    0.003 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v052_compiled_geometry/kernels.py:108(valid_layout)\n        1    0.000    0.000    0.700    0.700 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/dispatcher.py:388(_compile_for_args)\n        1    0.000    0.000    0.700    0.700 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/dispatcher.py:915(compile)\n        1    0.000    0.000    0.700    0.700 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/dispatcher.py:124(compile)\n        1    0.000    0.000    0.700    0.700 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/dispatcher.py:131(_compile_cached)\n        1    0.000    0.000    0.700    0.700 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/dispatcher.py:146(_compile_core)\n        1    0.000    0.000    0.699    0.699 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/compiler.py:736(compile_extra)\n        1    0.000    0.000    0.699    0.699 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/compiler.py:454(compile_extra)\n        1    0.000    0.000    0.697    0.697 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/compiler.py:523(_compile_bytecode)\n        1    0.000    0.000    0.697    0.697 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/compiler.py:477(_compile_core)\n        1    0.000    0.000    0.697    0.697 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/compiler_machinery.py:342(run)\n    63/27    0.000    0.000    0.696    0.026 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/compiler_lock.py:32(_acquire_compile_lock)\n       26    0.001    0.000    0.696    0.027 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/compiler_machinery.py:268(_runPass)\n       78    0.000    0.000    0.678    0.009 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/compiler_machinery.py:272(check)\n       12    0.004    0.000    0.667    0.056 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/continuous.py:135(optimize)\n       36    0.002    0.000    0.661    0.018 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_minimize.py:51(minimize)\n113821/94934    0.092    0.000    0.643    0.000 {built-in method numpy.core._multiarray_umath.implement_array_function}\n       36    0.235    0.007    0.638    0.018 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_lbfgsb_py.py:212(_minimize_lbfgsb)\n        1    0.000    0.000    0.383    0.383 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/typed_passes.py:435(run_pass)\n       46    0.082    0.002    0.378    0.008 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v053_compiled_contacts/position.py:16(_position_program)\n     4473    0.008    0.000    0.371    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_differentiable_functions.py:282(fun_and_grad)\n 1473/879    0.011    0.000    0.316    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/sparse/_compressed.py:25(__init__)\n        1    0.000    0.000    0.261    0.261 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/lowering.py:182(lower)\n     4509    0.003    0.000    0.245    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_differentiable_functions.py:249(_update_fun)\n     8946    0.035    0.000    0.245    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_optimize.py:68(_compute_if_needed)\n     4473    0.002    0.000    0.242    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_differentiable_functions.py:154(update_fun)\n     4473    0.010    0.000    0.240    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_differentiable_functions.py:132(fun_wrapped)\n       45    0.008    0.000    0.235    0.005 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/geometry.py:6(shared_shapes)\n  2028/12    0.002    0.000    0.230    0.019 /usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py:1514(_wrapped_call_impl)\n  2028/12    0.005    0.000    0.230    0.019 /usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py:1520(_call_impl)\n       12    0.029    0.002    0.229    0.019 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/model.py:55(forward)\n     2905    0.067    0.000    0.222    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/geometry.py:19(assign)\n     4473    0.004    0.000    0.216    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_optimize.py:75(__call__)\n       12    0.052    0.004    0.213    0.018 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/contact_repair.py:27(repair_group_contacts)\n        1    0.000    0.000    0.188    0.188 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/lowering.py:233(lower_normal_function)\n        1    0.000    0.000    0.186    0.186 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/lowering.py:250(lower_function_body)\n       34    0.002    0.000    0.186    0.005 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/lowering.py:275(lower_block)\n      526    0.003    0.000    0.179    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/lowering.py:457(lower_inst)\n    57455    0.171    0.000    0.171    0.000 {method 'reduce' of 'numpy.ufunc' objects}\n  367/339    0.005    0.000    0.167    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/sparse/_coo.py:132(__init__)\n       24    0.076    0.003    0.156    0.007 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v048_exact_geometry/geometry.py:40(matrix)\n     4473    0.153    0.000    0.155    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/continuous.py:8(energy)\n      220    0.001    0.000    0.143    0.001 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/lowering.py:665(lower_assign)\n      129    0.001    0.000    0.138    0.001 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/lowering.py:1185(lower_expr)\n     4405    0.052    0.000    0.136    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/conic.py:57(prefer)\n      393    0.020    0.000    0.123    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/polish.py:14(primitives)\n      743    0.062    0.000    0.116    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/kernels.py:50(wire)\n    45221    0.083    0.000    0.115    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v053_compiled_contacts/position.py:37(row)\n        1    0.000    0.000    0.111    0.111 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/typed_passes.py:103(run_pass)\n        1    0.000    0.000    0.111    0.111 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/typed_passes.py:66(type_inference_stage)\n  1886492    0.107    0.000    0.107    0.000 {method 'append' of 'list' objects}\n     3686    0.009    0.000    0.107    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/sparse/_base.py:1269(_get_index_dtype)\n      614    0.094    0.000    0.104    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/llvmlite/binding/ffi.py:150(__call__)\n        1    0.000    0.000    0.100    0.100 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/typeinfer.py:1067(propagate)\n        2    0.001    0.000    0.099    0.050 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/typeinfer.py:142(propagate)\n      219    0.005    0.000    0.098    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/types/functions.py:281(get_call_type)\n    10912    0.010    0.000    0.098    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/numpy/core/fromnumeric.py:51(_wrapfunc)\n     4585    0.003    0.000    0.098    0.000 <__array_function__ internals>:177(clip)\n     3797    0.027    0.000    0.096    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/sparse/_sputils.py:147(get_index_dtype)\n    60878    0.090    0.000    0.090    0.000 {built-in method numpy.asarray}\n        3    0.000    0.000    0.089    0.030 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/codegen.py:723(add_ir_module)\n        9    0.001    0.000    0.087    0.010 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/postproc.py:71(run)\n     4585    0.004    0.000    0.085    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/numpy/core/fromnumeric.py:2111(clip)\n    23435    0.032    0.000    0.084    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/numpy/core/fromnumeric.py:69(_wrapreduction)\n      170    0.001    0.000    0.081    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/typeinfer.py:580(resolve)\n       31    0.000    0.000    0.078    0.003 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/lowering.py:811(lower_getitem)\n      170    0.000    0.000    0.074    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/typeinfer.py:1519(resolve_call)\n      170    0.000    0.000    0.073    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/typing/context.py:189(resolve_function_type)\n      170    0.001    0.000    0.073    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/typing/context.py:233(_resolve_user_function_type)\n     4509    0.003    0.000    0.073    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_differentiable_functions.py:254(_update_grad)\n      436    0.001    0.000    0.071    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/sparse/_base.py:343(asformat)\n        1    0.000    0.000    0.071    0.071 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/cpu.py:225(get_executable)\n        1    0.000    0.000    0.071    0.071 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/codegen.py:975(get_pointer_to_function)\n      3/2    0.000    0.000    0.071    0.035 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/codegen.py:565(_ensure_finalized)\n        1    0.000    0.000    0.071    0.071 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/codegen.py:739(finalize)\n    68/43    0.000    0.000    0.070    0.002 /usr/lib/python3.10/functools.py:961(__get__)\n    97/92    0.000    0.000    0.070    0.001 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/base.py:1186(__call__)\n     4473    0.003    0.000    0.070    0.000 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_differentiable_functions.py:166(update_grad)\n    97/92    0.000    0.000    0.069    0.001 /home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/numba/core/base.py:1215(wrapper)\n\n\n",
+      "rows": [
+        {
+          "group": "e2e9e6812e55752a:45",
+          "blocks": 21,
+          "seconds": 0.3952028127387166,
+          "cost": 1.4292400324179777,
+          "diagnostics": {
+            "geometry_seconds": 0.055140319280326366,
+            "qp_seconds": 0.023999218828976154,
+            "qp_calls": 3,
+            "shape_modes": 0,
+            "shape_seconds": 0.0,
+            "exact": {
+              "seconds": 0.02737407758831978,
+              "statuses": [
+                "Solved",
+                "Solved"
+              ],
+              "accepted": 2
+            },
+            "sweep_seconds": 0.002108165994286537,
+            "repair": {
+              "seconds": 0.0011427272111177444,
+              "targets": 0,
+              "evaluated": 0,
+              "moves": 0,
+              "soft_before": 5,
+              "soft_after": 5,
+              "timed_bound": null
+            },
+            "fallback": false,
+            "ecbl": {
+              "trials": 0,
+              "feasible": 0,
+              "soft_improvements": 0,
+              "accepted": false,
+              "reason": "no_target",
+              "seconds": 0.0008886205032467842
+            },
+            "legalize_seconds": 0.3382914522662759,
+            "initialization_seconds": 12.069809237495065
+          }
+        },
+        {
+          "group": "de7fa580dc8ef8f4:49",
+          "blocks": 29,
+          "seconds": 0.8785356916487217,
+          "cost": 1.4549914146182013,
+          "diagnostics": {
+            "geometry_seconds": 0.786065679974854,
+            "qp_seconds": 0.034845433197915554,
+            "qp_calls": 4,
+            "shape_modes": 1,
+            "shape_seconds": 0.7168546747416258,
+            "exact": {
+              "seconds": 0.030683829449117184,
+              "statuses": [
+                "Solved",
+                "Solved"
+              ],
+              "accepted": 2
+            },
+            "sweep_seconds": 0.002016352489590645,
+            "repair": {
+              "seconds": 0.0010540913790464401,
+              "targets": 0,
+              "evaluated": 0,
+              "moves": 0,
+              "soft_before": 6,
+              "soft_after": 6,
+              "timed_bound": null
+            },
+            "fallback": false,
+            "ecbl": {
+              "trials": 0,
+              "feasible": 0,
+              "soft_improvements": 0,
+              "accepted": false,
+              "reason": "no_target",
+              "seconds": 0.000802517868578434
+            },
+            "legalize_seconds": 0.090911696664989,
+            "initialization_seconds": 12.069809237495065
+          }
+        },
+        {
+          "group": "f64ebdc632280dbf:39",
+          "blocks": 40,
+          "seconds": 0.5083485245704651,
+          "cost": 1.3498469976499614,
+          "diagnostics": {
+            "geometry_seconds": 0.18216427136212587,
+            "qp_seconds": 0.054846229031682014,
+            "qp_calls": 4,
+            "shape_modes": 2,
+            "shape_seconds": 0.08083244413137436,
+            "exact": {
+              "seconds": 0.04210919328033924,
+              "statuses": [
+                "Solved",
+                "Solved"
+              ],
+              "accepted": 2
+            },
+            "sweep_seconds": 0.0021491432562470436,
+            "repair": {
+              "seconds": 0.001585027202963829,
+              "targets": 2,
+              "evaluated": 0,
+              "moves": 0,
+              "soft_before": 4,
+              "soft_after": 4,
+              "timed_bound": null
+            },
+            "fallback": false,
+            "ecbl": {
+              "trials": 13,
+              "feasible": 5,
+              "soft_improvements": 0,
+              "accepted": false,
+              "reason": "no_improvement",
+              "slots": 71,
+              "soft_before": [
+                0,
+                1,
+                3
+              ],
+              "seconds": 0.014469548128545284,
+              "soft_after": [
+                0,
+                1,
+                3
+              ]
+            },
+            "legalize_seconds": 0.3107263697311282,
+            "initialization_seconds": 12.069809237495065
+          }
+        },
+        {
+          "group": "ffbbe76098a7e14a:20",
+          "blocks": 50,
+          "seconds": 0.23893721960484982,
+          "cost": 1.2922827864993338,
+          "diagnostics": {
+            "geometry_seconds": 0.10865658521652222,
+            "qp_seconds": 0.04474663361907005,
+            "qp_calls": 3,
+            "shape_modes": 0,
+            "shape_seconds": 0.0,
+            "exact": {
+              "seconds": 0.05913582444190979,
+              "statuses": [
+                "Solved",
+                "Solved"
+              ],
+              "accepted": 2
+            },
+            "sweep_seconds": 0.0026789242401719093,
+            "repair": {
+              "seconds": 0.0014428449794650078,
+              "targets": 0,
+              "evaluated": 0,
+              "moves": 0,
+              "soft_before": 5,
+              "soft_after": 5,
+              "timed_bound": null
+            },
+            "fallback": false,
+            "ecbl": {
+              "trials": 0,
+              "feasible": 0,
+              "soft_improvements": 0,
+              "accepted": false,
+              "reason": "no_target",
+              "seconds": 0.001153305172920227
+            },
+            "legalize_seconds": 0.12829371355473995,
+            "initialization_seconds": 12.069809237495065
+          }
+        },
+        {
+          "group": "a37e4e8a03ad3025:46",
+          "blocks": 60,
+          "seconds": 0.9430953217670321,
+          "cost": 1.3108432252315672,
+          "diagnostics": {
+            "geometry_seconds": 0.2382905399426818,
+            "qp_seconds": 0.05242790188640356,
+            "qp_calls": 4,
+            "shape_modes": 2,
+            "shape_seconds": 0.12045853491872549,
+            "exact": {
+              "seconds": 0.060008141212165356,
+              "statuses": [
+                "Solved",
+                "Solved"
+              ],
+              "accepted": 2
+            },
+            "sweep_seconds": 0.0025200555101037025,
+            "repair": {
+              "seconds": 0.002230009064078331,
+              "targets": 3,
+              "evaluated": 0,
+              "moves": 0,
+              "soft_before": 6,
+              "soft_after": 6,
+              "timed_bound": null
+            },
+            "fallback": false,
+            "ecbl": {
+              "trials": 24,
+              "feasible": 7,
+              "soft_improvements": 0,
+              "accepted": false,
+              "reason": "no_improvement",
+              "slots": 92,
+              "soft_before": [
+                0,
+                1,
+                5
+              ],
+              "seconds": 0.01784519013017416,
+              "soft_after": [
+                0,
+                1,
+                5
+              ]
+            },
+            "legalize_seconds": 0.686210754327476,
+            "initialization_seconds": 12.069809237495065
+          }
+        },
+        {
+          "group": "ee57b2e5ab5ed432:60",
+          "blocks": 70,
+          "seconds": 0.2561988886445761,
+          "cost": 1.0998219863661356,
+          "diagnostics": {
+            "geometry_seconds": 0.12739044148474932,
+            "qp_seconds": 0.05251390393823385,
+            "qp_calls": 4,
+            "shape_modes": 0,
+            "shape_seconds": 0.0,
+            "exact": {
+              "seconds": 0.06981027405709028,
+              "statuses": [
+                "Solved",
+                "AlmostSolved"
+              ],
+              "accepted": 2
+            },
+            "sweep_seconds": 0.002795575186610222,
+            "repair": {
+              "seconds": 0.0016486756503582,
+              "targets": 0,
+              "evaluated": 0,
+              "moves": 0,
+              "soft_before": 2,
+              "soft_after": 2,
+              "timed_bound": null
+            },
+            "fallback": false,
+            "ecbl": {
+              "trials": 0,
+              "feasible": 0,
+              "soft_improvements": 0,
+              "accepted": false,
+              "reason": "no_target",
+              "seconds": 0.0013213716447353363
+            },
+            "legalize_seconds": 0.12677713111042976,
+            "initialization_seconds": 12.069809237495065
+          }
+        },
+        {
+          "group": "d17208012afe4417:31",
+          "blocks": 80,
+          "seconds": 0.5063427081331611,
+          "cost": 1.2120319347770245,
+          "diagnostics": {
+            "geometry_seconds": 0.3302323864772916,
+            "qp_seconds": 0.06886681262403727,
+            "qp_calls": 4,
+            "shape_modes": 2,
+            "shape_seconds": 0.14484537485986948,
+            "exact": {
+              "seconds": 0.1099139554426074,
+              "statuses": [
+                "Solved",
+                "Solved"
+              ],
+              "accepted": 2
+            },
+            "sweep_seconds": 0.0037172380834817886,
+            "repair": {
+              "seconds": 0.002039569430053234,
+              "targets": 0,
+              "evaluated": 0,
+              "moves": 0,
+              "soft_before": 5,
+              "soft_after": 5,
+              "timed_bound": null
+            },
+            "fallback": false,
+            "ecbl": {
+              "trials": 0,
+              "feasible": 0,
+              "soft_improvements": 0,
+              "accepted": false,
+              "reason": "no_target",
+              "seconds": 0.0017685052007436752
+            },
+            "legalize_seconds": 0.17355226911604404,
+            "initialization_seconds": 12.069809237495065
+          }
+        },
+        {
+          "group": "ea6eeb09ef3f11f8:5",
+          "blocks": 90,
+          "seconds": 0.5824125306680799,
+          "cost": 1.1641749176417813,
+          "diagnostics": {
+            "geometry_seconds": 0.3703109873458743,
+            "qp_seconds": 0.07740506529808044,
+            "qp_calls": 4,
+            "shape_modes": 2,
+            "shape_seconds": 0.17650039307773113,
+            "exact": {
+              "seconds": 0.11139624565839767,
+              "statuses": [
+                "Solved",
+                "Solved"
+              ],
+              "accepted": 2
+            },
+            "sweep_seconds": 0.0028369948267936707,
+            "repair": {
+              "seconds": 0.0013421885669231415,
+              "targets": 0,
+              "evaluated": 0,
+              "moves": 0,
+              "soft_before": 3,
+              "soft_after": 3,
+              "timed_bound": null
+            },
+            "fallback": false,
+            "ecbl": {
+              "trials": 0,
+              "feasible": 0,
+              "soft_improvements": 0,
+              "accepted": false,
+              "reason": "no_target",
+              "seconds": 0.0011543268337845802
+            },
+            "legalize_seconds": 0.21021217852830887,
+            "initialization_seconds": 12.069809237495065
+          }
+        },
+        {
+          "group": "e360103701ec50b1:67",
+          "blocks": 101,
+          "seconds": 2.0858929231762886,
+          "cost": 1.1706392618320376,
+          "diagnostics": {
+            "geometry_seconds": 0.4869317477568984,
+            "qp_seconds": 0.12298740074038506,
+            "qp_calls": 4,
+            "shape_modes": 2,
+            "shape_seconds": 0.19231558870524168,
+            "exact": {
+              "seconds": 0.16263365745544434,
+              "statuses": [
+                "Solved",
+                "Solved"
+              ],
+              "accepted": 2
+            },
+            "sweep_seconds": 0.005280753597617149,
+            "repair": {
+              "seconds": 0.0024604247882962227,
+              "targets": 0,
+              "evaluated": 0,
+              "moves": 0,
+              "soft_before": 4,
+              "soft_after": 4,
+              "timed_bound": null
+            },
+            "fallback": false,
+            "ecbl": {
+              "trials": 0,
+              "feasible": 0,
+              "soft_improvements": 0,
+              "accepted": false,
+              "reason": "no_target",
+              "seconds": 0.0021292511373758316
+            },
+            "legalize_seconds": 1.5957535300403833,
+            "initialization_seconds": 12.069809237495065
+          }
+        },
+        {
+          "group": "f6cf8c38b10ada90:12",
+          "blocks": 110,
+          "seconds": 0.9496582085266709,
+          "cost": 1.0713992637091627,
+          "diagnostics": {
+            "geometry_seconds": 0.5984393069520593,
+            "qp_seconds": 0.133575520478189,
+            "qp_calls": 4,
+            "shape_modes": 2,
+            "shape_seconds": 0.21854304522275925,
+            "exact": {
+              "seconds": 0.23599959537386894,
+              "statuses": [
+                "AlmostSolved",
+                "AlmostSolved"
+              ],
+              "accepted": 2
+            },
+            "sweep_seconds": 0.0061712488532066345,
+            "repair": {
+              "seconds": 0.002749738283455372,
+              "targets": 0,
+              "evaluated": 0,
+              "moves": 0,
+              "soft_before": 2,
+              "soft_after": 2,
+              "timed_bound": null
+            },
+            "fallback": false,
+            "ecbl": {
+              "trials": 0,
+              "feasible": 0,
+              "soft_improvements": 0,
+              "accepted": false,
+              "reason": "no_target",
+              "seconds": 0.0024249134585261345
+            },
+            "legalize_seconds": 0.34764245245605707,
+            "initialization_seconds": 12.069809237495065
+          }
+        },
+        {
+          "group": "e650752d9e7dfbc4:60",
+          "blocks": 115,
+          "seconds": 1.0307123735547066,
+          "cost": 1.155955802319776,
+          "diagnostics": {
+            "geometry_seconds": 0.6086628027260303,
+            "qp_seconds": 0.14462294708937407,
+            "qp_calls": 4,
+            "shape_modes": 2,
+            "shape_seconds": 0.22903847601264715,
+            "exact": {
+              "seconds": 0.22304957266896963,
+              "statuses": [
+                "AlmostSolved",
+                "Solved"
+              ],
+              "accepted": 1
+            },
+            "sweep_seconds": 0.0072961775586009026,
+            "repair": {
+              "seconds": 0.0033349068835377693,
+              "targets": 0,
+              "evaluated": 0,
+              "moves": 0,
+              "soft_before": 5,
+              "soft_after": 5,
+              "timed_bound": null
+            },
+            "fallback": false,
+            "ecbl": {
+              "trials": 0,
+              "feasible": 0,
+              "soft_improvements": 0,
+              "accepted": false,
+              "reason": "no_target",
+              "seconds": 0.003094165585935116
+            },
+            "legalize_seconds": 0.4177875593304634,
+            "initialization_seconds": 12.069809237495065
+          }
+        },
+        {
+          "group": "f4481a3f3dd4177c:19",
+          "blocks": 120,
+          "seconds": 1.037312793545425,
+          "cost": 1.1691184461695043,
+          "diagnostics": {
+            "geometry_seconds": 0.6574411196634173,
+            "qp_seconds": 0.1549606043845415,
+            "qp_calls": 4,
+            "shape_modes": 2,
+            "shape_seconds": 0.23607562202960253,
+            "exact": {
+              "seconds": 0.2549064662307501,
+              "statuses": [
+                "AlmostSolved",
+                "Solved"
+              ],
+              "accepted": 2
+            },
+            "sweep_seconds": 0.007141477428376675,
+            "repair": {
+              "seconds": 0.0029889829456806183,
+              "targets": 0,
+              "evaluated": 0,
+              "moves": 0,
+              "soft_before": 5,
+              "soft_after": 5,
+              "timed_bound": null
+            },
+            "fallback": false,
+            "ecbl": {
+              "trials": 0,
+              "feasible": 0,
+              "soft_improvements": 0,
+              "accepted": false,
+              "reason": "no_target",
+              "seconds": 0.002745536155998707
+            },
+            "legalize_seconds": 0.3760093031451106,
+            "initialization_seconds": 12.069809237495065
+          }
+        }
+      ],
+      "raw_sha256": "071c731bcc9cc78bf64970eb0b5a99f5592de03b2df141d3afa42c715d705a2b"
+    }
+  }
+}

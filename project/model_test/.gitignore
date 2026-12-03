@@ -12,3 +12,5 @@ a100/*/partial.json
 !**/a100/**/scores/
 !**/a100/**/scores/score_breakdown.json
 !**/a100/**/scores/per_case.csv
+
+acceleration/a100/*/partial.json

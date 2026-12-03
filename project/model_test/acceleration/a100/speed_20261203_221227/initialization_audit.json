@@ -1,0 +1,16 @@
+{
+  "scope": "One fresh process per version after full benchmark; no real inputs; excluded from official solve scores",
+  "rows": [
+    {
+      "version": "v050_ecbl_slot_search",
+      "constructor_seconds": 13.085973236709833,
+      "self_reported_initialization_seconds": 13.085903389379382
+    },
+    {
+      "version": "v057_preserved_refinement",
+      "constructor_seconds": 18.377989968284965,
+      "self_reported_initialization_seconds": 18.377955498173833
+    }
+  ],
+  "code": "import sys,time,json,importlib\nfrom pathlib import Path\nsys.path.insert(0,str(Path.cwd()/'iccad2026contest'))\nimport torch\ntorch.set_num_threads(2);torch.set_num_interop_threads(1)\ncls=importlib.import_module('project.ml.initial_placement.experiments.versions.'+sys.argv[1]+'.my_optimizer').MyOptimizer\nstarted=time.perf_counter();solver=cls();torch.cuda.synchronize()\nprint(json.dumps(dict(version=sys.argv[1],constructor_seconds=time.perf_counter()-started,self_reported_initialization_seconds=solver.initialization_seconds)))\n"
+}

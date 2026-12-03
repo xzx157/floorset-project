@@ -72,3 +72,6 @@
 /ml/initial_placement/experiments/versions/v051_residual_cone/**/*.json -text -whitespace
 /ml/initial_placement/experiments/versions/v051_residual_cone/**/*.md -text -whitespace
 /ml/initial_placement/experiments/versions/v051_residual_cone/timing_probe/*.py -text -whitespace
+
+# Preserve acceleration evidence and selection bytes.
+/ml/initial_placement/experiments/versions/v05[2-8]_*/**/*.json -text -whitespace
