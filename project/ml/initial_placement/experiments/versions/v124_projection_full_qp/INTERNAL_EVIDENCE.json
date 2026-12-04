@@ -1,0 +1,32 @@
+{
+  "version": "v124_projection_full_qp",
+  "scope": "All complete internal phases retained; not official public scores",
+  "records": [
+    {
+      "experiment": "independent72",
+      "cases": 72,
+      "summary": {
+        "seconds": 25.12404466420412,
+        "local": 1.1739518454386504,
+        "timed_proxy": 0.8592244626678284,
+        "layout_ratio": 1.021318954228323,
+        "eligible": true
+      },
+      "source_sha256": "3b3d05033583a81d91f95e73044dc989f327771019e8d6b8ca2b892fd50705b2",
+      "evidence": "project/model_test/target35/internal_evidence/independent72.json"
+    },
+    {
+      "experiment": "qp120_replay",
+      "cases": 120,
+      "summary": {
+        "seconds": 44.38002720568329,
+        "local": 1.1935434694953648,
+        "timed_proxy": 0.9008531250926132,
+        "layout_ratio": 1.0164580659025089,
+        "eligible": true
+      },
+      "source_sha256": "d63b6f988e9f3e818078f4ce6dd50c6f93d904b423bbc02bda702262804e6f31",
+      "evidence": "project/model_test/target35/internal_evidence/qp120_replay.json"
+    }
+  ]
+}

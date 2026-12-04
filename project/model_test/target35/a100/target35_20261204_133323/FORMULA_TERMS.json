@@ -1,0 +1,110 @@
+{
+  "scope": "All900 original-formula reconstruction; primary denominator is estimated, not leaderboard",
+  "variants": {
+    "baseline_v057": {
+      "weighted_means": {
+        "h": 0.015242519028411792,
+        "a": 0.006449555669765948,
+        "Vrel": 0.010035090667896008,
+        "Q": 1.0108460373490888,
+        "P": 1.0211225826261086,
+        "R_primary": 0.6272648343816535,
+        "T_primary": 0.8503835476743014,
+        "R1_cost": 1.0322857423849658,
+        "primary_cost": 0.8814729712234669
+      },
+      "primary_time_floor_counts": [
+        10,
+        17,
+        15
+      ],
+      "soft_counts_per_round": [
+        {
+          "boundary_violations": 25,
+          "grouping_violations": 12,
+          "mib_violations": 0
+        },
+        {
+          "boundary_violations": 25,
+          "grouping_violations": 14,
+          "mib_violations": 0
+        },
+        {
+          "boundary_violations": 25,
+          "grouping_violations": 14,
+          "mib_violations": 0
+        }
+      ]
+    },
+    "reference_v073": {
+      "weighted_means": {
+        "h": 0.019875819586907185,
+        "a": 0.009193311026734059,
+        "Vrel": 0.009572903926438224,
+        "Q": 1.0145345653068207,
+        "P": 1.0200670340105127,
+        "R_primary": 0.4564205952120582,
+        "T_primary": 0.7861189712324165,
+        "R1_cost": 1.0350525377525988,
+        "primary_cost": 0.8177478119996596
+      },
+      "primary_time_floor_counts": [
+        57,
+        59,
+        61
+      ],
+      "soft_counts_per_round": [
+        {
+          "boundary_violations": 27,
+          "grouping_violations": 14,
+          "mib_violations": 0
+        },
+        {
+          "boundary_violations": 26,
+          "grouping_violations": 14,
+          "mib_violations": 0
+        },
+        {
+          "boundary_violations": 27,
+          "grouping_violations": 15,
+          "mib_violations": 0
+        }
+      ]
+    },
+    "candidate_v124": {
+      "weighted_means": {
+        "h": 0.026257935368441423,
+        "a": 0.026370439880719323,
+        "Vrel": 0.00863038800381923,
+        "Q": 1.0263141876245803,
+        "P": 1.0179964802317774,
+        "R_primary": 0.27455032046189765,
+        "T_primary": 0.7325872913011154,
+        "R1_cost": 1.044921610027159,
+        "primary_cost": 0.7669412511473863
+      },
+      "primary_time_floor_counts": [
+        61,
+        62,
+        63
+      ],
+      "soft_counts_per_round": [
+        {
+          "boundary_violations": 26,
+          "grouping_violations": 16,
+          "mib_violations": 0
+        },
+        {
+          "boundary_violations": 27,
+          "grouping_violations": 16,
+          "mib_violations": 0
+        },
+        {
+          "boundary_violations": 27,
+          "grouping_violations": 16,
+          "mib_violations": 0
+        }
+      ]
+    }
+  }
+}

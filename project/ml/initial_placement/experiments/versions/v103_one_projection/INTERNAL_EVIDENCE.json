@@ -1,0 +1,58 @@
+{
+  "version": "v103_one_projection",
+  "scope": "All complete internal phases retained; not official public scores",
+  "records": [
+    {
+      "experiment": "geometry_screen",
+      "cases": 36,
+      "summary": {
+        "seconds": 12.965850370936096,
+        "local": 1.1607305790184257,
+        "timed_proxy": 0.8347102305139438,
+        "layout_ratio": 1.0112472227923879,
+        "eligible": true
+      },
+      "source_sha256": "64a5fc8b00525ec2341172273953c4dcfcfc632a0e8f1c891dfe7ace4117fd62",
+      "evidence": "project/model_test/target35/internal_evidence/geometry_screen.json"
+    },
+    {
+      "experiment": "projection_screen",
+      "cases": 36,
+      "summary": {
+        "seconds": 12.657431896775961,
+        "local": 1.160735002128254,
+        "timed_proxy": 0.8332990082489197,
+        "layout_ratio": 1.0112501186564375,
+        "eligible": true
+      },
+      "source_sha256": "c00317613f892e1eb50078e74a02a9a14e253b52823b55d68e12f3a84b46ed78",
+      "evidence": "project/model_test/target35/internal_evidence/projection_screen.json"
+    },
+    {
+      "experiment": "residual_screen",
+      "cases": 36,
+      "summary": {
+        "seconds": 12.873525493778288,
+        "local": 1.1607299946702172,
+        "timed_proxy": 0.836326263254517,
+        "layout_ratio": 1.0098113262134043,
+        "eligible": true
+      },
+      "source_sha256": "f910ba5091bcf6b88d1c37b3c05ff4d84a1ea1373f8ddb56abcf0a5e7fe29eb3",
+      "evidence": "project/model_test/target35/internal_evidence/residual_screen.json"
+    },
+    {
+      "experiment": "restart_screen",
+      "cases": 36,
+      "summary": {
+        "seconds": 13.368112593889236,
+        "local": 1.1609197240927684,
+        "timed_proxy": 0.8354118842661779,
+        "layout_ratio": 1.0111829778130874,
+        "eligible": true
+      },
+      "source_sha256": "123baa8b8f23d5ec4e33ac1685f22b429b3fbe4c2bbc47f2f1a78198f5b05e91",
+      "evidence": "project/model_test/target35/internal_evidence/restart_screen.json"
+    }
+  ]
+}

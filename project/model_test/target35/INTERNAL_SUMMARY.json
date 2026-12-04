@@ -1,0 +1,646 @@
+{
+  "scope": "All internal phases, profiling and process exit records; never official public scores",
+  "experiments": [
+    {
+      "file": "backend_screen.json",
+      "raw_sha256": "6767c12cdd5dc7baa24eb5e852410220050d509864b492ce88ffada98c1d1cbd",
+      "cases": 36,
+      "versions": [
+        "v057_preserved_refinement",
+        "v073_official_short",
+        "v097_clarabel011_qdldl",
+        "v098_clarabel011_faer",
+        "v099_faer_short"
+      ],
+      "summary": {
+        "v057_preserved_refinement": {
+          "seconds": 26.026013096794486,
+          "local": 1.1480824246262782,
+          "timed_proxy": 0.9213301074186456,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v073_official_short": {
+          "seconds": 18.527782113291323,
+          "local": 1.1563457007858455,
+          "timed_proxy": 0.8551391531460544,
+          "layout_ratio": 1.0071974589823176,
+          "eligible": true
+        },
+        "v097_clarabel011_qdldl": {
+          "seconds": 16.697412827052176,
+          "local": 1.1587980627745267,
+          "timed_proxy": 0.8488667062444583,
+          "layout_ratio": 1.009333509440088,
+          "eligible": true
+        },
+        "v098_clarabel011_faer": {
+          "seconds": 33.81799503415823,
+          "local": 1.1566768704703347,
+          "timed_proxy": 1.028747108355479,
+          "layout_ratio": 1.007485913606642,
+          "eligible": false
+        },
+        "v099_faer_short": {
+          "seconds": 61.29136038757861,
+          "local": 1.176621272994922,
+          "timed_proxy": 1.3716175658307614,
+          "layout_ratio": 1.0248578392600458,
+          "eligible": false
+        }
+      }
+    },
+    {
+      "file": "fresh120.driver.exit.json",
+      "raw_sha256": "311b69d3d308f739564dace076b63bf96135f31fd234254e60f74ec50ecc808d",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "fresh120_uniform.driver.exit.json",
+      "raw_sha256": "b8c6a5d76080cb5dfc65bc6e89f1753ce27c0a673dafeb8445880c38071204e8",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "fresh120_uniform.json",
+      "raw_sha256": "c673e0a741709f0ac9634610d86be0c8a289a6ec8159e3c86181ac680d2211bb",
+      "cases": 120,
+      "versions": [
+        "v057_preserved_refinement",
+        "v073_official_short",
+        "v118_projection_half_geometry",
+        "v119_projection_exact_only",
+        "v120_projection_no_qp",
+        "v121_projection_short_shapes",
+        "v122_projection_micro_geometry"
+      ],
+      "summary": {
+        "v057_preserved_refinement": {
+          "seconds": 94.33062195871025,
+          "local": 1.1753843861474214,
+          "timed_proxy": 1.0035246740786963,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v073_official_short": {
+          "seconds": 71.07877530250698,
+          "local": 1.1774127832243977,
+          "timed_proxy": 0.9549794829295031,
+          "layout_ratio": 1.0017257308339995,
+          "eligible": true
+        },
+        "v118_projection_half_geometry": {
+          "seconds": 44.26905020978302,
+          "local": 1.2223475264484158,
+          "timed_proxy": 0.9263838150082612,
+          "layout_ratio": 1.0399555590958005,
+          "eligible": true
+        },
+        "v119_projection_exact_only": {
+          "seconds": 39.68711035326123,
+          "local": 1.243691223942173,
+          "timed_proxy": 0.9384283963642501,
+          "layout_ratio": 1.0581144675731504,
+          "eligible": false
+        },
+        "v120_projection_no_qp": {
+          "seconds": 46.797733777202666,
+          "local": 1.234913072208245,
+          "timed_proxy": 0.9443367720347748,
+          "layout_ratio": 1.050646143306312,
+          "eligible": false
+        },
+        "v121_projection_short_shapes": {
+          "seconds": 42.71131279785186,
+          "local": 1.2390142926805097,
+          "timed_proxy": 0.9417769451617277,
+          "layout_ratio": 1.0541354022420266,
+          "eligible": false
+        },
+        "v122_projection_micro_geometry": {
+          "seconds": 42.685693078674376,
+          "local": 1.2404545457393417,
+          "timed_proxy": 0.9418415179180928,
+          "layout_ratio": 1.055360748669805,
+          "eligible": false
+        }
+      }
+    },
+    {
+      "file": "fresh120_uniform.partial.json",
+      "raw_sha256": "b64bed710f8d49d5d8782e0c97a326395227f7926f6392fe0bae6807bb0b9e8e",
+      "cases": 120,
+      "versions": [
+        "v057_preserved_refinement",
+        "v073_official_short",
+        "v118_projection_half_geometry",
+        "v119_projection_exact_only",
+        "v120_projection_no_qp",
+        "v121_projection_short_shapes",
+        "v122_projection_micro_geometry"
+      ],
+      "summary": null
+    },
+    {
+      "file": "geometry_screen.driver.exit.json",
+      "raw_sha256": "8020b31ad51b544be0b94f3ac36ae09b4073a7d8d0b7b80951c10e846103dd29",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "geometry_screen.json",
+      "raw_sha256": "64a5fc8b00525ec2341172273953c4dcfcfc632a0e8f1c891dfe7ace4117fd62",
+      "cases": 36,
+      "versions": [
+        "v057_preserved_refinement",
+        "v073_official_short",
+        "v103_one_projection",
+        "v117_projection_no_shapes",
+        "v118_projection_half_geometry",
+        "v119_projection_exact_only",
+        "v120_projection_no_qp"
+      ],
+      "summary": {
+        "v057_preserved_refinement": {
+          "seconds": 23.73712448682636,
+          "local": 1.147820782946889,
+          "timed_proxy": 0.8834818509838257,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v073_official_short": {
+          "seconds": 16.92600086517632,
+          "local": 1.155673306931904,
+          "timed_proxy": 0.8483874591319859,
+          "layout_ratio": 1.006841245690686,
+          "eligible": true
+        },
+        "v103_one_projection": {
+          "seconds": 12.965850370936096,
+          "local": 1.1607305790184257,
+          "timed_proxy": 0.8347102305139438,
+          "layout_ratio": 1.0112472227923879,
+          "eligible": true
+        },
+        "v117_projection_no_shapes": {
+          "seconds": 11.13490276131779,
+          "local": 1.1712553456763677,
+          "timed_proxy": 0.8408948760145659,
+          "layout_ratio": 1.0204165694485103,
+          "eligible": true
+        },
+        "v118_projection_half_geometry": {
+          "seconds": 11.515794172883034,
+          "local": 1.159292486394984,
+          "timed_proxy": 0.8328997947198737,
+          "layout_ratio": 1.0099943332779207,
+          "eligible": true
+        },
+        "v119_projection_exact_only": {
+          "seconds": 9.428140874020755,
+          "local": 1.1713206148675317,
+          "timed_proxy": 0.8385894815342959,
+          "layout_ratio": 1.020473433021756,
+          "eligible": true
+        },
+        "v120_projection_no_qp": {
+          "seconds": 11.2013009050861,
+          "local": 1.1569227621594405,
+          "timed_proxy": 0.8284834432144271,
+          "layout_ratio": 1.0079297912599068,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "file": "independent72.driver.exit.json",
+      "raw_sha256": "5adc4734235c53fe2d6c23d816512a08edafbe5a4a482339d7ba37c3ebb938e3",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "independent72.json",
+      "raw_sha256": "3b3d05033583a81d91f95e73044dc989f327771019e8d6b8ca2b892fd50705b2",
+      "cases": 72,
+      "versions": [
+        "v057_preserved_refinement",
+        "v073_official_short",
+        "v123_projection_guarded_qp",
+        "v124_projection_full_qp"
+      ],
+      "summary": {
+        "v057_preserved_refinement": {
+          "seconds": 54.574668048880994,
+          "local": 1.1494468408506646,
+          "timed_proxy": 0.9455429477189357,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v073_official_short": {
+          "seconds": 39.15589190181345,
+          "local": 1.1536439919974757,
+          "timed_proxy": 0.8883374495062021,
+          "layout_ratio": 1.003651453027358,
+          "eligible": true
+        },
+        "v123_projection_guarded_qp": {
+          "seconds": 25.777783105149865,
+          "local": 1.190063281454179,
+          "timed_proxy": 0.8780241203886767,
+          "layout_ratio": 1.0353356407273742,
+          "eligible": true
+        },
+        "v124_projection_full_qp": {
+          "seconds": 25.12404466420412,
+          "local": 1.1739518454386504,
+          "timed_proxy": 0.8592244626678284,
+          "layout_ratio": 1.021318954228323,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "file": "independent72.partial.json",
+      "raw_sha256": "0f0b7743ac08130a4b3675b9a4e75fe57398a16d419ca9359a2a295107277800",
+      "cases": 72,
+      "versions": [
+        "v057_preserved_refinement",
+        "v073_official_short",
+        "v123_projection_guarded_qp",
+        "v124_projection_full_qp"
+      ],
+      "summary": null
+    },
+    {
+      "file": "iteration_screen.json",
+      "raw_sha256": "b80ce1c0352f8c150cafdb563edc8228a5482833f7043e7cb516f4111562c92b",
+      "cases": 36,
+      "versions": [
+        "v057_preserved_refinement",
+        "v073_official_short",
+        "v094_three_start_short",
+        "v095_three_start_min",
+        "v096_three_start_moderate"
+      ],
+      "summary": {
+        "v057_preserved_refinement": {
+          "seconds": 25.529897174797952,
+          "local": 1.1480922483873541,
+          "timed_proxy": 0.8948495806266079,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v073_official_short": {
+          "seconds": 17.75410739146173,
+          "local": 1.1556733961526464,
+          "timed_proxy": 0.8510782844469745,
+          "layout_ratio": 1.0066032566424352,
+          "eligible": true
+        },
+        "v094_three_start_short": {
+          "seconds": 27.247259186580777,
+          "local": 1.1747722217312782,
+          "timed_proxy": 1.0498206962139005,
+          "layout_ratio": 1.0232385275498546,
+          "eligible": false
+        },
+        "v095_three_start_min": {
+          "seconds": 29.03497119899839,
+          "local": 1.3166951406879053,
+          "timed_proxy": 1.2173512007933827,
+          "layout_ratio": 1.146854830295541,
+          "eligible": false
+        },
+        "v096_three_start_moderate": {
+          "seconds": 18.253264945931733,
+          "local": 1.1550917370185116,
+          "timed_proxy": 0.8706403904778045,
+          "layout_ratio": 1.0060966256335144,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "file": "profile.json",
+      "raw_sha256": "f8c00d38dd533f9796c7d7af065667dca87c5caa6402e14b8886f8d47527a42e",
+      "cases": 12,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "projection_screen.json",
+      "raw_sha256": "c00317613f892e1eb50078e74a02a9a14e253b52823b55d68e12f3a84b46ed78",
+      "cases": 36,
+      "versions": [
+        "v057_preserved_refinement",
+        "v073_official_short",
+        "v100_gap_relaxed",
+        "v101_gap_loose",
+        "v102_refinement_short",
+        "v103_one_projection",
+        "v104_gap_one_projection",
+        "v105_faer_sequential"
+      ],
+      "summary": {
+        "v057_preserved_refinement": {
+          "seconds": 23.898899160325527,
+          "local": 1.1478218698954759,
+          "timed_proxy": 0.8839972081672749,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v073_official_short": {
+          "seconds": 17.23451718315482,
+          "local": 1.1555272911775545,
+          "timed_proxy": 0.8490864932995533,
+          "layout_ratio": 1.0067130810835485,
+          "eligible": true
+        },
+        "v100_gap_relaxed": {
+          "seconds": 15.193803827278316,
+          "local": 1.1578190871277192,
+          "timed_proxy": 0.8395872693388365,
+          "layout_ratio": 1.0087097288302702,
+          "eligible": true
+        },
+        "v101_gap_loose": {
+          "seconds": 15.244130033999681,
+          "local": 1.1501894511725725,
+          "timed_proxy": 0.8317269021232467,
+          "layout_ratio": 1.002062673084729,
+          "eligible": true
+        },
+        "v102_refinement_short": {
+          "seconds": 15.550025054253638,
+          "local": 1.1578753684361494,
+          "timed_proxy": 0.8379425444363147,
+          "layout_ratio": 1.0087587619685179,
+          "eligible": true
+        },
+        "v103_one_projection": {
+          "seconds": 12.657431896775961,
+          "local": 1.160735002128254,
+          "timed_proxy": 0.8332990082489197,
+          "layout_ratio": 1.0112501186564375,
+          "eligible": true
+        },
+        "v104_gap_one_projection": {
+          "seconds": 12.958840163424611,
+          "local": 1.161125651306183,
+          "timed_proxy": 0.835312849409449,
+          "layout_ratio": 1.0115904582057829,
+          "eligible": true
+        },
+        "v105_faer_sequential": {
+          "seconds": 17.84271904733032,
+          "local": 1.1561406394257314,
+          "timed_proxy": 0.8504054274982716,
+          "layout_ratio": 1.007247439475093,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "file": "qp120_replay.driver.exit.json",
+      "raw_sha256": "4982261131dee2b1b795120a833962b6f44ed891da2c93a2acb26af95e04e95f",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "qp120_replay.json",
+      "raw_sha256": "d63b6f988e9f3e818078f4ce6dd50c6f93d904b423bbc02bda702262804e6f31",
+      "cases": 120,
+      "versions": [
+        "v057_preserved_refinement",
+        "v073_official_short",
+        "v118_projection_half_geometry",
+        "v123_projection_guarded_qp",
+        "v124_projection_full_qp"
+      ],
+      "summary": {
+        "v057_preserved_refinement": {
+          "seconds": 93.70212403871119,
+          "local": 1.1742181104496647,
+          "timed_proxy": 0.9988033096232256,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v073_official_short": {
+          "seconds": 71.68994817137718,
+          "local": 1.176520462899325,
+          "timed_proxy": 0.9555536350742514,
+          "layout_ratio": 1.0019607536531512,
+          "eligible": true
+        },
+        "v118_projection_half_geometry": {
+          "seconds": 45.345755140297115,
+          "local": 1.2378938353798983,
+          "timed_proxy": 0.9419636987439327,
+          "layout_ratio": 1.0542281918185106,
+          "eligible": false
+        },
+        "v123_projection_guarded_qp": {
+          "seconds": 45.97828804887831,
+          "local": 1.1934361459134808,
+          "timed_proxy": 0.9049153073739921,
+          "layout_ratio": 1.0163666658628323,
+          "eligible": true
+        },
+        "v124_projection_full_qp": {
+          "seconds": 44.38002720568329,
+          "local": 1.1935434694953648,
+          "timed_proxy": 0.9008531250926132,
+          "layout_ratio": 1.0164580659025089,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "file": "qp120_replay.partial.json",
+      "raw_sha256": "0e73201c5b5611ff0f9cbdef5001c225eac94550d2076d27caa559e6cdbb3955",
+      "cases": 120,
+      "versions": [
+        "v057_preserved_refinement",
+        "v073_official_short",
+        "v118_projection_half_geometry",
+        "v123_projection_guarded_qp",
+        "v124_projection_full_qp"
+      ],
+      "summary": null
+    },
+    {
+      "file": "residual_screen.driver.exit.json",
+      "raw_sha256": "c1e6569e345e3fafba0486596796f4237e9c3ff35afca8b3336a281f75178803",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "residual_screen.json",
+      "raw_sha256": "f910ba5091bcf6b88d1c37b3c05ff4d84a1ea1373f8ddb56abcf0a5e7fe29eb3",
+      "cases": 36,
+      "versions": [
+        "v057_preserved_refinement",
+        "v073_official_short",
+        "v103_one_projection",
+        "v111_residual_soft_guard",
+        "v112_residual_one",
+        "v113_residual_rate02",
+        "v114_residual_rate04",
+        "v115_residual_rate06",
+        "v116_residual_two02"
+      ],
+      "summary": {
+        "v057_preserved_refinement": {
+          "seconds": 23.676223021931946,
+          "local": 1.149452342768553,
+          "timed_proxy": 0.8879117102899551,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v073_official_short": {
+          "seconds": 16.93497336935252,
+          "local": 1.1556998359389703,
+          "timed_proxy": 0.8472215270727945,
+          "layout_ratio": 1.0054351911236004,
+          "eligible": true
+        },
+        "v103_one_projection": {
+          "seconds": 12.873525493778288,
+          "local": 1.1607299946702172,
+          "timed_proxy": 0.836326263254517,
+          "layout_ratio": 1.0098113262134043,
+          "eligible": true
+        },
+        "v111_residual_soft_guard": {
+          "seconds": 14.440259946510196,
+          "local": 1.1580195174198373,
+          "timed_proxy": 0.8358809190706642,
+          "layout_ratio": 1.0074532665100753,
+          "eligible": true
+        },
+        "v112_residual_one": {
+          "seconds": 12.71975230704993,
+          "local": 1.160723840529411,
+          "timed_proxy": 0.8339315513704286,
+          "layout_ratio": 1.009805972236926,
+          "eligible": true
+        },
+        "v113_residual_rate02": {
+          "seconds": 12.435107847675681,
+          "local": 1.160730612245792,
+          "timed_proxy": 0.8330015862894685,
+          "layout_ratio": 1.009811863491508,
+          "eligible": true
+        },
+        "v114_residual_rate04": {
+          "seconds": 12.357491009868681,
+          "local": 1.1608212049240183,
+          "timed_proxy": 0.8339344894366262,
+          "layout_ratio": 1.0098906772664298,
+          "eligible": true
+        },
+        "v115_residual_rate06": {
+          "seconds": 11.944831380620599,
+          "local": 1.1608210904465874,
+          "timed_proxy": 0.830377943460408,
+          "layout_ratio": 1.009890577673409,
+          "eligible": true
+        },
+        "v116_residual_two02": {
+          "seconds": 14.446280353702605,
+          "local": 1.1580200089028634,
+          "timed_proxy": 0.8359836365094137,
+          "layout_ratio": 1.0074536940902434,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "file": "restart_screen.json",
+      "raw_sha256": "123baa8b8f23d5ec4e33ac1685f22b429b3fbe4c2bbc47f2f1a78198f5b05e91",
+      "cases": 36,
+      "versions": [
+        "v057_preserved_refinement",
+        "v073_official_short",
+        "v103_one_projection",
+        "v106_soft_guard",
+        "v107_soft_guard_one",
+        "v108_soft_guard_150",
+        "v109_soft_guard_125",
+        "v110_soft_guard_two150"
+      ],
+      "summary": {
+        "v057_preserved_refinement": {
+          "seconds": 25.53518209978938,
+          "local": 1.1480807623992255,
+          "timed_proxy": 0.901395111682253,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v073_official_short": {
+          "seconds": 17.43520733434707,
+          "local": 1.1556742282812935,
+          "timed_proxy": 0.8501749006451124,
+          "layout_ratio": 1.0066140520168627,
+          "eligible": true
+        },
+        "v103_one_projection": {
+          "seconds": 13.368112593889236,
+          "local": 1.1609197240927684,
+          "timed_proxy": 0.8354118842661779,
+          "layout_ratio": 1.0111829778130874,
+          "eligible": true
+        },
+        "v106_soft_guard": {
+          "seconds": 26.012566783465445,
+          "local": 1.1585009925411789,
+          "timed_proxy": 0.9688205934746982,
+          "layout_ratio": 1.0090762170077456,
+          "eligible": false
+        },
+        "v107_soft_guard_one": {
+          "seconds": 21.59854274056852,
+          "local": 1.1620592534338934,
+          "timed_proxy": 0.9069658017315305,
+          "layout_ratio": 1.0121755293638541,
+          "eligible": false
+        },
+        "v108_soft_guard_150": {
+          "seconds": 21.4405126478523,
+          "local": 1.1620132780015233,
+          "timed_proxy": 0.9120605593953153,
+          "layout_ratio": 1.0121354838950372,
+          "eligible": false
+        },
+        "v109_soft_guard_125": {
+          "seconds": 21.465876408852637,
+          "local": 1.1619795747738086,
+          "timed_proxy": 0.9107892685175477,
+          "layout_ratio": 1.0121061277479624,
+          "eligible": false
+        },
+        "v110_soft_guard_two150": {
+          "seconds": 26.175790830515325,
+          "local": 1.1583731961439685,
+          "timed_proxy": 0.9735582024471882,
+          "layout_ratio": 1.008964903935185,
+          "eligible": false
+        }
+      }
+    },
+    {
+      "file": "target35_20261204_133323.driver.exit.json",
+      "raw_sha256": "803db81c5acc77deef9dfb5927a1b46e6bdf7a8f212d5223afcde6b56a24d38f",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    }
+  ]
+}

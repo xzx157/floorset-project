@@ -1,0 +1,18 @@
+{
+  "backend_screen_initial_attempt": {
+    "completed_cases": 0,
+    "error": "Private class method clone omitted keyword-only defaults; add(equality=False) became required.",
+    "fix": "Preserve __kwdefaults__; no completed-case record or public run existed. Original error retained here."
+  },
+  "backend_screen_second_attempt": {
+    "completed_cases": 0,
+    "error": "Clone helper shadowed the original class name with a method while preserving keyword defaults.",
+    "fix": "Use distinct method variable; class defaults and cone-type fixture now passes before full cases."
+  },
+  "fresh120_initial_attempt": {
+    "completed_cases": 0,
+    "error": "Legacy proposal oversampling could not yield10 unseen cases in two sizes after exclusion; stopped before solver construction.",
+    "fix": "New internal.py excludes all seen group IDs before uniform sampling, and writes per-case durable progress. No existing helper edited."
+  },
+  "counting_note": "completed_cases counts fully completed paired samples; setup failures were not valid timing rounds and did not enter selection. Partial controls before a setup exception are not represented as completed paired results."
+}

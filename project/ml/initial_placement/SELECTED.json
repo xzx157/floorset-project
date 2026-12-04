@@ -1,10 +1,12 @@
 {
-  "version": "v073_official_short",
-  "optimizer": "project/ml/initial_placement/experiments/versions/v073_official_short/my_optimizer.py",
+  "version": "v124_projection_full_qp",
+  "optimizer": "project/ml/initial_placement/experiments/versions/v124_projection_full_qp/my_optimizer.py",
   "checkpoint": "project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt",
   "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
-  "acceptance": "Fixed v057 R=1 weighted layout mean ratio <=1.05 AND primary time-inclusive estimated cost decreases; preserve all hard legality",
   "baseline_version": "v057_preserved_refinement",
-  "evidence": "project/model_test/loop_opt/a100/final_loop_20261204_001813/ADOPTION.json",
-  "report": "project/model_test/loop_opt/a100/final_loop_20261204_001813/RESULTS.md"
+  "previous_version": "v073_official_short",
+  "acceptance": "Full100 solve mean<=35s AND fixed v057 weighted R1 layout ratio<=1.05 AND primary estimated cost below matched v073/v057; all hard checks and original rescore required",
+  "private_backend": "Clarabel0.11.1 QDLDL; original control0.9 unchanged; install separate target per target35 README",
+  "evidence": "project/model_test/target35/a100/target35_20261204_133323/ADOPTION.json",
+  "report": "project/model_test/target35/a100/target35_20261204_133323/RESULTS.md"
 }

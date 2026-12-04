@@ -1,0 +1,19 @@
+{
+  "version": "v115_residual_rate06",
+  "scope": "All complete internal phases retained; not official public scores",
+  "records": [
+    {
+      "experiment": "residual_screen",
+      "cases": 36,
+      "summary": {
+        "seconds": 11.944831380620599,
+        "local": 1.1608210904465874,
+        "timed_proxy": 0.830377943460408,
+        "layout_ratio": 1.009890577673409,
+        "eligible": true
+      },
+      "source_sha256": "f910ba5091bcf6b88d1c37b3c05ff4d84a1ea1373f8ddb56abcf0a5e7fe29eb3",
+      "evidence": "project/model_test/target35/internal_evidence/residual_screen.json"
+    }
+  ]
+}

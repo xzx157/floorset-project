@@ -1,0 +1,19 @@
+{
+  "version": "v124_projection_full_qp",
+  "previous_version": "v073_official_short",
+  "quality_anchor": "v057_preserved_refinement",
+  "target_solve_seconds": 35.0,
+  "solve_mean_seconds": 33.174989541371666,
+  "solve_maximum_round_seconds": 33.280062675476074,
+  "layout_limit_ratio": 1.05,
+  "layout_ratio_vs_v057": 1.0122406685701189,
+  "layout_ratio_vs_v073": 1.009534851531294,
+  "speed_ratio_vs_v073": 0.6291868227285861,
+  "primary_cost_ratio_vs_v073": 0.937870135380693,
+  "accepted": true,
+  "all_three_rounds_below_target": true,
+  "verified_cases": 900,
+  "comparison_sha256": "93df61fbcc8c7f0bf3b9ac282cf666470c3ca4525c54e44b7232c1229023fb67",
+  "checkpoint_unchanged": true,
+  "no_public_training": true
+}

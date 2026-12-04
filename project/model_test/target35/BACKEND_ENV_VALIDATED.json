@@ -1,0 +1,22 @@
+{
+  "control_version": "0.9.0",
+  "candidate_version": "0.11.1",
+  "linear_solvers": [
+    {
+      "requested": "qdldl",
+      "actual": "LinearSolverInfo {\n    name: \"qdldl\",\n    threads: 1,\n    direct: true,\n    nnzA: 6,\n    nnzL: 2,\n}"
+    },
+    {
+      "requested": "faer",
+      "actual": "LinearSolverInfo {\n    name: \"faer\",\n    threads: 2,\n    direct: true,\n    nnzA: 6,\n    nnzL: 2,\n}"
+    }
+  ],
+  "files": {
+    "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/clarabel/__init__.py": "33ba993832101b245a816de1436c425615b55cef00756abefac52caddfe01a52",
+    "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/lib/python3.10/site-packages/clarabel/clarabel.abi3.so": "84bc3ba86f51bbdf9db9275dca9207c1bc0b171bcd0a0a2d563c247bf5b03442",
+    "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/clarabel-011/clarabel/__init__.py": "7c0c6f2ac3561bcc0fbca30ac34b979a559c021d77b6892c8a1210ba0d8a537b",
+    "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/clarabel-011/clarabel/clarabel.abi3.so": "b84b62df13711e2c45d7a8f58072c2d812c79480ff4b2dba9b98dc94036db44f"
+  },
+  "private_class_fixture": "Keyword-only defaults and isolated equality/inequality cone types passed",
+  "scope": "Synthetic only; no layout or evaluation data read"
+}

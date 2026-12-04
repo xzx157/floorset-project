@@ -1,0 +1,19 @@
+{
+  "version": "v122_projection_micro_geometry",
+  "scope": "All complete internal phases retained; not official public scores",
+  "records": [
+    {
+      "experiment": "fresh120_uniform",
+      "cases": 120,
+      "summary": {
+        "seconds": 42.685693078674376,
+        "local": 1.2404545457393417,
+        "timed_proxy": 0.9418415179180928,
+        "layout_ratio": 1.055360748669805,
+        "eligible": false
+      },
+      "source_sha256": "c673e0a741709f0ac9634610d86be0c8a289a6ec8159e3c86181ac680d2211bb",
+      "evidence": "project/model_test/target35/internal_evidence/fresh120_uniform.json"
+    }
+  ]
+}

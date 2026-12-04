@@ -81,3 +81,7 @@ flock -n "$COURSE_DIR/tmp/a100-model-test.lock" "$COURSE_DIR/.venv/bin/python" -
 ## 循环优化验收
 
 [loop_opt/README.md](loop_opt/README.md)记录固定v057质量参照、5%上限、内部版本循环和冻结后的完整三轮验收。该目录的 `GOAL.md` 是目标与停止规则，`METHOD.md` 解释加速方法，`FINAL_SELECTION.json` 固定最终内部选择；`run_final.py` 驱动三个方案各三轮完整100题，`summarize_final.py` 独立复算全部900题，`init_audit.py` 单列新进程初始化。各批次 `config.json`、`summary.json`、`comparison.json`、`monitor.json`、`per_case.csv` 和 `RESULTS.md` 分别保存指纹、全部轮次、采用检验、资源、逐题公式和完整报告。`internal_evidence/` 保留所有内部候选与失败的无坐标记录，原坐标只在服务器保留。
+
+## 35秒完整solve验收
+
+[target35/README.md](target35/README.md)记录v57/v73/v124单A100三轮900次，v124均值33.175秒、最高33.280秒；布局Cost相对固定v57增加1.224%，主时间估分较v73降低6.21%。`METHOD.md`解释实现，`SELECTION.json`固定公开前选择，`run_a100.py`执行完整协议，`summarize.py`核验全部公式与35秒/5%条件，`check_backend.py`和`BACKEND_ENV_VALIDATED.json`核验隔离0.11.1与原0.9，`init_audit.py`单列初始化，`INTERNAL_RESULTS.md`保留失败/选型；批次`RESULTS.md`、`comparison.json`、`ADOPTION.json`、`FORMULA_TERMS.json`、`monitor.json`与`per_case.csv`分别提供报告、统计、采用、公式、资源和逐题证据。

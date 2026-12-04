@@ -1,0 +1,19 @@
+{
+  "version": "v098_clarabel011_faer",
+  "scope": "All complete internal phases retained; not official public scores",
+  "records": [
+    {
+      "experiment": "backend_screen",
+      "cases": 36,
+      "summary": {
+        "seconds": 33.81799503415823,
+        "local": 1.1566768704703347,
+        "timed_proxy": 1.028747108355479,
+        "layout_ratio": 1.007485913606642,
+        "eligible": false
+      },
+      "source_sha256": "6767c12cdd5dc7baa24eb5e852410220050d509864b492ce88ffada98c1d1cbd",
+      "evidence": "project/model_test/target35/internal_evidence/backend_screen.json"
+    }
+  ]
+}

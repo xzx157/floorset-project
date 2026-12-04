@@ -4,7 +4,7 @@
 
 ## 环境与权重
 
-最终版本在Linux、Python3.10、单A10080GB、PyTorch2.1+CUDA12.1上验证。当前 v073 复用已验证的 v057 环境，依赖见[environment-a100-v057.txt](docs/environment-a100-v057.txt)，旧 v020 环境记录仍保留于 environment-a100.txt。Windows CPU清单只用于传统对照，不代表最终版在Windows上的完整验收。
+最终版本在Linux、Python3.10、单A10080GB、PyTorch2.1+CUDA12.1上验证。当前 v124 复用已验证的 v057 基础环境，并独立加载Clarabel0.11.1；基础依赖见[environment-a100-v057.txt](docs/environment-a100-v057.txt)，旧 v020 环境记录仍保留于 environment-a100.txt。Windows CPU清单只用于传统对照，不代表最终版在Windows上的完整验收。
 
 最终权重通过[GitHub Release](https://github.com/xzx157/floorset-project/releases/tag/v020-checkpoint)提供，不进入普通Git文件历史，下载和校验见[checkpoint说明](ml/initial_placement/experiments/versions/v020_refined_reference/CHECKPOINT.md)。服务器文件为当前账户课程目录下floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt；SHA-256为eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27。独立运行需将匹配权重放入同一相对位置；只克隆代码不足以直接推理。原训练来源和恢复材料保存在课程reproducibility/training-resume/，不作为Git发行内容。
 
@@ -35,14 +35,16 @@ $python = '.\project\.venv\Scripts\python.exe'
 
 ## 评测与已保存结果
 
+v124入口先依照下文“本轮完整复现”安装独立0.11.1后端，再运行这里的单次官方命令。
+
 ```bash
 "$PYTHON" -B -m unittest discover -s project/tests -v
 "$PYTHON" -B project/scripts/test_optimizer.py \
-  --optimizer project/ml/initial_placement/experiments/versions/v073_official_short/my_optimizer.py \
+  --optimizer project/ml/initial_placement/experiments/versions/v124_projection_full_qp/my_optimizer.py \
   --case-ids 0 49 99 --require-feasible
 ```
 
-完整100例使用--all替代--case-ids。每次生成新的runs目录，不覆盖原验收。评测自动保存配置、摘要、诊断和原坐标重评分。原历史成绩不因复跑而替换；旧 v057/v050 对照保留于 project/model_test/acceleration/；当前v057/v073/v093三轮900题在 project/model_test/loop_opt/，v093质量超限未采用，详情见该目录README。
+完整100例使用--all替代--case-ids。每次生成新的runs目录，不覆盖原验收。评测自动保存配置、摘要、诊断和原坐标重评分。原历史成绩不因复跑而替换；旧 v057/v050 对照保留于 project/model_test/acceleration/；历史v57/v73/v93记录位于project/model_test/loop_opt/；当前v57/v73/v124三轮900次与35秒验收见project/model_test/target35/README.md。
 
 score_report.py可从已有summary.json及同目录diagnostics.json、solutions.json重算Alpha参考分，使用--summary和新的--output目录。官方本地R=1与历史Alpha分分别报告，参考分不是组织方榜单成绩。最终时间情景由 model_test/timing_reference/score_scenarios.py 重算，主情景将 Alpha 分母乘0.261023，不能把估算写成真实隐藏测试分。
 
@@ -58,7 +60,7 @@ fit_quality_proxies.py固定原Transformer，3000训练例拟合双参考回归�
 
 | 文件 | 用途 |
 |---|---|
-| ml/initial_placement/SELECTED.json | 当前推荐 v073 的入口、权重与5%采用条件 |
+| ml/initial_placement/SELECTED.json | 当前推荐 v124 的入口、共享权重与35秒/5%采用条件 |
 | docs/environment-a100-v057.txt | v057 A100 实测依赖版本 |
 | model_test/run_acceleration_a100.py | 同机三轮完整配对与资源监控 |
 | model_test/summarize_acceleration.py | 600例质量和五种时间情景独立复算 |
@@ -81,4 +83,15 @@ fit_quality_proxies.py固定原Transformer，3000训练例拟合双参考回归�
 
 ## 本轮完整复现
 
-先配置上面的单A100环境，再运行 `project/model_test/loop_opt/run_final.py --batch <新名>`，使用 `summarize_final.py --batch <新名>`复算全部900题，`init_audit.py --output project/model_test/loop_opt/a100/<新名>/initialization.json`另测初始化。FINAL_SELECTION.json保留候选v093的公开前选择，实际采用结果读取SELECTED.json和批次ADOPTION.json；公开验收失败的候选不能自动变为推荐版本。文件职责见loop_opt/README.md。
+当前v124需要另装Clarabel0.11.1到课程目录独立target，原0.9保持：
+
+```bash
+"$PYTHON" -m pip install --no-deps --target "$COURSE_DIR/environments/clarabel-011" -r project/model_test/target35/environment-clarabel011.txt
+export FLOORSET_CLARABEL011_PATH="$COURSE_DIR/environments/clarabel-011/clarabel"
+"$PYTHON" -B project/model_test/target35/check_backend.py --output project/model_test/target35/<新环境记录>.json
+"$PYTHON" -B project/model_test/target35/run_a100.py --backend-env project/model_test/target35/<新环境记录>.json --batch <新名>
+"$PYTHON" -B project/model_test/target35/summarize.py --batch <相同名>
+"$PYTHON" -B project/model_test/target35/init_audit.py --output project/model_test/target35/a100/<相同名>/initialization.json
+```
+
+首次单独调用本页上方官方入口前也要安装新后端。实际采用结果由SELECTED.json及批次ADOPTION.json指明，SELECTION.json只记录公开前候选。不得覆盖旧批次和原环境记录。各文件职责、接口与全部结果见target35/README.md。

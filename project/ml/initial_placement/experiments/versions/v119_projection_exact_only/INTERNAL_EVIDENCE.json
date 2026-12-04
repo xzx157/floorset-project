@@ -1,0 +1,32 @@
+{
+  "version": "v119_projection_exact_only",
+  "scope": "All complete internal phases retained; not official public scores",
+  "records": [
+    {
+      "experiment": "fresh120_uniform",
+      "cases": 120,
+      "summary": {
+        "seconds": 39.68711035326123,
+        "local": 1.243691223942173,
+        "timed_proxy": 0.9384283963642501,
+        "layout_ratio": 1.0581144675731504,
+        "eligible": false
+      },
+      "source_sha256": "c673e0a741709f0ac9634610d86be0c8a289a6ec8159e3c86181ac680d2211bb",
+      "evidence": "project/model_test/target35/internal_evidence/fresh120_uniform.json"
+    },
+    {
+      "experiment": "geometry_screen",
+      "cases": 36,
+      "summary": {
+        "seconds": 9.428140874020755,
+        "local": 1.1713206148675317,
+        "timed_proxy": 0.8385894815342959,
+        "layout_ratio": 1.020473433021756,
+        "eligible": true
+      },
+      "source_sha256": "64a5fc8b00525ec2341172273953c4dcfcfc632a0e8f1c891dfe7ace4117fd62",
+      "evidence": "project/model_test/target35/internal_evidence/geometry_screen.json"
+    }
+  ]
+}

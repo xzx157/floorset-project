@@ -1,0 +1,1549 @@
+{
+  "batch": "target35_20261204_133323",
+  "scope": "3 complete public100 rounds, final-time scenario, not hidden score",
+  "frozen_source_verified": true,
+  "common_official_comparison_key": "16276f2891694db4f5ffe01f45fb855a7efb50460e32f10a102a318b81a0e9cd",
+  "verified_cases": 900,
+  "monitor_samples": 448,
+  "foreign_gpu_process_detected": false,
+  "aggregates": {
+    "baseline_v057": {
+      "local": {
+        "mean": 1.0322857423849656,
+        "minimum": 1.030932230359997,
+        "maximum": 1.0330031345157407,
+        "sample_std": 0.0011728799578007965
+      },
+      "seconds": {
+        "mean": 71.82095328966777,
+        "minimum": 70.64614152908325,
+        "maximum": 73.65938448905945,
+        "sample_std": 1.6125139855621669
+      },
+      "scenarios": {
+        "strict_0.20": {
+          "mean": 0.9547041339152944,
+          "minimum": 0.9501971175580967,
+          "maximum": 0.9633444921726956,
+          "sample_std": 0.007485101954023905
+        },
+        "primary_final_estimate": {
+          "mean": 0.8814729712234669,
+          "minimum": 0.8772992774947472,
+          "maximum": 0.8894657112635653,
+          "sample_std": 0.00692418686266492
+        },
+        "scale_0.35": {
+          "mean": 0.8126065115441198,
+          "minimum": 0.8090293150819026,
+          "maximum": 0.819351525028638,
+          "sample_std": 0.00584493824271952
+        },
+        "scale_0.50": {
+          "mean": 0.7692319160177424,
+          "minimum": 0.7672894605233942,
+          "maximum": 0.7714160384133733,
+          "sample_std": 0.002073876428068381
+        },
+        "historical_alpha": {
+          "mean": 0.7242598121157798,
+          "minimum": 0.7233735850734047,
+          "maximum": 0.7252625671229596,
+          "sample_std": 0.0009498670279682769
+        }
+      },
+      "terms_mean": {
+        "hpwl_gap": 0.015242519028411788,
+        "area_gap": 0.006449555669765946,
+        "v_relative": 0.01003509066789601,
+        "quality_factor": 1.0108460373490886,
+        "violation_factor": 1.0211225826261083,
+        "time_factor": 0.7014814932460821,
+        "runtime_ratio": 0.16373058842295554
+      },
+      "violation_totals": {
+        "boundary_violations": 75,
+        "grouping_violations": 40,
+        "mib_violations": 0
+      }
+    },
+    "reference_v073": {
+      "local": {
+        "mean": 1.0350525377525988,
+        "minimum": 1.0347857254127317,
+        "maximum": 1.035317764193054,
+        "sample_std": 0.00026602293557024127
+      },
+      "seconds": {
+        "mean": 52.72677103678385,
+        "minimum": 51.61833047866821,
+        "maximum": 53.97906732559204,
+        "sample_std": 1.1869247948146415
+      },
+      "scenarios": {
+        "strict_0.20": {
+          "mean": 0.8597366924932431,
+          "minimum": 0.8558058521551276,
+          "maximum": 0.8645452237866594,
+          "sample_std": 0.004435302716643869
+        },
+        "primary_final_estimate": {
+          "mean": 0.8177478119996596,
+          "minimum": 0.8163380306669398,
+          "maximum": 0.8202775367531036,
+          "sample_std": 0.0021955937693361512
+        },
+        "scale_0.35": {
+          "mean": 0.7861397500297357,
+          "minimum": 0.7842664181860607,
+          "maximum": 0.7880601383051673,
+          "sample_std": 0.0018972977669189986
+        },
+        "scale_0.50": {
+          "mean": 0.7527956264128746,
+          "minimum": 0.7514180091113141,
+          "maximum": 0.7542924112791854,
+          "sample_std": 0.0014409016750050348
+        },
+        "historical_alpha": {
+          "mean": 0.724688476066695,
+          "minimum": 0.7243500077889121,
+          "maximum": 0.7250037443595716,
+          "sample_std": 0.000327485198793987
+        }
+      },
+      "terms_mean": {
+        "hpwl_gap": 0.019875819586907185,
+        "area_gap": 0.009193311026734055,
+        "v_relative": 0.009572903926438225,
+        "quality_factor": 1.0145345653068205,
+        "violation_factor": 1.0200670340105125,
+        "time_factor": 0.700129477635246,
+        "runtime_ratio": 0.119136301807981
+      },
+      "violation_totals": {
+        "boundary_violations": 80,
+        "grouping_violations": 43,
+        "mib_violations": 0
+      }
+    },
+    "candidate_v124": {
+      "local": {
+        "mean": 1.044921610027159,
+        "minimum": 1.0445387983541021,
+        "maximum": 1.0451612675239232,
+        "sample_std": 0.00033501761966648003
+      },
+      "seconds": {
+        "mean": 33.174989541371666,
+        "minimum": 32.993199586868286,
+        "maximum": 33.280062675476074,
+        "sample_std": 0.15807185328354753
+      },
+      "scenarios": {
+        "strict_0.20": {
+          "mean": 0.7925244769119528,
+          "minimum": 0.7908772822047995,
+          "maximum": 0.7947571364953903,
+          "sample_std": 0.0020050920602495102
+        },
+        "primary_final_estimate": {
+          "mean": 0.7669412511473862,
+          "minimum": 0.7653567189742078,
+          "maximum": 0.7691497842542011,
+          "sample_std": 0.0019720215334669143
+        },
+        "scale_0.35": {
+          "mean": 0.7466210537842215,
+          "minimum": 0.7453297873204529,
+          "maximum": 0.7478238906750695,
+          "sample_std": 0.0012494009476155725
+        },
+        "scale_0.50": {
+          "mean": 0.7322928631528077,
+          "minimum": 0.7321341121711683,
+          "maximum": 0.7324779032605641,
+          "sample_std": 0.00017339670383538202
+        },
+        "historical_alpha": {
+          "mean": 0.7314451270190113,
+          "minimum": 0.7311771588478715,
+          "maximum": 0.7316128872667462,
+          "sample_std": 0.00023451233376653438
+        }
+      },
+      "terms_mean": {
+        "hpwl_gap": 0.026257935368441416,
+        "area_gap": 0.026370439880719323,
+        "v_relative": 0.008630388003819232,
+        "quality_factor": 1.0263141876245805,
+        "violation_factor": 1.0179964802317771,
+        "time_factor": 0.6999999999999998,
+        "runtime_ratio": 0.07166396561230899
+      },
+      "violation_totals": {
+        "boundary_violations": 80,
+        "grouping_violations": 48,
+        "mib_violations": 0
+      }
+    }
+  },
+  "runs": [
+    {
+      "round": 1,
+      "variant": "baseline_v057",
+      "local": 1.030932230359997,
+      "seconds": 70.64614152908325,
+      "scenarios": {
+        "strict_0.20": 0.9505707920150911,
+        "primary_final_estimate": 0.877653924912088,
+        "scale_0.35": 0.8094386945218189,
+        "scale_0.50": 0.7672894605233942,
+        "historical_alpha": 0.7233735850734047
+      }
+    },
+    {
+      "round": 1,
+      "variant": "reference_v073",
+      "local": 1.035317764193054,
+      "seconds": 53.97906732559204,
+      "scenarios": {
+        "strict_0.20": 0.8645452237866594,
+        "primary_final_estimate": 0.8202775367531036,
+        "scale_0.35": 0.7880601383051673,
+        "scale_0.50": 0.7542924112791854,
+        "historical_alpha": 0.7250037443595716
+      }
+    },
+    {
+      "round": 1,
+      "variant": "candidate_v124",
+      "local": 1.0445387983541021,
+      "seconds": 33.25170636177063,
+      "scenarios": {
+        "strict_0.20": 0.7947571364953903,
+        "primary_final_estimate": 0.7691497842542011,
+        "scale_0.35": 0.7478238906750695,
+        "scale_0.50": 0.7322665740266907,
+        "historical_alpha": 0.7311771588478715
+      }
+    },
+    {
+      "round": 2,
+      "variant": "reference_v073",
+      "local": 1.0347857254127317,
+      "seconds": 51.61833047866821,
+      "scenarios": {
+        "strict_0.20": 0.8588590015379423,
+        "primary_final_estimate": 0.8163380306669398,
+        "scale_0.35": 0.7842664181860607,
+        "scale_0.50": 0.7514180091113141,
+        "historical_alpha": 0.7243500077889121
+      }
+    },
+    {
+      "round": 2,
+      "variant": "candidate_v124",
+      "local": 1.0450647642034518,
+      "seconds": 32.993199586868286,
+      "scenarios": {
+        "strict_0.20": 0.7908772822047995,
+        "primary_final_estimate": 0.7653567189742078,
+        "scale_0.35": 0.7453297873204529,
+        "scale_0.50": 0.7321341121711683,
+        "historical_alpha": 0.7315453349424164
+      }
+    },
+    {
+      "round": 2,
+      "variant": "baseline_v057",
+      "local": 1.0329218622791594,
+      "seconds": 71.1573338508606,
+      "scenarios": {
+        "strict_0.20": 0.9501971175580967,
+        "primary_final_estimate": 0.8772992774947472,
+        "scale_0.35": 0.8090293150819026,
+        "scale_0.50": 0.7689902491164597,
+        "historical_alpha": 0.7241432841509752
+      }
+    },
+    {
+      "round": 3,
+      "variant": "candidate_v124",
+      "local": 1.0451612675239232,
+      "seconds": 33.280062675476074,
+      "scenarios": {
+        "strict_0.20": 0.7919390120356689,
+        "primary_final_estimate": 0.7663172502137496,
+        "scale_0.35": 0.7467094833571422,
+        "scale_0.50": 0.7324779032605641,
+        "historical_alpha": 0.7316128872667462
+      }
+    },
+    {
+      "round": 3,
+      "variant": "baseline_v057",
+      "local": 1.0330031345157407,
+      "seconds": 73.65938448905945,
+      "scenarios": {
+        "strict_0.20": 0.9633444921726956,
+        "primary_final_estimate": 0.8894657112635653,
+        "scale_0.35": 0.819351525028638,
+        "scale_0.50": 0.7714160384133733,
+        "historical_alpha": 0.7252625671229596
+      }
+    },
+    {
+      "round": 3,
+      "variant": "reference_v073",
+      "local": 1.0350541236520105,
+      "seconds": 52.58291530609131,
+      "scenarios": {
+        "strict_0.20": 0.8558058521551276,
+        "primary_final_estimate": 0.8166278685789355,
+        "scale_0.35": 0.7860926935979792,
+        "scale_0.50": 0.7526764588481243,
+        "historical_alpha": 0.724711676051601
+      }
+    }
+  ],
+  "primary_time_scale": 0.26102306306451606,
+  "acceptance": {
+    "reference_v073": {
+      "layout_ratio": 1.0026802611467256,
+      "primary_cost_ratio": 0.9277060541795649,
+      "speed_ratio": 0.7341418990099812,
+      "primary_ratio_vs_previous_best": 1.0,
+      "solve_target_seconds": 35.0,
+      "target_met": false,
+      "accepted": false,
+      "casewise": {
+        "improved": 13,
+        "equal": 10,
+        "worse": 77,
+        "maximum_regression": 0.07439373266530236
+      },
+      "paired_cases": [
+        {
+          "test_id": 0,
+          "baseline_cost_mean": 1.031397701952496,
+          "candidate_cost_mean": 1.0362593953301185,
+          "delta": 0.004861693377622434
+        },
+        {
+          "test_id": 1,
+          "baseline_cost_mean": 1.0128080024798312,
+          "candidate_cost_mean": 1.0130139344299134,
+          "delta": 0.00020593195008222764
+        },
+        {
+          "test_id": 2,
+          "baseline_cost_mean": 1.038538038283663,
+          "candidate_cost_mean": 1.0385374740312687,
+          "delta": -5.642523943638622e-07
+        },
+        {
+          "test_id": 3,
+          "baseline_cost_mean": 1.1249705455824774,
+          "candidate_cost_mean": 1.1284986709047886,
+          "delta": 0.003528125322311171
+        },
+        {
+          "test_id": 4,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0006250860320705,
+          "delta": 0.0006250860320704543
+        },
+        {
+          "test_id": 5,
+          "baseline_cost_mean": 1.1080287464107812,
+          "candidate_cost_mean": 1.1065198961501628,
+          "delta": -0.0015088502606184218
+        },
+        {
+          "test_id": 6,
+          "baseline_cost_mean": 1.0035065199440198,
+          "candidate_cost_mean": 1.004628969085557,
+          "delta": 0.0011224491415371407
+        },
+        {
+          "test_id": 7,
+          "baseline_cost_mean": 1.0153268178224015,
+          "candidate_cost_mean": 1.0158095098313662,
+          "delta": 0.00048269200896466913
+        },
+        {
+          "test_id": 8,
+          "baseline_cost_mean": 1.005157466397016,
+          "candidate_cost_mean": 1.0051574664989584,
+          "delta": 1.0194245447792127e-10
+        },
+        {
+          "test_id": 9,
+          "baseline_cost_mean": 1.0093280485584484,
+          "candidate_cost_mean": 1.010384050916065,
+          "delta": 0.0010560023576167143
+        },
+        {
+          "test_id": 10,
+          "baseline_cost_mean": 1.000017654160091,
+          "candidate_cost_mean": 1.000010231650268,
+          "delta": -7.422509822996304e-06
+        },
+        {
+          "test_id": 11,
+          "baseline_cost_mean": 1.2047342496376483,
+          "candidate_cost_mean": 1.2538624575652604,
+          "delta": 0.04912820792761208
+        },
+        {
+          "test_id": 12,
+          "baseline_cost_mean": 1.1993961020353858,
+          "candidate_cost_mean": 1.1993961020353858,
+          "delta": 0.0
+        },
+        {
+          "test_id": 13,
+          "baseline_cost_mean": 1.009800653785892,
+          "candidate_cost_mean": 1.0105176108530556,
+          "delta": 0.0007169570671636816
+        },
+        {
+          "test_id": 14,
+          "baseline_cost_mean": 1.0297126014445248,
+          "candidate_cost_mean": 1.0300434317439755,
+          "delta": 0.00033083029945069065
+        },
+        {
+          "test_id": 15,
+          "baseline_cost_mean": 1.0005147585661356,
+          "candidate_cost_mean": 1.000514758596048,
+          "delta": 2.991251690787067e-11
+        },
+        {
+          "test_id": 16,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0,
+          "delta": 0.0
+        },
+        {
+          "test_id": 17,
+          "baseline_cost_mean": 1.0286028803356233,
+          "candidate_cost_mean": 1.025687943943726,
+          "delta": -0.002914936391897216
+        },
+        {
+          "test_id": 18,
+          "baseline_cost_mean": 1.2303821031781939,
+          "candidate_cost_mean": 1.2523254380667812,
+          "delta": 0.02194333488858735
+        },
+        {
+          "test_id": 19,
+          "baseline_cost_mean": 1.0351416973531657,
+          "candidate_cost_mean": 1.0351527950576702,
+          "delta": 1.109770450447023e-05
+        },
+        {
+          "test_id": 20,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0743937326653024,
+          "delta": 0.07439373266530236
+        },
+        {
+          "test_id": 21,
+          "baseline_cost_mean": 1.0090991252791084,
+          "candidate_cost_mean": 1.0090991252791084,
+          "delta": 0.0
+        },
+        {
+          "test_id": 22,
+          "baseline_cost_mean": 1.0485924314816744,
+          "candidate_cost_mean": 1.0513341640236384,
+          "delta": 0.0027417325419640814
+        },
+        {
+          "test_id": 23,
+          "baseline_cost_mean": 1.0036557674061335,
+          "candidate_cost_mean": 1.0051322584310476,
+          "delta": 0.001476491024914095
+        },
+        {
+          "test_id": 24,
+          "baseline_cost_mean": 1.013083801069196,
+          "candidate_cost_mean": 1.0142952767162172,
+          "delta": 0.0012114756470211763
+        },
+        {
+          "test_id": 25,
+          "baseline_cost_mean": 1.0413366451347508,
+          "candidate_cost_mean": 1.043978247666863,
+          "delta": 0.0026416025321123193
+        },
+        {
+          "test_id": 26,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0,
+          "delta": 0.0
+        },
+        {
+          "test_id": 27,
+          "baseline_cost_mean": 1.0115335700405177,
+          "candidate_cost_mean": 1.0091689403073314,
+          "delta": -0.0023646297331862964
+        },
+        {
+          "test_id": 28,
+          "baseline_cost_mean": 1.0097873119356169,
+          "candidate_cost_mean": 1.0108677664292447,
+          "delta": 0.0010804544936278138
+        },
+        {
+          "test_id": 29,
+          "baseline_cost_mean": 1.0649260783063519,
+          "candidate_cost_mean": 1.0699684677213976,
+          "delta": 0.005042389415045756
+        },
+        {
+          "test_id": 30,
+          "baseline_cost_mean": 1.000342373772869,
+          "candidate_cost_mean": 1.0005142215512244,
+          "delta": 0.0001718477783554384
+        },
+        {
+          "test_id": 31,
+          "baseline_cost_mean": 1.1194777538851983,
+          "candidate_cost_mean": 1.121564901917005,
+          "delta": 0.0020871480318067626
+        },
+        {
+          "test_id": 32,
+          "baseline_cost_mean": 1.013801324484184,
+          "candidate_cost_mean": 1.0160757377469962,
+          "delta": 0.0022744132628123026
+        },
+        {
+          "test_id": 33,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0,
+          "delta": 0.0
+        },
+        {
+          "test_id": 34,
+          "baseline_cost_mean": 1.0398554090687808,
+          "candidate_cost_mean": 1.0396378230859105,
+          "delta": -0.0002175859828703608
+        },
+        {
+          "test_id": 35,
+          "baseline_cost_mean": 1.0385191309355015,
+          "candidate_cost_mean": 1.0338218556198222,
+          "delta": -0.004697275315679317
+        },
+        {
+          "test_id": 36,
+          "baseline_cost_mean": 1.017750710085089,
+          "candidate_cost_mean": 1.0203669545469567,
+          "delta": 0.0026162444618675895
+        },
+        {
+          "test_id": 37,
+          "baseline_cost_mean": 1.0022924266399558,
+          "candidate_cost_mean": 1.0052325399927995,
+          "delta": 0.0029401133528437207
+        },
+        {
+          "test_id": 38,
+          "baseline_cost_mean": 1.0812653591663575,
+          "candidate_cost_mean": 1.0991508058126769,
+          "delta": 0.017885446646319414
+        },
+        {
+          "test_id": 39,
+          "baseline_cost_mean": 1.0070753369371286,
+          "candidate_cost_mean": 1.006760129022987,
+          "delta": -0.00031520791414152427
+        },
+        {
+          "test_id": 40,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0,
+          "delta": 0.0
+        },
+        {
+          "test_id": 41,
+          "baseline_cost_mean": 1.0022123402128296,
+          "candidate_cost_mean": 1.0043787679517688,
+          "delta": 0.0021664277389392694
+        },
+        {
+          "test_id": 42,
+          "baseline_cost_mean": 1.0043865081167376,
+          "candidate_cost_mean": 1.0025194610573471,
+          "delta": -0.0018670470593904476
+        },
+        {
+          "test_id": 43,
+          "baseline_cost_mean": 1.0291921693232982,
+          "candidate_cost_mean": 1.0309233616163023,
+          "delta": 0.0017311922930041135
+        },
+        {
+          "test_id": 44,
+          "baseline_cost_mean": 1.013477638437675,
+          "candidate_cost_mean": 1.0159127018752272,
+          "delta": 0.0024350634375522873
+        },
+        {
+          "test_id": 45,
+          "baseline_cost_mean": 1.0149225944427789,
+          "candidate_cost_mean": 1.015089360910532,
+          "delta": 0.0001667664677531544
+        },
+        {
+          "test_id": 46,
+          "baseline_cost_mean": 1.011671196551713,
+          "candidate_cost_mean": 1.0105508871956235,
+          "delta": -0.0011203093560894217
+        },
+        {
+          "test_id": 47,
+          "baseline_cost_mean": 1.032567808883119,
+          "candidate_cost_mean": 1.0364113440287521,
+          "delta": 0.003843535145633181
+        },
+        {
+          "test_id": 48,
+          "baseline_cost_mean": 1.0263944072088984,
+          "candidate_cost_mean": 1.0304230178098501,
+          "delta": 0.004028610600951721
+        },
+        {
+          "test_id": 49,
+          "baseline_cost_mean": 1.0674108665274624,
+          "candidate_cost_mean": 1.0714303007690087,
+          "delta": 0.004019434241546271
+        },
+        {
+          "test_id": 50,
+          "baseline_cost_mean": 1.013939131897964,
+          "candidate_cost_mean": 1.016347645657075,
+          "delta": 0.0024085137591109973
+        },
+        {
+          "test_id": 51,
+          "baseline_cost_mean": 1.0006281455569233,
+          "candidate_cost_mean": 1.0010684762792947,
+          "delta": 0.00044033072237148474
+        },
+        {
+          "test_id": 52,
+          "baseline_cost_mean": 1.0136720695397565,
+          "candidate_cost_mean": 1.0133317203529661,
+          "delta": -0.0003403491867903785
+        },
+        {
+          "test_id": 53,
+          "baseline_cost_mean": 1.194720249288985,
+          "candidate_cost_mean": 1.1966940949177514,
+          "delta": 0.0019738456287663464
+        },
+        {
+          "test_id": 54,
+          "baseline_cost_mean": 1.6251811635985147,
+          "candidate_cost_mean": 1.664871609083047,
+          "delta": 0.03969044548453238
+        },
+        {
+          "test_id": 55,
+          "baseline_cost_mean": 1.0072176948104126,
+          "candidate_cost_mean": 1.006726799241978,
+          "delta": -0.0004908955684346239
+        },
+        {
+          "test_id": 56,
+          "baseline_cost_mean": 1.0068149275498708,
+          "candidate_cost_mean": 1.0433986037249663,
+          "delta": 0.0365836761750955
+        },
+        {
+          "test_id": 57,
+          "baseline_cost_mean": 1.0019738294741063,
+          "candidate_cost_mean": 1.0022773713473525,
+          "delta": 0.00030354187324621584
+        },
+        {
+          "test_id": 58,
+          "baseline_cost_mean": 1.008591685037227,
+          "candidate_cost_mean": 1.0124214192591643,
+          "delta": 0.003829734221937331
+        },
+        {
+          "test_id": 59,
+          "baseline_cost_mean": 1.019725877250754,
+          "candidate_cost_mean": 1.0268081215546658,
+          "delta": 0.0070822443039118
+        },
+        {
+          "test_id": 60,
+          "baseline_cost_mean": 1.0545970326380667,
+          "candidate_cost_mean": 1.0576987900221269,
+          "delta": 0.0031017573840601553
+        },
+        {
+          "test_id": 61,
+          "baseline_cost_mean": 1.0475819452481385,
+          "candidate_cost_mean": 1.0958855154717406,
+          "delta": 0.0483035702236021
+        },
+        {
+          "test_id": 62,
+          "baseline_cost_mean": 1.0059340077855878,
+          "candidate_cost_mean": 1.0078417514415754,
+          "delta": 0.0019077436559875594
+        },
+        {
+          "test_id": 63,
+          "baseline_cost_mean": 1.0737399680521909,
+          "candidate_cost_mean": 1.0764035143292754,
+          "delta": 0.0026635462770845386
+        },
+        {
+          "test_id": 64,
+          "baseline_cost_mean": 1.047328420086584,
+          "candidate_cost_mean": 1.0648966457424138,
+          "delta": 0.017568225655829828
+        },
+        {
+          "test_id": 65,
+          "baseline_cost_mean": 1.0003807075763296,
+          "candidate_cost_mean": 1.00098426056382,
+          "delta": 0.0006035529874903744
+        },
+        {
+          "test_id": 66,
+          "baseline_cost_mean": 1.0232385448329957,
+          "candidate_cost_mean": 1.0271961982307163,
+          "delta": 0.003957653397720584
+        },
+        {
+          "test_id": 67,
+          "baseline_cost_mean": 1.0156124536391706,
+          "candidate_cost_mean": 1.0182613708051502,
+          "delta": 0.002648917165979592
+        },
+        {
+          "test_id": 68,
+          "baseline_cost_mean": 1.0284210327474004,
+          "candidate_cost_mean": 1.0301110888189062,
+          "delta": 0.0016900560715058521
+        },
+        {
+          "test_id": 69,
+          "baseline_cost_mean": 1.015636344743212,
+          "candidate_cost_mean": 1.043081591597283,
+          "delta": 0.027445246854071126
+        },
+        {
+          "test_id": 70,
+          "baseline_cost_mean": 1.0398376650377685,
+          "candidate_cost_mean": 1.0431623712244316,
+          "delta": 0.003324706186663029
+        },
+        {
+          "test_id": 71,
+          "baseline_cost_mean": 1.0016361209250435,
+          "candidate_cost_mean": 1.0023117546068967,
+          "delta": 0.0006756336818531938
+        },
+        {
+          "test_id": 72,
+          "baseline_cost_mean": 1.0010658010281912,
+          "candidate_cost_mean": 1.0020098396394244,
+          "delta": 0.0009440386112331556
+        },
+        {
+          "test_id": 73,
+          "baseline_cost_mean": 1.002709956760212,
+          "candidate_cost_mean": 1.003657903801139,
+          "delta": 0.0009479470409270441
+        },
+        {
+          "test_id": 74,
+          "baseline_cost_mean": 1.0879577315495585,
+          "candidate_cost_mean": 1.10562065870673,
+          "delta": 0.01766292715717155
+        },
+        {
+          "test_id": 75,
+          "baseline_cost_mean": 1.176334572466949,
+          "candidate_cost_mean": 1.1970718629360508,
+          "delta": 0.020737290469101888
+        },
+        {
+          "test_id": 76,
+          "baseline_cost_mean": 1.0190033209997011,
+          "candidate_cost_mean": 1.0236804677739852,
+          "delta": 0.004677146774284102
+        },
+        {
+          "test_id": 77,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0,
+          "delta": 0.0
+        },
+        {
+          "test_id": 78,
+          "baseline_cost_mean": 1.0058263487952523,
+          "candidate_cost_mean": 1.0082764709654615,
+          "delta": 0.0024501221702091236
+        },
+        {
+          "test_id": 79,
+          "baseline_cost_mean": 1.0909563837297858,
+          "candidate_cost_mean": 1.098501198018491,
+          "delta": 0.007544814288705348
+        },
+        {
+          "test_id": 80,
+          "baseline_cost_mean": 1.0128498206718415,
+          "candidate_cost_mean": 1.0144184839546735,
+          "delta": 0.0015686632828320057
+        },
+        {
+          "test_id": 81,
+          "baseline_cost_mean": 1.0164513784434832,
+          "candidate_cost_mean": 1.0219414573954622,
+          "delta": 0.0054900789519789495
+        },
+        {
+          "test_id": 82,
+          "baseline_cost_mean": 1.0391816734034265,
+          "candidate_cost_mean": 1.0676122564404205,
+          "delta": 0.028430583036993973
+        },
+        {
+          "test_id": 83,
+          "baseline_cost_mean": 1.017897793508144,
+          "candidate_cost_mean": 1.0195490846847306,
+          "delta": 0.0016512911765866889
+        },
+        {
+          "test_id": 84,
+          "baseline_cost_mean": 1.014982415022045,
+          "candidate_cost_mean": 1.0181417013220013,
+          "delta": 0.003159286299956321
+        },
+        {
+          "test_id": 85,
+          "baseline_cost_mean": 1.008435542513059,
+          "candidate_cost_mean": 1.01174703059298,
+          "delta": 0.00331148807992121
+        },
+        {
+          "test_id": 86,
+          "baseline_cost_mean": 1.0282918056318895,
+          "candidate_cost_mean": 1.0329418165814812,
+          "delta": 0.004650010949591721
+        },
+        {
+          "test_id": 87,
+          "baseline_cost_mean": 1.0056210090121134,
+          "candidate_cost_mean": 1.0063553004331514,
+          "delta": 0.0007342914210379803
+        },
+        {
+          "test_id": 88,
+          "baseline_cost_mean": 1.0373820971634415,
+          "candidate_cost_mean": 1.0423171565606693,
+          "delta": 0.004935059397227715
+        },
+        {
+          "test_id": 89,
+          "baseline_cost_mean": 1.1310622505877301,
+          "candidate_cost_mean": 1.1324542043179848,
+          "delta": 0.0013919537302546914
+        },
+        {
+          "test_id": 90,
+          "baseline_cost_mean": 1.0214676810826029,
+          "candidate_cost_mean": 1.0315828329395766,
+          "delta": 0.010115151856973759
+        },
+        {
+          "test_id": 91,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0,
+          "delta": 0.0
+        },
+        {
+          "test_id": 92,
+          "baseline_cost_mean": 1.0090849019198007,
+          "candidate_cost_mean": 1.0109828009808086,
+          "delta": 0.0018978990610079016
+        },
+        {
+          "test_id": 93,
+          "baseline_cost_mean": 1.0042274779474087,
+          "candidate_cost_mean": 1.0055061827543383,
+          "delta": 0.001278704806929598
+        },
+        {
+          "test_id": 94,
+          "baseline_cost_mean": 1.0008062799074904,
+          "candidate_cost_mean": 1.0015833972649668,
+          "delta": 0.0007771173574764312
+        },
+        {
+          "test_id": 95,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0001370027757193,
+          "delta": 0.00013700277571926378
+        },
+        {
+          "test_id": 96,
+          "baseline_cost_mean": 1.1217788362248031,
+          "candidate_cost_mean": 1.1070461641646525,
+          "delta": -0.014732672060150609
+        },
+        {
+          "test_id": 97,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0015079575471137,
+          "delta": 0.0015079575471137474
+        },
+        {
+          "test_id": 98,
+          "baseline_cost_mean": 1.006332836392304,
+          "candidate_cost_mean": 1.0082766474216764,
+          "delta": 0.0019438110293723554
+        },
+        {
+          "test_id": 99,
+          "baseline_cost_mean": 1.0709384567974383,
+          "candidate_cost_mean": 1.0742589133352147,
+          "delta": 0.0033204565377764617
+        }
+      ]
+    },
+    "candidate_v124": {
+      "layout_ratio": 1.0122406685701189,
+      "primary_cost_ratio": 0.870067802626877,
+      "speed_ratio": 0.46191240887002055,
+      "primary_ratio_vs_previous_best": 0.937870135380693,
+      "solve_target_seconds": 35.0,
+      "target_met": true,
+      "accepted": true,
+      "casewise": {
+        "improved": 5,
+        "equal": 1,
+        "worse": 94,
+        "maximum_regression": 0.1375441131192936
+      },
+      "paired_cases": [
+        {
+          "test_id": 0,
+          "baseline_cost_mean": 1.031397701952496,
+          "candidate_cost_mean": 1.0440048405607938,
+          "delta": 0.012607138608297763
+        },
+        {
+          "test_id": 1,
+          "baseline_cost_mean": 1.0128080024798312,
+          "candidate_cost_mean": 1.0152935684523048,
+          "delta": 0.0024855659724736245
+        },
+        {
+          "test_id": 2,
+          "baseline_cost_mean": 1.038538038283663,
+          "candidate_cost_mean": 1.043214030665779,
+          "delta": 0.004675992382115801
+        },
+        {
+          "test_id": 3,
+          "baseline_cost_mean": 1.1249705455824774,
+          "candidate_cost_mean": 1.1375483430586406,
+          "delta": 0.012577797476163166
+        },
+        {
+          "test_id": 4,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0067557300931302,
+          "delta": 0.006755730093130241
+        },
+        {
+          "test_id": 5,
+          "baseline_cost_mean": 1.1080287464107812,
+          "candidate_cost_mean": 1.2167343181823025,
+          "delta": 0.10870557177152129
+        },
+        {
+          "test_id": 6,
+          "baseline_cost_mean": 1.0035065199440198,
+          "candidate_cost_mean": 1.0047349119931013,
+          "delta": 0.0012283920490814282
+        },
+        {
+          "test_id": 7,
+          "baseline_cost_mean": 1.0153268178224015,
+          "candidate_cost_mean": 1.0186155519012023,
+          "delta": 0.0032887340788008146
+        },
+        {
+          "test_id": 8,
+          "baseline_cost_mean": 1.005157466397016,
+          "candidate_cost_mean": 1.0044372570334161,
+          "delta": -0.0007202093635998441
+        },
+        {
+          "test_id": 9,
+          "baseline_cost_mean": 1.0093280485584484,
+          "candidate_cost_mean": 1.0131567181962537,
+          "delta": 0.003828669637805371
+        },
+        {
+          "test_id": 10,
+          "baseline_cost_mean": 1.000017654160091,
+          "candidate_cost_mean": 1.0,
+          "delta": -1.765416009091858e-05
+        },
+        {
+          "test_id": 11,
+          "baseline_cost_mean": 1.2047342496376483,
+          "candidate_cost_mean": 1.3346366584090332,
+          "delta": 0.12990240877138493
+        },
+        {
+          "test_id": 12,
+          "baseline_cost_mean": 1.1993961020353858,
+          "candidate_cost_mean": 1.1993961020353858,
+          "delta": 0.0
+        },
+        {
+          "test_id": 13,
+          "baseline_cost_mean": 1.009800653785892,
+          "candidate_cost_mean": 1.0135052501472748,
+          "delta": 0.0037045963613828725
+        },
+        {
+          "test_id": 14,
+          "baseline_cost_mean": 1.0297126014445248,
+          "candidate_cost_mean": 1.0373555208955718,
+          "delta": 0.007642919451047003
+        },
+        {
+          "test_id": 15,
+          "baseline_cost_mean": 1.0005147585661356,
+          "candidate_cost_mean": 1.0016453169523658,
+          "delta": 0.0011305583862302182
+        },
+        {
+          "test_id": 16,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.002467983683798,
+          "delta": 0.0024679836837979696
+        },
+        {
+          "test_id": 17,
+          "baseline_cost_mean": 1.0286028803356233,
+          "candidate_cost_mean": 1.0343435735952469,
+          "delta": 0.005740693259623564
+        },
+        {
+          "test_id": 18,
+          "baseline_cost_mean": 1.2303821031781939,
+          "candidate_cost_mean": 1.3181381692384893,
+          "delta": 0.0877560660602954
+        },
+        {
+          "test_id": 19,
+          "baseline_cost_mean": 1.0351416973531657,
+          "candidate_cost_mean": 1.0482406368095964,
+          "delta": 0.013098939456430703
+        },
+        {
+          "test_id": 20,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0319233653419897,
+          "delta": 0.031923365341989696
+        },
+        {
+          "test_id": 21,
+          "baseline_cost_mean": 1.0090991252791084,
+          "candidate_cost_mean": 1.0092243778225132,
+          "delta": 0.00012525254340478575
+        },
+        {
+          "test_id": 22,
+          "baseline_cost_mean": 1.0485924314816744,
+          "candidate_cost_mean": 1.0671851613949555,
+          "delta": 0.018592729913281092
+        },
+        {
+          "test_id": 23,
+          "baseline_cost_mean": 1.0036557674061335,
+          "candidate_cost_mean": 1.0196583596275453,
+          "delta": 0.01600259222141176
+        },
+        {
+          "test_id": 24,
+          "baseline_cost_mean": 1.013083801069196,
+          "candidate_cost_mean": 1.0205849127727673,
+          "delta": 0.0075011117035712616
+        },
+        {
+          "test_id": 25,
+          "baseline_cost_mean": 1.0413366451347508,
+          "candidate_cost_mean": 1.0541146149736902,
+          "delta": 0.012777969838939418
+        },
+        {
+          "test_id": 26,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0075608641522313,
+          "delta": 0.007560864152231339
+        },
+        {
+          "test_id": 27,
+          "baseline_cost_mean": 1.0115335700405177,
+          "candidate_cost_mean": 1.0245940556750293,
+          "delta": 0.013060485634511565
+        },
+        {
+          "test_id": 28,
+          "baseline_cost_mean": 1.0097873119356169,
+          "candidate_cost_mean": 1.0205483137600164,
+          "delta": 0.010761001824399541
+        },
+        {
+          "test_id": 29,
+          "baseline_cost_mean": 1.0649260783063519,
+          "candidate_cost_mean": 1.1493364301343827,
+          "delta": 0.0844103518280308
+        },
+        {
+          "test_id": 30,
+          "baseline_cost_mean": 1.000342373772869,
+          "candidate_cost_mean": 1.0083648394659634,
+          "delta": 0.008022465693094505
+        },
+        {
+          "test_id": 31,
+          "baseline_cost_mean": 1.1194777538851983,
+          "candidate_cost_mean": 1.1236541754797242,
+          "delta": 0.004176421594525914
+        },
+        {
+          "test_id": 32,
+          "baseline_cost_mean": 1.013801324484184,
+          "candidate_cost_mean": 1.037008387751294,
+          "delta": 0.023207063267109973
+        },
+        {
+          "test_id": 33,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0046342950469505,
+          "delta": 0.004634295046950454
+        },
+        {
+          "test_id": 34,
+          "baseline_cost_mean": 1.0398554090687808,
+          "candidate_cost_mean": 1.100998962518752,
+          "delta": 0.06114355344997113
+        },
+        {
+          "test_id": 35,
+          "baseline_cost_mean": 1.0385191309355015,
+          "candidate_cost_mean": 1.0518439557238461,
+          "delta": 0.013324824788344625
+        },
+        {
+          "test_id": 36,
+          "baseline_cost_mean": 1.017750710085089,
+          "candidate_cost_mean": 1.081598302926959,
+          "delta": 0.0638475928418698
+        },
+        {
+          "test_id": 37,
+          "baseline_cost_mean": 1.0022924266399558,
+          "candidate_cost_mean": 1.0126578527923724,
+          "delta": 0.010365426152416646
+        },
+        {
+          "test_id": 38,
+          "baseline_cost_mean": 1.0812653591663575,
+          "candidate_cost_mean": 1.099123036722858,
+          "delta": 0.017857677556500473
+        },
+        {
+          "test_id": 39,
+          "baseline_cost_mean": 1.0070753369371286,
+          "candidate_cost_mean": 1.0178004371422456,
+          "delta": 0.010725100205116966
+        },
+        {
+          "test_id": 40,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0198513626709675,
+          "delta": 0.019851362670967543
+        },
+        {
+          "test_id": 41,
+          "baseline_cost_mean": 1.0022123402128296,
+          "candidate_cost_mean": 1.0150105408264367,
+          "delta": 0.012798200613607147
+        },
+        {
+          "test_id": 42,
+          "baseline_cost_mean": 1.0043865081167376,
+          "candidate_cost_mean": 1.0159365088772196,
+          "delta": 0.011550000760482071
+        },
+        {
+          "test_id": 43,
+          "baseline_cost_mean": 1.0291921693232982,
+          "candidate_cost_mean": 1.0422316638660285,
+          "delta": 0.013039494542730345
+        },
+        {
+          "test_id": 44,
+          "baseline_cost_mean": 1.013477638437675,
+          "candidate_cost_mean": 1.0360947930319306,
+          "delta": 0.02261715459425573
+        },
+        {
+          "test_id": 45,
+          "baseline_cost_mean": 1.0149225944427789,
+          "candidate_cost_mean": 1.0288035994753921,
+          "delta": 0.013881005032613247
+        },
+        {
+          "test_id": 46,
+          "baseline_cost_mean": 1.011671196551713,
+          "candidate_cost_mean": 1.0217337763899816,
+          "delta": 0.010062579838268748
+        },
+        {
+          "test_id": 47,
+          "baseline_cost_mean": 1.032567808883119,
+          "candidate_cost_mean": 1.0633110825484842,
+          "delta": 0.030743273665365223
+        },
+        {
+          "test_id": 48,
+          "baseline_cost_mean": 1.0263944072088984,
+          "candidate_cost_mean": 1.0403617183056373,
+          "delta": 0.013967311096738877
+        },
+        {
+          "test_id": 49,
+          "baseline_cost_mean": 1.0674108665274624,
+          "candidate_cost_mean": 1.0836335859229813,
+          "delta": 0.016222719395518892
+        },
+        {
+          "test_id": 50,
+          "baseline_cost_mean": 1.013939131897964,
+          "candidate_cost_mean": 1.0317177364420578,
+          "delta": 0.017778604544093746
+        },
+        {
+          "test_id": 51,
+          "baseline_cost_mean": 1.0006281455569233,
+          "candidate_cost_mean": 1.0053188815607246,
+          "delta": 0.004690736003801321
+        },
+        {
+          "test_id": 52,
+          "baseline_cost_mean": 1.0136720695397565,
+          "candidate_cost_mean": 1.0295225349303299,
+          "delta": 0.01585046539057333
+        },
+        {
+          "test_id": 53,
+          "baseline_cost_mean": 1.194720249288985,
+          "candidate_cost_mean": 1.2286165301646308,
+          "delta": 0.03389628087564578
+        },
+        {
+          "test_id": 54,
+          "baseline_cost_mean": 1.6251811635985147,
+          "candidate_cost_mean": 1.6829065760245636,
+          "delta": 0.057725412426048894
+        },
+        {
+          "test_id": 55,
+          "baseline_cost_mean": 1.0072176948104126,
+          "candidate_cost_mean": 1.0127473900351802,
+          "delta": 0.00552969522476765
+        },
+        {
+          "test_id": 56,
+          "baseline_cost_mean": 1.0068149275498708,
+          "candidate_cost_mean": 1.1443590406691644,
+          "delta": 0.1375441131192936
+        },
+        {
+          "test_id": 57,
+          "baseline_cost_mean": 1.0019738294741063,
+          "candidate_cost_mean": 1.0029736422659574,
+          "delta": 0.000999812791851129
+        },
+        {
+          "test_id": 58,
+          "baseline_cost_mean": 1.008591685037227,
+          "candidate_cost_mean": 1.0256793008722858,
+          "delta": 0.0170876158350588
+        },
+        {
+          "test_id": 59,
+          "baseline_cost_mean": 1.019725877250754,
+          "candidate_cost_mean": 1.0894657313501142,
+          "delta": 0.06973985409936012
+        },
+        {
+          "test_id": 60,
+          "baseline_cost_mean": 1.0545970326380667,
+          "candidate_cost_mean": 1.1038441690909653,
+          "delta": 0.04924713645289858
+        },
+        {
+          "test_id": 61,
+          "baseline_cost_mean": 1.0475819452481385,
+          "candidate_cost_mean": 1.105007809184722,
+          "delta": 0.05742586393658344
+        },
+        {
+          "test_id": 62,
+          "baseline_cost_mean": 1.0059340077855878,
+          "candidate_cost_mean": 1.015722795091549,
+          "delta": 0.009788787305961222
+        },
+        {
+          "test_id": 63,
+          "baseline_cost_mean": 1.0737399680521909,
+          "candidate_cost_mean": 1.098067556578578,
+          "delta": 0.024327588526387167
+        },
+        {
+          "test_id": 64,
+          "baseline_cost_mean": 1.047328420086584,
+          "candidate_cost_mean": 1.0970007687521297,
+          "delta": 0.04967234866554571
+        },
+        {
+          "test_id": 65,
+          "baseline_cost_mean": 1.0003807075763296,
+          "candidate_cost_mean": 1.0074582661329339,
+          "delta": 0.007077558556604302
+        },
+        {
+          "test_id": 66,
+          "baseline_cost_mean": 1.0232385448329957,
+          "candidate_cost_mean": 1.0426804650956634,
+          "delta": 0.019441920262667667
+        },
+        {
+          "test_id": 67,
+          "baseline_cost_mean": 1.0156124536391706,
+          "candidate_cost_mean": 1.0244196209473169,
+          "delta": 0.008807167308146235
+        },
+        {
+          "test_id": 68,
+          "baseline_cost_mean": 1.0284210327474004,
+          "candidate_cost_mean": 1.0508762840792878,
+          "delta": 0.022455251331887416
+        },
+        {
+          "test_id": 69,
+          "baseline_cost_mean": 1.015636344743212,
+          "candidate_cost_mean": 1.0572503591103042,
+          "delta": 0.04161401436709222
+        },
+        {
+          "test_id": 70,
+          "baseline_cost_mean": 1.0398376650377685,
+          "candidate_cost_mean": 1.0521758141461706,
+          "delta": 0.01233814910840203
+        },
+        {
+          "test_id": 71,
+          "baseline_cost_mean": 1.0016361209250435,
+          "candidate_cost_mean": 1.00339290411192,
+          "delta": 0.0017567831868765538
+        },
+        {
+          "test_id": 72,
+          "baseline_cost_mean": 1.0010658010281912,
+          "candidate_cost_mean": 1.0091998389269272,
+          "delta": 0.008134037898736013
+        },
+        {
+          "test_id": 73,
+          "baseline_cost_mean": 1.002709956760212,
+          "candidate_cost_mean": 1.0082260473032516,
+          "delta": 0.005516090543039587
+        },
+        {
+          "test_id": 74,
+          "baseline_cost_mean": 1.0879577315495585,
+          "candidate_cost_mean": 1.105620659231966,
+          "delta": 0.017662927682407403
+        },
+        {
+          "test_id": 75,
+          "baseline_cost_mean": 1.176334572466949,
+          "candidate_cost_mean": 1.2209253173314958,
+          "delta": 0.04459074486454684
+        },
+        {
+          "test_id": 76,
+          "baseline_cost_mean": 1.0190033209997011,
+          "candidate_cost_mean": 1.0475161536005704,
+          "delta": 0.02851283260086923
+        },
+        {
+          "test_id": 77,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0027168625616443,
+          "delta": 0.002716862561644273
+        },
+        {
+          "test_id": 78,
+          "baseline_cost_mean": 1.0058263487952523,
+          "candidate_cost_mean": 1.011399818785217,
+          "delta": 0.005573469989964552
+        },
+        {
+          "test_id": 79,
+          "baseline_cost_mean": 1.0909563837297858,
+          "candidate_cost_mean": 1.1047594547202269,
+          "delta": 0.013803070990441091
+        },
+        {
+          "test_id": 80,
+          "baseline_cost_mean": 1.0128498206718415,
+          "candidate_cost_mean": 1.0598328753041633,
+          "delta": 0.046983054632321775
+        },
+        {
+          "test_id": 81,
+          "baseline_cost_mean": 1.0164513784434832,
+          "candidate_cost_mean": 1.121263498647378,
+          "delta": 0.10481212020389474
+        },
+        {
+          "test_id": 82,
+          "baseline_cost_mean": 1.0391816734034265,
+          "candidate_cost_mean": 1.0337462164190787,
+          "delta": -0.005435456984347775
+        },
+        {
+          "test_id": 83,
+          "baseline_cost_mean": 1.017897793508144,
+          "candidate_cost_mean": 1.063156883408713,
+          "delta": 0.04525908990056915
+        },
+        {
+          "test_id": 84,
+          "baseline_cost_mean": 1.014982415022045,
+          "candidate_cost_mean": 1.0323741715490289,
+          "delta": 0.01739175652698388
+        },
+        {
+          "test_id": 85,
+          "baseline_cost_mean": 1.008435542513059,
+          "candidate_cost_mean": 1.0207312528959098,
+          "delta": 0.012295710382850933
+        },
+        {
+          "test_id": 86,
+          "baseline_cost_mean": 1.0282918056318895,
+          "candidate_cost_mean": 1.074445122426403,
+          "delta": 0.04615331679451362
+        },
+        {
+          "test_id": 87,
+          "baseline_cost_mean": 1.0056210090121134,
+          "candidate_cost_mean": 1.0160722120412662,
+          "delta": 0.010451203029152811
+        },
+        {
+          "test_id": 88,
+          "baseline_cost_mean": 1.0373820971634415,
+          "candidate_cost_mean": 1.0453050220312448,
+          "delta": 0.007922924867803216
+        },
+        {
+          "test_id": 89,
+          "baseline_cost_mean": 1.1310622505877301,
+          "candidate_cost_mean": 1.0428718011604436,
+          "delta": -0.08819044942728649
+        },
+        {
+          "test_id": 90,
+          "baseline_cost_mean": 1.0214676810826029,
+          "candidate_cost_mean": 1.051715432425469,
+          "delta": 0.03024775134286606
+        },
+        {
+          "test_id": 91,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.00698761315056,
+          "delta": 0.006987613150559957
+        },
+        {
+          "test_id": 92,
+          "baseline_cost_mean": 1.0090849019198007,
+          "candidate_cost_mean": 1.0257961431925606,
+          "delta": 0.016711241272759914
+        },
+        {
+          "test_id": 93,
+          "baseline_cost_mean": 1.0042274779474087,
+          "candidate_cost_mean": 1.0312869576346084,
+          "delta": 0.027059479687199683
+        },
+        {
+          "test_id": 94,
+          "baseline_cost_mean": 1.0008062799074904,
+          "candidate_cost_mean": 1.010457143282137,
+          "delta": 0.009650863374646601
+        },
+        {
+          "test_id": 95,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0110166526560995,
+          "delta": 0.011016652656099524
+        },
+        {
+          "test_id": 96,
+          "baseline_cost_mean": 1.1217788362248031,
+          "candidate_cost_mean": 1.1202200647118132,
+          "delta": -0.0015587715129898871
+        },
+        {
+          "test_id": 97,
+          "baseline_cost_mean": 1.0,
+          "candidate_cost_mean": 1.0049937492372798,
+          "delta": 0.004993749237279799
+        },
+        {
+          "test_id": 98,
+          "baseline_cost_mean": 1.006332836392304,
+          "candidate_cost_mean": 1.012730276721398,
+          "delta": 0.00639744032909384
+        },
+        {
+          "test_id": 99,
+          "baseline_cost_mean": 1.0709384567974383,
+          "candidate_cost_mean": 1.076670937358197,
+          "delta": 0.0057324805607588125
+        }
+      ]
+    }
+  },
+  "selected": "candidate_v124",
+  "baseline": "baseline_v057"
+}

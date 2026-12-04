@@ -1,39 +1,40 @@
 # 第一阶段：约束到合法布局
 
-当前推荐 [v073_official_short](experiments/versions/v073_official_short/DESIGN.md)，官方入口由 [SELECTED.json](SELECTED.json) 指明。输入是官方面积、连线、引脚、约束及允许固定几何，输出是原编号 `(x,y,w,h)`；本阶段完成神经预测、合法化和全部精修。训练基线仍是v020，权重未更新。[完整方法](../../model_test/loop_opt/METHOD.md) · [运行指南](../../GUIDE.md)
+当前推荐 [v124_projection_full_qp](experiments/versions/v124_projection_full_qp/DESIGN.md)，官方入口由 [SELECTED.json](SELECTED.json) 指明。输入原始面积、连线、引脚、约束与允许固定几何，输出原编号 `(x,y,w,h)`；本阶段包含神经预测、合法化和全部几何。网络与权重仍为v020 FP32第10轮，本轮没有训练。[当前完整方法](../../model_test/target35/METHOD.md) · [运行指南](../../GUIDE.md)
 
-同一单A100三轮完整100题：v057→v073，solve **70.522→53.471秒（-24.18%）**，布局R=1 Cost **1.031628→1.035156（+0.342%）**，主时间情景Cost **0.880184→0.816479（-7.24%）**。允许5%的固定均值上限，硬合法不放宽。v093虽然更快，但公开质量+10.772%，未采用。全部900次均硬合法、非负且重评分一致。[所有轮次、公式、失败与初始化](../../model_test/loop_opt/a100/final_loop_20261204_001813/RESULTS.md)
+三轮完整公开100题，v073→v124的solve均值 **52.727→33.175秒（-37.08%）**，三轮均低于35秒；布局Cost相对固定v057增加 **1.224%**，小于5%。主时间估分 **0.817748→0.766941（-6.21%）**。900次全部硬合法、非负且重评分一致。[全部指标、轮次、初始化与证据](../../model_test/target35/a100/target35_20261204_133323/RESULTS.md)
 
-主时间分母是Alpha逐例中位×0.2610230631的估计，不是最终隐藏中位数或排行榜成绩。原Alpha参考略升，未声称每一题都改善。之前v057采用时的0.05%条件属于历史记录；本轮5%条件只锚定v057，不能逐轮累积。
+主时间分母是Alpha逐例中位×0.2610230631的估算，不是真实隐藏中位数或排行榜成绩。旧v57的0.05%条件和v73循环属于历史批次；当前5%条件始终锚定v57，不能逐轮累计放宽。代码、预算和后端在公开前冻结，公开数据不参与本轮训练或参数选择。
 
 ## 当前文件介绍
 
-| 文件 | 作用 |
+| 文件 | 职责 |
 |---|---|
-| SELECTED.json | 当前采用v073的入口、共享权重、固定质量参照与验收证据 |
-| experiments/versions/v073_official_short/my_optimizer.py | 仅暴露一个官方MyOptimizer类的入口 |
-| experiments/versions/v073_official_short/CONFIG.json | v069配置的留档副本；实际父类读取v069配置 |
-| experiments/versions/v073_official_short/CHECKPOINTS.json | 共享v020权重位置和角色 |
-| experiments/versions/v073_official_short/INTERNAL_EVIDENCE.json | 本版内部比较摘要与原记录哈希 |
-| experiments/versions/v073_official_short/DESIGN.md | 本版依赖、采用条件与文件说明 |
-| experiments/versions/v069_unfrozen_transformer/my_optimizer.py | 同FP32权重的未freeze脚本化和预热 |
-| experiments/versions/v069_unfrozen_transformer/CONFIG.json | 当前实际几何与初始预算配置 |
-| experiments/versions/v059_compiled_pipeline/runtime.py | 实例私有函数依赖、图算子与预算构造 |
-| experiments/versions/v059_compiled_pipeline/continuous.py | 解析梯度与三段L-BFGS-B连续优化 |
-| experiments/versions/v059_compiled_pipeline/legalize.py | 当前0/17/41多起点、锥投影及硬合法检查 |
-| experiments/versions/v056_sparse_legalization/conic.py | 跳过无效行的面积锥约束装配 |
-| experiments/versions/v052_compiled_geometry/kernels.py、runtime.py | 编译图算子和函数私有作用域 |
-| experiments/versions/v053_compiled_contacts/kernels.py、position.py | 分组/接触、保序累加与位置QP |
-| experiments/versions/v054_eager_kernels/kernels.py、runtime.py | 数组规范化和完整私有几何链 |
-| experiments/versions/v020_refined_reference/input.py | 原始模块、引脚和约束token及关系编码 |
-| experiments/versions/v020_refined_reference/model.py | 原关系Transformer数学定义与预测头 |
-| experiments/versions/v020_refined_reference/output.py | 共享形状、面积与固定几何的基础解码 |
-| experiments/versions/v020_refined_reference/CHECKPOINT.md、CHECKPOINT.json | Release下载、字节数和SHA校验 |
-| experiments/versions/v020_refined_reference/checkpoints/model.pt | 本地219389084字节的训练权重，Git忽略 |
+| SELECTED.json | 采用入口、共享权重、35秒/5%与总体Cost条件和证据 |
+| experiments/versions/v124_projection_full_qp/my_optimizer.py | 仅暴露一个官方MyOptimizer类的入口 |
+| experiments/versions/v124_projection_full_qp/CONFIG.json | 本版投影次数、严格精度、QP/锥预算和后端 |
+| experiments/versions/v124_projection_full_qp/CHECKPOINTS.json | 共享v020权重位置与角色 |
+| experiments/versions/v124_projection_full_qp/DESIGN.md | 当前算法、约束与文件说明 |
+| experiments/versions/v124_projection_full_qp/INTERNAL_EVIDENCE.json | 全部内部比较与原SHA |
+| experiments/versions/v124_projection_full_qp/PUBLIC_EVIDENCE.json | 三轮完整公开验收与采用状态 |
+| experiments/versions/v100_gap_relaxed/runtime.py | 私有初始投影次数/精度绑定；本版仍用严格1e-9 |
+| experiments/versions/v097_clarabel011_qdldl/backend.py、runtime.py | 新旧Clarabel并存、私有函数及锥行类绑定 |
+| experiments/versions/v086_half_geometry/runtime.py | 将本版配置绑定到实例私有几何调用链 |
+| experiments/versions/v080_confidence300/legalize.py | 原多起点、失败恢复与实际合法性检查 |
+| experiments/versions/v059_compiled_pipeline/runtime.py、continuous.py | 编译图依赖和原80/120/140连续优化 |
+| experiments/versions/v056_sparse_legalization/conic.py | 实际初始面积锥与稀疏装配 |
+| experiments/versions/v053_compiled_contacts/position.py | 实际位置QP及保序累加 |
+| experiments/versions/v048_exact_geometry/geometry.py | 精确HPWL与共享形状锥 |
+| experiments/versions/v020_refined_reference/input.py | 原始模块、引脚和约束token/关系编码 |
+| experiments/versions/v020_refined_reference/model.py | 原关系Transformer与预测头 |
+| experiments/versions/v020_refined_reference/output.py | 面积、共享形状及固定几何的基础解码 |
+| experiments/versions/v067_scripted_transformer/script_model.py | 保留数学操作的带类型Transformer前向 |
+| experiments/versions/v020_refined_reference/CHECKPOINT.md、CHECKPOINT.json | Release下载、字节数和SHA |
+| experiments/versions/v020_refined_reference/checkpoints/model.pt | 运行环境中的219389084字节共享权重，Git忽略 |
 | train_transformer.py、transformer_dataset.py、fetch_transformer_data.py | 原审计数据获取、加载和新版本训练 |
-| experiments/INDEX.md | 历史正式运行索引；本轮逐批次证据见model_test/loop_opt |
+| experiments/INDEX.md | 历史运行索引；本轮逐批次记录位于model_test/target35 |
 
-所有新候选的具体文件逐个列于[项目文件级目录](../../README.md#文件介绍)，本轮测试程序与证据逐个列于[loop_opt/README](../../model_test/loop_opt/README.md)。各候选的CONFIG、DESIGN和INTERNAL_EVIDENCE保留；v074～v093是起点/预算与发布研究，其中v093公开失败，不能作为默认入口。
+所有维护文件逐个列于[项目文件级目录](../../README.md#文件介绍)；本轮测评和证据逐个列于[target35/README](../../model_test/target35/README.md)。各研究候选的CONFIG、DESIGN和内部证据保留，不能根据目录名推断当前部署。
 
 ## 历史集成与研究
 

@@ -92,3 +92,9 @@
 /ml/initial_placement/fetch_transformer_data.py -text -whitespace
 /scripts/audit_data_split.py -text -whitespace
 /tests/test_groupflow.py -text -whitespace
+
+# Preserve target35 candidate configurations and measured artifacts.
+/ml/initial_placement/experiments/versions/v1[0-9][0-9]_*/**/*.json -text -whitespace
+/model_test/target35/**/*.json -text -whitespace
+/model_test/target35/**/*.csv -text -whitespace
+/model_test/target35/*.py -text -whitespace

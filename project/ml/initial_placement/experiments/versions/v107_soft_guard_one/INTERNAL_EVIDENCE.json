@@ -1,0 +1,19 @@
+{
+  "version": "v107_soft_guard_one",
+  "scope": "All complete internal phases retained; not official public scores",
+  "records": [
+    {
+      "experiment": "restart_screen",
+      "cases": 36,
+      "summary": {
+        "seconds": 21.59854274056852,
+        "local": 1.1620592534338934,
+        "timed_proxy": 0.9069658017315305,
+        "layout_ratio": 1.0121755293638541,
+        "eligible": false
+      },
+      "source_sha256": "123baa8b8f23d5ec4e33ac1685f22b429b3fbe4c2bbc47f2f1a78198f5b05e91",
+      "evidence": "project/model_test/target35/internal_evidence/restart_screen.json"
+    }
+  ]
+}

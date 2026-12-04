@@ -1,0 +1,821 @@
+{
+  "scope": "Audited internal12 full solves; profiling overhead applies",
+  "rank": [
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v059_compiled_pipeline/runtime.py",
+      "line": 55,
+      "function": "solve",
+      "calls": 12,
+      "self": 0.000268476,
+      "cumulative": 6.136912899
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v050_ecbl_slot_search/my_optimizer.py",
+      "line": 42,
+      "function": "solve",
+      "calls": 12,
+      "self": 0.000553116,
+      "cumulative": 6.136644423000001
+    },
+    {
+      "file": "/usr/local/lib/python3.10/dist-packages/torch/utils/_contextlib.py",
+      "line": 112,
+      "function": "decorate_context",
+      "calls": 12,
+      "self": 0.00118343,
+      "cumulative": 3.9934557840000005
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/layout_refinement/experiments/versions/v052_legalize_topology_geometry_ab/pipeline.py",
+      "line": 116,
+      "function": "solve",
+      "calls": 12,
+      "self": 0.002641,
+      "cumulative": 3.99191674
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v059_compiled_pipeline/legalize.py",
+      "line": 47,
+      "function": "legalize",
+      "calls": 12,
+      "self": 0.002252038,
+      "cumulative": 3.381271528
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v059_compiled_pipeline/legalize.py",
+      "line": 73,
+      "function": "search",
+      "calls": 12,
+      "self": 0.004888951,
+      "cumulative": 2.346595204
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v049_timed_contact_repair/geometry.py",
+      "line": 39,
+      "function": "refine",
+      "calls": 12,
+      "self": 0.001041374,
+      "cumulative": 2.11272683
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'solve' of 'builtins.DefaultSolver' objects>",
+      "calls": 84,
+      "self": 1.6964222290000002,
+      "cumulative": 1.6964222290000002
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v056_sparse_legalization/conic.py",
+      "line": 11,
+      "function": "repair",
+      "calls": 17,
+      "self": 0.23398895600000003,
+      "cumulative": 1.6483913090000002
+    },
+    {
+      "file": "/usr/lib/python3.10/threading.py",
+      "line": 288,
+      "function": "wait",
+      "calls": 23,
+      "self": 0.000150889,
+      "cumulative": 0.8756182060000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'acquire' of '_thread.lock' objects>",
+      "calls": 86,
+      "self": 0.875613995,
+      "cumulative": 0.875613995
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'extend' of 'list' objects>",
+      "calls": 12432,
+      "self": 0.004814783,
+      "cumulative": 0.8739667240000001
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v059_compiled_pipeline/legalize.py",
+      "line": 101,
+      "function": "<genexpr>",
+      "calls": 20,
+      "self": 3.1e-05,
+      "cumulative": 0.866294839
+    },
+    {
+      "file": "/usr/lib/python3.10/concurrent/futures/_base.py",
+      "line": 614,
+      "function": "result_iterator",
+      "calls": 12,
+      "self": 5.8537000000000006e-05,
+      "cumulative": 0.866263839
+    },
+    {
+      "file": "/usr/lib/python3.10/concurrent/futures/_base.py",
+      "line": 316,
+      "function": "_result_or_cancel",
+      "calls": 8,
+      "self": 2.3053e-05,
+      "cumulative": 0.866198648
+    },
+    {
+      "file": "/usr/lib/python3.10/concurrent/futures/_base.py",
+      "line": 430,
+      "function": "result",
+      "calls": 8,
+      "self": 8.6709e-05,
+      "cumulative": 0.8661313340000001
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/neighborhood.py",
+      "line": 210,
+      "function": "refine",
+      "calls": 11,
+      "self": 0.009140647,
+      "cumulative": 0.816445057
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v048_exact_geometry/geometry.py",
+      "line": 300,
+      "function": "refine_exact",
+      "calls": 12,
+      "self": 0.0051683020000000005,
+      "cumulative": 0.6930778830000001
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/neighborhood.py",
+      "line": 45,
+      "function": "neighborhood",
+      "calls": 19,
+      "self": 0.13291428300000002,
+      "cumulative": 0.671651718
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v059_compiled_pipeline/continuous.py",
+      "line": 137,
+      "function": "optimize",
+      "calls": 12,
+      "self": 0.004363688,
+      "cumulative": 0.671166648
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_minimize.py",
+      "line": 51,
+      "function": "minimize",
+      "calls": 36,
+      "self": 0.001717449,
+      "cumulative": 0.664841451
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v048_exact_geometry/geometry.py",
+      "line": 119,
+      "function": "_optimize",
+      "calls": 12,
+      "self": 0.079675824,
+      "cumulative": 0.648762825
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_lbfgsb_py.py",
+      "line": 212,
+      "function": "_minimize_lbfgsb",
+      "calls": 36,
+      "self": 0.238328803,
+      "cumulative": 0.642282953
+    },
+    {
+      "file": "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py",
+      "line": 1514,
+      "function": "_wrapped_call_impl",
+      "calls": 12,
+      "self": 5.4837000000000004e-05,
+      "cumulative": 0.49864953900000003
+    },
+    {
+      "file": "/usr/local/lib/python3.10/dist-packages/torch/nn/modules/module.py",
+      "line": 1520,
+      "function": "_call_impl",
+      "calls": 12,
+      "self": 0.498574204,
+      "cumulative": 0.49859470200000006
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v053_compiled_contacts/position.py",
+      "line": 148,
+      "function": "polish",
+      "calls": 12,
+      "self": 0.051203439,
+      "cumulative": 0.48994836300000005
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method numpy.core._multiarray_umath.implement_array_function>",
+      "calls": 85579,
+      "self": 0.064819289,
+      "cumulative": 0.477769745
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_differentiable_functions.py",
+      "line": 282,
+      "function": "fun_and_grad",
+      "calls": 4433,
+      "self": 0.008585711000000001,
+      "cumulative": 0.37069316500000005
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_optimize.py",
+      "line": 68,
+      "function": "_compute_if_needed",
+      "calls": 8866,
+      "self": 0.034930574,
+      "cumulative": 0.244669936
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_differentiable_functions.py",
+      "line": 249,
+      "function": "_update_fun",
+      "calls": 4469,
+      "self": 0.0025856990000000003,
+      "cumulative": 0.24352292900000003
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_differentiable_functions.py",
+      "line": 154,
+      "function": "update_fun",
+      "calls": 4433,
+      "self": 0.002262624,
+      "cumulative": 0.24093723
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_differentiable_functions.py",
+      "line": 132,
+      "function": "fun_wrapped",
+      "calls": 4433,
+      "self": 0.010152208000000001,
+      "cumulative": 0.238674606
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v053_compiled_contacts/position.py",
+      "line": 16,
+      "function": "_position_program",
+      "calls": 29,
+      "self": 0.050303851000000004,
+      "cumulative": 0.233187672
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_optimize.py",
+      "line": 75,
+      "function": "__call__",
+      "calls": 4433,
+      "self": 0.0036422280000000004,
+      "cumulative": 0.215158126
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/sparse/_compressed.py",
+      "line": 25,
+      "function": "__init__",
+      "calls": 1143,
+      "self": 0.008147476,
+      "cumulative": 0.21082436400000001
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/neighborhood.py",
+      "line": 88,
+      "function": "<dictcomp>",
+      "calls": 19,
+      "self": 0.203709509,
+      "cumulative": 0.203709509
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/geometry.py",
+      "line": 6,
+      "function": "shared_shapes",
+      "calls": 35,
+      "self": 0.006384549000000001,
+      "cumulative": 0.19478968500000002
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/geometry.py",
+      "line": 19,
+      "function": "assign",
+      "calls": 2234,
+      "self": 0.055451193,
+      "cumulative": 0.184509172
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v059_compiled_pipeline/continuous.py",
+      "line": 8,
+      "function": "energy",
+      "calls": 4433,
+      "self": 0.153263815,
+      "cumulative": 0.15571970300000001
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v056_sparse_legalization/conic.py",
+      "line": 57,
+      "function": "prefer",
+      "calls": 4274,
+      "self": 0.052978439,
+      "cumulative": 0.13593791700000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'reduce' of 'numpy.ufunc' objects>",
+      "calls": 44655,
+      "self": 0.12121619,
+      "cumulative": 0.12121619
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/sparse/_coo.py",
+      "line": 132,
+      "function": "__init__",
+      "calls": 295,
+      "self": 0.003890676,
+      "cumulative": 0.10383365800000001
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/polish.py",
+      "line": 14,
+      "function": "primitives",
+      "calls": 239,
+      "self": 0.012259742,
+      "cumulative": 0.07747751
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/numpy/core/fromnumeric.py",
+      "line": 69,
+      "function": "_wrapreduction",
+      "calls": 20695,
+      "self": 0.029445031000000003,
+      "cumulative": 0.076922714
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/proxy.py",
+      "line": 42,
+      "function": "references",
+      "calls": 35,
+      "self": 0.000732874,
+      "cumulative": 0.075798273
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v048_exact_geometry/geometry.py",
+      "line": 40,
+      "function": "matrix",
+      "calls": 12,
+      "self": 0.036146011000000006,
+      "cumulative": 0.07530476900000001
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_differentiable_functions.py",
+      "line": 254,
+      "function": "_update_grad",
+      "calls": 4469,
+      "self": 0.0025602840000000003,
+      "cumulative": 0.07346899100000001
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/sparse/_base.py",
+      "line": 1269,
+      "function": "_get_index_dtype",
+      "calls": 2941,
+      "self": 0.007261940000000001,
+      "cumulative": 0.07293842
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v053_compiled_contacts/position.py",
+      "line": 37,
+      "function": "row",
+      "calls": 26527,
+      "self": 0.051201423,
+      "cumulative": 0.07176895500000001
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_differentiable_functions.py",
+      "line": 166,
+      "function": "update_grad",
+      "calls": 4433,
+      "self": 0.0030042610000000003,
+      "cumulative": 0.070908707
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_differentiable_functions.py",
+      "line": 162,
+      "function": "grad_wrapped",
+      "calls": 4433,
+      "self": 0.007639155000000001,
+      "cumulative": 0.06790444600000001
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'append' of 'list' objects>",
+      "calls": 962697,
+      "self": 0.06434351,
+      "cumulative": 0.06434351
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/sparse/_sputils.py",
+      "line": 147,
+      "function": "get_index_dtype",
+      "calls": 3018,
+      "self": 0.021082352000000002,
+      "cumulative": 0.064333758
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/kernels.py",
+      "line": 31,
+      "function": "__init__",
+      "calls": 175,
+      "self": 0.026695994,
+      "cumulative": 0.059158259000000005
+    },
+    {
+      "file": "<__array_function__ internals>",
+      "line": 177,
+      "function": "ix_",
+      "calls": 4362,
+      "self": 0.003438153,
+      "cumulative": 0.058154656000000006
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/proxy.py",
+      "line": 12,
+      "function": "features",
+      "calls": 70,
+      "self": 0.009918714,
+      "cumulative": 0.057551079000000005
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/sparse/_base.py",
+      "line": 343,
+      "function": "asformat",
+      "calls": 353,
+      "self": 0.000756358,
+      "cumulative": 0.054921588
+    },
+    {
+      "file": "<__array_function__ internals>",
+      "line": 177,
+      "function": "clip",
+      "calls": 2452,
+      "self": 0.002001966,
+      "cumulative": 0.053417806000000005
+    },
+    {
+      "file": "<__array_function__ internals>",
+      "line": 177,
+      "function": "mean",
+      "calls": 4678,
+      "self": 0.0035358340000000003,
+      "cumulative": 0.052457430000000006
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/kernels.py",
+      "line": 50,
+      "function": "wire",
+      "calls": 360,
+      "self": 0.028162676,
+      "cumulative": 0.051599530000000005
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/numpy/lib/index_tricks.py",
+      "line": 35,
+      "function": "ix_",
+      "calls": 4362,
+      "self": 0.021496701,
+      "cumulative": 0.05149194
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/numpy/core/fromnumeric.py",
+      "line": 51,
+      "function": "_wrapfunc",
+      "calls": 5090,
+      "self": 0.004407289,
+      "cumulative": 0.051200013
+    },
+    {
+      "file": "<__array_function__ internals>",
+      "line": 177,
+      "function": "all",
+      "calls": 8902,
+      "self": 0.006030757,
+      "cumulative": 0.051050213000000004
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method numpy.asarray>",
+      "calls": 49689,
+      "self": 0.049632456000000005,
+      "cumulative": 0.049693058000000005
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v048_exact_geometry/sweep.py",
+      "line": 101,
+      "function": "sweep",
+      "calls": 12,
+      "self": 0.0012334560000000002,
+      "cumulative": 0.049178074
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/sparse/_base.py",
+      "line": 505,
+      "function": "_mul_dispatch",
+      "calls": 169,
+      "self": 0.000646787,
+      "cumulative": 0.047067769
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/sparse/_base.py",
+      "line": 620,
+      "function": "__matmul__",
+      "calls": 150,
+      "self": 0.000234111,
+      "cumulative": 0.046815178000000006
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/numpy/core/fromnumeric.py",
+      "line": 2111,
+      "function": "clip",
+      "calls": 2452,
+      "self": 0.002468437,
+      "cumulative": 0.045706840000000006
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/proxy.py",
+      "line": 29,
+      "function": "wire_reference",
+      "calls": 35,
+      "self": 0.0011133360000000001,
+      "cumulative": 0.045548952000000004
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/numpy/core/fromnumeric.py",
+      "line": 3345,
+      "function": "mean",
+      "calls": 4678,
+      "self": 0.005846405000000001,
+      "cumulative": 0.045009624000000005
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method numpy.array>",
+      "calls": 26889,
+      "self": 0.043206089,
+      "cumulative": 0.043206089
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/sparse/_compressed.py",
+      "line": 506,
+      "function": "_mul_sparse_matrix",
+      "calls": 75,
+      "self": 0.001071397,
+      "cumulative": 0.042305067
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/polish.py",
+      "line": 30,
+      "function": "contact_tree",
+      "calls": 36,
+      "self": 0.022342648,
+      "cumulative": 0.042251567000000004
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/sparse/_compressed.py",
+      "line": 135,
+      "function": "check_format",
+      "calls": 1143,
+      "self": 0.01248194,
+      "cumulative": 0.042088445
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/numpy/core/_methods.py",
+      "line": 164,
+      "function": "_mean",
+      "calls": 4818,
+      "self": 0.016545762000000002,
+      "cumulative": 0.040511178
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/numpy/core/fromnumeric.py",
+      "line": 2432,
+      "function": "all",
+      "calls": 8902,
+      "self": 0.007255837,
+      "cumulative": 0.038814633
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/output.py",
+      "line": 6,
+      "function": "decode",
+      "calls": 12,
+      "self": 0.015505659000000001,
+      "cumulative": 0.038184692
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v053_compiled_contacts/kernels.py",
+      "line": 28,
+      "function": "contact_tree",
+      "calls": 75,
+      "self": 0.010652236,
+      "cumulative": 0.036895037000000006
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/numpy/core/_methods.py",
+      "line": 127,
+      "function": "_clip",
+      "calls": 2452,
+      "self": 0.006298818,
+      "cumulative": 0.036636071
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/optimize/_optimize.py",
+      "line": 80,
+      "function": "derivative",
+      "calls": 4433,
+      "self": 0.0032900840000000004,
+      "cumulative": 0.036444122
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'clip' of 'numpy.generic' objects>",
+      "calls": 2246,
+      "self": 0.0031073480000000002,
+      "cumulative": 0.035754122
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/kernels.py",
+      "line": 79,
+      "function": "separation_pairs",
+      "calls": 77,
+      "self": 0.015832552,
+      "cumulative": 0.035136717000000005
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/scanline.py",
+      "line": 20,
+      "function": "greedy",
+      "calls": 14,
+      "self": 0.034980614,
+      "cumulative": 0.035023373000000003
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v048_exact_geometry/geometry.py",
+      "line": 68,
+      "function": "separation",
+      "calls": 12,
+      "self": 0.011589895000000001,
+      "cumulative": 0.034897623
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/input.py",
+      "line": 9,
+      "function": "encode",
+      "calls": 12,
+      "self": 0.016062196,
+      "cumulative": 0.034458648
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<method 'all' of 'numpy.ndarray' objects>",
+      "calls": 7578,
+      "self": 0.004008763,
+      "cumulative": 0.034090486
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/scipy/sparse/_coo.py",
+      "line": 338,
+      "function": "tocsc",
+      "calls": 208,
+      "self": 0.0025430870000000003,
+      "cumulative": 0.034064614
+    },
+    {
+      "file": "<__array_function__ internals>",
+      "line": 177,
+      "function": "amax",
+      "calls": 5212,
+      "self": 0.00433021,
+      "cumulative": 0.033816069000000004
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/contact_repair.py",
+      "line": 27,
+      "function": "repair_group_contacts",
+      "calls": 12,
+      "self": 0.0077512020000000004,
+      "cumulative": 0.031543981
+    },
+    {
+      "file": "<__array_function__ internals>",
+      "line": 177,
+      "function": "unique",
+      "calls": 489,
+      "self": 0.0006154670000000001,
+      "cumulative": 0.030867923000000002
+    },
+    {
+      "file": "<__array_function__ internals>",
+      "line": 177,
+      "function": "array_equal",
+      "calls": 4457,
+      "self": 0.0030401160000000003,
+      "cumulative": 0.030382988000000003
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/numpy/core/_methods.py",
+      "line": 61,
+      "function": "_all",
+      "calls": 7578,
+      "self": 0.0032416550000000004,
+      "cumulative": 0.030081723
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v049_timed_contact_repair/repair.py",
+      "line": 56,
+      "function": "_connected",
+      "calls": 24,
+      "self": 0.001603052,
+      "cumulative": 0.029619745000000003
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/numpy/lib/arraysetops.py",
+      "line": 138,
+      "function": "unique",
+      "calls": 489,
+      "self": 0.001348597,
+      "cumulative": 0.029449944000000002
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/ml/initial_placement/experiments/versions/v020_refined_reference/neighborhood.py",
+      "line": 19,
+      "function": "wire_plane",
+      "calls": 26,
+      "self": 0.007688525000000001,
+      "cumulative": 0.029171347
+    },
+    {
+      "file": "<__array_function__ internals>",
+      "line": 177,
+      "function": "amin",
+      "calls": 5212,
+      "self": 0.003795773,
+      "cumulative": 0.029087252
+    },
+    {
+      "file": "<__array_function__ internals>",
+      "line": 177,
+      "function": "ndim",
+      "calls": 6229,
+      "self": 0.004429036,
+      "cumulative": 0.028339415000000003
+    },
+    {
+      "file": "<__array_function__ internals>",
+      "line": 177,
+      "function": "atleast_1d",
+      "calls": 9133,
+      "self": 0.005628433,
+      "cumulative": 0.026017898
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/numpy/core/fromnumeric.py",
+      "line": 2703,
+      "function": "amax",
+      "calls": 5212,
+      "self": 0.00512998,
+      "cumulative": 0.025724937000000003
+    },
+    {
+      "file": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/numpy/lib/arraysetops.py",
+      "line": 323,
+      "function": "_unique1d",
+      "calls": 489,
+      "self": 0.006773401,
+      "cumulative": 0.025706182
+    }
+  ],
+  "raw_sha256": "f8c00d38dd533f9796c7d7af065667dca87c5caa6402e14b8886f8d47527a42e",
+  "source_server_path": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/model_test/target35/runs/profile.json",
+  "rows": [
+    {"group":"e2e9e6812e55752a:2","blocks":21,"seconds":0.22275841142982244,"diagnostics":{"geometry_seconds":0.02923653367906809,"qp_seconds":0.01611751038581133,"qp_calls":2,"shape_modes":0,"shape_seconds":0.0,"exact":{"seconds":0.010804431512951851,"statuses":["Solved"],"accepted":1},"sweep_seconds":0.0012727892026305199,"repair":{"seconds":0.0006173988804221153,"targets":0,"evaluated":0,"moves":0,"soft_before":4,"soft_after":4,"timed_bound":null},"fallback":false,"ecbl":{"trials":0,"feasible":0,"soft_improvements":0,"accepted":false,"reason":"no_target","seconds":0.0005602538585662842},"legalize_seconds":0.19233883824199438,"initialization_seconds":21.06877719797194}},
+    {"group":"de7fa580dc8ef8f4:16","blocks":29,"seconds":0.3569473950192332,"diagnostics":{"geometry_seconds":0.060407998971641064,"qp_seconds":0.019340558908879757,"qp_calls":2,"shape_modes":2,"shape_seconds":0.02121665608137846,"exact":{"seconds":0.01582418382167816,"statuses":["Solved"],"accepted":1},"sweep_seconds":0.0021811984479427338,"repair":{"seconds":0.0012885918840765953,"targets":0,"evaluated":0,"moves":0,"soft_before":6,"soft_after":6,"timed_bound":null},"fallback":false,"ecbl":{"trials":0,"feasible":0,"soft_improvements":0,"accepted":false,"reason":"no_target","seconds":0.000995507463812828},"legalize_seconds":0.29481678549200296,"initialization_seconds":21.06877719797194}},
+    {"group":"f64ebdc632280dbf:11","blocks":40,"seconds":0.8162565687671304,"diagnostics":{"geometry_seconds":0.07495692558586597,"qp_seconds":0.024507413618266582,"qp_calls":3,"shape_modes":2,"shape_seconds":0.02975455205887556,"exact":{"seconds":0.017885549925267696,"statuses":["Solved"],"accepted":1},"sweep_seconds":0.0015400201082229614,"repair":{"seconds":0.000788496807217598,"targets":0,"evaluated":0,"moves":0,"soft_before":4,"soft_after":4,"timed_bound":null},"fallback":false,"ecbl":{"trials":0,"feasible":0,"soft_improvements":0,"accepted":false,"reason":"no_target","seconds":0.000611371360719204},"legalize_seconds":0.7400418044999242,"initialization_seconds":21.06877719797194}},
+    {"group":"ffbbe76098a7e14a:1","blocks":50,"seconds":0.19408208597451448,"diagnostics":{"geometry_seconds":0.09797610621899366,"qp_seconds":0.02973179053515196,"qp_calls":3,"shape_modes":1,"shape_seconds":0.04055912885814905,"exact":{"seconds":0.024383721873164177,"statuses":["Solved"],"accepted":1},"sweep_seconds":0.0018177125602960587,"repair":{"seconds":0.0009329989552497864,"targets":0,"evaluated":0,"moves":0,"soft_before":5,"soft_after":5,"timed_bound":null},"fallback":false,"ecbl":{"trials":0,"feasible":0,"soft_improvements":0,"accepted":false,"reason":"no_target","seconds":0.0007938453927636147},"legalize_seconds":0.09465359803289175,"initialization_seconds":21.06877719797194}},
+    {"group":"a37e4e8a03ad3025:7","blocks":60,"seconds":0.22794653940945864,"diagnostics":{"geometry_seconds":0.11420448124408722,"qp_seconds":0.03487833309918642,"qp_calls":3,"shape_modes":2,"shape_seconds":0.04580632783472538,"exact":{"seconds":0.029073571786284447,"statuses":["Solved"],"accepted":1},"sweep_seconds":0.0024736402556300163,"repair":{"seconds":0.001374698244035244,"targets":0,"evaluated":0,"moves":0,"soft_before":6,"soft_after":6,"timed_bound":null},"fallback":false,"ecbl":{"trials":0,"feasible":0,"soft_improvements":0,"accepted":false,"reason":"no_target","seconds":0.001112883910536766},"legalize_seconds":0.11195525620132685,"initialization_seconds":21.06877719797194}},
+    {"group":"ee57b2e5ab5ed432:13","blocks":70,"seconds":0.8231797842308879,"diagnostics":{"geometry_seconds":0.15966387651860714,"qp_seconds":0.04676908906549215,"qp_calls":2,"shape_modes":2,"shape_seconds":0.06529991328716278,"exact":{"seconds":0.0412472290918231,"statuses":["Solved"],"accepted":1},"sweep_seconds":0.0034759407863020897,"repair":{"seconds":0.0020348215475678444,"targets":0,"evaluated":0,"moves":0,"soft_before":2,"soft_after":2,"timed_bound":null},"fallback":false,"ecbl":{"trials":0,"feasible":0,"soft_improvements":0,"accepted":false,"reason":"no_target","seconds":0.0016500242054462433},"legalize_seconds":0.6610478479415178,"initialization_seconds":21.06877719797194}},
+    {"group":"d17208012afe4417:12","blocks":80,"seconds":0.5145023744553328,"diagnostics":{"geometry_seconds":0.3111335542052984,"qp_seconds":0.045335255563259125,"qp_calls":2,"shape_modes":1,"shape_seconds":0.1996901100501418,"exact":{"seconds":0.05814279615879059,"statuses":["Solved"],"accepted":1},"sweep_seconds":0.004580982029438019,"repair":{"seconds":0.002382817678153515,"targets":0,"evaluated":0,"moves":0,"soft_before":5,"soft_after":5,"timed_bound":null},"fallback":false,"ecbl":{"trials":0,"feasible":0,"soft_improvements":0,"accepted":false,"reason":"no_target","seconds":0.002040022984147072},"legalize_seconds":0.2003813637420535,"initialization_seconds":21.06877719797194}},
+    {"group":"ea6eeb09ef3f11f8:17","blocks":90,"seconds":0.44902516156435013,"diagnostics":{"geometry_seconds":0.19565936271101236,"qp_seconds":0.05039878934621811,"qp_calls":2,"shape_modes":2,"shape_seconds":0.0735196927562356,"exact":{"seconds":0.0645691379904747,"statuses":["Solved"],"accepted":1},"sweep_seconds":0.003998834639787674,"repair":{"seconds":0.0020987913012504578,"targets":0,"evaluated":0,"moves":0,"soft_before":2,"soft_after":2,"timed_bound":null},"fallback":false,"ecbl":{"trials":0,"feasible":0,"soft_improvements":0,"accepted":false,"reason":"no_target","seconds":0.0018156105652451515},"legalize_seconds":0.2506227642297745,"initialization_seconds":21.06877719797194}},
+    {"group":"e360103701ec50b1:7","blocks":101,"seconds":0.4837946770712733,"diagnostics":{"geometry_seconds":0.2100449251011014,"qp_seconds":0.05664742924273014,"qp_calls":2,"shape_modes":2,"shape_seconds":0.07245453726500273,"exact":{"seconds":0.07117654383182526,"statuses":["Solved"],"accepted":1},"sweep_seconds":0.005626246333122253,"repair":{"seconds":0.002913612872362137,"targets":0,"evaluated":0,"moves":0,"soft_before":4,"soft_after":4,"timed_bound":null},"fallback":false,"ecbl":{"trials":0,"feasible":0,"soft_improvements":0,"accepted":false,"reason":"no_target","seconds":0.002479471266269684},"legalize_seconds":0.2702641626819968,"initialization_seconds":21.06877719797194}},
+    {"group":"f6cf8c38b10ada90:44","blocks":110,"seconds":0.5960426423698664,"diagnostics":{"geometry_seconds":0.25754878856241703,"qp_seconds":0.06178391445428133,"qp_calls":2,"shape_modes":2,"shape_seconds":0.08272324595600367,"exact":{"seconds":0.10138057824224234,"statuses":["Solved"],"accepted":1},"sweep_seconds":0.00687794666737318,"repair":{"seconds":0.0033725108951330185,"targets":0,"evaluated":0,"moves":0,"soft_before":2,"soft_after":2,"timed_bound":null},"fallback":false,"ecbl":{"trials":0,"feasible":0,"soft_improvements":0,"accepted":false,"reason":"no_target","seconds":0.0029327012598514557},"legalize_seconds":0.3343852451071143,"initialization_seconds":21.06877719797194}},
+    {"group":"e650752d9e7dfbc4:3","blocks":115,"seconds":0.7753624198958278,"diagnostics":{"geometry_seconds":0.3121894272044301,"qp_seconds":0.06664921715855598,"qp_calls":1,"shape_modes":1,"shape_seconds":0.09541121032088995,"exact":{"seconds":0.13693345710635185,"statuses":["AlmostSolved"],"accepted":1},"sweep_seconds":0.008271530270576477,"repair":{"seconds":0.003207210451364517,"targets":0,"evaluated":0,"moves":0,"soft_before":4,"soft_after":4,"timed_bound":null},"fallback":false,"ecbl":{"trials":0,"feasible":0,"soft_improvements":0,"accepted":false,"reason":"no_target","seconds":0.0029562339186668396},"legalize_seconds":0.45877456571906805,"initialization_seconds":21.06877719797194}},
+    {"group":"f4481a3f3dd4177c:5","blocks":120,"seconds":0.6781909689307213,"diagnostics":{"geometry_seconds":0.2896637162193656,"qp_seconds":0.06732198968529701,"qp_calls":2,"shape_modes":2,"shape_seconds":0.08995997626334429,"exact":{"seconds":0.1216229060664773,"statuses":["AlmostSolved"],"accepted":1},"sweep_seconds":0.0071308426558971405,"repair":{"seconds":0.002268844284117222,"targets":0,"evaluated":0,"moves":0,"soft_before":5,"soft_after":5,"timed_bound":null},"fallback":false,"ecbl":{"trials":0,"feasible":0,"soft_improvements":0,"accepted":false,"reason":"no_target","seconds":0.0021513989195227623},"legalize_seconds":0.3852379424497485,"initialization_seconds":21.06877719797194}}
+  ]
+}

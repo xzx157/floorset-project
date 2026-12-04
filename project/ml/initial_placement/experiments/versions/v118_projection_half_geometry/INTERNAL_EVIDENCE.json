@@ -1,0 +1,45 @@
+{
+  "version": "v118_projection_half_geometry",
+  "scope": "All complete internal phases retained; not official public scores",
+  "records": [
+    {
+      "experiment": "fresh120_uniform",
+      "cases": 120,
+      "summary": {
+        "seconds": 44.26905020978302,
+        "local": 1.2223475264484158,
+        "timed_proxy": 0.9263838150082612,
+        "layout_ratio": 1.0399555590958005,
+        "eligible": true
+      },
+      "source_sha256": "c673e0a741709f0ac9634610d86be0c8a289a6ec8159e3c86181ac680d2211bb",
+      "evidence": "project/model_test/target35/internal_evidence/fresh120_uniform.json"
+    },
+    {
+      "experiment": "geometry_screen",
+      "cases": 36,
+      "summary": {
+        "seconds": 11.515794172883034,
+        "local": 1.159292486394984,
+        "timed_proxy": 0.8328997947198737,
+        "layout_ratio": 1.0099943332779207,
+        "eligible": true
+      },
+      "source_sha256": "64a5fc8b00525ec2341172273953c4dcfcfc632a0e8f1c891dfe7ace4117fd62",
+      "evidence": "project/model_test/target35/internal_evidence/geometry_screen.json"
+    },
+    {
+      "experiment": "qp120_replay",
+      "cases": 120,
+      "summary": {
+        "seconds": 45.345755140297115,
+        "local": 1.2378938353798983,
+        "timed_proxy": 0.9419636987439327,
+        "layout_ratio": 1.0542281918185106,
+        "eligible": false
+      },
+      "source_sha256": "d63b6f988e9f3e818078f4ce6dd50c6f93d904b423bbc02bda702262804e6f31",
+      "evidence": "project/model_test/target35/internal_evidence/qp120_replay.json"
+    }
+  ]
+}

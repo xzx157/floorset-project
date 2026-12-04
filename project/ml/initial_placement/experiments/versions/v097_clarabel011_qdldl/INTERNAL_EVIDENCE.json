@@ -1,0 +1,19 @@
+{
+  "version": "v097_clarabel011_qdldl",
+  "scope": "All complete internal phases retained; not official public scores",
+  "records": [
+    {
+      "experiment": "backend_screen",
+      "cases": 36,
+      "summary": {
+        "seconds": 16.697412827052176,
+        "local": 1.1587980627745267,
+        "timed_proxy": 0.8488667062444583,
+        "layout_ratio": 1.009333509440088,
+        "eligible": true
+      },
+      "source_sha256": "6767c12cdd5dc7baa24eb5e852410220050d509864b492ce88ffada98c1d1cbd",
+      "evidence": "project/model_test/target35/internal_evidence/backend_screen.json"
+    }
+  ]
+}

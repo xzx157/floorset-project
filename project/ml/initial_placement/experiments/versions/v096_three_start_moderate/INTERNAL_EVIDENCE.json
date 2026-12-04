@@ -1,0 +1,19 @@
+{
+  "version": "v096_three_start_moderate",
+  "scope": "All complete internal phases retained; not official public scores",
+  "records": [
+    {
+      "experiment": "iteration_screen",
+      "cases": 36,
+      "summary": {
+        "seconds": 18.253264945931733,
+        "local": 1.1550917370185116,
+        "timed_proxy": 0.8706403904778045,
+        "layout_ratio": 1.0060966256335144,
+        "eligible": true
+      },
+      "source_sha256": "b80ce1c0352f8c150cafdb563edc8228a5482833f7043e7cb516f4111562c92b",
+      "evidence": "project/model_test/target35/internal_evidence/iteration_screen.json"
+    }
+  ]
+}

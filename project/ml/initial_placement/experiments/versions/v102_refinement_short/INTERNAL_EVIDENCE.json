@@ -1,0 +1,19 @@
+{
+  "version": "v102_refinement_short",
+  "scope": "All complete internal phases retained; not official public scores",
+  "records": [
+    {
+      "experiment": "projection_screen",
+      "cases": 36,
+      "summary": {
+        "seconds": 15.550025054253638,
+        "local": 1.1578753684361494,
+        "timed_proxy": 0.8379425444363147,
+        "layout_ratio": 1.0087587619685179,
+        "eligible": true
+      },
+      "source_sha256": "c00317613f892e1eb50078e74a02a9a14e253b52823b55d68e12f3a84b46ed78",
+      "evidence": "project/model_test/target35/internal_evidence/projection_screen.json"
+    }
+  ]
+}

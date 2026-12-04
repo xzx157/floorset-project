@@ -18,3 +18,8 @@ acceleration/a100/*/partial.json
 loop_opt/a100/*/partial.json
 
 loop_opt/**/*.log
+
+target35/**/*.log
+target35/a100/*/partial.json
+
+target35/internal_evidence/*.partial.json

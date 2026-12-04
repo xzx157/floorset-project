@@ -1,0 +1,19 @@
+{
+  "version": "v117_projection_no_shapes",
+  "scope": "All complete internal phases retained; not official public scores",
+  "records": [
+    {
+      "experiment": "geometry_screen",
+      "cases": 36,
+      "summary": {
+        "seconds": 11.13490276131779,
+        "local": 1.1712553456763677,
+        "timed_proxy": 0.8408948760145659,
+        "layout_ratio": 1.0204165694485103,
+        "eligible": true
+      },
+      "source_sha256": "64a5fc8b00525ec2341172273953c4dcfcfc632a0e8f1c891dfe7ace4117fd62",
+      "evidence": "project/model_test/target35/internal_evidence/geometry_screen.json"
+    }
+  ]
+}

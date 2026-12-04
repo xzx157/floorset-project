@@ -1,0 +1,50 @@
+{
+  "version": "v124_projection_full_qp",
+  "candidates": {
+    "candidate_v124": "v124_projection_full_qp"
+  },
+  "quality_anchor": "v057_preserved_refinement",
+  "prior_recommendation": "v073_official_short",
+  "target_solve_seconds": 35.0,
+  "maximum_layout_ratio": 1.05,
+  "primary_scale": 0.26102306306451606,
+  "no_training": true,
+  "selected_before_any_public_run": true,
+  "internal_source_sha256": {
+    "fresh120_uniform": "c673e0a741709f0ac9634610d86be0c8a289a6ec8159e3c86181ac680d2211bb",
+    "qp120_replay": "d63b6f988e9f3e818078f4ce6dd50c6f93d904b423bbc02bda702262804e6f31",
+    "independent72": "3b3d05033583a81d91f95e73044dc989f327771019e8d6b8ca2b892fd50705b2"
+  },
+  "independent72_summary": {
+    "v057_preserved_refinement": {
+      "seconds": 54.574668048880994,
+      "local": 1.1494468408506646,
+      "timed_proxy": 0.9455429477189357,
+      "layout_ratio": 1.0,
+      "eligible": false
+    },
+    "v073_official_short": {
+      "seconds": 39.15589190181345,
+      "local": 1.1536439919974757,
+      "timed_proxy": 0.8883374495062021,
+      "layout_ratio": 1.003651453027358,
+      "eligible": true
+    },
+    "v123_projection_guarded_qp": {
+      "seconds": 25.777783105149865,
+      "local": 1.190063281454179,
+      "timed_proxy": 0.8780241203886767,
+      "layout_ratio": 1.0353356407273742,
+      "eligible": true
+    },
+    "v124_projection_full_qp": {
+      "seconds": 25.12404466420412,
+      "local": 1.1739518454386504,
+      "timed_proxy": 0.8592244626678284,
+      "layout_ratio": 1.021318954228323,
+      "eligible": true
+    }
+  },
+  "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+  "protocol": "Three complete public100 rounds, fully rotated3 variants, fresh processes, all trials retained. Accept candidate only if mean full solve<=35s, fixed v57 weighted R1 layout mean<=1.05, and primary time-inclusive cost below matched v73 and v57. Hard-feasible, nonnegative, original size and original rescore consistency required."
+}

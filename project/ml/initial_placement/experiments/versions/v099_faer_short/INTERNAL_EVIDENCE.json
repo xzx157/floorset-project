@@ -1,0 +1,19 @@
+{
+  "version": "v099_faer_short",
+  "scope": "All complete internal phases retained; not official public scores",
+  "records": [
+    {
+      "experiment": "backend_screen",
+      "cases": 36,
+      "summary": {
+        "seconds": 61.29136038757861,
+        "local": 1.176621272994922,
+        "timed_proxy": 1.3716175658307614,
+        "layout_ratio": 1.0248578392600458,
+        "eligible": false
+      },
+      "source_sha256": "6767c12cdd5dc7baa24eb5e852410220050d509864b492ce88ffada98c1d1cbd",
+      "evidence": "project/model_test/target35/internal_evidence/backend_screen.json"
+    }
+  ]
+}
