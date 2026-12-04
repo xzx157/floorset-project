@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/bin/python",
+    "-B",
+    "project/model_test/speed_floor/internal.py",
+    "--versions",
+    "v057_preserved_refinement",
+    "v124_projection_full_qp",
+    "v126_direct_lbfgsb",
+    "--per-scale",
+    "3",
+    "--replay-report",
+    "project/model_test/target35/runs/independent72.json",
+    "--output",
+    "project/model_test/speed_floor/runs/operator_fp32.json"
+  ],
+  "returncode": 0,
+  "wall_seconds": 83.65905332565308,
+  "utc": "2026-12-04T08:32:26.801100+00:00",
+  "raw_sha256": "fc70b70b0a5be87ebdf53b8ec00a450a0bfc3461ea331d4f9cbc238da8563f20",
+  "source_server_path": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/model_test/speed_floor/runs/operator_fp32.exit.json"
+}

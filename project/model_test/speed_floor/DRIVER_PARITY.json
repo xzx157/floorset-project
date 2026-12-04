@@ -1,0 +1,26 @@
+{
+  "scope": "Synthetic ABI check only; not performance evidence",
+  "scipy": "1.11.4",
+  "numpy": "1.24.4",
+  "driver_sha256": "1f6c468acd615ac5c3c686f02e135eeb4276369fac5dae70e00b89053bb81140",
+  "rows": [
+    {
+      "variables": 5,
+      "iterations": 12,
+      "evaluations": 14,
+      "bitwise_equal": true
+    },
+    {
+      "variables": 30,
+      "iterations": 76,
+      "evaluations": 82,
+      "bitwise_equal": true
+    },
+    {
+      "variables": 120,
+      "iterations": 140,
+      "evaluations": 146,
+      "bitwise_equal": true
+    }
+  ]
+}

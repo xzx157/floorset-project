@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/bin/python",
+    "-B",
+    "project/model_test/speed_floor/cache_audit.py",
+    "--output",
+    "project/model_test/speed_floor/CACHE_AUDIT.json"
+  ],
+  "returncode": 0,
+  "wall_seconds": 47.129488945007324,
+  "utc": "2026-12-04T08:51:59.797402+00:00",
+  "raw_sha256": "1517ba6ddb7e6a5cf06b51134523809b4190041b43035d6566b8987a7c704db0",
+  "source_server_path": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/model_test/speed_floor/runs/cache_audit.exit.json"
+}

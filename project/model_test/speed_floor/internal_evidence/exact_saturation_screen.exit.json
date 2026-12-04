@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/bin/python",
+    "-B",
+    "project/model_test/speed_floor/internal.py",
+    "--versions",
+    "v126_direct_lbfgsb",
+    "v135_exact_saturation0",
+    "v137_exact_saturation03",
+    "--per-scale",
+    "3",
+    "--replay-report",
+    "project/model_test/target35/runs/independent72.json",
+    "--output",
+    "project/model_test/speed_floor/runs/exact_saturation_screen.json"
+  ],
+  "returncode": 0,
+  "wall_seconds": 67.82082080841064,
+  "utc": "2026-12-04T08:38:36.669093+00:00",
+  "raw_sha256": "b48944e2b3f69808aacfd9beb4974fe91cebeeedaf9211b6a801dd4cdbe4f317",
+  "source_server_path": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/model_test/speed_floor/runs/exact_saturation_screen.exit.json"
+}

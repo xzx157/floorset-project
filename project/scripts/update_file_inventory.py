@@ -7,6 +7,16 @@ ROOT = Path(__file__).resolve().parents[2]
 PROJECT = ROOT/'project'
 
 DESCRIPTIONS = {
+    'driver.py': '原L-BFGS-B内核的低开销反向通信驱动',
+    'cache.py': '第一阶段原生几何核的持久编译缓存',
+    'job.py': '单GPU后台任务、资源日志与明确退出状态',
+    'check_driver.py': '有界二次函数上的优化器ABI逐位对照',
+    'cache_audit.py': '首次缓存创建与后续新进程初始化审计',
+    'METHOD.md': '完整输入输出、算法实现与验收口径',
+    'DRIVER_PARITY.json': '优化器驱动的数值与迭代一致性记录',
+    'CACHE_AUDIT.json': '首次编译及后续缓存命中、构造耗时',
+    'INTERNAL_SELECTION_PLAN.json': '新内部样本排除清单与事前选型规则',
+    'SCIPY_LICENSE.txt': 'L-BFGS-B派生驱动保留的SciPy许可证',
     'README.md': '目录入口、文件级介绍与修改位置',
     'AGENTS.md': '版本保护、数据隔离和单GPU工作约定',
     '.gitignore': '数据、权重和完整输出的忽略规则',

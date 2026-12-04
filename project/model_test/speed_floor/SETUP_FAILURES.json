@@ -1,0 +1,47 @@
+{
+  "scope": "All incomplete setup/internal attempts; not official runtime evidence",
+  "attempts": [
+    {
+      "attempt": "initial profiler name",
+      "scope": "tool setup, before solver construction",
+      "error": "profile.py shadowed stdlib profile while importing cProfile",
+      "paired_cases": 0,
+      "resolution": "Renamed to profile_internal.py before execution"
+    },
+    {
+      "attempt": "operator_screen",
+      "scope": "initial six-variant internal attempt",
+      "error": "Process ended before first complete pair; exit status was not captured. Cause unknown.",
+      "paired_cases": 0,
+      "log_sha256": "4c318c8c7ea105b52a2c0ec72f9461940d76cfdd0f15fd90f2b5f475eb0650f9",
+      "resolution": "Retained log; reduced batch size and added durable parent exit/resource recording"
+    },
+    {
+      "attempt": "precision_screen",
+      "scope": "internal TF32/BF16 combined batch",
+      "error": "Child exit139 before first complete paired case; no native traceback, cause not established",
+      "paired_cases": 0,
+      "exit": {
+        "command": [
+          "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/bin/python",
+          "-B",
+          "project/model_test/speed_floor/internal.py",
+          "--versions",
+          "v126_direct_lbfgsb",
+          "v127_scoped_tf32",
+          "v128_scoped_bfloat16",
+          "--per-scale",
+          "3",
+          "--replay-report",
+          "project/model_test/target35/runs/independent72.json",
+          "--output",
+          "project/model_test/speed_floor/runs/precision_screen.json"
+        ],
+        "returncode": 139,
+        "wall_seconds": 31.331607580184937,
+        "utc": "2026-12-04T08:33:21.896230+00:00"
+      },
+      "resolution": "TF32 isolated successfully; direct FP16 tested separately but was slower; BF16 not adopted"
+    }
+  ]
+}

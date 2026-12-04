@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/bin/python",
+    "-B",
+    "project/model_test/speed_floor/internal.py",
+    "--versions",
+    "v142_single_quality17",
+    "v151_lbfgs_memory10",
+    "v152_lbfgs_memory5",
+    "--per-scale",
+    "3",
+    "--replay-report",
+    "project/model_test/target35/runs/independent72.json",
+    "--output",
+    "project/model_test/speed_floor/runs/lbfgs_memory_screen.json"
+  ],
+  "returncode": 0,
+  "wall_seconds": 62.87662410736084,
+  "utc": "2026-12-04T08:51:10.681024+00:00",
+  "raw_sha256": "58f988d8f49e174b6b6b2ce70141f5d6c8ca10cf46dd592a9b02ab3f38186d3c",
+  "source_server_path": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/model_test/speed_floor/runs/lbfgs_memory_screen.exit.json"
+}

@@ -1,4 +1,27 @@
-# 四方案A100统一测评
+# 测试与证据索引
+
+当前采用 **v156**，单A100三轮完整100题solve均值 **21.193秒**，比同批v124快36.24%；布局Cost相对固定v57增加4.09%≤5%，主时间情景Cost降低1.02%，900次全部原坐标重评分一致。[本轮完整报告](speed_floor/a100/speed_floor_20261204_165800/RESULTS.md) · [方法与复现](speed_floor/README.md)。
+
+## 当前文件介绍
+
+- `speed_floor/README.md`：本轮目标、环境、复现和完整文件级导航。
+- `speed_floor/METHOD.md`：输入输出、硬软约束和加速实现。
+- `speed_floor/SELECTION.json`：公开前唯一冻结候选及内部证据。
+- `speed_floor/INTERNAL_SELECTION_PLAN.json`：新内部样本排除和事前规则。
+- `speed_floor/INTERNAL_RESULTS.md`：2112次有效内部求解、全部失败及取舍。
+- `speed_floor/run_a100.py`：三方案完整轮换与冻结/监控。
+- `speed_floor/summarize.py`：900题公式与坐标证据独立复核。
+- `speed_floor/init_audit.py`：新进程初始化，另列于solve。
+- `speed_floor/cache_audit.py`：首次编译与后续缓存命中原记录。
+- `speed_floor/check_driver.py`：L-BFGS-B驱动ABI逐位对照。
+- `speed_floor/a100/speed_floor_20261204_165800/RESULTS.md`：当前全部结果、公式和敏感性。
+- 同批 `config.json`、`summary.json`、`comparison.json`、`per_case.csv`：冻结配置、全部运行、独立汇总及逐题数据。
+- 同批 `ADOPTION.json`、`FORMULA_TERMS.json`、`SOURCE_AUDIT.json`：采用条件、公式各项与源码对应。
+- 同批 `monitor.json`、`initialization.json`：资源监控和全部初始化原记录。
+
+以下为历史批次，各自保留当时路径、口径和结果，不与当前成绩混算。
+
+# 历史四方案A100统一测评
 
 本次仅比较hina单张A10080GB上的v020最终版与initial placement v048/v049/v050。各方案别名入口分别位于final_v020/、initial_v048/、initial_v049/、initial_v050/，原算法和共同checkpoint不修改。
 

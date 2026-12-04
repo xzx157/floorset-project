@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/bin/python",
+    "-B",
+    "project/model_test/speed_floor/internal.py",
+    "--versions",
+    "v126_direct_lbfgsb",
+    "v145_exact_gate06",
+    "v147_position_only",
+    "--per-scale",
+    "3",
+    "--replay-report",
+    "project/model_test/target35/runs/independent72.json",
+    "--output",
+    "project/model_test/speed_floor/runs/exact_gate_screen.json"
+  ],
+  "returncode": 0,
+  "wall_seconds": 62.74336528778076,
+  "utc": "2026-12-04T08:42:43.663769+00:00",
+  "raw_sha256": "84a7fc08814552cc9f39dfe75ea5863e8bf324701b743b6ae6142b0051f6b12c",
+  "source_server_path": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/model_test/speed_floor/runs/exact_gate_screen.exit.json"
+}

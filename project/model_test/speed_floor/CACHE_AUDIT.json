@@ -1,0 +1,190 @@
+{
+  "version": "v154_cached_kernels",
+  "scope": "No layouts or data; first trial may populate native cache; later trials fresh processes reusing disk cache, not clean-install measurements",
+  "cache_dir": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/cache/numba",
+  "rows": [
+    {
+      "constructor_seconds": 21.751730620861053,
+      "cache_stats": {
+        "v020_refined_reference.scanline.candidate_cost": {
+          "hits": 0,
+          "misses": 0
+        },
+        "v020_refined_reference.scanline.greedy": {
+          "hits": 0,
+          "misses": 1
+        },
+        "v048_exact_geometry.sweep._root": {
+          "hits": 0,
+          "misses": 0
+        },
+        "v048_exact_geometry.sweep._slide": {
+          "hits": 0,
+          "misses": 1
+        },
+        "v049_timed_contact_repair.repair._shortest": {
+          "hits": 0,
+          "misses": 1
+        },
+        "v052_compiled_geometry.kernels.reduce_pairs": {
+          "hits": 0,
+          "misses": 1
+        },
+        "v052_compiled_geometry.kernels.group_components": {
+          "hits": 0,
+          "misses": 1
+        },
+        "v052_compiled_geometry.kernels._valid": {
+          "hits": 0,
+          "misses": 1
+        },
+        "v053_compiled_contacts.kernels._mst": {
+          "hits": 0,
+          "misses": 1
+        },
+        "v053_compiled_contacts.kernels._prim": {
+          "hits": 0,
+          "misses": 1
+        },
+        "v053_compiled_contacts.kernels._scatter_vector": {
+          "hits": 0,
+          "misses": 1
+        },
+        "v053_compiled_contacts.kernels._scatter_matrix": {
+          "hits": 0,
+          "misses": 1
+        },
+        "v059_compiled_pipeline.continuous.energy": {
+          "hits": 0,
+          "misses": 1
+        }
+      },
+      "peak_allocated_bytes": 454841344,
+      "trial": 1,
+      "process_seconds": 25.261720505543053,
+      "stderr": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.\n  warnings.warn(\"Unable to import Axes3D. This may be due to multiple versions of \"\n/usr/local/lib/python3.10/dist-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()\n  return self.fget.__get__(instance, owner)()\n/usr/local/lib/python3.10/dist-packages/torch/jit/_recursive.py:312: UserWarning: 'norm' was found in ScriptModule constants,  but it is a non-constant submodule. Consider removing it.\n  warnings.warn(\n"
+    },
+    {
+      "constructor_seconds": 5.431079026311636,
+      "cache_stats": {
+        "v020_refined_reference.scanline.candidate_cost": {
+          "hits": 0,
+          "misses": 0
+        },
+        "v020_refined_reference.scanline.greedy": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v048_exact_geometry.sweep._root": {
+          "hits": 0,
+          "misses": 0
+        },
+        "v048_exact_geometry.sweep._slide": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v049_timed_contact_repair.repair._shortest": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v052_compiled_geometry.kernels.reduce_pairs": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v052_compiled_geometry.kernels.group_components": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v052_compiled_geometry.kernels._valid": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v053_compiled_contacts.kernels._mst": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v053_compiled_contacts.kernels._prim": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v053_compiled_contacts.kernels._scatter_vector": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v053_compiled_contacts.kernels._scatter_matrix": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v059_compiled_pipeline.continuous.energy": {
+          "hits": 1,
+          "misses": 0
+        }
+      },
+      "peak_allocated_bytes": 454841344,
+      "trial": 2,
+      "process_seconds": 8.778252115473151,
+      "stderr": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.\n  warnings.warn(\"Unable to import Axes3D. This may be due to multiple versions of \"\n/usr/local/lib/python3.10/dist-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()\n  return self.fget.__get__(instance, owner)()\n/usr/local/lib/python3.10/dist-packages/torch/jit/_recursive.py:312: UserWarning: 'norm' was found in ScriptModule constants,  but it is a non-constant submodule. Consider removing it.\n  warnings.warn(\n"
+    },
+    {
+      "constructor_seconds": 5.174386621452868,
+      "cache_stats": {
+        "v020_refined_reference.scanline.candidate_cost": {
+          "hits": 0,
+          "misses": 0
+        },
+        "v020_refined_reference.scanline.greedy": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v048_exact_geometry.sweep._root": {
+          "hits": 0,
+          "misses": 0
+        },
+        "v048_exact_geometry.sweep._slide": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v049_timed_contact_repair.repair._shortest": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v052_compiled_geometry.kernels.reduce_pairs": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v052_compiled_geometry.kernels.group_components": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v052_compiled_geometry.kernels._valid": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v053_compiled_contacts.kernels._mst": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v053_compiled_contacts.kernels._prim": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v053_compiled_contacts.kernels._scatter_vector": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v053_compiled_contacts.kernels._scatter_matrix": {
+          "hits": 1,
+          "misses": 0
+        },
+        "v059_compiled_pipeline.continuous.energy": {
+          "hits": 1,
+          "misses": 0
+        }
+      },
+      "peak_allocated_bytes": 454841344,
+      "trial": 3,
+      "process_seconds": 8.41572483535856,
+      "stderr": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.\n  warnings.warn(\"Unable to import Axes3D. This may be due to multiple versions of \"\n/usr/local/lib/python3.10/dist-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()\n  return self.fget.__get__(instance, owner)()\n/usr/local/lib/python3.10/dist-packages/torch/jit/_recursive.py:312: UserWarning: 'norm' was found in ScriptModule constants,  but it is a non-constant submodule. Consider removing it.\n  warnings.warn(\n"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "report": "project/model_test/speed_floor/a100/speed_floor_20261204_165800/RESULTS.md",
+  "adoption": {
+    "version": "v156_cached_position",
+    "previous_version": "v124_projection_full_qp",
+    "quality_anchor": "v057_preserved_refinement",
+    "solve_mean_seconds": 21.192943652470905,
+    "solve_rounds": [
+      21.335114002227783,
+      21.071521997451782,
+      21.172194957733154
+    ],
+    "layout_limit_ratio": 1.05,
+    "layout_ratio_vs_v057": 1.040874222830978,
+    "layout_ratio_vs_v124": 1.0289348253533082,
+    "speed_ratio_vs_v124": 0.637623039502545,
+    "primary_cost_ratio_vs_v124": 0.9898186374429834,
+    "accepted": true,
+    "verified_cases": 900,
+    "monitor_samples": 379,
+    "comparison_sha256": "e5da4ee01463cc29efcd2ee087fe0e04f1f508be203734246e4df1b03dc0e574",
+    "checkpoint_unchanged": true,
+    "no_public_training": true,
+    "scope": "Matched official public100 solve; primary score uses estimated final time denominators, not leaderboard score"
+  }
+}

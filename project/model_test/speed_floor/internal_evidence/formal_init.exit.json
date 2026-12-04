@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/bin/python",
+    "-B",
+    "project/model_test/speed_floor/init_audit.py",
+    "--output",
+    "project/model_test/speed_floor/a100/speed_floor_20261204_165800/initialization.json"
+  ],
+  "returncode": 0,
+  "wall_seconds": 167.79187560081482,
+  "utc": "2026-12-04T09:15:12.014490+00:00",
+  "raw_sha256": "84688bdaa077b877aee9ca2b8a88784e73714a22efdfc2c0c701dd8c9faaa9db",
+  "source_server_path": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/model_test/speed_floor/runs/formal_init.exit.json"
+}

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/bin/python",
+    "-B",
+    "project/model_test/speed_floor/internal.py",
+    "--versions",
+    "v126_direct_lbfgsb",
+    "v131_feasibility_restarts",
+    "--per-scale",
+    "3",
+    "--replay-report",
+    "project/model_test/target35/runs/independent72.json",
+    "--output",
+    "project/model_test/speed_floor/runs/feasibility_screen.json"
+  ],
+  "returncode": 0,
+  "wall_seconds": 52.24377369880676,
+  "utc": "2026-12-04T08:36:30.081537+00:00",
+  "raw_sha256": "423caa0c09f492472de97377a85fda508ece17b57bab057182aa17cb24461627",
+  "source_server_path": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/model_test/speed_floor/runs/feasibility_screen.exit.json"
+}

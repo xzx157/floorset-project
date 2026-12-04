@@ -1,12 +1,12 @@
 {
-  "version": "v124_projection_full_qp",
-  "optimizer": "project/ml/initial_placement/experiments/versions/v124_projection_full_qp/my_optimizer.py",
+  "version": "v156_cached_position",
+  "optimizer": "project/ml/initial_placement/experiments/versions/v156_cached_position/my_optimizer.py",
   "checkpoint": "project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt",
   "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
   "baseline_version": "v057_preserved_refinement",
-  "previous_version": "v073_official_short",
-  "acceptance": "Full100 solve mean<=35s AND fixed v057 weighted R1 layout ratio<=1.05 AND primary estimated cost below matched v073/v057; all hard checks and original rescore required",
+  "previous_version": "v124_projection_full_qp",
+  "acceptance": "Matched three full public100 rounds: full solve and primary estimated Cost below v124; weighted R1 layout ratio <=1.05 versus fixed v057; all hard/nonnegative/original-coordinate rescore checks pass",
   "private_backend": "Clarabel0.11.1 QDLDL; original control0.9 unchanged; install separate target per target35 README",
-  "evidence": "project/model_test/target35/a100/target35_20261204_133323/ADOPTION.json",
-  "report": "project/model_test/target35/a100/target35_20261204_133323/RESULTS.md"
+  "evidence": "project/model_test/speed_floor/a100/speed_floor_20261204_165800/ADOPTION.json",
+  "report": "project/model_test/speed_floor/a100/speed_floor_20261204_165800/RESULTS.md"
 }

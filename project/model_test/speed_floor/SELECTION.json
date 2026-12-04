@@ -1,0 +1,74 @@
+{
+  "version": "v156_cached_position",
+  "candidates": {
+    "candidate_v156": "v156_cached_position"
+  },
+  "quality_anchor": "v057_preserved_refinement",
+  "prior_recommendation": "v124_projection_full_qp",
+  "maximum_layout_ratio": 1.05,
+  "primary_scale": 0.26102306306451606,
+  "no_training": true,
+  "selected_before_any_public_run": true,
+  "internal_source_sha256": {
+    "feasibility_screen": "9b930e5632b183a07481ddd2b582c29b17e373cd952b420bd9bbdd71789b3684",
+    "combined_screen": "3fdf309357953f6babaf7e56d3515fe3670e3e22eb41b1da216e1c6976fbd7f0",
+    "restart_screen": "6d627838fc51ba0bbfdbbaafe2c9333ec848ec746747474a2419ee0d7ae677a7",
+    "early_exit_screen": "64a65f8a514f1288187aa16577a9136ffd3557b803837b5519b478d9262ec8d0",
+    "sequential_screen": "164d11b896e618dea2e3e44a7f5d22c5410885bec615a7ff5c205615d8af4c50",
+    "operator_fp32": "96967b758f13a361a953816ea37c37434d313cbab6a1d8ca6eb46065c9fd71c8",
+    "single_quality_screen": "9a741efdb5daa4872c7a630d530ae2515886103263854bb244127dd59e0f6f62",
+    "exact_gate_screen": "50bcc01bc1c7453837b6e4516dc140348d24c3ba0a2be3509b637bd8c5238903",
+    "exact_saturation_screen": "3d0259bf1e02fa400840302a4bc2839150e24ff514a95de50200ffa43b8e3936",
+    "lbfgs_memory_screen": "b4db8c903e300e52f9ae9187481c038db932ffe35365e40d38efb59157b2ed41",
+    "expanded120": "2d52e3a69367fed49758f5a4127a629cafdf02380ee4e0f6e57c05238b873895",
+    "fresh72": "14b98c0b95267d64838e120d758f47feb1c7c4db3c83e5b5fe1a469926d6216e",
+    "fp16_screen": "5e2a5995fc0775b78c571ccc90fd27495576469280ea429d9161befc1a531c29",
+    "tf32_isolated": "a894330514a4d821b00dbd1bc05b02ee2c25e4b09afaaff6e9204620dc857f3a"
+  },
+  "fresh72_summary": {
+    "v057_preserved_refinement": {
+      "seconds": 55.160933431237936,
+      "local": 1.1895846122196376,
+      "timed_proxy": 1.0227953499410822,
+      "layout_ratio": 1.0,
+      "eligible": false
+    },
+    "v124_projection_full_qp": {
+      "seconds": 26.70149939879775,
+      "local": 1.214346077140362,
+      "timed_proxy": 0.9179832463908763,
+      "layout_ratio": 1.0208152195870475,
+      "eligible": true
+    },
+    "v154_cached_kernels": {
+      "seconds": 22.47597328480333,
+      "local": 1.2151318411860907,
+      "timed_proxy": 0.8953011796828413,
+      "layout_ratio": 1.021475756078237,
+      "eligible": true
+    },
+    "v155_cached_gate06": {
+      "seconds": 19.0676431953907,
+      "local": 1.232784500263594,
+      "timed_proxy": 0.8939930651189673,
+      "layout_ratio": 1.0363151032723514,
+      "eligible": true
+    },
+    "v156_cached_position": {
+      "seconds": 18.341062201187015,
+      "local": 1.2412897184841714,
+      "timed_proxy": 0.8982713367735446,
+      "layout_ratio": 1.0434648412003729,
+      "eligible": true
+    }
+  },
+  "fresh_group_audit": {
+    "unique_groups": 72,
+    "historical_overlap": 0,
+    "excluded_groups": 465,
+    "split_audit_sha256": "f6c60e5a27e828bca50e7403590a92fc0b2344b09381d53042ffc48b0f29ec32"
+  },
+  "selection_policy": "Minimize full solve seconds among candidates with fixed-v057 layout ratio<=1.05, lower primary time proxy than matched v124, all hard feasible/nonnegative. Prefer faster solver subject to quality and overall Cost gates; lower raw layout Cost alone is not the objective. No model training. Public only accepts frozen selection; failed acceptance retains v124.",
+  "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+  "protocol": "Three full public100 rounds with baseline v057, matched v124 and single frozen v156, all rotations retained; new processes, same single A100, 2 CPU threads. Accept only if full solve is faster and primary estimate lower than matched v124, layout R1 mean <=1.05x fixed v057, and all original hard/nonnegative/rescore checks pass. Initialization separate. Estimated time denominator is not final leaderboard data."
+}

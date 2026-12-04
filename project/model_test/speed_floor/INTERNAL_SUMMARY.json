@@ -1,0 +1,600 @@
+{
+  "scope": "All internal phases, profiling and process exit records; never official public scores",
+  "experiments": [
+    {
+      "file": "cache_audit.exit.json",
+      "raw_sha256": "1517ba6ddb7e6a5cf06b51134523809b4190041b43035d6566b8987a7c704db0",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "combined_screen.exit.json",
+      "raw_sha256": "29f13252ae629bf32e5b5ec8fb2243f991cdd087a1308c5b7f7507a40ea9c4cd",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "combined_screen.json",
+      "raw_sha256": "3fdf309357953f6babaf7e56d3515fe3670e3e22eb41b1da216e1c6976fbd7f0",
+      "cases": 36,
+      "versions": [
+        "v148_single17_gate06",
+        "v149_single17_gate06_tf32",
+        "v150_single17_position"
+      ],
+      "summary": {
+        "v148_single17_gate06": {
+          "seconds": 7.715438157320023,
+          "local": 1.1630125594192144,
+          "timed_proxy": 0.8165474472817146,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v149_single17_gate06_tf32": {
+          "seconds": 8.258937807753682,
+          "local": 1.169989871827367,
+          "timed_proxy": 0.8213335212550433,
+          "layout_ratio": 1.0059993439895756,
+          "eligible": false
+        },
+        "v150_single17_position": {
+          "seconds": 7.375143237411976,
+          "local": 1.1690987336668708,
+          "timed_proxy": 0.8206867388910495,
+          "layout_ratio": 1.005233111369576,
+          "eligible": false
+        }
+      }
+    },
+    {
+      "file": "early_exit_screen.exit.json",
+      "raw_sha256": "972f921434894a06bc1f25517c340b3d5f78b84a9db0ccf9e0930c39f9df496b",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "early_exit_screen.json",
+      "raw_sha256": "64a65f8a514f1288187aa16577a9136ffd3557b803837b5519b478d9262ec8d0",
+      "cases": 36,
+      "versions": [
+        "v126_direct_lbfgsb",
+        "v132_proxy_exit0",
+        "v134_proxy_exit02"
+      ],
+      "summary": {
+        "v126_direct_lbfgsb": {
+          "seconds": 10.75085612386465,
+          "local": 1.1546421024681488,
+          "timed_proxy": 0.8156348770842662,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v132_proxy_exit0": {
+          "seconds": 11.303362217731774,
+          "local": 1.1546415324990957,
+          "timed_proxy": 0.816162838058401,
+          "layout_ratio": 0.9999995063673394,
+          "eligible": false
+        },
+        "v134_proxy_exit02": {
+          "seconds": 10.5716237956658,
+          "local": 1.154600102850421,
+          "timed_proxy": 0.814290855277781,
+          "layout_ratio": 0.9999636254232908,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "file": "exact_gate_screen.exit.json",
+      "raw_sha256": "84a7fc08814552cc9f39dfe75ea5863e8bf324701b743b6ae6142b0051f6b12c",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "exact_gate_screen.json",
+      "raw_sha256": "50bcc01bc1c7453837b6e4516dc140348d24c3ba0a2be3509b637bd8c5238903",
+      "cases": 36,
+      "versions": [
+        "v126_direct_lbfgsb",
+        "v145_exact_gate06",
+        "v147_position_only"
+      ],
+      "summary": {
+        "v126_direct_lbfgsb": {
+          "seconds": 10.133141405880451,
+          "local": 1.1546356435881495,
+          "timed_proxy": 0.814228433956065,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v145_exact_gate06": {
+          "seconds": 8.975685792975128,
+          "local": 1.169031382937386,
+          "timed_proxy": 0.8224338393019234,
+          "layout_ratio": 1.012467776678451,
+          "eligible": false
+        },
+        "v147_position_only": {
+          "seconds": 8.479180734604597,
+          "local": 1.174688844838547,
+          "timed_proxy": 0.8272728104188475,
+          "layout_ratio": 1.0173675577761312,
+          "eligible": false
+        }
+      }
+    },
+    {
+      "file": "exact_saturation_screen.exit.json",
+      "raw_sha256": "b48944e2b3f69808aacfd9beb4974fe91cebeeedaf9211b6a801dd4cdbe4f317",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "exact_saturation_screen.json",
+      "raw_sha256": "3d0259bf1e02fa400840302a4bc2839150e24ff514a95de50200ffa43b8e3936",
+      "cases": 36,
+      "versions": [
+        "v126_direct_lbfgsb",
+        "v135_exact_saturation0",
+        "v137_exact_saturation03"
+      ],
+      "summary": {
+        "v126_direct_lbfgsb": {
+          "seconds": 9.934132962487638,
+          "local": 1.1546699733142136,
+          "timed_proxy": 0.8150892156046176,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v135_exact_saturation0": {
+          "seconds": 10.309636837802827,
+          "local": 1.1546656569020703,
+          "timed_proxy": 0.8139595481049179,
+          "layout_ratio": 0.9999962617784796,
+          "eligible": true
+        },
+        "v137_exact_saturation03": {
+          "seconds": 10.172136969864368,
+          "local": 1.1546711840829968,
+          "timed_proxy": 0.8151310943861207,
+          "layout_ratio": 1.0000010485842805,
+          "eligible": false
+        }
+      }
+    },
+    {
+      "file": "expanded120.exit.json",
+      "raw_sha256": "09a1204e293b776e508303a423a9094d89a5b23882f3671afcce3628660dfebd",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "expanded120.json",
+      "raw_sha256": "2d52e3a69367fed49758f5a4127a629cafdf02380ee4e0f6e57c05238b873895",
+      "cases": 120,
+      "versions": [
+        "v057_preserved_refinement",
+        "v124_projection_full_qp",
+        "v142_single_quality17",
+        "v148_single17_gate06",
+        "v150_single17_position"
+      ],
+      "summary": {
+        "v057_preserved_refinement": {
+          "seconds": 91.77315105032176,
+          "local": 1.1740240309348597,
+          "timed_proxy": 0.9977230142822602,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v124_projection_full_qp": {
+          "seconds": 43.9984428351745,
+          "local": 1.1935563717206985,
+          "timed_proxy": 0.9041318282677158,
+          "layout_ratio": 1.0166370877181155,
+          "eligible": true
+        },
+        "v142_single_quality17": {
+          "seconds": 36.95834377594292,
+          "local": 1.1843746243616076,
+          "timed_proxy": 0.876809244300389,
+          "layout_ratio": 1.0088163386387463,
+          "eligible": true
+        },
+        "v148_single17_gate06": {
+          "seconds": 31.60410938691348,
+          "local": 1.204709596530131,
+          "timed_proxy": 0.8810167403945117,
+          "layout_ratio": 1.026137084750162,
+          "eligible": true
+        },
+        "v150_single17_position": {
+          "seconds": 30.857275189831853,
+          "local": 1.2106399327497468,
+          "timed_proxy": 0.8832410134503402,
+          "layout_ratio": 1.0311883750673572,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "file": "feasibility_screen.exit.json",
+      "raw_sha256": "423caa0c09f492472de97377a85fda508ece17b57bab057182aa17cb24461627",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "feasibility_screen.json",
+      "raw_sha256": "9b930e5632b183a07481ddd2b582c29b17e373cd952b420bd9bbdd71789b3684",
+      "cases": 36,
+      "versions": [
+        "v126_direct_lbfgsb",
+        "v131_feasibility_restarts"
+      ],
+      "summary": {
+        "v126_direct_lbfgsb": {
+          "seconds": 10.886105408892035,
+          "local": 1.154679622019641,
+          "timed_proxy": 0.8140795223049617,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v131_feasibility_restarts": {
+          "seconds": 8.38982554897666,
+          "local": 1.173490088587577,
+          "timed_proxy": 0.8214827305567312,
+          "layout_ratio": 1.0162906369950782,
+          "eligible": false
+        }
+      }
+    },
+    {
+      "file": "formal_init.exit.json",
+      "raw_sha256": "84688bdaa077b877aee9ca2b8a88784e73714a22efdfc2c0c701dd8c9faaa9db",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "fp16_screen.exit.json",
+      "raw_sha256": "3f34c909de2231837a7c51d51f074564f65dbc55e014b998334cb44d170751ed",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "fp16_screen.json",
+      "raw_sha256": "5e2a5995fc0775b78c571ccc90fd27495576469280ea429d9161befc1a531c29",
+      "cases": 36,
+      "versions": [
+        "v126_direct_lbfgsb",
+        "v139_fp16_forward"
+      ],
+      "summary": {
+        "v126_direct_lbfgsb": {
+          "seconds": 10.154401983134449,
+          "local": 1.1546232227326643,
+          "timed_proxy": 0.8138492150780459,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v139_fp16_forward": {
+          "seconds": 11.188678941689432,
+          "local": 1.154844295222259,
+          "timed_proxy": 0.8154729187875581,
+          "layout_ratio": 1.0001914672121972,
+          "eligible": false
+        }
+      }
+    },
+    {
+      "file": "fresh72.exit.json",
+      "raw_sha256": "e6fbc3c8c88cd20e94389ce6ca2f0e035541b9b8f49f0e150da4ab914fc33bd4",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "fresh72.json",
+      "raw_sha256": "14b98c0b95267d64838e120d758f47feb1c7c4db3c83e5b5fe1a469926d6216e",
+      "cases": 72,
+      "versions": [
+        "v057_preserved_refinement",
+        "v124_projection_full_qp",
+        "v154_cached_kernels",
+        "v155_cached_gate06",
+        "v156_cached_position"
+      ],
+      "summary": {
+        "v057_preserved_refinement": {
+          "seconds": 55.160933431237936,
+          "local": 1.1895846122196376,
+          "timed_proxy": 1.0227953499410822,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v124_projection_full_qp": {
+          "seconds": 26.70149939879775,
+          "local": 1.214346077140362,
+          "timed_proxy": 0.9179832463908763,
+          "layout_ratio": 1.0208152195870475,
+          "eligible": true
+        },
+        "v154_cached_kernels": {
+          "seconds": 22.47597328480333,
+          "local": 1.2151318411860907,
+          "timed_proxy": 0.8953011796828413,
+          "layout_ratio": 1.021475756078237,
+          "eligible": true
+        },
+        "v155_cached_gate06": {
+          "seconds": 19.0676431953907,
+          "local": 1.232784500263594,
+          "timed_proxy": 0.8939930651189673,
+          "layout_ratio": 1.0363151032723514,
+          "eligible": true
+        },
+        "v156_cached_position": {
+          "seconds": 18.341062201187015,
+          "local": 1.2412897184841714,
+          "timed_proxy": 0.8982713367735446,
+          "layout_ratio": 1.0434648412003729,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "file": "lbfgs_memory_screen.exit.json",
+      "raw_sha256": "58f988d8f49e174b6b6b2ce70141f5d6c8ca10cf46dd592a9b02ab3f38186d3c",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "lbfgs_memory_screen.json",
+      "raw_sha256": "b4db8c903e300e52f9ae9187481c038db932ffe35365e40d38efb59157b2ed41",
+      "cases": 36,
+      "versions": [
+        "v142_single_quality17",
+        "v151_lbfgs_memory10",
+        "v152_lbfgs_memory5"
+      ],
+      "summary": {
+        "v142_single_quality17": {
+          "seconds": 8.850725791417062,
+          "local": 1.1484027043252054,
+          "timed_proxy": 0.8067634852801808,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v151_lbfgs_memory10": {
+          "seconds": 8.936028896830976,
+          "local": 1.1581351852964308,
+          "timed_proxy": 0.8132643533234839,
+          "layout_ratio": 1.0084747980256143,
+          "eligible": false
+        },
+        "v152_lbfgs_memory5": {
+          "seconds": 8.276772770099342,
+          "local": 1.1558321939345606,
+          "timed_proxy": 0.8111304610281845,
+          "layout_ratio": 1.0064694114541648,
+          "eligible": false
+        }
+      }
+    },
+    {
+      "file": "operator_fp32.exit.json",
+      "raw_sha256": "fc70b70b0a5be87ebdf53b8ec00a450a0bfc3461ea331d4f9cbc238da8563f20",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "operator_fp32.json",
+      "raw_sha256": "96967b758f13a361a953816ea37c37434d313cbab6a1d8ca6eb46065c9fd71c8",
+      "cases": 36,
+      "versions": [
+        "v057_preserved_refinement",
+        "v124_projection_full_qp",
+        "v126_direct_lbfgsb"
+      ],
+      "summary": {
+        "v057_preserved_refinement": {
+          "seconds": 24.46376692969352,
+          "local": 1.1352851092173988,
+          "timed_proxy": 0.8845993902024725,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v124_projection_full_qp": {
+          "seconds": 11.451920232735574,
+          "local": 1.1546713091382137,
+          "timed_proxy": 0.8167705699785988,
+          "layout_ratio": 1.0170760628880076,
+          "eligible": true
+        },
+        "v126_direct_lbfgsb": {
+          "seconds": 11.108620192855597,
+          "local": 1.1546765274081805,
+          "timed_proxy": 0.8164119202327039,
+          "layout_ratio": 1.0170806593280775,
+          "eligible": true
+        }
+      }
+    },
+    {
+      "file": "precision_screen.exit.json",
+      "raw_sha256": "c3b35ae94325dcfc68835f65426072687f0cde0f65846867ca1234304ee125b0",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "profile_v124.json",
+      "raw_sha256": "ea88b48627cfafef4f482c308897a92d86df0b95fb4c8be572aaa42feca5489e",
+      "cases": 12,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "restart_screen.exit.json",
+      "raw_sha256": "9e33275cf5846f95e798e80726c206b734757c9109a3160f0fe93734f3aaeb2f",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "restart_screen.json",
+      "raw_sha256": "6d627838fc51ba0bbfdbbaafe2c9333ec848ec746747474a2419ee0d7ae677a7",
+      "cases": 36,
+      "versions": [
+        "v126_direct_lbfgsb",
+        "v129_restart125",
+        "v130_restart150"
+      ],
+      "summary": {
+        "v126_direct_lbfgsb": {
+          "seconds": 9.97688199672848,
+          "local": 1.1546287030985727,
+          "timed_proxy": 0.8133326132201724,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v129_restart125": {
+          "seconds": 10.247381182387471,
+          "local": 1.1546305000368562,
+          "timed_proxy": 0.81486132259127,
+          "layout_ratio": 1.0000015562910212,
+          "eligible": false
+        },
+        "v130_restart150": {
+          "seconds": 9.384086977690458,
+          "local": 1.1546726924566335,
+          "timed_proxy": 0.8142187694821329,
+          "layout_ratio": 1.0000380982717152,
+          "eligible": false
+        }
+      }
+    },
+    {
+      "file": "sequential_screen.exit.json",
+      "raw_sha256": "75fe1078b1fd4579c0792201d2874ce419a47c75c9808b5513f4d6384458a31a",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "sequential_screen.json",
+      "raw_sha256": "164d11b896e618dea2e3e44a7f5d22c5410885bec615a7ff5c205615d8af4c50",
+      "cases": 36,
+      "versions": [
+        "v126_direct_lbfgsb",
+        "v140_sequential_recovery"
+      ],
+      "summary": {
+        "v126_direct_lbfgsb": {
+          "seconds": 10.573894054628909,
+          "local": 1.1546349499684772,
+          "timed_proxy": 0.8130451158544123,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v140_sequential_recovery": {
+          "seconds": 10.902362507767975,
+          "local": 1.1546637476223882,
+          "timed_proxy": 0.8157200923398275,
+          "layout_ratio": 1.0000249409165312,
+          "eligible": false
+        }
+      }
+    },
+    {
+      "file": "single_quality_screen.exit.json",
+      "raw_sha256": "a81eddd246b07f55d00290e061dc33008e1fc163d94ce8c19720ebfdf24c52c7",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "single_quality_screen.json",
+      "raw_sha256": "9a741efdb5daa4872c7a630d530ae2515886103263854bb244127dd59e0f6f62",
+      "cases": 36,
+      "versions": [
+        "v126_direct_lbfgsb",
+        "v142_single_quality17",
+        "v143_single_quality41"
+      ],
+      "summary": {
+        "v126_direct_lbfgsb": {
+          "seconds": 10.03951345011592,
+          "local": 1.1546354842224482,
+          "timed_proxy": 0.8146311504895961,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v142_single_quality17": {
+          "seconds": 9.329176153056324,
+          "local": 1.148409824247327,
+          "timed_proxy": 0.8067788273716944,
+          "layout_ratio": 0.9946081165353119,
+          "eligible": true
+        },
+        "v143_single_quality41": {
+          "seconds": 8.744934702292085,
+          "local": 1.1841575089304024,
+          "timed_proxy": 0.8323125714675847,
+          "layout_ratio": 1.025568263847213,
+          "eligible": false
+        }
+      }
+    },
+    {
+      "file": "speed_floor_20261204_165800.exit.json",
+      "raw_sha256": "283e151bc3da1d586dad5c10f23041ba1d1349f6d0c8a1d8f03c488f474f168a",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "tf32_isolated.exit.json",
+      "raw_sha256": "1b268cdab6256ee102d86366e02526450c985e9f770b4a21e390d233b9c76915",
+      "cases": 0,
+      "versions": null,
+      "summary": null
+    },
+    {
+      "file": "tf32_isolated.json",
+      "raw_sha256": "a894330514a4d821b00dbd1bc05b02ee2c25e4b09afaaff6e9204620dc857f3a",
+      "cases": 36,
+      "versions": [
+        "v126_direct_lbfgsb",
+        "v127_scoped_tf32"
+      ],
+      "summary": {
+        "v126_direct_lbfgsb": {
+          "seconds": 11.174881277605891,
+          "local": 1.1546356304872545,
+          "timed_proxy": 0.8157024356654996,
+          "layout_ratio": 1.0,
+          "eligible": false
+        },
+        "v127_scoped_tf32": {
+          "seconds": 10.92674017418176,
+          "local": 1.15580265546832,
+          "timed_proxy": 0.8156222736351597,
+          "layout_ratio": 1.001010730095496,
+          "eligible": true
+        }
+      }
+    }
+  ]
+}

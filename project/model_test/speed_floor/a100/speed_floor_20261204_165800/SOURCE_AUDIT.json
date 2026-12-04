@@ -1,0 +1,18 @@
+{
+  "matched_published_project_hashes": 762,
+  "server_only_historical_metadata": [
+    "project/ml/initial_placement/experiments/versions/v025_groupflow_annealed/CHECKPOINTS.json",
+    "project/ml/initial_placement/experiments/versions/v030_calibrated_quality/CHECKPOINTS.json",
+    "project/ml/initial_placement/experiments/versions/v028_soft_observation_ppo/CHECKPOINTS.json",
+    "project/ml/initial_placement/experiments/versions/v031_bounded_quality/CHECKPOINTS.json",
+    "project/ml/initial_placement/experiments/versions/v029_guided_topology/CHECKPOINTS.json",
+    "project/ml/initial_placement/experiments/versions/v024_groupflow_ppo/CHECKPOINTS.json",
+    "project/ml/initial_placement/experiments/versions/v026_groupflow_adapted_ppo/CHECKPOINTS.json",
+    "project/ml/initial_placement/experiments/versions/v027_groupflow_sizing_first/CHECKPOINTS.json"
+  ],
+  "no_changes_outside_project": true,
+  "second_stage_code_unchanged": true,
+  "raw_layouts_weights_logs_excluded": true,
+  "source_note": "Exact frozen project source/config bytes match Git index. Original official evaluator and data unchanged; historical line-ending scope documented by target35 SOURCE_AUDIT. Original/new backend binary SHA checked independently. Native cache has no layouts. Dataset/weight SHA verified on server.",
+  "frozen_selection_sha256": "ad78d3107111b568558481d730c373931cf53644cd70f9d159ad83781fcd6361"
+}

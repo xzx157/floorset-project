@@ -2,27 +2,29 @@
 
 基于Intel FloorSet与ICCAD2026 Problem C，输入原始面积、连线、引脚和放置约束，输出原编号二维矩形。关系Transformer提供布局预测，连续/锥/几何优化完成合法化与精修。官方原始源码与数据在仓库根目录，项目实现与文档统一位于 `project/`。
 
-当前推荐 **v124_projection_full_qp**，入口与共享v020权重见 [SELECTED.json](ml/initial_placement/SELECTED.json)。同一单A100、三轮完整官方公开100题，35秒目标已通过：
+当前推荐 **v156_cached_position**，入口和共享v020权重见 [SELECTED.json](ml/initial_placement/SELECTED.json)。同一张A100、三轮完整官方公开100题，全部900次硬合法、非负并通过原坐标重评分。
 
-| 三轮均值 | v057（固定质量参照） | v073（原推荐） | v124（采用） |
+| 三轮均值 | v057固定质量参照 | v124原推荐 | v156采用 |
 |---|---:|---:|---:|
-| 完整100题solve秒 | 71.820953 | 52.726771 | **33.174990** |
-| 布局R=1 Cost | 1.032285742 | 1.035052538 | 1.044921610 |
-| 主时间情景估分 | 0.881472971 | 0.817747812 | **0.766941251** |
+| 完整100题solve秒 | 71.091489 | 33.237418 | **21.192944** |
+| 布局R=1 Cost | 1.032918538 | 1.044904161 | 1.075138280 |
+| 主时间情景Cost | 0.880473860 | 0.769477455 | **0.761643126** |
 
-相对v073耗时降低 **37.08%**、主情景Cost降低 **6.21%**。布局Cost相对固定v057增加 **1.224%**，低于5%限额。三轮分别33.252、32.993、33.280秒，全部低于35；900次求解硬合法、非负且原官方重评分一致，全部轮次保留。初始化另列，未混入官方solve。[完整公式、时间与证据](model_test/target35/a100/target35_20261204_133323/RESULTS.md) · [内部选型](model_test/target35/INTERNAL_RESULTS.md)
+相对同批v124，耗时降低 **36.24%**，主情景Cost降低 **1.02%**；布局Cost相对固定v057增加 **4.09%**，满足5%限额。三轮21.335、21.072、21.172秒，不挑最快轮次。初始化单列：已有本机原生缓存时，新进程构造均值 **5.041秒**，同批v124为20.164秒；首次编译记录另存。[完整结果、公式、初始化与证据](model_test/speed_floor/a100/speed_floor_20261204_165800/RESULTS.md)
 
-主时间分母沿用Alpha逐例中位数×0.2610230631，是根据官方资料建立的估算，**不是隐藏集或排行榜实分**。Alpha原时间因子已接近下限，布局微增使原Alpha参考略升；不宣称所有分母情景或每一题都改善。[分母来源与敏感性](model_test/timing_reference/README.md)
+主时间分母使用Alpha逐题中位数×0.2610230631，是最终时间基准的估算，**不是隐藏集或排行榜实分**。原Alpha分母下时间已饱和，本版Cost会上升；不宣称每个情景或每道题均改善。[分母来源](model_test/timing_reference/README.md) · [完整敏感性](model_test/speed_floor/a100/speed_floor_20261204_165800/FORMULA_TERMS.json)
 
-## 运行与代码入口
+## 运行与修改位置
 
-- [运行指南](GUIDE.md)：A100基础环境、权重和官方命令；新后端的独立安装及复现见[target35/README](model_test/target35/README.md)。
-- [第一阶段](ml/initial_placement/README.md)：约束到合法布局，包括网络与本阶段全部合法化/精修；[实际方法](model_test/target35/METHOD.md)。
+- [运行指南](GUIDE.md)：基础环境、共享checkpoint、统一官方命令；[本轮复现](model_test/speed_floor/README.md)。
+- [第一阶段](ml/initial_placement/README.md)：约束到合法布局，包括神经网络、合法化和本阶段全部精修；[具体实现](model_test/speed_floor/METHOD.md)。
 - [第二阶段](ml/layout_refinement/README.md)：独立负责人维护的布局改进研究，本轮代码保持原样。
 - [传统路线](traditional/README.md)：原GroupFlow对照。
-- [完整测评索引](model_test/README.md)：四方案历史、v57/v73循环和本轮35秒验收，各批次独立保留。
+- [测试索引](model_test/README.md)：旧四方案、历史循环、35秒目标和本轮21秒结果，分别保留原批次。
 
-本轮沿用v020第10轮54,829,419参数FP32网络，没有训练或量化。输入、模型定义和基础输出分别是v020的input.py、model.py、output.py。v124保留原连续迭代、多起点和完整位置QP，使用一次初始投影与隔离Clarabel0.11.1 QDLDL，取消额外形状邻域。[当前设计](ml/initial_placement/experiments/versions/v124_projection_full_qp/DESIGN.md) · [训练基线](docs/FINAL_REPORT.md)
+本轮不训练、不量化，沿用v020第10轮54,829,419参数FP32关系Transformer。输入、模型和解码分别位于v020的input.py、model.py、output.py。主要加速来自减少质量追加起点、去掉精确形状精修和零预算准备、直接L-BFGS-B驱动；保留原连续迭代、初始锥投影、完整位置QP、接触修复与最终硬检查。本机编译缓存另外缩短启动，缓存不含题目答案。[v156设计及核心文件](ml/initial_placement/experiments/versions/v156_cached_position/DESIGN.md)
+
+已测源码和预算不覆盖。后续实验应创建新版本；训练修改原Transformer输入/网络/输出，搜索策略修改v142私有合法化链，位置精修改v125私有几何链，算子接口修改v126驱动。当前采用状态始终以SELECTED.json为准。
 
 ## 文件介绍
 
@@ -842,7 +844,154 @@ project/
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
 │   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   └── v124_projection_full_qp/
+│   │   │   │   ├── v124_projection_full_qp/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
+│   │   │   │   │   ├── PUBLIC_EVIDENCE.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v125_skip_zero_work/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
+│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   │   └── runtime.py  该模块对应的数据、模型或几何实现
+│   │   │   │   ├── v126_direct_lbfgsb/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── SCIPY_LICENSE.txt  L-BFGS-B派生驱动保留的SciPy许可证
+│   │   │   │   │   ├── driver.py  原L-BFGS-B内核的低开销反向通信驱动
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v127_scoped_tf32/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v128_scoped_bfloat16/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v129_restart125/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v130_restart150/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v131_feasibility_restarts/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v132_proxy_exit0/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   │   └── runtime.py  该模块对应的数据、模型或几何实现
+│   │   │   │   ├── v134_proxy_exit02/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v135_exact_saturation0/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
+│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   │   └── runtime.py  该模块对应的数据、模型或几何实现
+│   │   │   │   ├── v137_exact_saturation03/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v139_fp16_forward/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v140_sequential_recovery/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v142_single_quality17/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── legalize.py  候选生成、搜索调度及硬合法检查
+│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   │   └── runtime.py  该模块对应的数据、模型或几何实现
+│   │   │   │   ├── v143_single_quality41/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v144_exact_gate03/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
+│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   │   └── runtime.py  该模块对应的数据、模型或几何实现
+│   │   │   │   ├── v145_exact_gate06/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v147_position_only/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v148_single17_gate06/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   │   └── runtime.py  该模块对应的数据、模型或几何实现
+│   │   │   │   ├── v149_single17_gate06_tf32/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v150_single17_position/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v151_lbfgs_memory10/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   │   └── runtime.py  该模块对应的数据、模型或几何实现
+│   │   │   │   ├── v152_lbfgs_memory5/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v154_cached_kernels/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── cache.py  第一阶段原生几何核的持久编译缓存
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v155_cached_gate06/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   └── v156_cached_position/
 │   │   │   │       ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │   │       ├── CONFIG.json  具名实验、审计或性能证据与指纹
 │   │   │   │       ├── DESIGN.md  本版本算法、约束、来源和局限
@@ -1988,7 +2137,7 @@ project/
 │   │   ├── INTERNAL_OVERLAP_AUDIT.json  具名实验、审计或性能证据与指纹
 │   │   ├── INTERNAL_PROGRESS.json  具名实验、审计或性能证据与指纹
 │   │   ├── INTERNAL_RESULTS.md  该主题的协议、来源、实施及复现说明
-│   │   ├── METHOD.md  该主题的协议、来源、实施及复现说明
+│   │   ├── METHOD.md  完整输入输出、算法实现与验收口径
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
 │   │   ├── SETUP_FAILURES.json  具名实验、审计或性能证据与指纹
@@ -2001,6 +2150,181 @@ project/
 │   │   ├── run_official.py  该模块对应的数据、模型或几何实现
 │   │   ├── summarize.py  该模块对应的数据、模型或几何实现
 │   │   └── summarize_final.py  该模块对应的数据、模型或几何实现
+│   ├── speed_floor/
+│   │   ├── a100/
+│   │   │   └── speed_floor_20261204_165800/
+│   │   │       ├── ADOPTION.json  具名实验、审计或性能证据与指纹
+│   │   │       ├── FORMULA_TERMS.json  具名实验、审计或性能证据与指纹
+│   │   │       ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       ├── SOURCE_AUDIT.json  具名实验、审计或性能证据与指纹
+│   │   │       ├── comparison.json  具名实验、审计或性能证据与指纹
+│   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │       ├── initialization.json  具名实验、审计或性能证据与指纹
+│   │   │       ├── monitor.json  具名实验、审计或性能证据与指纹
+│   │   │       ├── partial.json  具名实验、审计或性能证据与指纹
+│   │   │       ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   ├── baseline_v057/
+│   │   │   └── a100/
+│   │   │       └── speed_floor_20261204_165800/
+│   │   │           ├── round_1/
+│   │   │           │   ├── estimated_final/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │           │   ├── run/
+│   │   │           │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── scores/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │           │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │           ├── round_2/
+│   │   │           │   ├── estimated_final/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │           │   ├── run/
+│   │   │           │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── scores/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │           │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │           └── round_3/
+│   │   │               ├── estimated_final/
+│   │   │               │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │               │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │               ├── run/
+│   │   │               │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │               │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │               ├── scores/
+│   │   │               │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │               │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │               └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   ├── candidate_v156/
+│   │   │   └── a100/
+│   │   │       └── speed_floor_20261204_165800/
+│   │   │           ├── round_1/
+│   │   │           │   ├── estimated_final/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │           │   ├── run/
+│   │   │           │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── scores/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │           │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │           ├── round_2/
+│   │   │           │   ├── estimated_final/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │           │   ├── run/
+│   │   │           │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── scores/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │           │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │           └── round_3/
+│   │   │               ├── estimated_final/
+│   │   │               │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │               │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │               ├── run/
+│   │   │               │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │               │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │               ├── scores/
+│   │   │               │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │               │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │               └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   ├── internal_evidence/
+│   │   │   ├── cache_audit.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── combined_screen.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── combined_screen.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── early_exit_screen.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── early_exit_screen.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── exact_gate_screen.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── exact_gate_screen.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── exact_saturation_screen.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── exact_saturation_screen.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── expanded120.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── expanded120.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── feasibility_screen.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── feasibility_screen.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── formal_init.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── fp16_screen.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── fp16_screen.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── fresh72.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── fresh72.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── lbfgs_memory_screen.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── lbfgs_memory_screen.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── operator_fp32.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── operator_fp32.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── precision_screen.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── profile_v124.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── restart_screen.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── restart_screen.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── sequential_screen.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── sequential_screen.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── single_quality_screen.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── single_quality_screen.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── speed_floor_20261204_165800.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   ├── tf32_isolated.exit.json  具名实验、审计或性能证据与指纹
+│   │   │   └── tf32_isolated.json  具名实验、审计或性能证据与指纹
+│   │   ├── reference_v124/
+│   │   │   └── a100/
+│   │   │       └── speed_floor_20261204_165800/
+│   │   │           ├── round_1/
+│   │   │           │   ├── estimated_final/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │           │   ├── run/
+│   │   │           │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── scores/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │           │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │           ├── round_2/
+│   │   │           │   ├── estimated_final/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │           │   ├── run/
+│   │   │           │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── scores/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │           │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │           └── round_3/
+│   │   │               ├── estimated_final/
+│   │   │               │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │               │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │               ├── run/
+│   │   │               │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │               │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │               ├── scores/
+│   │   │               │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │               │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │               └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   ├── .gitignore  数据、权重和完整输出的忽略规则
+│   │   ├── CACHE_AUDIT.json  首次编译及后续缓存命中、构造耗时
+│   │   ├── DRIVER_PARITY.json  优化器驱动的数值与迭代一致性记录
+│   │   ├── INTERNAL_RESULTS.md  该主题的协议、来源、实施及复现说明
+│   │   ├── INTERNAL_SELECTION_PLAN.json  新内部样本排除清单与事前选型规则
+│   │   ├── INTERNAL_SUMMARY.json  具名实验、审计或性能证据与指纹
+│   │   ├── METHOD.md  完整输入输出、算法实现与验收口径
+│   │   ├── README.md  目录入口、文件级介绍与修改位置
+│   │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
+│   │   ├── SETUP_FAILURES.json  具名实验、审计或性能证据与指纹
+│   │   ├── cache_audit.py  首次缓存创建与后续新进程初始化审计
+│   │   ├── check_driver.py  有界二次函数上的优化器ABI逐位对照
+│   │   ├── export_internal.py  该模块对应的数据、模型或几何实现
+│   │   ├── init_audit.py  该模块对应的数据、模型或几何实现
+│   │   ├── internal.py  该模块对应的数据、模型或几何实现
+│   │   ├── job.py  单GPU后台任务、资源日志与明确退出状态
+│   │   ├── profile_internal.py  该模块对应的数据、模型或几何实现
+│   │   ├── run_a100.py  该模块对应的数据、模型或几何实现
+│   │   └── summarize.py  该模块对应的数据、模型或几何实现
 │   ├── target35/
 │   │   ├── a100/
 │   │   │   └── target35_20261204_133323/
@@ -2144,7 +2468,7 @@ project/
 │   │   ├── BACKEND_ENV_VALIDATED.json  具名实验、审计或性能证据与指纹
 │   │   ├── INTERNAL_RESULTS.md  该主题的协议、来源、实施及复现说明
 │   │   ├── INTERNAL_SUMMARY.json  具名实验、审计或性能证据与指纹
-│   │   ├── METHOD.md  该主题的协议、来源、实施及复现说明
+│   │   ├── METHOD.md  完整输入输出、算法实现与验收口径
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── SELECTION.json  具名实验、审计或性能证据与指纹
 │   │   ├── SETUP_FAILURES.json  具名实验、审计或性能证据与指纹

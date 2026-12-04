@@ -98,3 +98,9 @@
 /model_test/target35/**/*.json -text -whitespace
 /model_test/target35/**/*.csv -text -whitespace
 /model_test/target35/*.py -text -whitespace
+
+# Keep audited speed-floor sources and evidence byte-exact.
+/model_test/speed_floor/**/*.py -text -whitespace
+/model_test/speed_floor/**/*.json -text -whitespace
+/model_test/speed_floor/**/*.csv -text -whitespace
+/scripts/update_file_inventory.py -text -whitespace

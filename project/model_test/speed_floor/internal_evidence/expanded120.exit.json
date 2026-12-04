@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/.venv/bin/python",
+    "-B",
+    "project/model_test/speed_floor/internal.py",
+    "--versions",
+    "v057_preserved_refinement",
+    "v124_projection_full_qp",
+    "v142_single_quality17",
+    "v148_single17_gate06",
+    "v150_single17_position",
+    "--per-scale",
+    "10",
+    "--replay-report",
+    "project/model_test/target35/runs/qp120_replay.json",
+    "--output",
+    "project/model_test/speed_floor/runs/expanded120.json"
+  ],
+  "returncode": 0,
+  "wall_seconds": 313.4853324890137,
+  "utc": "2026-12-04T08:50:04.005108+00:00",
+  "raw_sha256": "09a1204e293b776e508303a423a9094d89a5b23882f3671afcce3628660dfebd",
+  "source_server_path": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/floorset-project/project/model_test/speed_floor/runs/expanded120.exit.json"
+}
