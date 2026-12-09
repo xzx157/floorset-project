@@ -991,12 +991,20 @@ project/
 │   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
 │   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   └── v156_cached_position/
+│   │   │   │   ├── v156_cached_position/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
+│   │   │   │   │   ├── PUBLIC_EVIDENCE.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   └── v157_lean_legalization/
 │   │   │   │       ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │   │       ├── CONFIG.json  具名实验、审计或性能证据与指纹
 │   │   │   │       ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │   │       ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
-│   │   │   │       ├── PUBLIC_EVIDENCE.json  具名实验、审计或性能证据与指纹
+│   │   │   │       ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │   │       ├── conic.py  位置/形状联合面积锥合法化
+│   │   │   │       ├── energy.py  该模块对应的数据、模型或几何实现
 │   │   │   │       └── my_optimizer.py  本版本官方MyOptimizer接口入口
 │   │   │   └── INDEX.md  全部正式运行及结果索引
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
