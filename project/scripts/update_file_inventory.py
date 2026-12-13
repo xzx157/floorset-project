@@ -30,6 +30,7 @@ DESCRIPTIONS = {
     'continuous.py': '中心/共享形状的连续候选优化',
     'geometry.py': '几何优化、输出与实际硬约束检查',
     'conic.py': '位置/形状联合面积锥合法化',
+    'projection.py': '可分线长二次模型、共享形状面积界与稀疏锥投影',
     'topology.py': '分离DAG的提取、验证或传递边约简',
     'contracts.py': '阶段输入适配、掩码、配置和结果类型',
     'rooms.py': '固定room分区、给定尺寸和block映射校验',

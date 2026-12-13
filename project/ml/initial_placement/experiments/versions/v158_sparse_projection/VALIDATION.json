@@ -1,0 +1,122 @@
+{
+  "base_commit": "6ee7061c6073922974128cabfa39a18e67bf592d",
+  "scope": "Windows CPU, two threads. Full solve time excludes initialization. Primary cost uses estimated Alpha x 0.26102306306451606 medians.",
+  "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
+  "packages": {
+    "torch": "2.6.0+cpu",
+    "numpy": "1.23.5",
+    "numba": "0.57.1",
+    "scipy": "1.11.4",
+    "clarabel": "0.9.0"
+  },
+  "private_backend": "Clarabel 0.11.1 QDLDL for v156, v158 and v159",
+  "internal_protocol": "Rotating variant order. Separate warmup. Size-matched Alpha time proxy. Layout win/tie/loss tolerance 1e-6.",
+  "internal_helper_sha256": "ab82668c1c33a0e9b8a46639e537af235a68a3233acd4254f76b3d0e95210872",
+  "files_sha256": {
+    "CHECKPOINTS.json": "bbe52387766148493b6c9d0e8ec898a257bcbbe96b96c1c28e34831981d89bc1",
+    "CONFIG.json": "a5b4ab4f2d141e162fd061cda077a991ad64d9c52c48921679c035e354e8bcfc",
+    "my_optimizer.py": "7ffff915a5ccbd1b1bdf168d9f7b41d557ae37d3f4c3dc2a11188897ce898e4d",
+    "projection.py": "df221fb8e3bf5fad43e736190e2cf1d6913424c9d4c931644bbcfd9ef01e5071"
+  },
+  "screen36": {
+    "seed": 2026121301,
+    "excluded_previous_groups": 0,
+    "split_audit_sha256": "280f3396bfd9ad091af3f22df244fe85074707ab4dea34838286060732314f8d",
+    "initialization_seconds": {
+      "v156_cached_position": 16.918447800009744,
+      "v158_sparse_projection": 4.892230600002222
+    },
+    "summary": {
+      "v156_cached_position": {
+        "seconds": 50.93588119992637,
+        "local": 1.2551390362878823,
+        "timed_proxy": 1.2657869189183,
+        "hard_legal": 36,
+        "nonnegative": 36,
+        "cases": 36,
+        "phase_seconds": {
+          "legalize_seconds": 47.777216599934036,
+          "geometry_seconds": 2.6528289999987464,
+          "qp_seconds": 1.7952298000454903,
+          "shape_seconds": 0.0,
+          "sweep_seconds": 0.3674205000861548,
+          "ecbl_seconds": 0.44510129996342584,
+          "exact_seconds": 0.2066611000627745,
+          "repair_seconds": 0.23136799994972534
+        },
+        "layout_ratio_vs_quality_anchor": 1.0,
+        "runtime_ratio_vs_speed_anchor": 1.0,
+        "timed_proxy_ratio_vs_speed_anchor": 1.0,
+        "identical_layouts_vs_speed_anchor": 36,
+        "passes_guards": false
+      },
+      "v158_sparse_projection": {
+        "seconds": 45.27218129998073,
+        "local": 1.5447452017888714,
+        "timed_proxy": 1.4491588433239002,
+        "hard_legal": 36,
+        "nonnegative": 36,
+        "cases": 36,
+        "phase_seconds": {
+          "legalize_seconds": 39.37007520007319,
+          "geometry_seconds": 5.43236840001191,
+          "qp_seconds": 0.4196446000423748,
+          "shape_seconds": 0.0,
+          "sweep_seconds": 0.35391470007016324,
+          "ecbl_seconds": 0.40194910002173856,
+          "exact_seconds": 4.371883799962234,
+          "repair_seconds": 0.24003549996996298
+        },
+        "layout_ratio_vs_quality_anchor": 1.2307363225332466,
+        "runtime_ratio_vs_speed_anchor": 0.8888072657913725,
+        "timed_proxy_ratio_vs_speed_anchor": 1.144867924976112,
+        "identical_layouts_vs_speed_anchor": 0,
+        "passes_guards": false
+      }
+    },
+    "source_sha256": "b140d06ce91ccd007d13edc65c570a08ad4465dca0cbe7285c929c5b58322b5b",
+    "layout_vs_v156": {
+      "improved": 28,
+      "tied": 0,
+      "regressed": 8
+    },
+    "groups": [
+      "e2e9e6812e55752a:28",
+      "e2e9e6812e55752a:42",
+      "e2e9e6812e55752a:75",
+      "de7fa580dc8ef8f4:57",
+      "de7fa580dc8ef8f4:76",
+      "de7fa580dc8ef8f4:86",
+      "f64ebdc632280dbf:22",
+      "f64ebdc632280dbf:33",
+      "f64ebdc632280dbf:111",
+      "ffbbe76098a7e14a:4",
+      "ffbbe76098a7e14a:60",
+      "ffbbe76098a7e14a:83",
+      "a37e4e8a03ad3025:9",
+      "a37e4e8a03ad3025:58",
+      "a37e4e8a03ad3025:62",
+      "ee57b2e5ab5ed432:22",
+      "ee57b2e5ab5ed432:53",
+      "ee57b2e5ab5ed432:90",
+      "d17208012afe4417:45",
+      "d17208012afe4417:102",
+      "d17208012afe4417:110",
+      "ea6eeb09ef3f11f8:14",
+      "ea6eeb09ef3f11f8:75",
+      "ea6eeb09ef3f11f8:77",
+      "e360103701ec50b1:15",
+      "e360103701ec50b1:50",
+      "e360103701ec50b1:78",
+      "f6cf8c38b10ada90:4",
+      "f6cf8c38b10ada90:27",
+      "f6cf8c38b10ada90:54",
+      "e650752d9e7dfbc4:19",
+      "e650752d9e7dfbc4:40",
+      "e650752d9e7dfbc4:97",
+      "f4481a3f3dd4177c:32",
+      "f4481a3f3dd4177c:40",
+      "f4481a3f3dd4177c:61"
+    ]
+  }
+}

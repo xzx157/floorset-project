@@ -6,11 +6,20 @@
 
 主时间分母为Alpha逐题中位×0.2610230631的估算，不是隐藏中位数或排行榜分。原Alpha分母下本版Cost上升，敏感性完整保留。5%限额固定锚定v57，不逐轮累计放宽；公开数据不参与训练或本轮预算调整。
 
+## CPU 实验
+
+[v159 的方法与复现](experiments/versions/v159_boundary_slack/DESIGN.md) 在 [v158 的稀疏投影](experiments/versions/v158_sparse_projection/DESIGN.md) 基础上加入贴边距离罚项，按需执行位置 QP，并恢复一次联合形状精修。两版均复用 v020 权重。Windows CPU 数据单独记录，A100 推荐入口保持 v156。
+
 ## 当前文件介绍
 
 | 文件 | 职责 |
 |---|---|
 | SELECTED.json | 实际采用入口、共享权重、固定5%与总体Cost条件 |
+| experiments/versions/v159_boundary_slack/my_optimizer.py | CPU 候选入口，贴边放宽时加入线性边距罚项 |
+| experiments/versions/v158_sparse_projection/my_optimizer.py | 稀疏投影、位置 QP 分支与联合形状精修调度 |
+| experiments/versions/v158_sparse_projection/projection.py | 重加权线长的二次上界与面积锥装配 |
+| 上述两个版本各自的 CONFIG.json、CHECKPOINTS.json | 求解参数与共享权重路径 |
+| 上述两个版本各自的 DESIGN.md、VALIDATION.json | 方法、局限、测试结果与指纹 |
 | experiments/versions/v156_cached_position/my_optimizer.py | 官方MyOptimizer入口，启用本机原生缓存 |
 | experiments/versions/v156_cached_position/CONFIG.json | 完整位置QP、零精确形状/邻域预算与原始连续迭代 |
 | experiments/versions/v156_cached_position/CHECKPOINTS.json | 共享v020 checkpoint位置与指纹 |

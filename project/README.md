@@ -2,7 +2,9 @@
 
 基于Intel FloorSet与ICCAD2026 Problem C，输入原始面积、连线、引脚和放置约束，输出原编号二维矩形。关系Transformer提供布局预测，连续/锥/几何优化完成合法化与精修。官方原始源码与数据在仓库根目录，项目实现与文档统一位于 `project/`。
 
-当前推荐 **v156_cached_position**，入口和共享v020权重见 [SELECTED.json](ml/initial_placement/SELECTED.json)。同一张A100、三轮完整官方公开100题，全部900次硬合法、非负并通过原坐标重评分。
+**Windows CPU 最新候选 [v159_boundary_slack](ml/initial_placement/experiments/versions/v159_boundary_slack/DESIGN.md)**。与 v156 在官方公开验证集正反序各跑 100 题，布局 Cost 两轮均值从 1.074415 降至 **1.064504**。首轮基线耗时异常。反序复测中，主含时情景估分从 0.761572 降至 **0.750300**，完整求解从 33.919 秒降至 29.344 秒。尚未在 A100 上复测。[CPU 入口](ml/initial_placement/experiments/versions/v159_boundary_slack/my_optimizer.py) · [两轮明细](ml/initial_placement/experiments/versions/v159_boundary_slack/VALIDATION.json)
+
+当前 A100 推荐 **v156_cached_position**，入口和共享v020权重见 [SELECTED.json](ml/initial_placement/SELECTED.json)。同一张A100、三轮完整官方公开100题，全部900次硬合法、非负并通过原坐标重评分。
 
 | 三轮均值 | v057固定质量参照 | v124原推荐 | v156采用 |
 |---|---:|---:|---:|
@@ -998,13 +1000,26 @@ project/
 │   │   │   │   │   ├── INTERNAL_EVIDENCE.json  内部比较、样本与源码指纹
 │   │   │   │   │   ├── PUBLIC_EVIDENCE.json  具名实验、审计或性能证据与指纹
 │   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
-│   │   │   │   └── v157_lean_legalization/
+│   │   │   │   ├── v157_lean_legalization/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │   │   │   ├── conic.py  位置/形状联合面积锥合法化
+│   │   │   │   │   ├── energy.py  该模块对应的数据、模型或几何实现
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   ├── v158_sparse_projection/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   │   └── projection.py  可分线长二次模型、共享形状面积界与稀疏锥投影
+│   │   │   │   └── v159_boundary_slack/
 │   │   │   │       ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
 │   │   │   │       ├── CONFIG.json  具名实验、审计或性能证据与指纹
 │   │   │   │       ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │       ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │   │       ├── conic.py  位置/形状联合面积锥合法化
-│   │   │   │       ├── energy.py  该模块对应的数据、模型或几何实现
 │   │   │   │       └── my_optimizer.py  本版本官方MyOptimizer接口入口
 │   │   │   └── INDEX.md  全部正式运行及结果索引
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
@@ -2588,6 +2603,7 @@ project/
 │   ├── test_sizing_aware_accept_reject.py  对应算法与接口的自动检查
 │   ├── test_sizing_first.py  对应算法与接口的自动检查
 │   ├── test_soft_observation.py  对应算法与接口的自动检查
+│   ├── test_sparse_projection.py  对应算法与接口的自动检查
 │   ├── test_structural_actor_ppo.py  对应算法与接口的自动检查
 │   ├── test_tail_supervision.py  对应算法与接口的自动检查
 │   ├── test_timed_contact_repair.py  对应算法与接口的自动检查
