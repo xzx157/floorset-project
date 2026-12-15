@@ -1,5 +1,7 @@
 # 第一阶段：约束到合法布局
 
+Windows CPU 候选 [v160](experiments/versions/v160_ecbl_room_q/DESIGN.md) 沿用 v159 初始布局，并调用 [v067 ECBL 局部搜索](../layout_refinement/experiments/versions/v067_ecbl_room_q/DESIGN.md)。两轮官方公开验证集平均布局 Cost 为 1.057851。A100 仍沿用已复测的 v156。
+
 当前推荐 [v156_cached_position](experiments/versions/v156_cached_position/DESIGN.md)，入口由 [SELECTED.json](SELECTED.json) 指明。输入原始面积、连线、引脚、约束和允许固定几何，输出原编号 `(x,y,w,h)`；本阶段包括神经网络、合法化和全部精修。网络、校准和FP32权重仍为v020第10轮，本轮没有训练。
 
 单A100三轮完整公开100题，solve **33.237→21.193秒（-36.24%）**，主时间情景Cost **0.769477→0.761643（-1.02%）**。布局R=1 Cost相对固定v057增加 **4.09%**，低于5%；900次全部硬合法、非负并原坐标重评分一致。已有本机原生缓存时，新进程构造均值 **5.041秒**，首次编译另列。[全部结果与公式](../../model_test/speed_floor/a100/speed_floor_20261204_165800/RESULTS.md) · [实现](../../model_test/speed_floor/METHOD.md) · [复现](../../GUIDE.md)

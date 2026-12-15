@@ -1,5 +1,7 @@
 # 布局改进网络
 
+[v067 ECBL 房间搜索](experiments/versions/v067_ecbl_room_q/DESIGN.md) 在 v159 合法初值上以有限步数的拟合 Q 策略选择局部房间动作。[训练与独立复核](experiments/versions/v067_ecbl_room_q/TRAINING.json) 覆盖 432 个训练初值与去重后的 125 题内部验证集。策略改善了 6 题，同预算规则改善了 7 题。[v160 入口与官方公开验证集结果](../initial_placement/experiments/versions/v160_ecbl_room_q/DESIGN.md)
+
 本阶段的 v003 使用 ECBL 和 PPO 改进第一阶段合法布局。训练逐步调用尺寸搜索获得奖励，推理每轮只在终点调用一次尺寸搜索。每个候选尺寸先重新解码 rooms，再调用 v002 位置 LP 优化块在 room 内的偏移。v023 将这套搜索接到 v020 第一阶段。
 
 v004 增加 FloorSet-Lite 参考布局扰动预训练，以及从已有 PPO 检查点出发、用 v020 初值继续训练的入口。

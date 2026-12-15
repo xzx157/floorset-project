@@ -183,6 +183,21 @@ DESCRIPTIONS = {
 
 
 def describe(path):
+    if 'v067_ecbl_room_q' in path.parts:
+        roles = {
+            'collect.py': '在审计后的内部数据上采集 v159 合法初值和求解耗时',
+            'data.py': '复核分片和样例身份，生成仅用于训练的布局扰动',
+            'rooms.py': '从 ECBL 墙图生成局部动作，求解房间内偏移',
+            'search.py': '逐次选择未尝试动作，复核合法性和质量界',
+            'policy.py': '有限步数拟合 Q、动作掩码和权重读写',
+            'train.py': '在内部训练初值上执行候选动作并拟合各步价值',
+            'evaluate.py': '固定 v159 初值，对照等预算规则和学习策略',
+            'TRAINING.json': '训练和开发配置、冻结权重指纹、去重内部验证结果',
+        }
+        if path.name in roles:
+            return roles[path.name]
+    if 'v160_ecbl_room_q' in path.parts and path.name == 'my_optimizer.py':
+        return '复用 v159 的 ECBL 房间，按 v067 动作价值追加局部搜索'
     if 'v055_topology_a_q' in path.parts:
         roles = {
             'cases.py': '冻结 Transformer 合法化输出及内部数据审计',

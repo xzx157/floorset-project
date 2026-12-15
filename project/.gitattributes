@@ -25,6 +25,7 @@
 /ml/layout_refinement/experiments/versions/*/*.py -text -whitespace
 /ml/layout_refinement/experiments/versions/*/DESIGN.md -text -whitespace
 /ml/layout_refinement/experiments/versions/*/VALIDATION.json -text -whitespace
+/ml/layout_refinement/experiments/versions/v067_ecbl_room_q/TRAINING.json -text
 /ml/layout_refinement/geometry.py -text -whitespace
 /ml/layout_refinement/requirements-geometry.txt -text -whitespace
 /tests/test_rl_geometry.py -text -whitespace

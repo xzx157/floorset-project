@@ -1,0 +1,8 @@
+{
+  "stage_one": {
+    "path": "../v020_refined_reference/checkpoints/model.pt"
+  },
+  "stage_two": {
+    "path": "../../../../layout_refinement/experiments/versions/v067_ecbl_room_q/checkpoints/larger12.npz"
+  }
+}

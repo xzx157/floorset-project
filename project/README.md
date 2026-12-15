@@ -2,7 +2,9 @@
 
 基于Intel FloorSet与ICCAD2026 Problem C，输入原始面积、连线、引脚和放置约束，输出原编号二维矩形。关系Transformer提供布局预测，连续/锥/几何优化完成合法化与精修。官方原始源码与数据在仓库根目录，项目实现与文档统一位于 `project/`。
 
-**Windows CPU 最新候选 [v159_boundary_slack](ml/initial_placement/experiments/versions/v159_boundary_slack/DESIGN.md)**。与 v156 在官方公开验证集正反序各跑 100 题，布局 Cost 两轮均值从 1.074415 降至 **1.064504**。首轮基线耗时异常。反序复测中，主含时情景估分从 0.761572 降至 **0.750300**，完整求解从 33.919 秒降至 29.344 秒。尚未在 A100 上复测。[CPU 入口](ml/initial_placement/experiments/versions/v159_boundary_slack/my_optimizer.py) · [两轮明细](ml/initial_placement/experiments/versions/v159_boundary_slack/VALIDATION.json)
+**Windows CPU 最新候选 [v160_ecbl_room_q](ml/initial_placement/experiments/versions/v160_ecbl_room_q/DESIGN.md)** 在 v159 后追加 ECBL 房间动作搜索。与 v159 在官方公开验证集正反序各跑 100 题，平均布局 Cost 从 1.064701 降至 **1.057851**，主含时情景估分从 0.750732 降至 **0.747981**，首轮含时估分略升。内部独立复核中同预算规则优于学习排序，尚未在 A100 复测。[CPU 入口](ml/initial_placement/experiments/versions/v160_ecbl_room_q/my_optimizer.py) · [两轮明细](ml/initial_placement/experiments/versions/v160_ecbl_room_q/VALIDATION.json) · [训练与消融](ml/layout_refinement/experiments/versions/v067_ecbl_room_q/DESIGN.md)
+
+上一版 [v159_boundary_slack](ml/initial_placement/experiments/versions/v159_boundary_slack/DESIGN.md) 与 v156 在官方公开验证集正反序各跑 100 题，布局 Cost 两轮均值从 1.074415 降至 **1.064504**。首轮基线耗时异常。反序复测中，主含时情景估分从 0.761572 降至 **0.750300**，完整求解从 33.919 秒降至 29.344 秒。[两轮明细](ml/initial_placement/experiments/versions/v159_boundary_slack/VALIDATION.json)
 
 当前 A100 推荐 **v156_cached_position**，入口和共享v020权重见 [SELECTED.json](ml/initial_placement/SELECTED.json)。同一张A100、三轮完整官方公开100题，全部900次硬合法、非负并通过原坐标重评分。
 
@@ -1015,12 +1017,17 @@ project/
 │   │   │   │   │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
 │   │   │   │   │   ├── my_optimizer.py  本版本官方MyOptimizer接口入口
 │   │   │   │   │   └── projection.py  可分线长二次模型、共享形状面积界与稀疏锥投影
-│   │   │   │   └── v159_boundary_slack/
+│   │   │   │   ├── v159_boundary_slack/
+│   │   │   │   │   ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
+│   │   │   │   │   ├── CONFIG.json  具名实验、审计或性能证据与指纹
+│   │   │   │   │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │   │   │   ├── VALIDATION.json  组件验证结果、环境和源码指纹
+│   │   │   │   │   └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │   └── v160_ecbl_room_q/
 │   │   │   │       ├── CHECKPOINTS.json  多阶段模型的权重位置与角色
-│   │   │   │       ├── CONFIG.json  具名实验、审计或性能证据与指纹
 │   │   │   │       ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │   │       ├── VALIDATION.json  组件验证结果、环境和源码指纹
-│   │   │   │       └── my_optimizer.py  本版本官方MyOptimizer接口入口
+│   │   │   │       └── my_optimizer.py  复用 v159 的 ECBL 房间，按 v067 动作价值追加局部搜索
 │   │   │   └── INDEX.md  全部正式运行及结果索引
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── SELECTED.json  具名实验、审计或性能证据与指纹
@@ -1651,13 +1658,23 @@ project/
 │   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │       │   └── train.py  该模块对应的数据、模型或几何实现
-│   │   │       └── v066_ranker_scale/
-│   │   │           ├── runs/
-│   │   │           │   └── 20261126_train72_val48/
-│   │   │           │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       ├── v066_ranker_scale/
+│   │   │       │   ├── runs/
+│   │   │       │   │   └── 20261126_train72_val48/
+│   │   │       │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   ├── DESIGN.md  本版本算法、约束、来源和局限
+│   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       │   └── curve.py  该模块对应的数据、模型或几何实现
+│   │   │       └── v067_ecbl_room_q/
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
-│   │   │           ├── RESULTS.md  实验结果、选择依据及公开验收状态
-│   │   │           └── curve.py  该模块对应的数据、模型或几何实现
+│   │   │           ├── TRAINING.json  训练和开发配置、冻结权重指纹、去重内部验证结果
+│   │   │           ├── collect.py  在审计后的内部数据上采集 v159 合法初值和求解耗时
+│   │   │           ├── data.py  复核分片和样例身份，生成仅用于训练的布局扰动
+│   │   │           ├── evaluate.py  固定 v159 初值，对照等预算规则和学习策略
+│   │   │           ├── policy.py  有限步数拟合 Q、动作掩码和权重读写
+│   │   │           ├── rooms.py  从 ECBL 墙图生成局部动作，求解房间内偏移
+│   │   │           ├── search.py  逐次选择未尝试动作，复核合法性和质量界
+│   │   │           └── train.py  在内部训练初值上执行候选动作并拟合各步价值
 │   │   ├── README.md  目录入口、文件级介绍与修改位置
 │   │   ├── geometry.py  几何优化、输出与实际硬约束检查
 │   │   ├── model.py  神经网络架构和预测头
@@ -2574,6 +2591,7 @@ project/
 │   ├── test_data_split.py  对应算法与接口的自动检查
 │   ├── test_deferred_quality.py  对应算法与接口的自动检查
 │   ├── test_ecbl_ppo.py  对应算法与接口的自动检查
+│   ├── test_ecbl_room_q.py  对应算法与接口的自动检查
 │   ├── test_exact_geometry.py  对应算法与接口的自动检查
 │   ├── test_experiment_store.py  对应算法与接口的自动检查
 │   ├── test_final_geometry.py  对应算法与接口的自动检查
