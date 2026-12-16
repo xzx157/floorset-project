@@ -24,6 +24,10 @@ PrimeTensorData/
 /ml/layout_refinement/experiments/versions/v065_four_step_a_ranker/runs/*/partial/
 /ml/layout_refinement/experiments/versions/v066_ranker_scale/runs/*/partial/
 checkpoints/
+# Track only the frozen ECBL policy used by v160.
+!/ml/layout_refinement/experiments/versions/v067_ecbl_room_q/checkpoints/
+/ml/layout_refinement/experiments/versions/v067_ecbl_room_q/checkpoints/*
+!/ml/layout_refinement/experiments/versions/v067_ecbl_room_q/checkpoints/larger12.npz
 /**/experiments/benchmarks/
 /ml/layout_refinement/benchmarks/
 

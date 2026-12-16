@@ -185,6 +185,7 @@ DESCRIPTIONS = {
 def describe(path):
     if 'v067_ecbl_room_q' in path.parts:
         roles = {
+            'larger12.npz': 'v160 使用的冻结 ECBL 策略权重，最多尝试 12 次',
             'collect.py': '在审计后的内部数据上采集 v159 合法初值和求解耗时',
             'data.py': '复核分片和样例身份，生成仅用于训练的布局扰动',
             'rooms.py': '从 ECBL 墙图生成局部动作，求解房间内偏移',

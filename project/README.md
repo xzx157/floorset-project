@@ -1666,6 +1666,8 @@ project/
 │   │   │       │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
 │   │   │       │   └── curve.py  该模块对应的数据、模型或几何实现
 │   │   │       └── v067_ecbl_room_q/
+│   │   │           ├── checkpoints/
+│   │   │           │   └── larger12.npz  v160 使用的冻结 ECBL 策略权重，最多尝试 12 次
 │   │   │           ├── DESIGN.md  本版本算法、约束、来源和局限
 │   │   │           ├── TRAINING.json  训练和开发配置、冻结权重指纹、去重内部验证结果
 │   │   │           ├── collect.py  在审计后的内部数据上采集 v159 合法初值和求解耗时

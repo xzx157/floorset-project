@@ -6,7 +6,7 @@
 
 `my_optimizer.py` 继承 v159，沿用 v050 的房间搜索。只在当前实例的函数作用域内保留已解码的 ECBL 墙图。原搜索若已接受动作，旧墙图就失效。仅当原搜索报告仍有贴边或分组违反时调用 [v067](../../../../layout_refinement/experiments/versions/v067_ecbl_room_q/DESIGN.md)，每题最多尝试 12 次，首次验收通过即停止。搜索明细保存在 `last_diagnostics["ecbl"]["room_q"]`，父搜索的 `accepted`、`soft_after` 仍指父搜索结束时的状态。
 
-`CHECKPOINTS.json` 记录 v020 的第一阶段权重与 v067 的 `checkpoints/larger12.npz`。两个权重文件均只保存在本机。训练仅用审计后的内部分片。432 个训练初值、72 题内部验证集开发和去重后 125 题独立复核见 [TRAINING.json](../../../../layout_refinement/experiments/versions/v067_ecbl_room_q/TRAINING.json)。独立复核中，v159 布局 Cost 为 1.197710，学习策略为 1.195367，同预算规则为 1.193546。现有证据支持增加局部搜索，仍无法确认学习策略的排序优势。
+`CHECKPOINTS.json` 记录两阶段权重路径。仓库跟踪 v067 的 [larger12.npz](../../../../layout_refinement/experiments/versions/v067_ecbl_room_q/checkpoints/larger12.npz)，v020 的第一阶段权重仍需在本机准备。训练仅用审计后的内部分片。432 个训练初值、72 题内部验证集开发和去重后 125 题独立复核见 [TRAINING.json](../../../../layout_refinement/experiments/versions/v067_ecbl_room_q/TRAINING.json)。独立复核中，v159 布局 Cost 为 1.197710，学习策略为 1.195367，同预算规则为 1.193546。现有证据支持增加局部搜索，仍无法确认学习策略的排序优势。
 
 ## 官方公开验证集
 
