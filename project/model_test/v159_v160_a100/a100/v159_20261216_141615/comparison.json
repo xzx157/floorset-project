@@ -1,0 +1,3999 @@
+{
+  "batch": "v159_20261216_141615",
+  "phase": "v159",
+  "scope": "3 complete public100 rounds per version; estimates are not leaderboard scores",
+  "frozen_source_verified": true,
+  "common_official_comparison_key": "16276f2891694db4f5ffe01f45fb855a7efb50460e32f10a102a318b81a0e9cd",
+  "verified_cases": 900,
+  "monitor_samples": 333,
+  "foreign_gpu_process_detected": false,
+  "aggregates": {
+    "baseline_v057": {
+      "local": {
+        "mean": 1.0330010013962496,
+        "minimum": 1.0329876958919921,
+        "maximum": 1.0330226364906032,
+        "sample_std": 1.890100291524863e-05
+      },
+      "seconds": {
+        "mean": 70.02115392684937,
+        "minimum": 69.88065123558044,
+        "maximum": 70.09188389778137,
+        "sample_std": 0.12167984127427488
+      },
+      "scenarios": {
+        "strict_0.20": {
+          "mean": 0.9502978486909102,
+          "minimum": 0.9479589737519535,
+          "maximum": 0.9529686385235172,
+          "sample_std": 0.0025212716837603646
+        },
+        "primary_final_estimate": {
+          "mean": 0.8774173016374304,
+          "minimum": 0.8752711208460612,
+          "maximum": 0.8798924821781796,
+          "sample_std": 0.0023281807848229853
+        },
+        "scale_0.35": {
+          "mean": 0.8090877925757708,
+          "minimum": 0.8077440653779632,
+          "maximum": 0.8109681896726899,
+          "sample_std": 0.0016777232496514775
+        },
+        "scale_0.50": {
+          "mean": 0.7681424003599084,
+          "minimum": 0.7680398485710617,
+          "maximum": 0.7682963653783272,
+          "sample_std": 0.00013576711027972105
+        },
+        "historical_alpha": {
+          "mean": 0.7243802993421403,
+          "minimum": 0.7235918205972334,
+          "maximum": 0.7249305878392518,
+          "sample_std": 0.0007004465559084655
+        }
+      },
+      "terms_mean": {
+        "hpwl_gap": 0.015219151552364347,
+        "area_gap": 0.0064805235580069325,
+        "v_relative": 0.010355120154006863,
+        "quality_factor": 1.0108498375551855,
+        "violation_factor": 1.0218354471116173,
+        "time_factor": 0.7011367540711013,
+        "runtime_ratio": 0.16078008396560156
+      },
+      "violation_totals": {
+        "boundary_violations": 75,
+        "grouping_violations": 42,
+        "mib_violations": 0
+      }
+    },
+    "reference_v156": {
+      "local": {
+        "mean": 1.0751533587033029,
+        "minimum": 1.0751377928455115,
+        "maximum": 1.0751633463273842,
+        "sample_std": 1.3659525154598531e-05
+      },
+      "seconds": {
+        "mean": 21.34230359395345,
+        "minimum": 21.064122915267944,
+        "maximum": 21.693224906921387,
+        "sample_std": 0.3207970213116694
+      },
+      "scenarios": {
+        "strict_0.20": {
+          "mean": 0.7783743010389528,
+          "minimum": 0.7758026872574564,
+          "maximum": 0.7807479505771976,
+          "sample_std": 0.002478568075845228
+        },
+        "primary_final_estimate": {
+          "mean": 0.7621571640649892,
+          "minimum": 0.7611749142149047,
+          "maximum": 0.7633034711499909,
+          "sample_std": 0.0010737200467171811
+        },
+        "scale_0.35": {
+          "mean": 0.7528344394407891,
+          "minimum": 0.7528031029420805,
+          "maximum": 0.7528660156078076,
+          "sample_std": 3.145701762559342e-05
+        },
+        "scale_0.50": {
+          "mean": 0.7526083929865551,
+          "minimum": 0.7525975351585533,
+          "maximum": 0.7526153847759196,
+          "sample_std": 9.532150916225817e-06
+        },
+        "historical_alpha": {
+          "mean": 0.7526073510923118,
+          "minimum": 0.7525964549918578,
+          "maximum": 0.7526143424291688,
+          "sample_std": 9.561667608232357e-06
+        }
+      },
+      "terms_mean": {
+        "hpwl_gap": 0.03738837309855637,
+        "area_gap": 0.05244066438562728,
+        "v_relative": 0.013698556455808739,
+        "quality_factor": 1.0449145187420916,
+        "violation_factor": 1.0288643354622626,
+        "time_factor": 0.6999999999999998,
+        "runtime_ratio": 0.04862292597875897
+      },
+      "violation_totals": {
+        "boundary_violations": 93,
+        "grouping_violations": 72,
+        "mib_violations": 0
+      }
+    },
+    "candidate_v159": {
+      "local": {
+        "mean": 1.0563292734984249,
+        "minimum": 1.0563278024598872,
+        "maximum": 1.056331033625866,
+        "sample_std": 1.6348662609300833e-06
+      },
+      "seconds": {
+        "mean": 15.977369864781698,
+        "minimum": 15.849101066589355,
+        "maximum": 16.053383827209473,
+        "sample_std": 0.11171744477578438
+      },
+      "scenarios": {
+        "strict_0.20": {
+          "mean": 0.7454364326816519,
+          "minimum": 0.7448804995336438,
+          "maximum": 0.7460650175101573,
+          "sample_std": 0.0005955916463318036
+        },
+        "primary_final_estimate": {
+          "mean": 0.7397053550599716,
+          "minimum": 0.7396009393002373,
+          "maximum": 0.7398447372728979,
+          "sample_std": 0.00012560395099271894
+        },
+        "scale_0.35": {
+          "mean": 0.7394332540816926,
+          "minimum": 0.7394323445678024,
+          "maximum": 0.7394344113033399,
+          "sample_std": 1.0553995902951305e-06
+        },
+        "scale_0.50": {
+          "mean": 0.7394313367621099,
+          "minimum": 0.7394304150494094,
+          "maximum": 0.7394325015810597,
+          "sample_std": 1.064297452877623e-06
+        },
+        "historical_alpha": {
+          "mean": 0.7394304914488976,
+          "minimum": 0.7394294617219213,
+          "maximum": 0.7394317235381063,
+          "sample_std": 1.1444063825911202e-06
+        }
+      },
+      "terms_mean": {
+        "hpwl_gap": 0.03317197551446195,
+        "area_gap": 0.044349164113077814,
+        "v_relative": 0.007936692864790202,
+        "quality_factor": 1.0387605698137699,
+        "violation_factor": 1.0164794068288883,
+        "time_factor": 0.6999999999999998,
+        "runtime_ratio": 0.034506380272748265
+      },
+      "violation_totals": {
+        "boundary_violations": 81,
+        "grouping_violations": 72,
+        "mib_violations": 0
+      }
+    }
+  },
+  "runs": [
+    {
+      "round": 1,
+      "variant": "baseline_v057",
+      "local": 1.0329876958919921,
+      "seconds": 69.88065123558044,
+      "scenarios": {
+        "strict_0.20": 0.9529686385235172,
+        "primary_final_estimate": 0.8798924821781796,
+        "scale_0.35": 0.8109681896726899,
+        "scale_0.50": 0.7682963653783272,
+        "historical_alpha": 0.7235918205972334
+      }
+    },
+    {
+      "round": 1,
+      "variant": "reference_v156",
+      "local": 1.0751633463273842,
+      "seconds": 21.693224906921387,
+      "scenarios": {
+        "strict_0.20": 0.7807479505771976,
+        "primary_final_estimate": 0.7619931068300722,
+        "scale_0.35": 0.7528660156078076,
+        "scale_0.50": 0.7526153847759196,
+        "historical_alpha": 0.7526143424291688
+      }
+    },
+    {
+      "round": 1,
+      "variant": "candidate_v159",
+      "local": 1.0563278024598872,
+      "seconds": 16.053383827209473,
+      "scenarios": {
+        "strict_0.20": 0.7460650175101573,
+        "primary_final_estimate": 0.7398447372728979,
+        "scale_0.35": 0.7394323445678024,
+        "scale_0.50": 0.7394304150494094,
+        "historical_alpha": 0.7394294617219213
+      }
+    },
+    {
+      "round": 2,
+      "variant": "reference_v156",
+      "local": 1.0751589369370131,
+      "seconds": 21.26956295967102,
+      "scenarios": {
+        "strict_0.20": 0.7785722652822045,
+        "primary_final_estimate": 0.7633034711499909,
+        "scale_0.35": 0.7528341997724791,
+        "scale_0.50": 0.7526122590251925,
+        "historical_alpha": 0.7526112558559088
+      }
+    },
+    {
+      "round": 2,
+      "variant": "candidate_v159",
+      "local": 1.056331033625866,
+      "seconds": 15.849101066589355,
+      "scenarios": {
+        "strict_0.20": 0.7453637810011547,
+        "primary_final_estimate": 0.7396703886067795,
+        "scale_0.35": 0.7394344113033399,
+        "scale_0.50": 0.7394325015810597,
+        "historical_alpha": 0.7394317235381063
+      }
+    },
+    {
+      "round": 2,
+      "variant": "baseline_v057",
+      "local": 1.0329926718061535,
+      "seconds": 70.09188389778137,
+      "scenarios": {
+        "strict_0.20": 0.9499659337972599,
+        "primary_final_estimate": 0.8770883018880503,
+        "scale_0.35": 0.8085511226766592,
+        "scale_0.50": 0.7680909871303363,
+        "historical_alpha": 0.7246184895899357
+      }
+    },
+    {
+      "round": 3,
+      "variant": "candidate_v159",
+      "local": 1.0563289844095216,
+      "seconds": 16.029624700546265,
+      "scenarios": {
+        "strict_0.20": 0.7448804995336438,
+        "primary_final_estimate": 0.7396009393002373,
+        "scale_0.35": 0.7394330063739354,
+        "scale_0.50": 0.7394310936558606,
+        "historical_alpha": 0.7394302890866652
+      }
+    },
+    {
+      "round": 3,
+      "variant": "baseline_v057",
+      "local": 1.0330226364906032,
+      "seconds": 70.09092664718628,
+      "scenarios": {
+        "strict_0.20": 0.9479589737519535,
+        "primary_final_estimate": 0.8752711208460612,
+        "scale_0.35": 0.8077440653779632,
+        "scale_0.50": 0.7680398485710617,
+        "historical_alpha": 0.7249305878392518
+      }
+    },
+    {
+      "round": 3,
+      "variant": "reference_v156",
+      "local": 1.0751377928455115,
+      "seconds": 21.064122915267944,
+      "scenarios": {
+        "strict_0.20": 0.7758026872574564,
+        "primary_final_estimate": 0.7611749142149047,
+        "scale_0.35": 0.7528031029420805,
+        "scale_0.50": 0.7525975351585533,
+        "historical_alpha": 0.7525964549918578
+      }
+    }
+  ],
+  "primary_time_scale": 0.26102306306451606,
+  "comparisons": {
+    "baseline_v057": {
+      "reference_v156": {
+        "layout_ratio": 0.9607940979155835,
+        "time_ratio": 3.280862050274988,
+        "primary_cost_ratio": 1.1512288318037944,
+        "casewise": {
+          "improved": 98,
+          "equal": 1,
+          "worse": 1,
+          "maximum_regression": 0.003291556167743348
+        },
+        "paired_cases": [
+          {
+            "test_id": 0,
+            "reference_cost": 1.050824333002579,
+            "candidate_cost": 1.031397701952496,
+            "delta": -0.01942663105008302
+          },
+          {
+            "test_id": 1,
+            "reference_cost": 1.0207304379655067,
+            "candidate_cost": 1.0128080024798312,
+            "delta": -0.007922435485675505
+          },
+          {
+            "test_id": 2,
+            "reference_cost": 1.212759328842592,
+            "candidate_cost": 1.038538038283663,
+            "delta": -0.17422129055892888
+          },
+          {
+            "test_id": 3,
+            "reference_cost": 1.1435520538566708,
+            "candidate_cost": 1.1249705455824774,
+            "delta": -0.01858150827419336
+          },
+          {
+            "test_id": 4,
+            "reference_cost": 1.0153275643395032,
+            "candidate_cost": 1.0,
+            "delta": -0.015327564339503219
+          },
+          {
+            "test_id": 5,
+            "reference_cost": 1.3228947391309298,
+            "candidate_cost": 1.1091889796452434,
+            "delta": -0.21370575948568638
+          },
+          {
+            "test_id": 6,
+            "reference_cost": 1.0123303975813132,
+            "candidate_cost": 1.0035065199440198,
+            "delta": -0.00882387763729331
+          },
+          {
+            "test_id": 7,
+            "reference_cost": 1.0265916567302784,
+            "candidate_cost": 1.0153268178224015,
+            "delta": -0.011264838907876884
+          },
+          {
+            "test_id": 8,
+            "reference_cost": 1.0060411673692717,
+            "candidate_cost": 1.005157466397016,
+            "delta": -0.0008837009722557632
+          },
+          {
+            "test_id": 9,
+            "reference_cost": 1.0294730440614228,
+            "candidate_cost": 1.0093280485584484,
+            "delta": -0.02014499550297444
+          },
+          {
+            "test_id": 10,
+            "reference_cost": 1.005112817128774,
+            "candidate_cost": 1.000017654160091,
+            "delta": -0.005095162968683065
+          },
+          {
+            "test_id": 11,
+            "reference_cost": 1.3960934666094567,
+            "candidate_cost": 1.2192079994979266,
+            "delta": -0.17688546711153008
+          },
+          {
+            "test_id": 12,
+            "reference_cost": 1.1993961020353858,
+            "candidate_cost": 1.1993961020353858,
+            "delta": 0.0
+          },
+          {
+            "test_id": 13,
+            "reference_cost": 1.021174608617562,
+            "candidate_cost": 1.009800653785892,
+            "delta": -0.01137395483167003
+          },
+          {
+            "test_id": 14,
+            "reference_cost": 1.0518865846150118,
+            "candidate_cost": 1.0297101992571722,
+            "delta": -0.022176385357839612
+          },
+          {
+            "test_id": 15,
+            "reference_cost": 1.0071212348686707,
+            "candidate_cost": 1.0005147585661356,
+            "delta": -0.00660647630253508
+          },
+          {
+            "test_id": 16,
+            "reference_cost": 1.0148898315459423,
+            "candidate_cost": 1.0,
+            "delta": -0.014889831545942256
+          },
+          {
+            "test_id": 17,
+            "reference_cost": 1.040842275946371,
+            "candidate_cost": 1.0286028803356233,
+            "delta": -0.012239395610747605
+          },
+          {
+            "test_id": 18,
+            "reference_cost": 1.343716943763015,
+            "candidate_cost": 1.229716456165222,
+            "delta": -0.11400048759779291
+          },
+          {
+            "test_id": 19,
+            "reference_cost": 1.06735387537859,
+            "candidate_cost": 1.0351416973531657,
+            "delta": -0.03221217802542431
+          },
+          {
+            "test_id": 20,
+            "reference_cost": 1.1208124815858007,
+            "candidate_cost": 1.0,
+            "delta": -0.12081248158580071
+          },
+          {
+            "test_id": 21,
+            "reference_cost": 1.016919191601207,
+            "candidate_cost": 1.0090991252791084,
+            "delta": -0.00782006632209864
+          },
+          {
+            "test_id": 22,
+            "reference_cost": 1.0864697442121583,
+            "candidate_cost": 1.0485924314816744,
+            "delta": -0.03787731273048389
+          },
+          {
+            "test_id": 23,
+            "reference_cost": 1.0354726212736693,
+            "candidate_cost": 1.0036557674061335,
+            "delta": -0.031816853867535855
+          },
+          {
+            "test_id": 24,
+            "reference_cost": 1.0326791006634375,
+            "candidate_cost": 1.013083801069196,
+            "delta": -0.019595299594241444
+          },
+          {
+            "test_id": 25,
+            "reference_cost": 1.069518751877351,
+            "candidate_cost": 1.0411544822920207,
+            "delta": -0.028364269585330337
+          },
+          {
+            "test_id": 26,
+            "reference_cost": 1.0421544180835045,
+            "candidate_cost": 1.0,
+            "delta": -0.04215441808350451
+          },
+          {
+            "test_id": 27,
+            "reference_cost": 1.0389509991919812,
+            "candidate_cost": 1.0115335700405177,
+            "delta": -0.0274174291514635
+          },
+          {
+            "test_id": 28,
+            "reference_cost": 1.0282292462412195,
+            "candidate_cost": 1.009783134170089,
+            "delta": -0.01844611207113056
+          },
+          {
+            "test_id": 29,
+            "reference_cost": 1.1765544286362832,
+            "candidate_cost": 1.0649234125789877,
+            "delta": -0.11163101605729553
+          },
+          {
+            "test_id": 30,
+            "reference_cost": 1.024829851735944,
+            "candidate_cost": 1.000342373772869,
+            "delta": -0.024487477963075044
+          },
+          {
+            "test_id": 31,
+            "reference_cost": 1.1316655867289616,
+            "candidate_cost": 1.1193391385012843,
+            "delta": -0.012326448227677256
+          },
+          {
+            "test_id": 32,
+            "reference_cost": 1.0593027662342318,
+            "candidate_cost": 1.013801324484184,
+            "delta": -0.04550144175004789
+          },
+          {
+            "test_id": 33,
+            "reference_cost": 1.017171604538709,
+            "candidate_cost": 1.0,
+            "delta": -0.017171604538708918
+          },
+          {
+            "test_id": 34,
+            "reference_cost": 1.127720004905872,
+            "candidate_cost": 1.0398554090687808,
+            "delta": -0.08786459583709116
+          },
+          {
+            "test_id": 35,
+            "reference_cost": 1.0656314032264063,
+            "candidate_cost": 1.0385155389348817,
+            "delta": -0.027115864291524572
+          },
+          {
+            "test_id": 36,
+            "reference_cost": 1.1106288832004005,
+            "candidate_cost": 1.017750710085089,
+            "delta": -0.09287817311531144
+          },
+          {
+            "test_id": 37,
+            "reference_cost": 1.0297130645069827,
+            "candidate_cost": 1.0022924266399558,
+            "delta": -0.027420637867026976
+          },
+          {
+            "test_id": 38,
+            "reference_cost": 1.127312103952728,
+            "candidate_cost": 1.0812653591663575,
+            "delta": -0.04604674478637061
+          },
+          {
+            "test_id": 39,
+            "reference_cost": 1.0372273406694097,
+            "candidate_cost": 1.0070753369371286,
+            "delta": -0.030152003732281107
+          },
+          {
+            "test_id": 40,
+            "reference_cost": 1.0347069805124334,
+            "candidate_cost": 1.0,
+            "delta": -0.03470698051243337
+          },
+          {
+            "test_id": 41,
+            "reference_cost": 1.0383362398728262,
+            "candidate_cost": 1.0022123402128296,
+            "delta": -0.03612389965999663
+          },
+          {
+            "test_id": 42,
+            "reference_cost": 1.0315308640930632,
+            "candidate_cost": 1.0043865081167376,
+            "delta": -0.027144355976325585
+          },
+          {
+            "test_id": 43,
+            "reference_cost": 1.0562982111635977,
+            "candidate_cost": 1.0290287885025668,
+            "delta": -0.02726942266103083
+          },
+          {
+            "test_id": 44,
+            "reference_cost": 1.0519183688134304,
+            "candidate_cost": 1.0134757702206496,
+            "delta": -0.03844259859278076
+          },
+          {
+            "test_id": 45,
+            "reference_cost": 1.0489410981471363,
+            "candidate_cost": 1.0149225944427789,
+            "delta": -0.03401850370435744
+          },
+          {
+            "test_id": 46,
+            "reference_cost": 1.034338662162203,
+            "candidate_cost": 1.011671196551713,
+            "delta": -0.022667465610490156
+          },
+          {
+            "test_id": 47,
+            "reference_cost": 1.0869859444090846,
+            "candidate_cost": 1.032567808883119,
+            "delta": -0.05441813552596564
+          },
+          {
+            "test_id": 48,
+            "reference_cost": 1.0527037394186414,
+            "candidate_cost": 1.0263351351875927,
+            "delta": -0.026368604231048698
+          },
+          {
+            "test_id": 49,
+            "reference_cost": 1.1036895367433397,
+            "candidate_cost": 1.0674108665274624,
+            "delta": -0.03627867021587727
+          },
+          {
+            "test_id": 50,
+            "reference_cost": 1.0624866461420581,
+            "candidate_cost": 1.013939131897964,
+            "delta": -0.04854751424409409
+          },
+          {
+            "test_id": 51,
+            "reference_cost": 1.0118309067073443,
+            "candidate_cost": 1.0006281455569233,
+            "delta": -0.01120276115042107
+          },
+          {
+            "test_id": 52,
+            "reference_cost": 1.046878824450607,
+            "candidate_cost": 1.013747267224203,
+            "delta": -0.03313155722640415
+          },
+          {
+            "test_id": 53,
+            "reference_cost": 1.2263756278442393,
+            "candidate_cost": 1.194720249288985,
+            "delta": -0.03165537855525424
+          },
+          {
+            "test_id": 54,
+            "reference_cost": 1.7768236405440707,
+            "candidate_cost": 1.6251811635985147,
+            "delta": -0.151642476945556
+          },
+          {
+            "test_id": 55,
+            "reference_cost": 1.0284543664555448,
+            "candidate_cost": 1.0072176948104126,
+            "delta": -0.02123667164513221
+          },
+          {
+            "test_id": 56,
+            "reference_cost": 1.1792378810901356,
+            "candidate_cost": 1.0068149275498708,
+            "delta": -0.17242295354026482
+          },
+          {
+            "test_id": 57,
+            "reference_cost": 1.0605998863555768,
+            "candidate_cost": 1.0019727456251615,
+            "delta": -0.058627140730415306
+          },
+          {
+            "test_id": 58,
+            "reference_cost": 1.0508985584361994,
+            "candidate_cost": 1.0091250823682176,
+            "delta": -0.04177347606798176
+          },
+          {
+            "test_id": 59,
+            "reference_cost": 1.1069695419566379,
+            "candidate_cost": 1.0196884250743512,
+            "delta": -0.08728111688228668
+          },
+          {
+            "test_id": 60,
+            "reference_cost": 1.1404517261572016,
+            "candidate_cost": 1.0545970326380667,
+            "delta": -0.08585469351913488
+          },
+          {
+            "test_id": 61,
+            "reference_cost": 1.1215668663615435,
+            "candidate_cost": 1.0475819452481385,
+            "delta": -0.07398492111340493
+          },
+          {
+            "test_id": 62,
+            "reference_cost": 1.0368607749633085,
+            "candidate_cost": 1.0058403153138316,
+            "delta": -0.031020459649476972
+          },
+          {
+            "test_id": 63,
+            "reference_cost": 1.1145155071039567,
+            "candidate_cost": 1.073744873768026,
+            "delta": -0.040770633335930784
+          },
+          {
+            "test_id": 64,
+            "reference_cost": 1.1058065980188696,
+            "candidate_cost": 1.0473080630446454,
+            "delta": -0.05849853497422419
+          },
+          {
+            "test_id": 65,
+            "reference_cost": 1.022764238072977,
+            "candidate_cost": 1.0003802845539744,
+            "delta": -0.022383953519002464
+          },
+          {
+            "test_id": 66,
+            "reference_cost": 1.0627422499135954,
+            "candidate_cost": 1.0232385448329957,
+            "delta": -0.03950370508059975
+          },
+          {
+            "test_id": 67,
+            "reference_cost": 1.0440395267870681,
+            "candidate_cost": 1.0156124536391706,
+            "delta": -0.028427073147897497
+          },
+          {
+            "test_id": 68,
+            "reference_cost": 1.0645627283688817,
+            "candidate_cost": 1.0284347742232123,
+            "delta": -0.03612795414566938
+          },
+          {
+            "test_id": 69,
+            "reference_cost": 1.1074474755377424,
+            "candidate_cost": 1.015636344743212,
+            "delta": -0.0918111307945304
+          },
+          {
+            "test_id": 70,
+            "reference_cost": 1.0633529377276851,
+            "candidate_cost": 1.0416385418766287,
+            "delta": -0.02171439585105639
+          },
+          {
+            "test_id": 71,
+            "reference_cost": 1.0099714846449896,
+            "candidate_cost": 1.0015242282025665,
+            "delta": -0.008447256442423168
+          },
+          {
+            "test_id": 72,
+            "reference_cost": 1.020899966748314,
+            "candidate_cost": 1.0010057140576425,
+            "delta": -0.019894252690671577
+          },
+          {
+            "test_id": 73,
+            "reference_cost": 1.0332026683403006,
+            "candidate_cost": 1.00270888580261,
+            "delta": -0.030493782537690528
+          },
+          {
+            "test_id": 74,
+            "reference_cost": 1.1220867784652444,
+            "candidate_cost": 1.0879577315495585,
+            "delta": -0.03412904691568586
+          },
+          {
+            "test_id": 75,
+            "reference_cost": 1.2272261228082069,
+            "candidate_cost": 1.1760538136099368,
+            "delta": -0.051172309198270094
+          },
+          {
+            "test_id": 76,
+            "reference_cost": 1.0597375128497493,
+            "candidate_cost": 1.0189977546972735,
+            "delta": -0.04073975815247577
+          },
+          {
+            "test_id": 77,
+            "reference_cost": 1.0248328272538505,
+            "candidate_cost": 1.0,
+            "delta": -0.024832827253850498
+          },
+          {
+            "test_id": 78,
+            "reference_cost": 1.0300383932317903,
+            "candidate_cost": 1.0058263487952523,
+            "delta": -0.024212044436537905
+          },
+          {
+            "test_id": 79,
+            "reference_cost": 1.1216541421359791,
+            "candidate_cost": 1.0908342299452929,
+            "delta": -0.03081991219068625
+          },
+          {
+            "test_id": 80,
+            "reference_cost": 1.0936098589682421,
+            "candidate_cost": 1.0128207473549706,
+            "delta": -0.08078911161327151
+          },
+          {
+            "test_id": 81,
+            "reference_cost": 1.1694763926703133,
+            "candidate_cost": 1.0164313266365967,
+            "delta": -0.1530450660337166
+          },
+          {
+            "test_id": 82,
+            "reference_cost": 1.0869081324205665,
+            "candidate_cost": 1.0397734446190297,
+            "delta": -0.047134687801536845
+          },
+          {
+            "test_id": 83,
+            "reference_cost": 1.0890630058088941,
+            "candidate_cost": 1.0179044589036803,
+            "delta": -0.07115854690521384
+          },
+          {
+            "test_id": 84,
+            "reference_cost": 1.0530141588289568,
+            "candidate_cost": 1.0149466652019539,
+            "delta": -0.0380674936270029
+          },
+          {
+            "test_id": 85,
+            "reference_cost": 1.0429026361956408,
+            "candidate_cost": 1.0084086541955892,
+            "delta": -0.034493982000051604
+          },
+          {
+            "test_id": 86,
+            "reference_cost": 1.1604285887736772,
+            "candidate_cost": 1.0282918041324889,
+            "delta": -0.13213678464118828
+          },
+          {
+            "test_id": 87,
+            "reference_cost": 1.0389127543909098,
+            "candidate_cost": 1.0056210090121134,
+            "delta": -0.03329174537879642
+          },
+          {
+            "test_id": 88,
+            "reference_cost": 1.058528491718503,
+            "candidate_cost": 1.0373820971634415,
+            "delta": -0.0211463945550614
+          },
+          {
+            "test_id": 89,
+            "reference_cost": 1.1278281995628046,
+            "candidate_cost": 1.131119755730548,
+            "delta": 0.003291556167743348
+          },
+          {
+            "test_id": 90,
+            "reference_cost": 1.0736305805729844,
+            "candidate_cost": 1.0217403623865715,
+            "delta": -0.05189021818641293
+          },
+          {
+            "test_id": 91,
+            "reference_cost": 1.0293334460741907,
+            "candidate_cost": 1.0,
+            "delta": -0.02933344607419075
+          },
+          {
+            "test_id": 92,
+            "reference_cost": 1.045612229623692,
+            "candidate_cost": 1.0090829312850509,
+            "delta": -0.03652929833864116
+          },
+          {
+            "test_id": 93,
+            "reference_cost": 1.0451647206482477,
+            "candidate_cost": 1.0042277469218102,
+            "delta": -0.040936973726437564
+          },
+          {
+            "test_id": 94,
+            "reference_cost": 1.0244441236346244,
+            "candidate_cost": 1.0008062799074904,
+            "delta": -0.023637843727134067
+          },
+          {
+            "test_id": 95,
+            "reference_cost": 1.0300972628489249,
+            "candidate_cost": 1.0,
+            "delta": -0.03009726284892489
+          },
+          {
+            "test_id": 96,
+            "reference_cost": 1.1548343979474471,
+            "candidate_cost": 1.1327818513496657,
+            "delta": -0.02205254659778144
+          },
+          {
+            "test_id": 97,
+            "reference_cost": 1.0235482178375954,
+            "candidate_cost": 1.0,
+            "delta": -0.02354821783759542
+          },
+          {
+            "test_id": 98,
+            "reference_cost": 1.028977531007923,
+            "candidate_cost": 1.006332836392304,
+            "delta": -0.02264469461561891
+          },
+          {
+            "test_id": 99,
+            "reference_cost": 1.1581762499039308,
+            "candidate_cost": 1.0709429645754645,
+            "delta": -0.0872332853284663
+          }
+        ]
+      },
+      "candidate_v159": {
+        "layout_ratio": 0.9779157193808375,
+        "time_ratio": 4.382520685159471,
+        "primary_cost_ratio": 1.1861713527358386,
+        "casewise": {
+          "improved": 97,
+          "equal": 0,
+          "worse": 3,
+          "maximum_regression": 0.08861508473387048
+        },
+        "paired_cases": [
+          {
+            "test_id": 0,
+            "reference_cost": 1.0440048378412876,
+            "candidate_cost": 1.031397701952496,
+            "delta": -0.012607135888791587
+          },
+          {
+            "test_id": 1,
+            "reference_cost": 1.014761302483911,
+            "candidate_cost": 1.0128080024798312,
+            "delta": -0.0019533000040798942
+          },
+          {
+            "test_id": 2,
+            "reference_cost": 1.2207651588612045,
+            "candidate_cost": 1.038538038283663,
+            "delta": -0.18222712057754142
+          },
+          {
+            "test_id": 3,
+            "reference_cost": 1.1373560386853987,
+            "candidate_cost": 1.1249705455824774,
+            "delta": -0.012385493102921252
+          },
+          {
+            "test_id": 4,
+            "reference_cost": 1.0066168782078448,
+            "candidate_cost": 1.0,
+            "delta": -0.006616878207844845
+          },
+          {
+            "test_id": 5,
+            "reference_cost": 1.30390542953773,
+            "candidate_cost": 1.1091889796452434,
+            "delta": -0.1947164498924865
+          },
+          {
+            "test_id": 6,
+            "reference_cost": 1.0078566764902033,
+            "candidate_cost": 1.0035065199440198,
+            "delta": -0.004350156546183426
+          },
+          {
+            "test_id": 7,
+            "reference_cost": 1.026147716828731,
+            "candidate_cost": 1.0153268178224015,
+            "delta": -0.010820899006329432
+          },
+          {
+            "test_id": 8,
+            "reference_cost": 1.004718593337686,
+            "candidate_cost": 1.005157466397016,
+            "delta": 0.00043887305932988063
+          },
+          {
+            "test_id": 9,
+            "reference_cost": 1.0238699397754356,
+            "candidate_cost": 1.0093280485584484,
+            "delta": -0.014541891216987235
+          },
+          {
+            "test_id": 10,
+            "reference_cost": 1.0004390336802347,
+            "candidate_cost": 1.000017654160091,
+            "delta": -0.0004213795201437609
+          },
+          {
+            "test_id": 11,
+            "reference_cost": 1.3763788175156664,
+            "candidate_cost": 1.2192079994979266,
+            "delta": -0.1571708180177398
+          },
+          {
+            "test_id": 12,
+            "reference_cost": 1.2042017096224034,
+            "candidate_cost": 1.1993961020353858,
+            "delta": -0.004805607587017535
+          },
+          {
+            "test_id": 13,
+            "reference_cost": 1.0154340705334346,
+            "candidate_cost": 1.009800653785892,
+            "delta": -0.005633416747542697
+          },
+          {
+            "test_id": 14,
+            "reference_cost": 1.044629366730269,
+            "candidate_cost": 1.0297101992571722,
+            "delta": -0.01491916747309685
+          },
+          {
+            "test_id": 15,
+            "reference_cost": 1.0023570196595883,
+            "candidate_cost": 1.0005147585661356,
+            "delta": -0.0018422610934527572
+          },
+          {
+            "test_id": 16,
+            "reference_cost": 1.0093122126871084,
+            "candidate_cost": 1.0,
+            "delta": -0.009312212687108357
+          },
+          {
+            "test_id": 17,
+            "reference_cost": 1.0396518549023994,
+            "candidate_cost": 1.0286028803356233,
+            "delta": -0.011048974566776115
+          },
+          {
+            "test_id": 18,
+            "reference_cost": 1.2990188751984135,
+            "candidate_cost": 1.229716456165222,
+            "delta": -0.06930241903319145
+          },
+          {
+            "test_id": 19,
+            "reference_cost": 1.0559469613756505,
+            "candidate_cost": 1.0351416973531657,
+            "delta": -0.020805264022484726
+          },
+          {
+            "test_id": 20,
+            "reference_cost": 1.176380373882291,
+            "candidate_cost": 1.0,
+            "delta": -0.1763803738822911
+          },
+          {
+            "test_id": 21,
+            "reference_cost": 1.0106635485129976,
+            "candidate_cost": 1.0090991252791084,
+            "delta": -0.0015644232338891673
+          },
+          {
+            "test_id": 22,
+            "reference_cost": 1.0659341872165482,
+            "candidate_cost": 1.0485924314816744,
+            "delta": -0.017341755734873843
+          },
+          {
+            "test_id": 23,
+            "reference_cost": 1.0224234343444274,
+            "candidate_cost": 1.0036557674061335,
+            "delta": -0.018767666938293903
+          },
+          {
+            "test_id": 24,
+            "reference_cost": 1.0197178442013155,
+            "candidate_cost": 1.013083801069196,
+            "delta": -0.00663404313211946
+          },
+          {
+            "test_id": 25,
+            "reference_cost": 1.0694713537268281,
+            "candidate_cost": 1.0411544822920207,
+            "delta": -0.028316871434807434
+          },
+          {
+            "test_id": 26,
+            "reference_cost": 1.0248209992071438,
+            "candidate_cost": 1.0,
+            "delta": -0.024820999207143757
+          },
+          {
+            "test_id": 27,
+            "reference_cost": 1.035571916900763,
+            "candidate_cost": 1.0115335700405177,
+            "delta": -0.024038346860245197
+          },
+          {
+            "test_id": 28,
+            "reference_cost": 1.019084616626135,
+            "candidate_cost": 1.009783134170089,
+            "delta": -0.009301482456046006
+          },
+          {
+            "test_id": 29,
+            "reference_cost": 1.0899005194617528,
+            "candidate_cost": 1.0649234125789877,
+            "delta": -0.02497710688276511
+          },
+          {
+            "test_id": 30,
+            "reference_cost": 1.0125821457662234,
+            "candidate_cost": 1.000342373772869,
+            "delta": -0.012239771993354465
+          },
+          {
+            "test_id": 31,
+            "reference_cost": 1.1257805568828076,
+            "candidate_cost": 1.1193391385012843,
+            "delta": -0.006441418381523345
+          },
+          {
+            "test_id": 32,
+            "reference_cost": 1.0463796104274183,
+            "candidate_cost": 1.013801324484184,
+            "delta": -0.03257828594323442
+          },
+          {
+            "test_id": 33,
+            "reference_cost": 1.016098433558167,
+            "candidate_cost": 1.0,
+            "delta": -0.01609843355816709
+          },
+          {
+            "test_id": 34,
+            "reference_cost": 1.113044023487383,
+            "candidate_cost": 1.0398554090687808,
+            "delta": -0.07318861441860225
+          },
+          {
+            "test_id": 35,
+            "reference_cost": 1.0491129218541253,
+            "candidate_cost": 1.0385155389348817,
+            "delta": -0.010597382919243614
+          },
+          {
+            "test_id": 36,
+            "reference_cost": 1.0745110160466056,
+            "candidate_cost": 1.017750710085089,
+            "delta": -0.05676030596151649
+          },
+          {
+            "test_id": 37,
+            "reference_cost": 1.016358425252041,
+            "candidate_cost": 1.0022924266399558,
+            "delta": -0.01406599861208524
+          },
+          {
+            "test_id": 38,
+            "reference_cost": 1.097340414661812,
+            "candidate_cost": 1.0812653591663575,
+            "delta": -0.016075055495454516
+          },
+          {
+            "test_id": 39,
+            "reference_cost": 1.026119898942056,
+            "candidate_cost": 1.0070753369371286,
+            "delta": -0.019044562004927323
+          },
+          {
+            "test_id": 40,
+            "reference_cost": 1.0303874874172816,
+            "candidate_cost": 1.0,
+            "delta": -0.03038748741728159
+          },
+          {
+            "test_id": 41,
+            "reference_cost": 1.0289542628718145,
+            "candidate_cost": 1.0022123402128296,
+            "delta": -0.026741922658984896
+          },
+          {
+            "test_id": 42,
+            "reference_cost": 1.023460704931736,
+            "candidate_cost": 1.0043865081167376,
+            "delta": -0.019074196814998334
+          },
+          {
+            "test_id": 43,
+            "reference_cost": 1.059394510936285,
+            "candidate_cost": 1.0290287885025668,
+            "delta": -0.030365722433718156
+          },
+          {
+            "test_id": 44,
+            "reference_cost": 1.0397627861415595,
+            "candidate_cost": 1.0134757702206496,
+            "delta": -0.026287015920909873
+          },
+          {
+            "test_id": 45,
+            "reference_cost": 1.0344876311761666,
+            "candidate_cost": 1.0149225944427789,
+            "delta": -0.01956503673338772
+          },
+          {
+            "test_id": 46,
+            "reference_cost": 1.0181459020595458,
+            "candidate_cost": 1.011671196551713,
+            "delta": -0.006474705507832912
+          },
+          {
+            "test_id": 47,
+            "reference_cost": 1.0689834689822666,
+            "candidate_cost": 1.032567808883119,
+            "delta": -0.03641566009914765
+          },
+          {
+            "test_id": 48,
+            "reference_cost": 1.0398008393288352,
+            "candidate_cost": 1.0263351351875927,
+            "delta": -0.013465704141242485
+          },
+          {
+            "test_id": 49,
+            "reference_cost": 1.083019332645708,
+            "candidate_cost": 1.0674108665274624,
+            "delta": -0.015608466118245623
+          },
+          {
+            "test_id": 50,
+            "reference_cost": 1.046959628005066,
+            "candidate_cost": 1.013939131897964,
+            "delta": -0.03302049610710189
+          },
+          {
+            "test_id": 51,
+            "reference_cost": 1.0136846303587546,
+            "candidate_cost": 1.0006281455569233,
+            "delta": -0.013056484801831303
+          },
+          {
+            "test_id": 52,
+            "reference_cost": 1.048527459651494,
+            "candidate_cost": 1.013747267224203,
+            "delta": -0.03478019242729102
+          },
+          {
+            "test_id": 53,
+            "reference_cost": 1.2815183966784554,
+            "candidate_cost": 1.194720249288985,
+            "delta": -0.08679814738947034
+          },
+          {
+            "test_id": 54,
+            "reference_cost": 1.7099264376059886,
+            "candidate_cost": 1.6251811635985147,
+            "delta": -0.08474527400747389
+          },
+          {
+            "test_id": 55,
+            "reference_cost": 1.0147672069332387,
+            "candidate_cost": 1.0072176948104126,
+            "delta": -0.007549512122826174
+          },
+          {
+            "test_id": 56,
+            "reference_cost": 1.1560032849228965,
+            "candidate_cost": 1.0068149275498708,
+            "delta": -0.14918835737302572
+          },
+          {
+            "test_id": 57,
+            "reference_cost": 1.0523549118800957,
+            "candidate_cost": 1.0019727456251615,
+            "delta": -0.05038216625493419
+          },
+          {
+            "test_id": 58,
+            "reference_cost": 1.0234357221033847,
+            "candidate_cost": 1.0091250823682176,
+            "delta": -0.014310639735167108
+          },
+          {
+            "test_id": 59,
+            "reference_cost": 1.082831116128713,
+            "candidate_cost": 1.0196884250743512,
+            "delta": -0.06314269105436177
+          },
+          {
+            "test_id": 60,
+            "reference_cost": 1.10909228895011,
+            "candidate_cost": 1.0545970326380667,
+            "delta": -0.05449525631204333
+          },
+          {
+            "test_id": 61,
+            "reference_cost": 1.1072972159893633,
+            "candidate_cost": 1.0475819452481385,
+            "delta": -0.059715270741224735
+          },
+          {
+            "test_id": 62,
+            "reference_cost": 1.0168295866480057,
+            "candidate_cost": 1.0058403153138316,
+            "delta": -0.010989271334174155
+          },
+          {
+            "test_id": 63,
+            "reference_cost": 1.1713689445311601,
+            "candidate_cost": 1.073744873768026,
+            "delta": -0.09762407076313417
+          },
+          {
+            "test_id": 64,
+            "reference_cost": 1.090731585061048,
+            "candidate_cost": 1.0473080630446454,
+            "delta": -0.04342352201640254
+          },
+          {
+            "test_id": 65,
+            "reference_cost": 1.0194726407739942,
+            "candidate_cost": 1.0003802845539744,
+            "delta": -0.019092356220019813
+          },
+          {
+            "test_id": 66,
+            "reference_cost": 1.0610285723749622,
+            "candidate_cost": 1.0232385448329957,
+            "delta": -0.037790027541966476
+          },
+          {
+            "test_id": 67,
+            "reference_cost": 1.0326789645668548,
+            "candidate_cost": 1.0156124536391706,
+            "delta": -0.017066510927684186
+          },
+          {
+            "test_id": 68,
+            "reference_cost": 1.0736143971672771,
+            "candidate_cost": 1.0284347742232123,
+            "delta": -0.04517962294406486
+          },
+          {
+            "test_id": 69,
+            "reference_cost": 1.0559038218435073,
+            "candidate_cost": 1.015636344743212,
+            "delta": -0.040267477100295324
+          },
+          {
+            "test_id": 70,
+            "reference_cost": 1.0511944601694905,
+            "candidate_cost": 1.0416385418766287,
+            "delta": -0.009555918292861731
+          },
+          {
+            "test_id": 71,
+            "reference_cost": 1.0039217951339545,
+            "candidate_cost": 1.0015242282025665,
+            "delta": -0.00239756693138804
+          },
+          {
+            "test_id": 72,
+            "reference_cost": 1.0139529258073643,
+            "candidate_cost": 1.0010057140576425,
+            "delta": -0.012947211749721799
+          },
+          {
+            "test_id": 73,
+            "reference_cost": 1.0171213315330954,
+            "candidate_cost": 1.00270888580261,
+            "delta": -0.01441244573048528
+          },
+          {
+            "test_id": 74,
+            "reference_cost": 1.1258956806576017,
+            "candidate_cost": 1.0879577315495585,
+            "delta": -0.037937949108043156
+          },
+          {
+            "test_id": 75,
+            "reference_cost": 1.2943928273997058,
+            "candidate_cost": 1.1760538136099368,
+            "delta": -0.11833901378976908
+          },
+          {
+            "test_id": 76,
+            "reference_cost": 1.044038234281785,
+            "candidate_cost": 1.0189977546972735,
+            "delta": -0.02504047958451161
+          },
+          {
+            "test_id": 77,
+            "reference_cost": 1.0125699165837627,
+            "candidate_cost": 1.0,
+            "delta": -0.01256991658376272
+          },
+          {
+            "test_id": 78,
+            "reference_cost": 1.0253989453705052,
+            "candidate_cost": 1.0058263487952523,
+            "delta": -0.0195725965752529
+          },
+          {
+            "test_id": 79,
+            "reference_cost": 1.1061979744040638,
+            "candidate_cost": 1.0908342299452929,
+            "delta": -0.015363744458770867
+          },
+          {
+            "test_id": 80,
+            "reference_cost": 1.0667654539895381,
+            "candidate_cost": 1.0128207473549706,
+            "delta": -0.05394470663456752
+          },
+          {
+            "test_id": 81,
+            "reference_cost": 1.070590284318475,
+            "candidate_cost": 1.0164313266365967,
+            "delta": -0.05415895768187817
+          },
+          {
+            "test_id": 82,
+            "reference_cost": 1.1076838117988113,
+            "candidate_cost": 1.0397734446190297,
+            "delta": -0.0679103671797816
+          },
+          {
+            "test_id": 83,
+            "reference_cost": 1.08356415636427,
+            "candidate_cost": 1.0179044589036803,
+            "delta": -0.06565969746058964
+          },
+          {
+            "test_id": 84,
+            "reference_cost": 1.0462042996859728,
+            "candidate_cost": 1.0149466652019539,
+            "delta": -0.03125763448401897
+          },
+          {
+            "test_id": 85,
+            "reference_cost": 1.0236616363365758,
+            "candidate_cost": 1.0084086541955892,
+            "delta": -0.015252982140986582
+          },
+          {
+            "test_id": 86,
+            "reference_cost": 1.098287518752256,
+            "candidate_cost": 1.0282918041324889,
+            "delta": -0.06999571461976717
+          },
+          {
+            "test_id": 87,
+            "reference_cost": 1.0279388345627274,
+            "candidate_cost": 1.0056210090121134,
+            "delta": -0.022317825550614012
+          },
+          {
+            "test_id": 88,
+            "reference_cost": 1.0446085129619849,
+            "candidate_cost": 1.0373820971634415,
+            "delta": -0.007226415798543329
+          },
+          {
+            "test_id": 89,
+            "reference_cost": 1.0425046709966774,
+            "candidate_cost": 1.131119755730548,
+            "delta": 0.08861508473387048
+          },
+          {
+            "test_id": 90,
+            "reference_cost": 1.0494547040960471,
+            "candidate_cost": 1.0217403623865715,
+            "delta": -0.02771434170947562
+          },
+          {
+            "test_id": 91,
+            "reference_cost": 1.0166021199095423,
+            "candidate_cost": 1.0,
+            "delta": -0.0166021199095423
+          },
+          {
+            "test_id": 92,
+            "reference_cost": 1.0435143578407724,
+            "candidate_cost": 1.0090829312850509,
+            "delta": -0.03443142655572151
+          },
+          {
+            "test_id": 93,
+            "reference_cost": 1.0560281008987984,
+            "candidate_cost": 1.0042277469218102,
+            "delta": -0.051800353976988234
+          },
+          {
+            "test_id": 94,
+            "reference_cost": 1.0264493687239586,
+            "candidate_cost": 1.0008062799074904,
+            "delta": -0.025643088816468262
+          },
+          {
+            "test_id": 95,
+            "reference_cost": 1.0304561248560886,
+            "candidate_cost": 1.0,
+            "delta": -0.030456124856088618
+          },
+          {
+            "test_id": 96,
+            "reference_cost": 1.1909791010055082,
+            "candidate_cost": 1.1327818513496657,
+            "delta": -0.0581972496558425
+          },
+          {
+            "test_id": 97,
+            "reference_cost": 1.0115074976993603,
+            "candidate_cost": 1.0,
+            "delta": -0.011507497699360325
+          },
+          {
+            "test_id": 98,
+            "reference_cost": 1.0209107902538697,
+            "candidate_cost": 1.006332836392304,
+            "delta": -0.014577953861565573
+          },
+          {
+            "test_id": 99,
+            "reference_cost": 1.0371023606137126,
+            "candidate_cost": 1.0709429645754645,
+            "delta": 0.033840603961751814
+          }
+        ]
+      }
+    },
+    "reference_v156": {
+      "baseline_v057": {
+        "layout_ratio": 1.0408057274388682,
+        "time_ratio": 0.3047979417227201,
+        "primary_cost_ratio": 0.8686370358125565,
+        "casewise": {
+          "improved": 1,
+          "equal": 1,
+          "worse": 98,
+          "maximum_regression": 0.21370575948568638
+        },
+        "paired_cases": [
+          {
+            "test_id": 0,
+            "reference_cost": 1.031397701952496,
+            "candidate_cost": 1.050824333002579,
+            "delta": 0.01942663105008302
+          },
+          {
+            "test_id": 1,
+            "reference_cost": 1.0128080024798312,
+            "candidate_cost": 1.0207304379655067,
+            "delta": 0.007922435485675505
+          },
+          {
+            "test_id": 2,
+            "reference_cost": 1.038538038283663,
+            "candidate_cost": 1.212759328842592,
+            "delta": 0.17422129055892888
+          },
+          {
+            "test_id": 3,
+            "reference_cost": 1.1249705455824774,
+            "candidate_cost": 1.1435520538566708,
+            "delta": 0.01858150827419336
+          },
+          {
+            "test_id": 4,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.0153275643395032,
+            "delta": 0.015327564339503219
+          },
+          {
+            "test_id": 5,
+            "reference_cost": 1.1091889796452434,
+            "candidate_cost": 1.3228947391309298,
+            "delta": 0.21370575948568638
+          },
+          {
+            "test_id": 6,
+            "reference_cost": 1.0035065199440198,
+            "candidate_cost": 1.0123303975813132,
+            "delta": 0.00882387763729331
+          },
+          {
+            "test_id": 7,
+            "reference_cost": 1.0153268178224015,
+            "candidate_cost": 1.0265916567302784,
+            "delta": 0.011264838907876884
+          },
+          {
+            "test_id": 8,
+            "reference_cost": 1.005157466397016,
+            "candidate_cost": 1.0060411673692717,
+            "delta": 0.0008837009722557632
+          },
+          {
+            "test_id": 9,
+            "reference_cost": 1.0093280485584484,
+            "candidate_cost": 1.0294730440614228,
+            "delta": 0.02014499550297444
+          },
+          {
+            "test_id": 10,
+            "reference_cost": 1.000017654160091,
+            "candidate_cost": 1.005112817128774,
+            "delta": 0.005095162968683065
+          },
+          {
+            "test_id": 11,
+            "reference_cost": 1.2192079994979266,
+            "candidate_cost": 1.3960934666094567,
+            "delta": 0.17688546711153008
+          },
+          {
+            "test_id": 12,
+            "reference_cost": 1.1993961020353858,
+            "candidate_cost": 1.1993961020353858,
+            "delta": 0.0
+          },
+          {
+            "test_id": 13,
+            "reference_cost": 1.009800653785892,
+            "candidate_cost": 1.021174608617562,
+            "delta": 0.01137395483167003
+          },
+          {
+            "test_id": 14,
+            "reference_cost": 1.0297101992571722,
+            "candidate_cost": 1.0518865846150118,
+            "delta": 0.022176385357839612
+          },
+          {
+            "test_id": 15,
+            "reference_cost": 1.0005147585661356,
+            "candidate_cost": 1.0071212348686707,
+            "delta": 0.00660647630253508
+          },
+          {
+            "test_id": 16,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.0148898315459423,
+            "delta": 0.014889831545942256
+          },
+          {
+            "test_id": 17,
+            "reference_cost": 1.0286028803356233,
+            "candidate_cost": 1.040842275946371,
+            "delta": 0.012239395610747605
+          },
+          {
+            "test_id": 18,
+            "reference_cost": 1.229716456165222,
+            "candidate_cost": 1.343716943763015,
+            "delta": 0.11400048759779291
+          },
+          {
+            "test_id": 19,
+            "reference_cost": 1.0351416973531657,
+            "candidate_cost": 1.06735387537859,
+            "delta": 0.03221217802542431
+          },
+          {
+            "test_id": 20,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.1208124815858007,
+            "delta": 0.12081248158580071
+          },
+          {
+            "test_id": 21,
+            "reference_cost": 1.0090991252791084,
+            "candidate_cost": 1.016919191601207,
+            "delta": 0.00782006632209864
+          },
+          {
+            "test_id": 22,
+            "reference_cost": 1.0485924314816744,
+            "candidate_cost": 1.0864697442121583,
+            "delta": 0.03787731273048389
+          },
+          {
+            "test_id": 23,
+            "reference_cost": 1.0036557674061335,
+            "candidate_cost": 1.0354726212736693,
+            "delta": 0.031816853867535855
+          },
+          {
+            "test_id": 24,
+            "reference_cost": 1.013083801069196,
+            "candidate_cost": 1.0326791006634375,
+            "delta": 0.019595299594241444
+          },
+          {
+            "test_id": 25,
+            "reference_cost": 1.0411544822920207,
+            "candidate_cost": 1.069518751877351,
+            "delta": 0.028364269585330337
+          },
+          {
+            "test_id": 26,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.0421544180835045,
+            "delta": 0.04215441808350451
+          },
+          {
+            "test_id": 27,
+            "reference_cost": 1.0115335700405177,
+            "candidate_cost": 1.0389509991919812,
+            "delta": 0.0274174291514635
+          },
+          {
+            "test_id": 28,
+            "reference_cost": 1.009783134170089,
+            "candidate_cost": 1.0282292462412195,
+            "delta": 0.01844611207113056
+          },
+          {
+            "test_id": 29,
+            "reference_cost": 1.0649234125789877,
+            "candidate_cost": 1.1765544286362832,
+            "delta": 0.11163101605729553
+          },
+          {
+            "test_id": 30,
+            "reference_cost": 1.000342373772869,
+            "candidate_cost": 1.024829851735944,
+            "delta": 0.024487477963075044
+          },
+          {
+            "test_id": 31,
+            "reference_cost": 1.1193391385012843,
+            "candidate_cost": 1.1316655867289616,
+            "delta": 0.012326448227677256
+          },
+          {
+            "test_id": 32,
+            "reference_cost": 1.013801324484184,
+            "candidate_cost": 1.0593027662342318,
+            "delta": 0.04550144175004789
+          },
+          {
+            "test_id": 33,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.017171604538709,
+            "delta": 0.017171604538708918
+          },
+          {
+            "test_id": 34,
+            "reference_cost": 1.0398554090687808,
+            "candidate_cost": 1.127720004905872,
+            "delta": 0.08786459583709116
+          },
+          {
+            "test_id": 35,
+            "reference_cost": 1.0385155389348817,
+            "candidate_cost": 1.0656314032264063,
+            "delta": 0.027115864291524572
+          },
+          {
+            "test_id": 36,
+            "reference_cost": 1.017750710085089,
+            "candidate_cost": 1.1106288832004005,
+            "delta": 0.09287817311531144
+          },
+          {
+            "test_id": 37,
+            "reference_cost": 1.0022924266399558,
+            "candidate_cost": 1.0297130645069827,
+            "delta": 0.027420637867026976
+          },
+          {
+            "test_id": 38,
+            "reference_cost": 1.0812653591663575,
+            "candidate_cost": 1.127312103952728,
+            "delta": 0.04604674478637061
+          },
+          {
+            "test_id": 39,
+            "reference_cost": 1.0070753369371286,
+            "candidate_cost": 1.0372273406694097,
+            "delta": 0.030152003732281107
+          },
+          {
+            "test_id": 40,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.0347069805124334,
+            "delta": 0.03470698051243337
+          },
+          {
+            "test_id": 41,
+            "reference_cost": 1.0022123402128296,
+            "candidate_cost": 1.0383362398728262,
+            "delta": 0.03612389965999663
+          },
+          {
+            "test_id": 42,
+            "reference_cost": 1.0043865081167376,
+            "candidate_cost": 1.0315308640930632,
+            "delta": 0.027144355976325585
+          },
+          {
+            "test_id": 43,
+            "reference_cost": 1.0290287885025668,
+            "candidate_cost": 1.0562982111635977,
+            "delta": 0.02726942266103083
+          },
+          {
+            "test_id": 44,
+            "reference_cost": 1.0134757702206496,
+            "candidate_cost": 1.0519183688134304,
+            "delta": 0.03844259859278076
+          },
+          {
+            "test_id": 45,
+            "reference_cost": 1.0149225944427789,
+            "candidate_cost": 1.0489410981471363,
+            "delta": 0.03401850370435744
+          },
+          {
+            "test_id": 46,
+            "reference_cost": 1.011671196551713,
+            "candidate_cost": 1.034338662162203,
+            "delta": 0.022667465610490156
+          },
+          {
+            "test_id": 47,
+            "reference_cost": 1.032567808883119,
+            "candidate_cost": 1.0869859444090846,
+            "delta": 0.05441813552596564
+          },
+          {
+            "test_id": 48,
+            "reference_cost": 1.0263351351875927,
+            "candidate_cost": 1.0527037394186414,
+            "delta": 0.026368604231048698
+          },
+          {
+            "test_id": 49,
+            "reference_cost": 1.0674108665274624,
+            "candidate_cost": 1.1036895367433397,
+            "delta": 0.03627867021587727
+          },
+          {
+            "test_id": 50,
+            "reference_cost": 1.013939131897964,
+            "candidate_cost": 1.0624866461420581,
+            "delta": 0.04854751424409409
+          },
+          {
+            "test_id": 51,
+            "reference_cost": 1.0006281455569233,
+            "candidate_cost": 1.0118309067073443,
+            "delta": 0.01120276115042107
+          },
+          {
+            "test_id": 52,
+            "reference_cost": 1.013747267224203,
+            "candidate_cost": 1.046878824450607,
+            "delta": 0.03313155722640415
+          },
+          {
+            "test_id": 53,
+            "reference_cost": 1.194720249288985,
+            "candidate_cost": 1.2263756278442393,
+            "delta": 0.03165537855525424
+          },
+          {
+            "test_id": 54,
+            "reference_cost": 1.6251811635985147,
+            "candidate_cost": 1.7768236405440707,
+            "delta": 0.151642476945556
+          },
+          {
+            "test_id": 55,
+            "reference_cost": 1.0072176948104126,
+            "candidate_cost": 1.0284543664555448,
+            "delta": 0.02123667164513221
+          },
+          {
+            "test_id": 56,
+            "reference_cost": 1.0068149275498708,
+            "candidate_cost": 1.1792378810901356,
+            "delta": 0.17242295354026482
+          },
+          {
+            "test_id": 57,
+            "reference_cost": 1.0019727456251615,
+            "candidate_cost": 1.0605998863555768,
+            "delta": 0.058627140730415306
+          },
+          {
+            "test_id": 58,
+            "reference_cost": 1.0091250823682176,
+            "candidate_cost": 1.0508985584361994,
+            "delta": 0.04177347606798176
+          },
+          {
+            "test_id": 59,
+            "reference_cost": 1.0196884250743512,
+            "candidate_cost": 1.1069695419566379,
+            "delta": 0.08728111688228668
+          },
+          {
+            "test_id": 60,
+            "reference_cost": 1.0545970326380667,
+            "candidate_cost": 1.1404517261572016,
+            "delta": 0.08585469351913488
+          },
+          {
+            "test_id": 61,
+            "reference_cost": 1.0475819452481385,
+            "candidate_cost": 1.1215668663615435,
+            "delta": 0.07398492111340493
+          },
+          {
+            "test_id": 62,
+            "reference_cost": 1.0058403153138316,
+            "candidate_cost": 1.0368607749633085,
+            "delta": 0.031020459649476972
+          },
+          {
+            "test_id": 63,
+            "reference_cost": 1.073744873768026,
+            "candidate_cost": 1.1145155071039567,
+            "delta": 0.040770633335930784
+          },
+          {
+            "test_id": 64,
+            "reference_cost": 1.0473080630446454,
+            "candidate_cost": 1.1058065980188696,
+            "delta": 0.05849853497422419
+          },
+          {
+            "test_id": 65,
+            "reference_cost": 1.0003802845539744,
+            "candidate_cost": 1.022764238072977,
+            "delta": 0.022383953519002464
+          },
+          {
+            "test_id": 66,
+            "reference_cost": 1.0232385448329957,
+            "candidate_cost": 1.0627422499135954,
+            "delta": 0.03950370508059975
+          },
+          {
+            "test_id": 67,
+            "reference_cost": 1.0156124536391706,
+            "candidate_cost": 1.0440395267870681,
+            "delta": 0.028427073147897497
+          },
+          {
+            "test_id": 68,
+            "reference_cost": 1.0284347742232123,
+            "candidate_cost": 1.0645627283688817,
+            "delta": 0.03612795414566938
+          },
+          {
+            "test_id": 69,
+            "reference_cost": 1.015636344743212,
+            "candidate_cost": 1.1074474755377424,
+            "delta": 0.0918111307945304
+          },
+          {
+            "test_id": 70,
+            "reference_cost": 1.0416385418766287,
+            "candidate_cost": 1.0633529377276851,
+            "delta": 0.02171439585105639
+          },
+          {
+            "test_id": 71,
+            "reference_cost": 1.0015242282025665,
+            "candidate_cost": 1.0099714846449896,
+            "delta": 0.008447256442423168
+          },
+          {
+            "test_id": 72,
+            "reference_cost": 1.0010057140576425,
+            "candidate_cost": 1.020899966748314,
+            "delta": 0.019894252690671577
+          },
+          {
+            "test_id": 73,
+            "reference_cost": 1.00270888580261,
+            "candidate_cost": 1.0332026683403006,
+            "delta": 0.030493782537690528
+          },
+          {
+            "test_id": 74,
+            "reference_cost": 1.0879577315495585,
+            "candidate_cost": 1.1220867784652444,
+            "delta": 0.03412904691568586
+          },
+          {
+            "test_id": 75,
+            "reference_cost": 1.1760538136099368,
+            "candidate_cost": 1.2272261228082069,
+            "delta": 0.051172309198270094
+          },
+          {
+            "test_id": 76,
+            "reference_cost": 1.0189977546972735,
+            "candidate_cost": 1.0597375128497493,
+            "delta": 0.04073975815247577
+          },
+          {
+            "test_id": 77,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.0248328272538505,
+            "delta": 0.024832827253850498
+          },
+          {
+            "test_id": 78,
+            "reference_cost": 1.0058263487952523,
+            "candidate_cost": 1.0300383932317903,
+            "delta": 0.024212044436537905
+          },
+          {
+            "test_id": 79,
+            "reference_cost": 1.0908342299452929,
+            "candidate_cost": 1.1216541421359791,
+            "delta": 0.03081991219068625
+          },
+          {
+            "test_id": 80,
+            "reference_cost": 1.0128207473549706,
+            "candidate_cost": 1.0936098589682421,
+            "delta": 0.08078911161327151
+          },
+          {
+            "test_id": 81,
+            "reference_cost": 1.0164313266365967,
+            "candidate_cost": 1.1694763926703133,
+            "delta": 0.1530450660337166
+          },
+          {
+            "test_id": 82,
+            "reference_cost": 1.0397734446190297,
+            "candidate_cost": 1.0869081324205665,
+            "delta": 0.047134687801536845
+          },
+          {
+            "test_id": 83,
+            "reference_cost": 1.0179044589036803,
+            "candidate_cost": 1.0890630058088941,
+            "delta": 0.07115854690521384
+          },
+          {
+            "test_id": 84,
+            "reference_cost": 1.0149466652019539,
+            "candidate_cost": 1.0530141588289568,
+            "delta": 0.0380674936270029
+          },
+          {
+            "test_id": 85,
+            "reference_cost": 1.0084086541955892,
+            "candidate_cost": 1.0429026361956408,
+            "delta": 0.034493982000051604
+          },
+          {
+            "test_id": 86,
+            "reference_cost": 1.0282918041324889,
+            "candidate_cost": 1.1604285887736772,
+            "delta": 0.13213678464118828
+          },
+          {
+            "test_id": 87,
+            "reference_cost": 1.0056210090121134,
+            "candidate_cost": 1.0389127543909098,
+            "delta": 0.03329174537879642
+          },
+          {
+            "test_id": 88,
+            "reference_cost": 1.0373820971634415,
+            "candidate_cost": 1.058528491718503,
+            "delta": 0.0211463945550614
+          },
+          {
+            "test_id": 89,
+            "reference_cost": 1.131119755730548,
+            "candidate_cost": 1.1278281995628046,
+            "delta": -0.003291556167743348
+          },
+          {
+            "test_id": 90,
+            "reference_cost": 1.0217403623865715,
+            "candidate_cost": 1.0736305805729844,
+            "delta": 0.05189021818641293
+          },
+          {
+            "test_id": 91,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.0293334460741907,
+            "delta": 0.02933344607419075
+          },
+          {
+            "test_id": 92,
+            "reference_cost": 1.0090829312850509,
+            "candidate_cost": 1.045612229623692,
+            "delta": 0.03652929833864116
+          },
+          {
+            "test_id": 93,
+            "reference_cost": 1.0042277469218102,
+            "candidate_cost": 1.0451647206482477,
+            "delta": 0.040936973726437564
+          },
+          {
+            "test_id": 94,
+            "reference_cost": 1.0008062799074904,
+            "candidate_cost": 1.0244441236346244,
+            "delta": 0.023637843727134067
+          },
+          {
+            "test_id": 95,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.0300972628489249,
+            "delta": 0.03009726284892489
+          },
+          {
+            "test_id": 96,
+            "reference_cost": 1.1327818513496657,
+            "candidate_cost": 1.1548343979474471,
+            "delta": 0.02205254659778144
+          },
+          {
+            "test_id": 97,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.0235482178375954,
+            "delta": 0.02354821783759542
+          },
+          {
+            "test_id": 98,
+            "reference_cost": 1.006332836392304,
+            "candidate_cost": 1.028977531007923,
+            "delta": 0.02264469461561891
+          },
+          {
+            "test_id": 99,
+            "reference_cost": 1.0709429645754645,
+            "candidate_cost": 1.1581762499039308,
+            "delta": 0.0872332853284663
+          }
+        ]
+      },
+      "candidate_v159": {
+        "layout_ratio": 1.0178202816840767,
+        "time_ratio": 1.3357832843938517,
+        "primary_cost_ratio": 1.0303523678062292,
+        "casewise": {
+          "improved": 16,
+          "equal": 0,
+          "worse": 84,
+          "maximum_regression": 0.12107388929021812
+        },
+        "paired_cases": [
+          {
+            "test_id": 0,
+            "reference_cost": 1.0440048378412876,
+            "candidate_cost": 1.050824333002579,
+            "delta": 0.006819495161291433
+          },
+          {
+            "test_id": 1,
+            "reference_cost": 1.014761302483911,
+            "candidate_cost": 1.0207304379655067,
+            "delta": 0.005969135481595611
+          },
+          {
+            "test_id": 2,
+            "reference_cost": 1.2207651588612045,
+            "candidate_cost": 1.212759328842592,
+            "delta": -0.008005830018612548
+          },
+          {
+            "test_id": 3,
+            "reference_cost": 1.1373560386853987,
+            "candidate_cost": 1.1435520538566708,
+            "delta": 0.006196015171272107
+          },
+          {
+            "test_id": 4,
+            "reference_cost": 1.0066168782078448,
+            "candidate_cost": 1.0153275643395032,
+            "delta": 0.008710686131658374
+          },
+          {
+            "test_id": 5,
+            "reference_cost": 1.30390542953773,
+            "candidate_cost": 1.3228947391309298,
+            "delta": 0.018989309593199888
+          },
+          {
+            "test_id": 6,
+            "reference_cost": 1.0078566764902033,
+            "candidate_cost": 1.0123303975813132,
+            "delta": 0.0044737210911098835
+          },
+          {
+            "test_id": 7,
+            "reference_cost": 1.026147716828731,
+            "candidate_cost": 1.0265916567302784,
+            "delta": 0.0004439399015474521
+          },
+          {
+            "test_id": 8,
+            "reference_cost": 1.004718593337686,
+            "candidate_cost": 1.0060411673692717,
+            "delta": 0.0013225740315856438
+          },
+          {
+            "test_id": 9,
+            "reference_cost": 1.0238699397754356,
+            "candidate_cost": 1.0294730440614228,
+            "delta": 0.005603104285987204
+          },
+          {
+            "test_id": 10,
+            "reference_cost": 1.0004390336802347,
+            "candidate_cost": 1.005112817128774,
+            "delta": 0.004673783448539304
+          },
+          {
+            "test_id": 11,
+            "reference_cost": 1.3763788175156664,
+            "candidate_cost": 1.3960934666094567,
+            "delta": 0.019714649093790282
+          },
+          {
+            "test_id": 12,
+            "reference_cost": 1.2042017096224034,
+            "candidate_cost": 1.1993961020353858,
+            "delta": -0.004805607587017535
+          },
+          {
+            "test_id": 13,
+            "reference_cost": 1.0154340705334346,
+            "candidate_cost": 1.021174608617562,
+            "delta": 0.0057405380841273335
+          },
+          {
+            "test_id": 14,
+            "reference_cost": 1.044629366730269,
+            "candidate_cost": 1.0518865846150118,
+            "delta": 0.0072572178847427615
+          },
+          {
+            "test_id": 15,
+            "reference_cost": 1.0023570196595883,
+            "candidate_cost": 1.0071212348686707,
+            "delta": 0.004764215209082323
+          },
+          {
+            "test_id": 16,
+            "reference_cost": 1.0093122126871084,
+            "candidate_cost": 1.0148898315459423,
+            "delta": 0.005577618858833899
+          },
+          {
+            "test_id": 17,
+            "reference_cost": 1.0396518549023994,
+            "candidate_cost": 1.040842275946371,
+            "delta": 0.0011904210439714902
+          },
+          {
+            "test_id": 18,
+            "reference_cost": 1.2990188751984135,
+            "candidate_cost": 1.343716943763015,
+            "delta": 0.044698068564601456
+          },
+          {
+            "test_id": 19,
+            "reference_cost": 1.0559469613756505,
+            "candidate_cost": 1.06735387537859,
+            "delta": 0.011406914002939583
+          },
+          {
+            "test_id": 20,
+            "reference_cost": 1.176380373882291,
+            "candidate_cost": 1.1208124815858007,
+            "delta": -0.055567892296490395
+          },
+          {
+            "test_id": 21,
+            "reference_cost": 1.0106635485129976,
+            "candidate_cost": 1.016919191601207,
+            "delta": 0.006255643088209473
+          },
+          {
+            "test_id": 22,
+            "reference_cost": 1.0659341872165482,
+            "candidate_cost": 1.0864697442121583,
+            "delta": 0.02053555699561005
+          },
+          {
+            "test_id": 23,
+            "reference_cost": 1.0224234343444274,
+            "candidate_cost": 1.0354726212736693,
+            "delta": 0.013049186929241952
+          },
+          {
+            "test_id": 24,
+            "reference_cost": 1.0197178442013155,
+            "candidate_cost": 1.0326791006634375,
+            "delta": 0.012961256462121984
+          },
+          {
+            "test_id": 25,
+            "reference_cost": 1.0694713537268281,
+            "candidate_cost": 1.069518751877351,
+            "delta": 4.739815052290375e-05
+          },
+          {
+            "test_id": 26,
+            "reference_cost": 1.0248209992071438,
+            "candidate_cost": 1.0421544180835045,
+            "delta": 0.01733341887636075
+          },
+          {
+            "test_id": 27,
+            "reference_cost": 1.035571916900763,
+            "candidate_cost": 1.0389509991919812,
+            "delta": 0.003379082291218305
+          },
+          {
+            "test_id": 28,
+            "reference_cost": 1.019084616626135,
+            "candidate_cost": 1.0282292462412195,
+            "delta": 0.009144629615084554
+          },
+          {
+            "test_id": 29,
+            "reference_cost": 1.0899005194617528,
+            "candidate_cost": 1.1765544286362832,
+            "delta": 0.08665390917453042
+          },
+          {
+            "test_id": 30,
+            "reference_cost": 1.0125821457662234,
+            "candidate_cost": 1.024829851735944,
+            "delta": 0.01224770596972058
+          },
+          {
+            "test_id": 31,
+            "reference_cost": 1.1257805568828076,
+            "candidate_cost": 1.1316655867289616,
+            "delta": 0.005885029846153911
+          },
+          {
+            "test_id": 32,
+            "reference_cost": 1.0463796104274183,
+            "candidate_cost": 1.0593027662342318,
+            "delta": 0.012923155806813469
+          },
+          {
+            "test_id": 33,
+            "reference_cost": 1.016098433558167,
+            "candidate_cost": 1.017171604538709,
+            "delta": 0.0010731709805418266
+          },
+          {
+            "test_id": 34,
+            "reference_cost": 1.113044023487383,
+            "candidate_cost": 1.127720004905872,
+            "delta": 0.014675981418488915
+          },
+          {
+            "test_id": 35,
+            "reference_cost": 1.0491129218541253,
+            "candidate_cost": 1.0656314032264063,
+            "delta": 0.016518481372280958
+          },
+          {
+            "test_id": 36,
+            "reference_cost": 1.0745110160466056,
+            "candidate_cost": 1.1106288832004005,
+            "delta": 0.03611786715379495
+          },
+          {
+            "test_id": 37,
+            "reference_cost": 1.016358425252041,
+            "candidate_cost": 1.0297130645069827,
+            "delta": 0.013354639254941736
+          },
+          {
+            "test_id": 38,
+            "reference_cost": 1.097340414661812,
+            "candidate_cost": 1.127312103952728,
+            "delta": 0.029971689290916093
+          },
+          {
+            "test_id": 39,
+            "reference_cost": 1.026119898942056,
+            "candidate_cost": 1.0372273406694097,
+            "delta": 0.011107441727353784
+          },
+          {
+            "test_id": 40,
+            "reference_cost": 1.0303874874172816,
+            "candidate_cost": 1.0347069805124334,
+            "delta": 0.004319493095151783
+          },
+          {
+            "test_id": 41,
+            "reference_cost": 1.0289542628718145,
+            "candidate_cost": 1.0383362398728262,
+            "delta": 0.009381977001011732
+          },
+          {
+            "test_id": 42,
+            "reference_cost": 1.023460704931736,
+            "candidate_cost": 1.0315308640930632,
+            "delta": 0.00807015916132725
+          },
+          {
+            "test_id": 43,
+            "reference_cost": 1.059394510936285,
+            "candidate_cost": 1.0562982111635977,
+            "delta": -0.0030962997726873276
+          },
+          {
+            "test_id": 44,
+            "reference_cost": 1.0397627861415595,
+            "candidate_cost": 1.0519183688134304,
+            "delta": 0.01215558267187089
+          },
+          {
+            "test_id": 45,
+            "reference_cost": 1.0344876311761666,
+            "candidate_cost": 1.0489410981471363,
+            "delta": 0.01445346697096972
+          },
+          {
+            "test_id": 46,
+            "reference_cost": 1.0181459020595458,
+            "candidate_cost": 1.034338662162203,
+            "delta": 0.016192760102657244
+          },
+          {
+            "test_id": 47,
+            "reference_cost": 1.0689834689822666,
+            "candidate_cost": 1.0869859444090846,
+            "delta": 0.018002475426817988
+          },
+          {
+            "test_id": 48,
+            "reference_cost": 1.0398008393288352,
+            "candidate_cost": 1.0527037394186414,
+            "delta": 0.012902900089806213
+          },
+          {
+            "test_id": 49,
+            "reference_cost": 1.083019332645708,
+            "candidate_cost": 1.1036895367433397,
+            "delta": 0.02067020409763165
+          },
+          {
+            "test_id": 50,
+            "reference_cost": 1.046959628005066,
+            "candidate_cost": 1.0624866461420581,
+            "delta": 0.015527018136992199
+          },
+          {
+            "test_id": 51,
+            "reference_cost": 1.0136846303587546,
+            "candidate_cost": 1.0118309067073443,
+            "delta": -0.0018537236514102329
+          },
+          {
+            "test_id": 52,
+            "reference_cost": 1.048527459651494,
+            "candidate_cost": 1.046878824450607,
+            "delta": -0.001648635200886872
+          },
+          {
+            "test_id": 53,
+            "reference_cost": 1.2815183966784554,
+            "candidate_cost": 1.2263756278442393,
+            "delta": -0.055142768834216094
+          },
+          {
+            "test_id": 54,
+            "reference_cost": 1.7099264376059886,
+            "candidate_cost": 1.7768236405440707,
+            "delta": 0.0668972029380821
+          },
+          {
+            "test_id": 55,
+            "reference_cost": 1.0147672069332387,
+            "candidate_cost": 1.0284543664555448,
+            "delta": 0.013687159522306036
+          },
+          {
+            "test_id": 56,
+            "reference_cost": 1.1560032849228965,
+            "candidate_cost": 1.1792378810901356,
+            "delta": 0.023234596167239108
+          },
+          {
+            "test_id": 57,
+            "reference_cost": 1.0523549118800957,
+            "candidate_cost": 1.0605998863555768,
+            "delta": 0.008244974475481115
+          },
+          {
+            "test_id": 58,
+            "reference_cost": 1.0234357221033847,
+            "candidate_cost": 1.0508985584361994,
+            "delta": 0.027462836332814655
+          },
+          {
+            "test_id": 59,
+            "reference_cost": 1.082831116128713,
+            "candidate_cost": 1.1069695419566379,
+            "delta": 0.024138425827924914
+          },
+          {
+            "test_id": 60,
+            "reference_cost": 1.10909228895011,
+            "candidate_cost": 1.1404517261572016,
+            "delta": 0.031359437207091556
+          },
+          {
+            "test_id": 61,
+            "reference_cost": 1.1072972159893633,
+            "candidate_cost": 1.1215668663615435,
+            "delta": 0.014269650372180198
+          },
+          {
+            "test_id": 62,
+            "reference_cost": 1.0168295866480057,
+            "candidate_cost": 1.0368607749633085,
+            "delta": 0.020031188315302817
+          },
+          {
+            "test_id": 63,
+            "reference_cost": 1.1713689445311601,
+            "candidate_cost": 1.1145155071039567,
+            "delta": -0.05685343742720339
+          },
+          {
+            "test_id": 64,
+            "reference_cost": 1.090731585061048,
+            "candidate_cost": 1.1058065980188696,
+            "delta": 0.015075012957821654
+          },
+          {
+            "test_id": 65,
+            "reference_cost": 1.0194726407739942,
+            "candidate_cost": 1.022764238072977,
+            "delta": 0.0032915972989826514
+          },
+          {
+            "test_id": 66,
+            "reference_cost": 1.0610285723749622,
+            "candidate_cost": 1.0627422499135954,
+            "delta": 0.0017136775386332737
+          },
+          {
+            "test_id": 67,
+            "reference_cost": 1.0326789645668548,
+            "candidate_cost": 1.0440395267870681,
+            "delta": 0.01136056222021331
+          },
+          {
+            "test_id": 68,
+            "reference_cost": 1.0736143971672771,
+            "candidate_cost": 1.0645627283688817,
+            "delta": -0.009051668798395474
+          },
+          {
+            "test_id": 69,
+            "reference_cost": 1.0559038218435073,
+            "candidate_cost": 1.1074474755377424,
+            "delta": 0.05154365369423508
+          },
+          {
+            "test_id": 70,
+            "reference_cost": 1.0511944601694905,
+            "candidate_cost": 1.0633529377276851,
+            "delta": 0.012158477558194658
+          },
+          {
+            "test_id": 71,
+            "reference_cost": 1.0039217951339545,
+            "candidate_cost": 1.0099714846449896,
+            "delta": 0.006049689511035128
+          },
+          {
+            "test_id": 72,
+            "reference_cost": 1.0139529258073643,
+            "candidate_cost": 1.020899966748314,
+            "delta": 0.006947040940949778
+          },
+          {
+            "test_id": 73,
+            "reference_cost": 1.0171213315330954,
+            "candidate_cost": 1.0332026683403006,
+            "delta": 0.01608133680720525
+          },
+          {
+            "test_id": 74,
+            "reference_cost": 1.1258956806576017,
+            "candidate_cost": 1.1220867784652444,
+            "delta": -0.0038089021923572997
+          },
+          {
+            "test_id": 75,
+            "reference_cost": 1.2943928273997058,
+            "candidate_cost": 1.2272261228082069,
+            "delta": -0.06716670459149898
+          },
+          {
+            "test_id": 76,
+            "reference_cost": 1.044038234281785,
+            "candidate_cost": 1.0597375128497493,
+            "delta": 0.01569927856796416
+          },
+          {
+            "test_id": 77,
+            "reference_cost": 1.0125699165837627,
+            "candidate_cost": 1.0248328272538505,
+            "delta": 0.012262910670087779
+          },
+          {
+            "test_id": 78,
+            "reference_cost": 1.0253989453705052,
+            "candidate_cost": 1.0300383932317903,
+            "delta": 0.0046394478612850065
+          },
+          {
+            "test_id": 79,
+            "reference_cost": 1.1061979744040638,
+            "candidate_cost": 1.1216541421359791,
+            "delta": 0.015456167731915382
+          },
+          {
+            "test_id": 80,
+            "reference_cost": 1.0667654539895381,
+            "candidate_cost": 1.0936098589682421,
+            "delta": 0.026844404978703995
+          },
+          {
+            "test_id": 81,
+            "reference_cost": 1.070590284318475,
+            "candidate_cost": 1.1694763926703133,
+            "delta": 0.09888610835183842
+          },
+          {
+            "test_id": 82,
+            "reference_cost": 1.1076838117988113,
+            "candidate_cost": 1.0869081324205665,
+            "delta": -0.02077567937824476
+          },
+          {
+            "test_id": 83,
+            "reference_cost": 1.08356415636427,
+            "candidate_cost": 1.0890630058088941,
+            "delta": 0.005498849444624199
+          },
+          {
+            "test_id": 84,
+            "reference_cost": 1.0462042996859728,
+            "candidate_cost": 1.0530141588289568,
+            "delta": 0.006809859142983932
+          },
+          {
+            "test_id": 85,
+            "reference_cost": 1.0236616363365758,
+            "candidate_cost": 1.0429026361956408,
+            "delta": 0.019240999859065022
+          },
+          {
+            "test_id": 86,
+            "reference_cost": 1.098287518752256,
+            "candidate_cost": 1.1604285887736772,
+            "delta": 0.06214107002142111
+          },
+          {
+            "test_id": 87,
+            "reference_cost": 1.0279388345627274,
+            "candidate_cost": 1.0389127543909098,
+            "delta": 0.01097391982818241
+          },
+          {
+            "test_id": 88,
+            "reference_cost": 1.0446085129619849,
+            "candidate_cost": 1.058528491718503,
+            "delta": 0.01391997875651807
+          },
+          {
+            "test_id": 89,
+            "reference_cost": 1.0425046709966774,
+            "candidate_cost": 1.1278281995628046,
+            "delta": 0.08532352856612713
+          },
+          {
+            "test_id": 90,
+            "reference_cost": 1.0494547040960471,
+            "candidate_cost": 1.0736305805729844,
+            "delta": 0.024175876476937308
+          },
+          {
+            "test_id": 91,
+            "reference_cost": 1.0166021199095423,
+            "candidate_cost": 1.0293334460741907,
+            "delta": 0.012731326164648449
+          },
+          {
+            "test_id": 92,
+            "reference_cost": 1.0435143578407724,
+            "candidate_cost": 1.045612229623692,
+            "delta": 0.002097871782919647
+          },
+          {
+            "test_id": 93,
+            "reference_cost": 1.0560281008987984,
+            "candidate_cost": 1.0451647206482477,
+            "delta": -0.01086338025055067
+          },
+          {
+            "test_id": 94,
+            "reference_cost": 1.0264493687239586,
+            "candidate_cost": 1.0244441236346244,
+            "delta": -0.0020052450893341955
+          },
+          {
+            "test_id": 95,
+            "reference_cost": 1.0304561248560886,
+            "candidate_cost": 1.0300972628489249,
+            "delta": -0.0003588620071637294
+          },
+          {
+            "test_id": 96,
+            "reference_cost": 1.1909791010055082,
+            "candidate_cost": 1.1548343979474471,
+            "delta": -0.036144703058061056
+          },
+          {
+            "test_id": 97,
+            "reference_cost": 1.0115074976993603,
+            "candidate_cost": 1.0235482178375954,
+            "delta": 0.012040720138235095
+          },
+          {
+            "test_id": 98,
+            "reference_cost": 1.0209107902538697,
+            "candidate_cost": 1.028977531007923,
+            "delta": 0.008066740754053336
+          },
+          {
+            "test_id": 99,
+            "reference_cost": 1.0371023606137126,
+            "candidate_cost": 1.1581762499039308,
+            "delta": 0.12107388929021812
+          }
+        ]
+      }
+    },
+    "candidate_v159": {
+      "baseline_v057": {
+        "layout_ratio": 1.022583010152598,
+        "time_ratio": 0.22817918541407,
+        "primary_cost_ratio": 0.8430485171417732,
+        "casewise": {
+          "improved": 3,
+          "equal": 0,
+          "worse": 97,
+          "maximum_regression": 0.1947164498924865
+        },
+        "paired_cases": [
+          {
+            "test_id": 0,
+            "reference_cost": 1.031397701952496,
+            "candidate_cost": 1.0440048378412876,
+            "delta": 0.012607135888791587
+          },
+          {
+            "test_id": 1,
+            "reference_cost": 1.0128080024798312,
+            "candidate_cost": 1.014761302483911,
+            "delta": 0.0019533000040798942
+          },
+          {
+            "test_id": 2,
+            "reference_cost": 1.038538038283663,
+            "candidate_cost": 1.2207651588612045,
+            "delta": 0.18222712057754142
+          },
+          {
+            "test_id": 3,
+            "reference_cost": 1.1249705455824774,
+            "candidate_cost": 1.1373560386853987,
+            "delta": 0.012385493102921252
+          },
+          {
+            "test_id": 4,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.0066168782078448,
+            "delta": 0.006616878207844845
+          },
+          {
+            "test_id": 5,
+            "reference_cost": 1.1091889796452434,
+            "candidate_cost": 1.30390542953773,
+            "delta": 0.1947164498924865
+          },
+          {
+            "test_id": 6,
+            "reference_cost": 1.0035065199440198,
+            "candidate_cost": 1.0078566764902033,
+            "delta": 0.004350156546183426
+          },
+          {
+            "test_id": 7,
+            "reference_cost": 1.0153268178224015,
+            "candidate_cost": 1.026147716828731,
+            "delta": 0.010820899006329432
+          },
+          {
+            "test_id": 8,
+            "reference_cost": 1.005157466397016,
+            "candidate_cost": 1.004718593337686,
+            "delta": -0.00043887305932988063
+          },
+          {
+            "test_id": 9,
+            "reference_cost": 1.0093280485584484,
+            "candidate_cost": 1.0238699397754356,
+            "delta": 0.014541891216987235
+          },
+          {
+            "test_id": 10,
+            "reference_cost": 1.000017654160091,
+            "candidate_cost": 1.0004390336802347,
+            "delta": 0.0004213795201437609
+          },
+          {
+            "test_id": 11,
+            "reference_cost": 1.2192079994979266,
+            "candidate_cost": 1.3763788175156664,
+            "delta": 0.1571708180177398
+          },
+          {
+            "test_id": 12,
+            "reference_cost": 1.1993961020353858,
+            "candidate_cost": 1.2042017096224034,
+            "delta": 0.004805607587017535
+          },
+          {
+            "test_id": 13,
+            "reference_cost": 1.009800653785892,
+            "candidate_cost": 1.0154340705334346,
+            "delta": 0.005633416747542697
+          },
+          {
+            "test_id": 14,
+            "reference_cost": 1.0297101992571722,
+            "candidate_cost": 1.044629366730269,
+            "delta": 0.01491916747309685
+          },
+          {
+            "test_id": 15,
+            "reference_cost": 1.0005147585661356,
+            "candidate_cost": 1.0023570196595883,
+            "delta": 0.0018422610934527572
+          },
+          {
+            "test_id": 16,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.0093122126871084,
+            "delta": 0.009312212687108357
+          },
+          {
+            "test_id": 17,
+            "reference_cost": 1.0286028803356233,
+            "candidate_cost": 1.0396518549023994,
+            "delta": 0.011048974566776115
+          },
+          {
+            "test_id": 18,
+            "reference_cost": 1.229716456165222,
+            "candidate_cost": 1.2990188751984135,
+            "delta": 0.06930241903319145
+          },
+          {
+            "test_id": 19,
+            "reference_cost": 1.0351416973531657,
+            "candidate_cost": 1.0559469613756505,
+            "delta": 0.020805264022484726
+          },
+          {
+            "test_id": 20,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.176380373882291,
+            "delta": 0.1763803738822911
+          },
+          {
+            "test_id": 21,
+            "reference_cost": 1.0090991252791084,
+            "candidate_cost": 1.0106635485129976,
+            "delta": 0.0015644232338891673
+          },
+          {
+            "test_id": 22,
+            "reference_cost": 1.0485924314816744,
+            "candidate_cost": 1.0659341872165482,
+            "delta": 0.017341755734873843
+          },
+          {
+            "test_id": 23,
+            "reference_cost": 1.0036557674061335,
+            "candidate_cost": 1.0224234343444274,
+            "delta": 0.018767666938293903
+          },
+          {
+            "test_id": 24,
+            "reference_cost": 1.013083801069196,
+            "candidate_cost": 1.0197178442013155,
+            "delta": 0.00663404313211946
+          },
+          {
+            "test_id": 25,
+            "reference_cost": 1.0411544822920207,
+            "candidate_cost": 1.0694713537268281,
+            "delta": 0.028316871434807434
+          },
+          {
+            "test_id": 26,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.0248209992071438,
+            "delta": 0.024820999207143757
+          },
+          {
+            "test_id": 27,
+            "reference_cost": 1.0115335700405177,
+            "candidate_cost": 1.035571916900763,
+            "delta": 0.024038346860245197
+          },
+          {
+            "test_id": 28,
+            "reference_cost": 1.009783134170089,
+            "candidate_cost": 1.019084616626135,
+            "delta": 0.009301482456046006
+          },
+          {
+            "test_id": 29,
+            "reference_cost": 1.0649234125789877,
+            "candidate_cost": 1.0899005194617528,
+            "delta": 0.02497710688276511
+          },
+          {
+            "test_id": 30,
+            "reference_cost": 1.000342373772869,
+            "candidate_cost": 1.0125821457662234,
+            "delta": 0.012239771993354465
+          },
+          {
+            "test_id": 31,
+            "reference_cost": 1.1193391385012843,
+            "candidate_cost": 1.1257805568828076,
+            "delta": 0.006441418381523345
+          },
+          {
+            "test_id": 32,
+            "reference_cost": 1.013801324484184,
+            "candidate_cost": 1.0463796104274183,
+            "delta": 0.03257828594323442
+          },
+          {
+            "test_id": 33,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.016098433558167,
+            "delta": 0.01609843355816709
+          },
+          {
+            "test_id": 34,
+            "reference_cost": 1.0398554090687808,
+            "candidate_cost": 1.113044023487383,
+            "delta": 0.07318861441860225
+          },
+          {
+            "test_id": 35,
+            "reference_cost": 1.0385155389348817,
+            "candidate_cost": 1.0491129218541253,
+            "delta": 0.010597382919243614
+          },
+          {
+            "test_id": 36,
+            "reference_cost": 1.017750710085089,
+            "candidate_cost": 1.0745110160466056,
+            "delta": 0.05676030596151649
+          },
+          {
+            "test_id": 37,
+            "reference_cost": 1.0022924266399558,
+            "candidate_cost": 1.016358425252041,
+            "delta": 0.01406599861208524
+          },
+          {
+            "test_id": 38,
+            "reference_cost": 1.0812653591663575,
+            "candidate_cost": 1.097340414661812,
+            "delta": 0.016075055495454516
+          },
+          {
+            "test_id": 39,
+            "reference_cost": 1.0070753369371286,
+            "candidate_cost": 1.026119898942056,
+            "delta": 0.019044562004927323
+          },
+          {
+            "test_id": 40,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.0303874874172816,
+            "delta": 0.03038748741728159
+          },
+          {
+            "test_id": 41,
+            "reference_cost": 1.0022123402128296,
+            "candidate_cost": 1.0289542628718145,
+            "delta": 0.026741922658984896
+          },
+          {
+            "test_id": 42,
+            "reference_cost": 1.0043865081167376,
+            "candidate_cost": 1.023460704931736,
+            "delta": 0.019074196814998334
+          },
+          {
+            "test_id": 43,
+            "reference_cost": 1.0290287885025668,
+            "candidate_cost": 1.059394510936285,
+            "delta": 0.030365722433718156
+          },
+          {
+            "test_id": 44,
+            "reference_cost": 1.0134757702206496,
+            "candidate_cost": 1.0397627861415595,
+            "delta": 0.026287015920909873
+          },
+          {
+            "test_id": 45,
+            "reference_cost": 1.0149225944427789,
+            "candidate_cost": 1.0344876311761666,
+            "delta": 0.01956503673338772
+          },
+          {
+            "test_id": 46,
+            "reference_cost": 1.011671196551713,
+            "candidate_cost": 1.0181459020595458,
+            "delta": 0.006474705507832912
+          },
+          {
+            "test_id": 47,
+            "reference_cost": 1.032567808883119,
+            "candidate_cost": 1.0689834689822666,
+            "delta": 0.03641566009914765
+          },
+          {
+            "test_id": 48,
+            "reference_cost": 1.0263351351875927,
+            "candidate_cost": 1.0398008393288352,
+            "delta": 0.013465704141242485
+          },
+          {
+            "test_id": 49,
+            "reference_cost": 1.0674108665274624,
+            "candidate_cost": 1.083019332645708,
+            "delta": 0.015608466118245623
+          },
+          {
+            "test_id": 50,
+            "reference_cost": 1.013939131897964,
+            "candidate_cost": 1.046959628005066,
+            "delta": 0.03302049610710189
+          },
+          {
+            "test_id": 51,
+            "reference_cost": 1.0006281455569233,
+            "candidate_cost": 1.0136846303587546,
+            "delta": 0.013056484801831303
+          },
+          {
+            "test_id": 52,
+            "reference_cost": 1.013747267224203,
+            "candidate_cost": 1.048527459651494,
+            "delta": 0.03478019242729102
+          },
+          {
+            "test_id": 53,
+            "reference_cost": 1.194720249288985,
+            "candidate_cost": 1.2815183966784554,
+            "delta": 0.08679814738947034
+          },
+          {
+            "test_id": 54,
+            "reference_cost": 1.6251811635985147,
+            "candidate_cost": 1.7099264376059886,
+            "delta": 0.08474527400747389
+          },
+          {
+            "test_id": 55,
+            "reference_cost": 1.0072176948104126,
+            "candidate_cost": 1.0147672069332387,
+            "delta": 0.007549512122826174
+          },
+          {
+            "test_id": 56,
+            "reference_cost": 1.0068149275498708,
+            "candidate_cost": 1.1560032849228965,
+            "delta": 0.14918835737302572
+          },
+          {
+            "test_id": 57,
+            "reference_cost": 1.0019727456251615,
+            "candidate_cost": 1.0523549118800957,
+            "delta": 0.05038216625493419
+          },
+          {
+            "test_id": 58,
+            "reference_cost": 1.0091250823682176,
+            "candidate_cost": 1.0234357221033847,
+            "delta": 0.014310639735167108
+          },
+          {
+            "test_id": 59,
+            "reference_cost": 1.0196884250743512,
+            "candidate_cost": 1.082831116128713,
+            "delta": 0.06314269105436177
+          },
+          {
+            "test_id": 60,
+            "reference_cost": 1.0545970326380667,
+            "candidate_cost": 1.10909228895011,
+            "delta": 0.05449525631204333
+          },
+          {
+            "test_id": 61,
+            "reference_cost": 1.0475819452481385,
+            "candidate_cost": 1.1072972159893633,
+            "delta": 0.059715270741224735
+          },
+          {
+            "test_id": 62,
+            "reference_cost": 1.0058403153138316,
+            "candidate_cost": 1.0168295866480057,
+            "delta": 0.010989271334174155
+          },
+          {
+            "test_id": 63,
+            "reference_cost": 1.073744873768026,
+            "candidate_cost": 1.1713689445311601,
+            "delta": 0.09762407076313417
+          },
+          {
+            "test_id": 64,
+            "reference_cost": 1.0473080630446454,
+            "candidate_cost": 1.090731585061048,
+            "delta": 0.04342352201640254
+          },
+          {
+            "test_id": 65,
+            "reference_cost": 1.0003802845539744,
+            "candidate_cost": 1.0194726407739942,
+            "delta": 0.019092356220019813
+          },
+          {
+            "test_id": 66,
+            "reference_cost": 1.0232385448329957,
+            "candidate_cost": 1.0610285723749622,
+            "delta": 0.037790027541966476
+          },
+          {
+            "test_id": 67,
+            "reference_cost": 1.0156124536391706,
+            "candidate_cost": 1.0326789645668548,
+            "delta": 0.017066510927684186
+          },
+          {
+            "test_id": 68,
+            "reference_cost": 1.0284347742232123,
+            "candidate_cost": 1.0736143971672771,
+            "delta": 0.04517962294406486
+          },
+          {
+            "test_id": 69,
+            "reference_cost": 1.015636344743212,
+            "candidate_cost": 1.0559038218435073,
+            "delta": 0.040267477100295324
+          },
+          {
+            "test_id": 70,
+            "reference_cost": 1.0416385418766287,
+            "candidate_cost": 1.0511944601694905,
+            "delta": 0.009555918292861731
+          },
+          {
+            "test_id": 71,
+            "reference_cost": 1.0015242282025665,
+            "candidate_cost": 1.0039217951339545,
+            "delta": 0.00239756693138804
+          },
+          {
+            "test_id": 72,
+            "reference_cost": 1.0010057140576425,
+            "candidate_cost": 1.0139529258073643,
+            "delta": 0.012947211749721799
+          },
+          {
+            "test_id": 73,
+            "reference_cost": 1.00270888580261,
+            "candidate_cost": 1.0171213315330954,
+            "delta": 0.01441244573048528
+          },
+          {
+            "test_id": 74,
+            "reference_cost": 1.0879577315495585,
+            "candidate_cost": 1.1258956806576017,
+            "delta": 0.037937949108043156
+          },
+          {
+            "test_id": 75,
+            "reference_cost": 1.1760538136099368,
+            "candidate_cost": 1.2943928273997058,
+            "delta": 0.11833901378976908
+          },
+          {
+            "test_id": 76,
+            "reference_cost": 1.0189977546972735,
+            "candidate_cost": 1.044038234281785,
+            "delta": 0.02504047958451161
+          },
+          {
+            "test_id": 77,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.0125699165837627,
+            "delta": 0.01256991658376272
+          },
+          {
+            "test_id": 78,
+            "reference_cost": 1.0058263487952523,
+            "candidate_cost": 1.0253989453705052,
+            "delta": 0.0195725965752529
+          },
+          {
+            "test_id": 79,
+            "reference_cost": 1.0908342299452929,
+            "candidate_cost": 1.1061979744040638,
+            "delta": 0.015363744458770867
+          },
+          {
+            "test_id": 80,
+            "reference_cost": 1.0128207473549706,
+            "candidate_cost": 1.0667654539895381,
+            "delta": 0.05394470663456752
+          },
+          {
+            "test_id": 81,
+            "reference_cost": 1.0164313266365967,
+            "candidate_cost": 1.070590284318475,
+            "delta": 0.05415895768187817
+          },
+          {
+            "test_id": 82,
+            "reference_cost": 1.0397734446190297,
+            "candidate_cost": 1.1076838117988113,
+            "delta": 0.0679103671797816
+          },
+          {
+            "test_id": 83,
+            "reference_cost": 1.0179044589036803,
+            "candidate_cost": 1.08356415636427,
+            "delta": 0.06565969746058964
+          },
+          {
+            "test_id": 84,
+            "reference_cost": 1.0149466652019539,
+            "candidate_cost": 1.0462042996859728,
+            "delta": 0.03125763448401897
+          },
+          {
+            "test_id": 85,
+            "reference_cost": 1.0084086541955892,
+            "candidate_cost": 1.0236616363365758,
+            "delta": 0.015252982140986582
+          },
+          {
+            "test_id": 86,
+            "reference_cost": 1.0282918041324889,
+            "candidate_cost": 1.098287518752256,
+            "delta": 0.06999571461976717
+          },
+          {
+            "test_id": 87,
+            "reference_cost": 1.0056210090121134,
+            "candidate_cost": 1.0279388345627274,
+            "delta": 0.022317825550614012
+          },
+          {
+            "test_id": 88,
+            "reference_cost": 1.0373820971634415,
+            "candidate_cost": 1.0446085129619849,
+            "delta": 0.007226415798543329
+          },
+          {
+            "test_id": 89,
+            "reference_cost": 1.131119755730548,
+            "candidate_cost": 1.0425046709966774,
+            "delta": -0.08861508473387048
+          },
+          {
+            "test_id": 90,
+            "reference_cost": 1.0217403623865715,
+            "candidate_cost": 1.0494547040960471,
+            "delta": 0.02771434170947562
+          },
+          {
+            "test_id": 91,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.0166021199095423,
+            "delta": 0.0166021199095423
+          },
+          {
+            "test_id": 92,
+            "reference_cost": 1.0090829312850509,
+            "candidate_cost": 1.0435143578407724,
+            "delta": 0.03443142655572151
+          },
+          {
+            "test_id": 93,
+            "reference_cost": 1.0042277469218102,
+            "candidate_cost": 1.0560281008987984,
+            "delta": 0.051800353976988234
+          },
+          {
+            "test_id": 94,
+            "reference_cost": 1.0008062799074904,
+            "candidate_cost": 1.0264493687239586,
+            "delta": 0.025643088816468262
+          },
+          {
+            "test_id": 95,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.0304561248560886,
+            "delta": 0.030456124856088618
+          },
+          {
+            "test_id": 96,
+            "reference_cost": 1.1327818513496657,
+            "candidate_cost": 1.1909791010055082,
+            "delta": 0.0581972496558425
+          },
+          {
+            "test_id": 97,
+            "reference_cost": 1.0,
+            "candidate_cost": 1.0115074976993603,
+            "delta": 0.011507497699360325
+          },
+          {
+            "test_id": 98,
+            "reference_cost": 1.006332836392304,
+            "candidate_cost": 1.0209107902538697,
+            "delta": 0.014577953861565573
+          },
+          {
+            "test_id": 99,
+            "reference_cost": 1.0709429645754645,
+            "candidate_cost": 1.0371023606137126,
+            "delta": -0.033840603961751814
+          }
+        ]
+      },
+      "reference_v156": {
+        "layout_ratio": 0.9824917207833672,
+        "time_ratio": 0.7486244300876824,
+        "primary_cost_ratio": 0.9705417595430447,
+        "casewise": {
+          "improved": 84,
+          "equal": 0,
+          "worse": 16,
+          "maximum_regression": 0.06716670459149898
+        },
+        "paired_cases": [
+          {
+            "test_id": 0,
+            "reference_cost": 1.050824333002579,
+            "candidate_cost": 1.0440048378412876,
+            "delta": -0.006819495161291433
+          },
+          {
+            "test_id": 1,
+            "reference_cost": 1.0207304379655067,
+            "candidate_cost": 1.014761302483911,
+            "delta": -0.005969135481595611
+          },
+          {
+            "test_id": 2,
+            "reference_cost": 1.212759328842592,
+            "candidate_cost": 1.2207651588612045,
+            "delta": 0.008005830018612548
+          },
+          {
+            "test_id": 3,
+            "reference_cost": 1.1435520538566708,
+            "candidate_cost": 1.1373560386853987,
+            "delta": -0.006196015171272107
+          },
+          {
+            "test_id": 4,
+            "reference_cost": 1.0153275643395032,
+            "candidate_cost": 1.0066168782078448,
+            "delta": -0.008710686131658374
+          },
+          {
+            "test_id": 5,
+            "reference_cost": 1.3228947391309298,
+            "candidate_cost": 1.30390542953773,
+            "delta": -0.018989309593199888
+          },
+          {
+            "test_id": 6,
+            "reference_cost": 1.0123303975813132,
+            "candidate_cost": 1.0078566764902033,
+            "delta": -0.0044737210911098835
+          },
+          {
+            "test_id": 7,
+            "reference_cost": 1.0265916567302784,
+            "candidate_cost": 1.026147716828731,
+            "delta": -0.0004439399015474521
+          },
+          {
+            "test_id": 8,
+            "reference_cost": 1.0060411673692717,
+            "candidate_cost": 1.004718593337686,
+            "delta": -0.0013225740315856438
+          },
+          {
+            "test_id": 9,
+            "reference_cost": 1.0294730440614228,
+            "candidate_cost": 1.0238699397754356,
+            "delta": -0.005603104285987204
+          },
+          {
+            "test_id": 10,
+            "reference_cost": 1.005112817128774,
+            "candidate_cost": 1.0004390336802347,
+            "delta": -0.004673783448539304
+          },
+          {
+            "test_id": 11,
+            "reference_cost": 1.3960934666094567,
+            "candidate_cost": 1.3763788175156664,
+            "delta": -0.019714649093790282
+          },
+          {
+            "test_id": 12,
+            "reference_cost": 1.1993961020353858,
+            "candidate_cost": 1.2042017096224034,
+            "delta": 0.004805607587017535
+          },
+          {
+            "test_id": 13,
+            "reference_cost": 1.021174608617562,
+            "candidate_cost": 1.0154340705334346,
+            "delta": -0.0057405380841273335
+          },
+          {
+            "test_id": 14,
+            "reference_cost": 1.0518865846150118,
+            "candidate_cost": 1.044629366730269,
+            "delta": -0.0072572178847427615
+          },
+          {
+            "test_id": 15,
+            "reference_cost": 1.0071212348686707,
+            "candidate_cost": 1.0023570196595883,
+            "delta": -0.004764215209082323
+          },
+          {
+            "test_id": 16,
+            "reference_cost": 1.0148898315459423,
+            "candidate_cost": 1.0093122126871084,
+            "delta": -0.005577618858833899
+          },
+          {
+            "test_id": 17,
+            "reference_cost": 1.040842275946371,
+            "candidate_cost": 1.0396518549023994,
+            "delta": -0.0011904210439714902
+          },
+          {
+            "test_id": 18,
+            "reference_cost": 1.343716943763015,
+            "candidate_cost": 1.2990188751984135,
+            "delta": -0.044698068564601456
+          },
+          {
+            "test_id": 19,
+            "reference_cost": 1.06735387537859,
+            "candidate_cost": 1.0559469613756505,
+            "delta": -0.011406914002939583
+          },
+          {
+            "test_id": 20,
+            "reference_cost": 1.1208124815858007,
+            "candidate_cost": 1.176380373882291,
+            "delta": 0.055567892296490395
+          },
+          {
+            "test_id": 21,
+            "reference_cost": 1.016919191601207,
+            "candidate_cost": 1.0106635485129976,
+            "delta": -0.006255643088209473
+          },
+          {
+            "test_id": 22,
+            "reference_cost": 1.0864697442121583,
+            "candidate_cost": 1.0659341872165482,
+            "delta": -0.02053555699561005
+          },
+          {
+            "test_id": 23,
+            "reference_cost": 1.0354726212736693,
+            "candidate_cost": 1.0224234343444274,
+            "delta": -0.013049186929241952
+          },
+          {
+            "test_id": 24,
+            "reference_cost": 1.0326791006634375,
+            "candidate_cost": 1.0197178442013155,
+            "delta": -0.012961256462121984
+          },
+          {
+            "test_id": 25,
+            "reference_cost": 1.069518751877351,
+            "candidate_cost": 1.0694713537268281,
+            "delta": -4.739815052290375e-05
+          },
+          {
+            "test_id": 26,
+            "reference_cost": 1.0421544180835045,
+            "candidate_cost": 1.0248209992071438,
+            "delta": -0.01733341887636075
+          },
+          {
+            "test_id": 27,
+            "reference_cost": 1.0389509991919812,
+            "candidate_cost": 1.035571916900763,
+            "delta": -0.003379082291218305
+          },
+          {
+            "test_id": 28,
+            "reference_cost": 1.0282292462412195,
+            "candidate_cost": 1.019084616626135,
+            "delta": -0.009144629615084554
+          },
+          {
+            "test_id": 29,
+            "reference_cost": 1.1765544286362832,
+            "candidate_cost": 1.0899005194617528,
+            "delta": -0.08665390917453042
+          },
+          {
+            "test_id": 30,
+            "reference_cost": 1.024829851735944,
+            "candidate_cost": 1.0125821457662234,
+            "delta": -0.01224770596972058
+          },
+          {
+            "test_id": 31,
+            "reference_cost": 1.1316655867289616,
+            "candidate_cost": 1.1257805568828076,
+            "delta": -0.005885029846153911
+          },
+          {
+            "test_id": 32,
+            "reference_cost": 1.0593027662342318,
+            "candidate_cost": 1.0463796104274183,
+            "delta": -0.012923155806813469
+          },
+          {
+            "test_id": 33,
+            "reference_cost": 1.017171604538709,
+            "candidate_cost": 1.016098433558167,
+            "delta": -0.0010731709805418266
+          },
+          {
+            "test_id": 34,
+            "reference_cost": 1.127720004905872,
+            "candidate_cost": 1.113044023487383,
+            "delta": -0.014675981418488915
+          },
+          {
+            "test_id": 35,
+            "reference_cost": 1.0656314032264063,
+            "candidate_cost": 1.0491129218541253,
+            "delta": -0.016518481372280958
+          },
+          {
+            "test_id": 36,
+            "reference_cost": 1.1106288832004005,
+            "candidate_cost": 1.0745110160466056,
+            "delta": -0.03611786715379495
+          },
+          {
+            "test_id": 37,
+            "reference_cost": 1.0297130645069827,
+            "candidate_cost": 1.016358425252041,
+            "delta": -0.013354639254941736
+          },
+          {
+            "test_id": 38,
+            "reference_cost": 1.127312103952728,
+            "candidate_cost": 1.097340414661812,
+            "delta": -0.029971689290916093
+          },
+          {
+            "test_id": 39,
+            "reference_cost": 1.0372273406694097,
+            "candidate_cost": 1.026119898942056,
+            "delta": -0.011107441727353784
+          },
+          {
+            "test_id": 40,
+            "reference_cost": 1.0347069805124334,
+            "candidate_cost": 1.0303874874172816,
+            "delta": -0.004319493095151783
+          },
+          {
+            "test_id": 41,
+            "reference_cost": 1.0383362398728262,
+            "candidate_cost": 1.0289542628718145,
+            "delta": -0.009381977001011732
+          },
+          {
+            "test_id": 42,
+            "reference_cost": 1.0315308640930632,
+            "candidate_cost": 1.023460704931736,
+            "delta": -0.00807015916132725
+          },
+          {
+            "test_id": 43,
+            "reference_cost": 1.0562982111635977,
+            "candidate_cost": 1.059394510936285,
+            "delta": 0.0030962997726873276
+          },
+          {
+            "test_id": 44,
+            "reference_cost": 1.0519183688134304,
+            "candidate_cost": 1.0397627861415595,
+            "delta": -0.01215558267187089
+          },
+          {
+            "test_id": 45,
+            "reference_cost": 1.0489410981471363,
+            "candidate_cost": 1.0344876311761666,
+            "delta": -0.01445346697096972
+          },
+          {
+            "test_id": 46,
+            "reference_cost": 1.034338662162203,
+            "candidate_cost": 1.0181459020595458,
+            "delta": -0.016192760102657244
+          },
+          {
+            "test_id": 47,
+            "reference_cost": 1.0869859444090846,
+            "candidate_cost": 1.0689834689822666,
+            "delta": -0.018002475426817988
+          },
+          {
+            "test_id": 48,
+            "reference_cost": 1.0527037394186414,
+            "candidate_cost": 1.0398008393288352,
+            "delta": -0.012902900089806213
+          },
+          {
+            "test_id": 49,
+            "reference_cost": 1.1036895367433397,
+            "candidate_cost": 1.083019332645708,
+            "delta": -0.02067020409763165
+          },
+          {
+            "test_id": 50,
+            "reference_cost": 1.0624866461420581,
+            "candidate_cost": 1.046959628005066,
+            "delta": -0.015527018136992199
+          },
+          {
+            "test_id": 51,
+            "reference_cost": 1.0118309067073443,
+            "candidate_cost": 1.0136846303587546,
+            "delta": 0.0018537236514102329
+          },
+          {
+            "test_id": 52,
+            "reference_cost": 1.046878824450607,
+            "candidate_cost": 1.048527459651494,
+            "delta": 0.001648635200886872
+          },
+          {
+            "test_id": 53,
+            "reference_cost": 1.2263756278442393,
+            "candidate_cost": 1.2815183966784554,
+            "delta": 0.055142768834216094
+          },
+          {
+            "test_id": 54,
+            "reference_cost": 1.7768236405440707,
+            "candidate_cost": 1.7099264376059886,
+            "delta": -0.0668972029380821
+          },
+          {
+            "test_id": 55,
+            "reference_cost": 1.0284543664555448,
+            "candidate_cost": 1.0147672069332387,
+            "delta": -0.013687159522306036
+          },
+          {
+            "test_id": 56,
+            "reference_cost": 1.1792378810901356,
+            "candidate_cost": 1.1560032849228965,
+            "delta": -0.023234596167239108
+          },
+          {
+            "test_id": 57,
+            "reference_cost": 1.0605998863555768,
+            "candidate_cost": 1.0523549118800957,
+            "delta": -0.008244974475481115
+          },
+          {
+            "test_id": 58,
+            "reference_cost": 1.0508985584361994,
+            "candidate_cost": 1.0234357221033847,
+            "delta": -0.027462836332814655
+          },
+          {
+            "test_id": 59,
+            "reference_cost": 1.1069695419566379,
+            "candidate_cost": 1.082831116128713,
+            "delta": -0.024138425827924914
+          },
+          {
+            "test_id": 60,
+            "reference_cost": 1.1404517261572016,
+            "candidate_cost": 1.10909228895011,
+            "delta": -0.031359437207091556
+          },
+          {
+            "test_id": 61,
+            "reference_cost": 1.1215668663615435,
+            "candidate_cost": 1.1072972159893633,
+            "delta": -0.014269650372180198
+          },
+          {
+            "test_id": 62,
+            "reference_cost": 1.0368607749633085,
+            "candidate_cost": 1.0168295866480057,
+            "delta": -0.020031188315302817
+          },
+          {
+            "test_id": 63,
+            "reference_cost": 1.1145155071039567,
+            "candidate_cost": 1.1713689445311601,
+            "delta": 0.05685343742720339
+          },
+          {
+            "test_id": 64,
+            "reference_cost": 1.1058065980188696,
+            "candidate_cost": 1.090731585061048,
+            "delta": -0.015075012957821654
+          },
+          {
+            "test_id": 65,
+            "reference_cost": 1.022764238072977,
+            "candidate_cost": 1.0194726407739942,
+            "delta": -0.0032915972989826514
+          },
+          {
+            "test_id": 66,
+            "reference_cost": 1.0627422499135954,
+            "candidate_cost": 1.0610285723749622,
+            "delta": -0.0017136775386332737
+          },
+          {
+            "test_id": 67,
+            "reference_cost": 1.0440395267870681,
+            "candidate_cost": 1.0326789645668548,
+            "delta": -0.01136056222021331
+          },
+          {
+            "test_id": 68,
+            "reference_cost": 1.0645627283688817,
+            "candidate_cost": 1.0736143971672771,
+            "delta": 0.009051668798395474
+          },
+          {
+            "test_id": 69,
+            "reference_cost": 1.1074474755377424,
+            "candidate_cost": 1.0559038218435073,
+            "delta": -0.05154365369423508
+          },
+          {
+            "test_id": 70,
+            "reference_cost": 1.0633529377276851,
+            "candidate_cost": 1.0511944601694905,
+            "delta": -0.012158477558194658
+          },
+          {
+            "test_id": 71,
+            "reference_cost": 1.0099714846449896,
+            "candidate_cost": 1.0039217951339545,
+            "delta": -0.006049689511035128
+          },
+          {
+            "test_id": 72,
+            "reference_cost": 1.020899966748314,
+            "candidate_cost": 1.0139529258073643,
+            "delta": -0.006947040940949778
+          },
+          {
+            "test_id": 73,
+            "reference_cost": 1.0332026683403006,
+            "candidate_cost": 1.0171213315330954,
+            "delta": -0.01608133680720525
+          },
+          {
+            "test_id": 74,
+            "reference_cost": 1.1220867784652444,
+            "candidate_cost": 1.1258956806576017,
+            "delta": 0.0038089021923572997
+          },
+          {
+            "test_id": 75,
+            "reference_cost": 1.2272261228082069,
+            "candidate_cost": 1.2943928273997058,
+            "delta": 0.06716670459149898
+          },
+          {
+            "test_id": 76,
+            "reference_cost": 1.0597375128497493,
+            "candidate_cost": 1.044038234281785,
+            "delta": -0.01569927856796416
+          },
+          {
+            "test_id": 77,
+            "reference_cost": 1.0248328272538505,
+            "candidate_cost": 1.0125699165837627,
+            "delta": -0.012262910670087779
+          },
+          {
+            "test_id": 78,
+            "reference_cost": 1.0300383932317903,
+            "candidate_cost": 1.0253989453705052,
+            "delta": -0.0046394478612850065
+          },
+          {
+            "test_id": 79,
+            "reference_cost": 1.1216541421359791,
+            "candidate_cost": 1.1061979744040638,
+            "delta": -0.015456167731915382
+          },
+          {
+            "test_id": 80,
+            "reference_cost": 1.0936098589682421,
+            "candidate_cost": 1.0667654539895381,
+            "delta": -0.026844404978703995
+          },
+          {
+            "test_id": 81,
+            "reference_cost": 1.1694763926703133,
+            "candidate_cost": 1.070590284318475,
+            "delta": -0.09888610835183842
+          },
+          {
+            "test_id": 82,
+            "reference_cost": 1.0869081324205665,
+            "candidate_cost": 1.1076838117988113,
+            "delta": 0.02077567937824476
+          },
+          {
+            "test_id": 83,
+            "reference_cost": 1.0890630058088941,
+            "candidate_cost": 1.08356415636427,
+            "delta": -0.005498849444624199
+          },
+          {
+            "test_id": 84,
+            "reference_cost": 1.0530141588289568,
+            "candidate_cost": 1.0462042996859728,
+            "delta": -0.006809859142983932
+          },
+          {
+            "test_id": 85,
+            "reference_cost": 1.0429026361956408,
+            "candidate_cost": 1.0236616363365758,
+            "delta": -0.019240999859065022
+          },
+          {
+            "test_id": 86,
+            "reference_cost": 1.1604285887736772,
+            "candidate_cost": 1.098287518752256,
+            "delta": -0.06214107002142111
+          },
+          {
+            "test_id": 87,
+            "reference_cost": 1.0389127543909098,
+            "candidate_cost": 1.0279388345627274,
+            "delta": -0.01097391982818241
+          },
+          {
+            "test_id": 88,
+            "reference_cost": 1.058528491718503,
+            "candidate_cost": 1.0446085129619849,
+            "delta": -0.01391997875651807
+          },
+          {
+            "test_id": 89,
+            "reference_cost": 1.1278281995628046,
+            "candidate_cost": 1.0425046709966774,
+            "delta": -0.08532352856612713
+          },
+          {
+            "test_id": 90,
+            "reference_cost": 1.0736305805729844,
+            "candidate_cost": 1.0494547040960471,
+            "delta": -0.024175876476937308
+          },
+          {
+            "test_id": 91,
+            "reference_cost": 1.0293334460741907,
+            "candidate_cost": 1.0166021199095423,
+            "delta": -0.012731326164648449
+          },
+          {
+            "test_id": 92,
+            "reference_cost": 1.045612229623692,
+            "candidate_cost": 1.0435143578407724,
+            "delta": -0.002097871782919647
+          },
+          {
+            "test_id": 93,
+            "reference_cost": 1.0451647206482477,
+            "candidate_cost": 1.0560281008987984,
+            "delta": 0.01086338025055067
+          },
+          {
+            "test_id": 94,
+            "reference_cost": 1.0244441236346244,
+            "candidate_cost": 1.0264493687239586,
+            "delta": 0.0020052450893341955
+          },
+          {
+            "test_id": 95,
+            "reference_cost": 1.0300972628489249,
+            "candidate_cost": 1.0304561248560886,
+            "delta": 0.0003588620071637294
+          },
+          {
+            "test_id": 96,
+            "reference_cost": 1.1548343979474471,
+            "candidate_cost": 1.1909791010055082,
+            "delta": 0.036144703058061056
+          },
+          {
+            "test_id": 97,
+            "reference_cost": 1.0235482178375954,
+            "candidate_cost": 1.0115074976993603,
+            "delta": -0.012040720138235095
+          },
+          {
+            "test_id": 98,
+            "reference_cost": 1.028977531007923,
+            "candidate_cost": 1.0209107902538697,
+            "delta": -0.008066740754053336
+          },
+          {
+            "test_id": 99,
+            "reference_cost": 1.1581762499039308,
+            "candidate_cost": 1.0371023606137126,
+            "delta": -0.12107388929021812
+          }
+        ]
+      }
+    }
+  },
+  "deployment_changed": false
+}

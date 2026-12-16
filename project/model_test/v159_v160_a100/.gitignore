@@ -1,0 +1,8 @@
+runs/
+__pycache__/
+*.log
+*.resources.jsonl
+**/run/solutions.json
+**/run/result.json
+**/run/rescore.json
+**/partial.json

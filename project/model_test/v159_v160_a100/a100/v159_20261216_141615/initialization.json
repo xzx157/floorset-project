@@ -1,0 +1,86 @@
+{
+  "scope": "Fresh process constructor and process wall time; OS cache not cleared; no solve or data access",
+  "rows": [
+    {
+      "version": "v057_preserved_refinement",
+      "constructor_seconds": 17.805506199598312,
+      "reported_initialization_seconds": 17.805434819310904,
+      "peak_allocated_bytes": 221416960,
+      "round": 1,
+      "process_seconds": 21.496527234092355,
+      "stderr": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.\n  warnings.warn(\"Unable to import Axes3D. This may be due to multiple versions of \"\n/usr/local/lib/python3.10/dist-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()\n  return self.fget.__get__(instance, owner)()\n"
+    },
+    {
+      "version": "v156_cached_position",
+      "constructor_seconds": 4.660303326323628,
+      "reported_initialization_seconds": 4.650970095768571,
+      "peak_allocated_bytes": 454841344,
+      "round": 1,
+      "process_seconds": 7.822448972612619,
+      "stderr": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.\n  warnings.warn(\"Unable to import Axes3D. This may be due to multiple versions of \"\n/usr/local/lib/python3.10/dist-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()\n  return self.fget.__get__(instance, owner)()\n/usr/local/lib/python3.10/dist-packages/torch/jit/_recursive.py:312: UserWarning: 'norm' was found in ScriptModule constants,  but it is a non-constant submodule. Consider removing it.\n  warnings.warn(\n"
+    },
+    {
+      "version": "v159_boundary_slack",
+      "constructor_seconds": 5.008783373981714,
+      "reported_initialization_seconds": 5.00868615694344,
+      "peak_allocated_bytes": 454841344,
+      "round": 1,
+      "process_seconds": 8.61905088275671,
+      "stderr": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.\n  warnings.warn(\"Unable to import Axes3D. This may be due to multiple versions of \"\n/usr/local/lib/python3.10/dist-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()\n  return self.fget.__get__(instance, owner)()\n/usr/local/lib/python3.10/dist-packages/torch/jit/_recursive.py:312: UserWarning: 'norm' was found in ScriptModule constants,  but it is a non-constant submodule. Consider removing it.\n  warnings.warn(\n"
+    },
+    {
+      "version": "v156_cached_position",
+      "constructor_seconds": 5.0422497652471066,
+      "reported_initialization_seconds": 5.031082419678569,
+      "peak_allocated_bytes": 454841344,
+      "round": 2,
+      "process_seconds": 8.235275289043784,
+      "stderr": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.\n  warnings.warn(\"Unable to import Axes3D. This may be due to multiple versions of \"\n/usr/local/lib/python3.10/dist-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()\n  return self.fget.__get__(instance, owner)()\n/usr/local/lib/python3.10/dist-packages/torch/jit/_recursive.py:312: UserWarning: 'norm' was found in ScriptModule constants,  but it is a non-constant submodule. Consider removing it.\n  warnings.warn(\n"
+    },
+    {
+      "version": "v159_boundary_slack",
+      "constructor_seconds": 4.801528122276068,
+      "reported_initialization_seconds": 4.801443617790937,
+      "peak_allocated_bytes": 454841344,
+      "round": 2,
+      "process_seconds": 8.269692335277796,
+      "stderr": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.\n  warnings.warn(\"Unable to import Axes3D. This may be due to multiple versions of \"\n/usr/local/lib/python3.10/dist-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()\n  return self.fget.__get__(instance, owner)()\n/usr/local/lib/python3.10/dist-packages/torch/jit/_recursive.py:312: UserWarning: 'norm' was found in ScriptModule constants,  but it is a non-constant submodule. Consider removing it.\n  warnings.warn(\n"
+    },
+    {
+      "version": "v057_preserved_refinement",
+      "constructor_seconds": 17.08032850548625,
+      "reported_initialization_seconds": 17.08029278740287,
+      "peak_allocated_bytes": 221416960,
+      "round": 2,
+      "process_seconds": 20.376957898959517,
+      "stderr": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.\n  warnings.warn(\"Unable to import Axes3D. This may be due to multiple versions of \"\n/usr/local/lib/python3.10/dist-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()\n  return self.fget.__get__(instance, owner)()\n"
+    },
+    {
+      "version": "v159_boundary_slack",
+      "constructor_seconds": 4.699055951088667,
+      "reported_initialization_seconds": 4.698964951559901,
+      "peak_allocated_bytes": 454841344,
+      "round": 3,
+      "process_seconds": 8.012638172134757,
+      "stderr": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.\n  warnings.warn(\"Unable to import Axes3D. This may be due to multiple versions of \"\n/usr/local/lib/python3.10/dist-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()\n  return self.fget.__get__(instance, owner)()\n/usr/local/lib/python3.10/dist-packages/torch/jit/_recursive.py:312: UserWarning: 'norm' was found in ScriptModule constants,  but it is a non-constant submodule. Consider removing it.\n  warnings.warn(\n"
+    },
+    {
+      "version": "v057_preserved_refinement",
+      "constructor_seconds": 16.586378894746304,
+      "reported_initialization_seconds": 16.586345655843616,
+      "peak_allocated_bytes": 221416960,
+      "round": 3,
+      "process_seconds": 19.94490534439683,
+      "stderr": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.\n  warnings.warn(\"Unable to import Axes3D. This may be due to multiple versions of \"\n/usr/local/lib/python3.10/dist-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()\n  return self.fget.__get__(instance, owner)()\n"
+    },
+    {
+      "version": "v156_cached_position",
+      "constructor_seconds": 4.760199533775449,
+      "reported_initialization_seconds": 4.748597960919142,
+      "peak_allocated_bytes": 454841344,
+      "round": 3,
+      "process_seconds": 8.203847788274288,
+      "stderr": "/home/zixiang/\u82af\u7247\u8bbe\u8ba1\u81ea\u52a8\u5316/environments/a100-official-deps/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.\n  warnings.warn(\"Unable to import Axes3D. This may be due to multiple versions of \"\n/usr/local/lib/python3.10/dist-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()\n  return self.fget.__get__(instance, owner)()\n/usr/local/lib/python3.10/dist-packages/torch/jit/_recursive.py:312: UserWarning: 'norm' was found in ScriptModule constants,  but it is a non-constant submodule. Consider removing it.\n  warnings.warn(\n"
+    }
+  ]
+}

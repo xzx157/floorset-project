@@ -12,6 +12,12 @@ Windows CPU 候选 [v160](experiments/versions/v160_ecbl_room_q/DESIGN.md) 沿�
 
 [v159 的方法与复现](experiments/versions/v159_boundary_slack/DESIGN.md) 在 [v158 的稀疏投影](experiments/versions/v158_sparse_projection/DESIGN.md) 基础上加入贴边距离罚项，按需执行位置 QP，并恢复一次联合形状精修。两版均复用 v020 权重。Windows CPU 数据单独记录，A100 推荐入口保持 v156。
 
+## 新增v159 / v160 A100测评
+
+2026-12-16，原v159/v160各三轮完整100题：15.908/16.003秒，布局Cost1.056334/1.055323，主时间估分0.739721/0.739213。两批1800次全通过，初始化单列；当前部署入口保持原SELECTED.json。[完整报告](../../model_test/v159_v160_a100/RESULTS.md)。
+
+文件：`../../model_test/v159_v160_a100/PLAN.json`固定协议；`RESULTS.md`/`RESULTS.json`汇总；各批`TIME_FACTORS.json`单列时间；`ASSET_PROVENANCE.json`记录原v160权重；各版本DESIGN.md补充本轮结果。归档推理源码与预算未改。
+
 ## 当前文件介绍
 
 | 文件 | 职责 |

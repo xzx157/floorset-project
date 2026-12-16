@@ -1,0 +1,35 @@
+{
+  "matched_published_files": 790,
+  "frozen_inference_source_matches_published_git": true,
+  "tracked_assets_matched": [
+    "project/ml/layout_refinement/experiments/versions/v067_ecbl_room_q/checkpoints/larger12.npz"
+  ],
+  "metadata_at_earlier_commit": [
+    {
+      "path": "project/scripts/update_file_inventory.py",
+      "frozen_commit": "c0dce9602fff215e6670c6e7fb2cc3bbfaa5016a",
+      "frozen_git_blob": "71ed1e50e2dbbd10510ef9e73fabc48f05fa55db",
+      "frozen_sha256": "f08e34c3d647f13e935d1ecf642f59e7432254b6f5717909cd72fbdd40c5a12a",
+      "published_git_blob": "ef2feff62d4a1b9f01016bb6e2c6ce789a7f3527",
+      "published_sha256": "74bee71a4beef883537d6a16cc766639171d3aeace35cced31a604f88dc52132",
+      "reason": "Non-inference directory inventory generator received one asset-description entry in dbed71e; not executed by optimizers or test runner"
+    }
+  ],
+  "unused_server_only_historical_metadata": [
+    "project/ml/initial_placement/experiments/versions/v025_groupflow_annealed/CHECKPOINTS.json",
+    "project/ml/initial_placement/experiments/versions/v030_calibrated_quality/CHECKPOINTS.json",
+    "project/ml/initial_placement/experiments/versions/v028_soft_observation_ppo/CHECKPOINTS.json",
+    "project/ml/initial_placement/experiments/versions/v031_bounded_quality/CHECKPOINTS.json",
+    "project/ml/initial_placement/experiments/versions/v029_guided_topology/CHECKPOINTS.json",
+    "project/ml/initial_placement/experiments/versions/v024_groupflow_ppo/CHECKPOINTS.json",
+    "project/ml/initial_placement/experiments/versions/v026_groupflow_adapted_ppo/CHECKPOINTS.json",
+    "project/ml/initial_placement/experiments/versions/v027_groupflow_sizing_first/CHECKPOINTS.json"
+  ],
+  "neural_checkpoint_verified_by_server_sha": true,
+  "external_backend_verified_by_server_sha": true,
+  "evaluation_source_commit": "c0dce9602fff215e6670c6e7fb2cc3bbfaa5016a",
+  "asset_publication_commit": "dbed71e9a675ddf7878955dd0a990388c322da54",
+  "all_changes_in_project": true,
+  "second_stage_source_unchanged_by_this_test": true,
+  "notes": "All fingerprints verified before/after measurement and independent rescore verification on the frozen c0dce960 server. Only non-inference directory metadata differs in current publication; its exact original Git object is verified above. No algorithms or budgets changed."
+}

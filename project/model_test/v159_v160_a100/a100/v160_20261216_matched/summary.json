@@ -1,0 +1,548 @@
+{
+  "batch": "v160_20261216_matched",
+  "results": [
+    {
+      "round": 1,
+      "variant": "reference_v156",
+      "score": {
+        "label": "Public alpha fixed-historical-median reference estimate, not an organizer leaderboard entry",
+        "median_source": "https://drive.google.com/file/d/1bo0VBOLZ0yrW8OIKv3vT6gaf3bIb_aZD/view",
+        "median_sha256": "804c3432febb88a8f8ee0a8c0ede4b4598a5cf3c109d68de6a6ca86f05d211bd",
+        "official_local_score": 1.0751377923318535,
+        "alpha_reference_score": 0.7525964546322972,
+        "cases": 100,
+        "feasible": 100,
+        "nonnegative_cases": 100,
+        "solve_time": {
+          "total": 21.019341230392456,
+          "mean": 0.21019341230392455,
+          "median": 0.14862704277038574,
+          "p95": 0.5913735747337341,
+          "maximum": 1.1695270538330078
+        },
+        "alpha_medians_total": 464.07800000000003,
+        "time_factor_floor_cases": 100,
+        "weighted_terms": {
+          "hpwl_gap": 0.03735724040520292,
+          "area_gap": 0.05244066437973411,
+          "v_relative": 0.013698556455808739,
+          "quality_factor": 1.0448989523924683,
+          "violation_factor": 1.0288643354622626,
+          "time_factor": 0.6999999999999998,
+          "runtime_ratio": 0.04720307279116875
+        },
+        "violation_totals": {
+          "boundary_violations": 31,
+          "grouping_violations": 24,
+          "mib_violations": 0
+        },
+        "score_stages": {
+          "quality_only": 1.0448989523924683,
+          "with_soft_penalties_runtime_neutral": 1.0751377923318535,
+          "with_alpha_runtime": 0.7525964546322972,
+          "soft_penalty_effect": 0.030238839939385143,
+          "runtime_effect": -0.3225413376995563,
+          "current_layout_all_time_factors_at_floor": 0.7525964546322972,
+          "remaining_time_factor_cost": 0.0
+        },
+        "notes": [
+          "Weighted means of factors must not be multiplied together; the official score averages per-case products.",
+          "Library and checkpoint initialization are outside solve; all solve work is included.",
+          "Historical medians are fixed and machine differences remain. Hidden beta medians are not used."
+        ],
+        "source_run": "v156_cached_position__my_optimizer__cases_all100__20261216_142927_179984_seed20261011",
+        "summary_sha256": "9d7e8980abad8495ce4b86b0d6f90f3b2306f38cced3e6b93a52a5a0f968fe61",
+        "evaluator_sha256": "76d8690728697eac9632654bc4b28b8fa21703082ca0490ac6bf6c2166cea797"
+      },
+      "summary_sha256": "9d7e8980abad8495ce4b86b0d6f90f3b2306f38cced3e6b93a52a5a0f968fe61",
+      "diagnostics_sha256": "5d18f63cc62b8978f7597301097789dd796b9d261a85d3e6f2f30b38373627fb",
+      "solutions_sha256": "48d4bde46868bc30ea22f8ad8c4623df22414337450c2f36bceae72a7b02ee0f",
+      "score_sha256": "d225986496237e98837dcb3f77442991f968a9a4ed5d718a6279773a214a137a",
+      "scenarios_sha256": "cd79ad7f6b4d1a36066ae50f373a9fe73a8d8e846ecf02c25801ae412d613856",
+      "folder": "project/model_test/v159_v160_a100/reference_v156/a100/v160_20261216_matched/round_1"
+    },
+    {
+      "round": 1,
+      "variant": "reference_v159",
+      "score": {
+        "label": "Public alpha fixed-historical-median reference estimate, not an organizer leaderboard entry",
+        "median_source": "https://drive.google.com/file/d/1bo0VBOLZ0yrW8OIKv3vT6gaf3bIb_aZD/view",
+        "median_sha256": "804c3432febb88a8f8ee0a8c0ede4b4598a5cf3c109d68de6a6ca86f05d211bd",
+        "official_local_score": 1.0563474368948456,
+        "alpha_reference_score": 0.7394432058263919,
+        "cases": 100,
+        "feasible": 100,
+        "nonnegative_cases": 100,
+        "solve_time": {
+          "total": 15.773500919342041,
+          "mean": 0.1577350091934204,
+          "median": 0.12292468547821045,
+          "p95": 0.4496005535125732,
+          "maximum": 0.6358444690704346
+        },
+        "alpha_medians_total": 464.07800000000003,
+        "time_factor_floor_cases": 100,
+        "weighted_terms": {
+          "hpwl_gap": 0.033171100832674945,
+          "area_gap": 0.0443470105436824,
+          "v_relative": 0.007945357313007138,
+          "quality_factor": 1.0387590556881785,
+          "violation_factor": 1.0164971653384227,
+          "time_factor": 0.6999999999999998,
+          "runtime_ratio": 0.034436099097686634
+        },
+        "violation_totals": {
+          "boundary_violations": 28,
+          "grouping_violations": 24,
+          "mib_violations": 0
+        },
+        "score_stages": {
+          "quality_only": 1.0387590556881785,
+          "with_soft_penalties_runtime_neutral": 1.0563474368948456,
+          "with_alpha_runtime": 0.7394432058263919,
+          "soft_penalty_effect": 0.01758838120666706,
+          "runtime_effect": -0.31690423106845367,
+          "current_layout_all_time_factors_at_floor": 0.7394432058263919,
+          "remaining_time_factor_cost": 0.0
+        },
+        "notes": [
+          "Weighted means of factors must not be multiplied together; the official score averages per-case products.",
+          "Library and checkpoint initialization are outside solve; all solve work is included.",
+          "Historical medians are fixed and machine differences remain. Hidden beta medians are not used."
+        ],
+        "source_run": "v159_boundary_slack__my_optimizer__cases_all100__20261216_143030_050032_seed20261011",
+        "summary_sha256": "30a0ae9b99c1a2780b2e8274d599b622084e339a4cf1ee352bf439a6fe725f61",
+        "evaluator_sha256": "76d8690728697eac9632654bc4b28b8fa21703082ca0490ac6bf6c2166cea797"
+      },
+      "summary_sha256": "30a0ae9b99c1a2780b2e8274d599b622084e339a4cf1ee352bf439a6fe725f61",
+      "diagnostics_sha256": "6931bba009322b79daa8661443adfe76347a50487f87f05253b22271a529593f",
+      "solutions_sha256": "d128d7235b35d4c8495ca85f50b48cd9dad98b43640cf7705574f547d179bf98",
+      "score_sha256": "516b8166573f80768cfe40297f25b9fbfbd15c6552cbc2384b24f68d8aaa105a",
+      "scenarios_sha256": "0c98ff13242e16b102f831db8d4b18afc14ddd0ebcd29ee0caa92b55897b0741",
+      "folder": "project/model_test/v159_v160_a100/reference_v159/a100/v160_20261216_matched/round_1"
+    },
+    {
+      "round": 1,
+      "variant": "candidate_v160",
+      "score": {
+        "label": "Public alpha fixed-historical-median reference estimate, not an organizer leaderboard entry",
+        "median_source": "https://drive.google.com/file/d/1bo0VBOLZ0yrW8OIKv3vT6gaf3bIb_aZD/view",
+        "median_sha256": "804c3432febb88a8f8ee0a8c0ede4b4598a5cf3c109d68de6a6ca86f05d211bd",
+        "official_local_score": 1.0553229683952283,
+        "alpha_reference_score": 0.73872607787666,
+        "cases": 100,
+        "feasible": 100,
+        "nonnegative_cases": 100,
+        "solve_time": {
+          "total": 15.948578596115112,
+          "mean": 0.15948578596115112,
+          "median": 0.12371182441711426,
+          "p95": 0.45461729764938347,
+          "maximum": 0.6617476940155029
+        },
+        "alpha_medians_total": 464.07800000000003,
+        "time_factor_floor_cases": 100,
+        "weighted_terms": {
+          "hpwl_gap": 0.03324626989101196,
+          "area_gap": 0.044347042714051245,
+          "v_relative": 0.007515036952481762,
+          "quality_factor": 1.0387966563025315,
+          "violation_factor": 1.0155270191330443,
+          "time_factor": 0.6999999999999998,
+          "runtime_ratio": 0.03440513043089295
+        },
+        "violation_totals": {
+          "boundary_violations": 23,
+          "grouping_violations": 20,
+          "mib_violations": 0
+        },
+        "score_stages": {
+          "quality_only": 1.0387966563025315,
+          "with_soft_penalties_runtime_neutral": 1.0553229683952283,
+          "with_alpha_runtime": 0.73872607787666,
+          "soft_penalty_effect": 0.016526312092696838,
+          "runtime_effect": -0.3165968905185683,
+          "current_layout_all_time_factors_at_floor": 0.73872607787666,
+          "remaining_time_factor_cost": 0.0
+        },
+        "notes": [
+          "Weighted means of factors must not be multiplied together; the official score averages per-case products.",
+          "Library and checkpoint initialization are outside solve; all solve work is included.",
+          "Historical medians are fixed and machine differences remain. Hidden beta medians are not used."
+        ],
+        "source_run": "v160_ecbl_room_q__my_optimizer__cases_all100__20261216_143126_317950_seed20261011",
+        "summary_sha256": "426768c8a13d6300e148518b9c759c5f8f1c84cb841fcda97fc48bac7cc13cfe",
+        "evaluator_sha256": "76d8690728697eac9632654bc4b28b8fa21703082ca0490ac6bf6c2166cea797"
+      },
+      "summary_sha256": "426768c8a13d6300e148518b9c759c5f8f1c84cb841fcda97fc48bac7cc13cfe",
+      "diagnostics_sha256": "44dc0bb5441676c2996e3e840e7afcf26ebdd349d0cdf02f37a2d4097176415b",
+      "solutions_sha256": "8559836383654f89af49260c3f34d3bb95b1999e7c33a8b607fb261bbf2ba302",
+      "score_sha256": "09a096d6bb5c13632e5089ad779a3b223a17690b827119c194446588808ae059",
+      "scenarios_sha256": "a948a2c2960e66d5b935db7ef2d741c356e3241c298e5fade7bdf59cc037aa9e",
+      "folder": "project/model_test/v159_v160_a100/candidate_v160/a100/v160_20261216_matched/round_1"
+    },
+    {
+      "round": 2,
+      "variant": "reference_v159",
+      "score": {
+        "label": "Public alpha fixed-historical-median reference estimate, not an organizer leaderboard entry",
+        "median_source": "https://drive.google.com/file/d/1bo0VBOLZ0yrW8OIKv3vT6gaf3bIb_aZD/view",
+        "median_sha256": "804c3432febb88a8f8ee0a8c0ede4b4598a5cf3c109d68de6a6ca86f05d211bd",
+        "official_local_score": 1.0563278024598877,
+        "alpha_reference_score": 0.7394294617219214,
+        "cases": 100,
+        "feasible": 100,
+        "nonnegative_cases": 100,
+        "solve_time": {
+          "total": 15.983723640441895,
+          "mean": 0.15983723640441894,
+          "median": 0.12249088287353516,
+          "p95": 0.45160570144653317,
+          "maximum": 0.6377453804016113
+        },
+        "alpha_medians_total": 464.07800000000003,
+        "time_factor_floor_cases": 100,
+        "weighted_terms": {
+          "hpwl_gap": 0.033171353334309595,
+          "area_gap": 0.044347010573100865,
+          "v_relative": 0.007936692864790202,
+          "quality_factor": 1.0387591819537052,
+          "violation_factor": 1.0164794068288883,
+          "time_factor": 0.6999999999999998,
+          "runtime_ratio": 0.0345494484892038
+        },
+        "violation_totals": {
+          "boundary_violations": 27,
+          "grouping_violations": 24,
+          "mib_violations": 0
+        },
+        "score_stages": {
+          "quality_only": 1.0387591819537052,
+          "with_soft_penalties_runtime_neutral": 1.0563278024598877,
+          "with_alpha_runtime": 0.7394294617219214,
+          "soft_penalty_effect": 0.017568620506182464,
+          "runtime_effect": -0.3168983407379663,
+          "current_layout_all_time_factors_at_floor": 0.7394294617219214,
+          "remaining_time_factor_cost": 0.0
+        },
+        "notes": [
+          "Weighted means of factors must not be multiplied together; the official score averages per-case products.",
+          "Library and checkpoint initialization are outside solve; all solve work is included.",
+          "Historical medians are fixed and machine differences remain. Hidden beta medians are not used."
+        ],
+        "source_run": "v159_boundary_slack__my_optimizer__cases_all100__20261216_143222_653746_seed20261011",
+        "summary_sha256": "8a70f0defc17b0bce0e8de86826d2790c60dc9c740a1ca6199b7df29dfca735f",
+        "evaluator_sha256": "76d8690728697eac9632654bc4b28b8fa21703082ca0490ac6bf6c2166cea797"
+      },
+      "summary_sha256": "8a70f0defc17b0bce0e8de86826d2790c60dc9c740a1ca6199b7df29dfca735f",
+      "diagnostics_sha256": "a3eaffd7512cee57d4cce86541e95b69e4a765af4678d2cf1c7b5dfe267f3e1b",
+      "solutions_sha256": "08f06f4639066fa175d921d3b6da89622562ce7098997f656194e23869bd2752",
+      "score_sha256": "48da547875a19a0d05b2bd14b2866e19ff5c05c057a1c8082ed4a08dfbbeae4b",
+      "scenarios_sha256": "bd2b4deb83404fb3b7a41e0e1ceb6cfdc457557c7f77fea366eb63994ad131a3",
+      "folder": "project/model_test/v159_v160_a100/reference_v159/a100/v160_20261216_matched/round_2"
+    },
+    {
+      "round": 2,
+      "variant": "candidate_v160",
+      "score": {
+        "label": "Public alpha fixed-historical-median reference estimate, not an organizer leaderboard entry",
+        "median_source": "https://drive.google.com/file/d/1bo0VBOLZ0yrW8OIKv3vT6gaf3bIb_aZD/view",
+        "median_sha256": "804c3432febb88a8f8ee0a8c0ede4b4598a5cf3c109d68de6a6ca86f05d211bd",
+        "official_local_score": 1.0553229445263357,
+        "alpha_reference_score": 0.7387260611684351,
+        "cases": 100,
+        "feasible": 100,
+        "nonnegative_cases": 100,
+        "solve_time": {
+          "total": 16.171358108520508,
+          "mean": 0.1617135810852051,
+          "median": 0.13020479679107666,
+          "p95": 0.46420061588287354,
+          "maximum": 0.6624546051025391
+        },
+        "alpha_medians_total": 464.07800000000003,
+        "time_factor_floor_cases": 100,
+        "weighted_terms": {
+          "hpwl_gap": 0.033246263104082456,
+          "area_gap": 0.044347010575768425,
+          "v_relative": 0.007515036952481762,
+          "quality_factor": 1.0387966368399253,
+          "violation_factor": 1.0155270191330443,
+          "time_factor": 0.6999999999999998,
+          "runtime_ratio": 0.0347841100730141
+        },
+        "violation_totals": {
+          "boundary_violations": 23,
+          "grouping_violations": 20,
+          "mib_violations": 0
+        },
+        "score_stages": {
+          "quality_only": 1.0387966368399253,
+          "with_soft_penalties_runtime_neutral": 1.0553229445263357,
+          "with_alpha_runtime": 0.7387260611684351,
+          "soft_penalty_effect": 0.01652630768641039,
+          "runtime_effect": -0.3165968833579006,
+          "current_layout_all_time_factors_at_floor": 0.7387260611684351,
+          "remaining_time_factor_cost": 0.0
+        },
+        "notes": [
+          "Weighted means of factors must not be multiplied together; the official score averages per-case products.",
+          "Library and checkpoint initialization are outside solve; all solve work is included.",
+          "Historical medians are fixed and machine differences remain. Hidden beta medians are not used."
+        ],
+        "source_run": "v160_ecbl_room_q__my_optimizer__cases_all100__20261216_143320_026334_seed20261011",
+        "summary_sha256": "0726b8228e51de780697bce495e8795b7b9dc42ac302ea6b96390738317f0898",
+        "evaluator_sha256": "76d8690728697eac9632654bc4b28b8fa21703082ca0490ac6bf6c2166cea797"
+      },
+      "summary_sha256": "0726b8228e51de780697bce495e8795b7b9dc42ac302ea6b96390738317f0898",
+      "diagnostics_sha256": "e10242533b055d164bc2b76d802c5c12a2325a9c4b7dcefc61a048750ac535c7",
+      "solutions_sha256": "607d2c62c7d8db419e29b016c79d2cf3dfe72d30031a71e89769d407e3e22eb8",
+      "score_sha256": "7328b51d8f3c55274ee5110d238336d0b85f09f4c1e490c7e36373798baac6f5",
+      "scenarios_sha256": "f25ca0ddccb1f45e072e2bdb760ebcf5bb347e3f44f16c8582c380fe2440497c",
+      "folder": "project/model_test/v159_v160_a100/candidate_v160/a100/v160_20261216_matched/round_2"
+    },
+    {
+      "round": 2,
+      "variant": "reference_v156",
+      "score": {
+        "label": "Public alpha fixed-historical-median reference estimate, not an organizer leaderboard entry",
+        "median_source": "https://drive.google.com/file/d/1bo0VBOLZ0yrW8OIKv3vT6gaf3bIb_aZD/view",
+        "median_sha256": "804c3432febb88a8f8ee0a8c0ede4b4598a5cf3c109d68de6a6ca86f05d211bd",
+        "official_local_score": 1.0751390624302812,
+        "alpha_reference_score": 0.7525973437011965,
+        "cases": 100,
+        "feasible": 100,
+        "nonnegative_cases": 100,
+        "solve_time": {
+          "total": 20.930459022521973,
+          "mean": 0.20930459022521972,
+          "median": 0.14569556713104248,
+          "p95": 0.5908178567886352,
+          "maximum": 1.164280891418457
+        },
+        "alpha_medians_total": 464.07800000000003,
+        "time_factor_floor_cases": 100,
+        "weighted_terms": {
+          "hpwl_gap": 0.037359631150910455,
+          "area_gap": 0.05244066437973411,
+          "v_relative": 0.013698556455808739,
+          "quality_factor": 1.0449001477653221,
+          "violation_factor": 1.0288643354622626,
+          "time_factor": 0.6999999999999998,
+          "runtime_ratio": 0.04715601522370487
+        },
+        "violation_totals": {
+          "boundary_violations": 31,
+          "grouping_violations": 24,
+          "mib_violations": 0
+        },
+        "score_stages": {
+          "quality_only": 1.0449001477653221,
+          "with_soft_penalties_runtime_neutral": 1.0751390624302812,
+          "with_alpha_runtime": 0.7525973437011965,
+          "soft_penalty_effect": 0.030238914664959093,
+          "runtime_effect": -0.32254171872908477,
+          "current_layout_all_time_factors_at_floor": 0.7525973437011965,
+          "remaining_time_factor_cost": 0.0
+        },
+        "notes": [
+          "Weighted means of factors must not be multiplied together; the official score averages per-case products.",
+          "Library and checkpoint initialization are outside solve; all solve work is included.",
+          "Historical medians are fixed and machine differences remain. Hidden beta medians are not used."
+        ],
+        "source_run": "v156_cached_position__my_optimizer__cases_all100__20261216_143417_844804_seed20261011",
+        "summary_sha256": "a8b8b87b0bc69a6cee5a1511762ea6402bd5e98e92afb4c02e759c6e9006b59d",
+        "evaluator_sha256": "76d8690728697eac9632654bc4b28b8fa21703082ca0490ac6bf6c2166cea797"
+      },
+      "summary_sha256": "a8b8b87b0bc69a6cee5a1511762ea6402bd5e98e92afb4c02e759c6e9006b59d",
+      "diagnostics_sha256": "08dddeea41f428d684a57c3aadb3f4a4aa2de7513ef5b9abe3e62d121eabbc36",
+      "solutions_sha256": "c87c7d1feedaf15e49ec41132375be41ec9dd90ea6e79f78dc2ce0ce771f4dc0",
+      "score_sha256": "9f52978b1614e54ff29a82642551dac53e0c38fa346c7a67bf89403966690633",
+      "scenarios_sha256": "ddd257292aab25385ee72a5ac4799cd513a9fe4194861514ddba806fa3ff8db0",
+      "folder": "project/model_test/v159_v160_a100/reference_v156/a100/v160_20261216_matched/round_2"
+    },
+    {
+      "round": 3,
+      "variant": "candidate_v160",
+      "score": {
+        "label": "Public alpha fixed-historical-median reference estimate, not an organizer leaderboard entry",
+        "median_source": "https://drive.google.com/file/d/1bo0VBOLZ0yrW8OIKv3vT6gaf3bIb_aZD/view",
+        "median_sha256": "804c3432febb88a8f8ee0a8c0ede4b4598a5cf3c109d68de6a6ca86f05d211bd",
+        "official_local_score": 1.055322944526418,
+        "alpha_reference_score": 0.7387260611684927,
+        "cases": 100,
+        "feasible": 100,
+        "nonnegative_cases": 100,
+        "solve_time": {
+          "total": 15.888085842132568,
+          "mean": 0.15888085842132568,
+          "median": 0.12315058708190918,
+          "p95": 0.45781024694442746,
+          "maximum": 0.6611907482147217
+        },
+        "alpha_medians_total": 464.07800000000003,
+        "time_factor_floor_cases": 100,
+        "weighted_terms": {
+          "hpwl_gap": 0.03324626310690668,
+          "area_gap": 0.044347010573100865,
+          "v_relative": 0.007515036952481762,
+          "quality_factor": 1.0387966368400037,
+          "violation_factor": 1.0155270191330443,
+          "time_factor": 0.6999999999999998,
+          "runtime_ratio": 0.034401776618851805
+        },
+        "violation_totals": {
+          "boundary_violations": 23,
+          "grouping_violations": 20,
+          "mib_violations": 0
+        },
+        "score_stages": {
+          "quality_only": 1.0387966368400037,
+          "with_soft_penalties_runtime_neutral": 1.055322944526418,
+          "with_alpha_runtime": 0.7387260611684927,
+          "soft_penalty_effect": 0.016526307686414388,
+          "runtime_effect": -0.31659688335792535,
+          "current_layout_all_time_factors_at_floor": 0.7387260611684927,
+          "remaining_time_factor_cost": 0.0
+        },
+        "notes": [
+          "Weighted means of factors must not be multiplied together; the official score averages per-case products.",
+          "Library and checkpoint initialization are outside solve; all solve work is included.",
+          "Historical medians are fixed and machine differences remain. Hidden beta medians are not used."
+        ],
+        "source_run": "v160_ecbl_room_q__my_optimizer__cases_all100__20261216_143519_165406_seed20261011",
+        "summary_sha256": "5d7695efb48972d33b3304463da8b642240a48e8ac4ecc57406864c021dfe367",
+        "evaluator_sha256": "76d8690728697eac9632654bc4b28b8fa21703082ca0490ac6bf6c2166cea797"
+      },
+      "summary_sha256": "5d7695efb48972d33b3304463da8b642240a48e8ac4ecc57406864c021dfe367",
+      "diagnostics_sha256": "624a57334f899cf4fac80c406c83330f618f914b95bf1c6a7d320451397dbf5c",
+      "solutions_sha256": "be7a3628f052121bb200d11f440be9255d067518914804b0577d95d954b3a826",
+      "score_sha256": "fef3d2a8832b09efcd882f829718a15dbfeae42140c7ea13f3fbdabf56bca65f",
+      "scenarios_sha256": "83c75ad4f0c950965b89155570493124f5f876f9e7f916373a32c2a9c414c8dc",
+      "folder": "project/model_test/v159_v160_a100/candidate_v160/a100/v160_20261216_matched/round_3"
+    },
+    {
+      "round": 3,
+      "variant": "reference_v156",
+      "score": {
+        "label": "Public alpha fixed-historical-median reference estimate, not an organizer leaderboard entry",
+        "median_source": "https://drive.google.com/file/d/1bo0VBOLZ0yrW8OIKv3vT6gaf3bIb_aZD/view",
+        "median_sha256": "804c3432febb88a8f8ee0a8c0ede4b4598a5cf3c109d68de6a6ca86f05d211bd",
+        "official_local_score": 1.0751377917181462,
+        "alpha_reference_score": 0.7578641541874431,
+        "cases": 100,
+        "feasible": 100,
+        "nonnegative_cases": 100,
+        "solve_time": {
+          "total": 28.071430206298828,
+          "mean": 0.2807143020629883,
+          "median": 0.14846062660217285,
+          "p95": 0.6740823149681091,
+          "maximum": 5.407455921173096
+        },
+        "alpha_medians_total": 464.07800000000003,
+        "time_factor_floor_cases": 98,
+        "weighted_terms": {
+          "hpwl_gap": 0.037357239177788104,
+          "area_gap": 0.05244066437973411,
+          "v_relative": 0.013698556455808739,
+          "quality_factor": 1.0448989517787608,
+          "violation_factor": 1.0288643354622626,
+          "time_factor": 0.7045154283720528,
+          "runtime_ratio": 0.06529923009966232
+        },
+        "violation_totals": {
+          "boundary_violations": 31,
+          "grouping_violations": 24,
+          "mib_violations": 0
+        },
+        "score_stages": {
+          "quality_only": 1.0448989517787608,
+          "with_soft_penalties_runtime_neutral": 1.0751377917181462,
+          "with_alpha_runtime": 0.7578641541874431,
+          "soft_penalty_effect": 0.030238839939385365,
+          "runtime_effect": -0.31727363753070303,
+          "current_layout_all_time_factors_at_floor": 0.752596454202702,
+          "remaining_time_factor_cost": 0.005267699984741081
+        },
+        "notes": [
+          "Weighted means of factors must not be multiplied together; the official score averages per-case products.",
+          "Library and checkpoint initialization are outside solve; all solve work is included.",
+          "Historical medians are fixed and machine differences remain. Hidden beta medians are not used."
+        ],
+        "source_run": "v156_cached_position__my_optimizer__cases_all100__20261216_143615_991658_seed20261011",
+        "summary_sha256": "c2942655c4c80d45c21e7ff5432aef8a50648c3dae1d078292f5197407828b56",
+        "evaluator_sha256": "76d8690728697eac9632654bc4b28b8fa21703082ca0490ac6bf6c2166cea797"
+      },
+      "summary_sha256": "c2942655c4c80d45c21e7ff5432aef8a50648c3dae1d078292f5197407828b56",
+      "diagnostics_sha256": "3c195b1f8a6c6d9d83645634b8a53bb8ca8cf3372568d455934aaa569a4f1f37",
+      "solutions_sha256": "e392673a8858fc62a16f84818659d6bfbc57b31ba3039662f9ea423699adb4dc",
+      "score_sha256": "ff2129e6a7d6234f42c4a271b4ae62fdd91a235c0e893953b80cb2eb5de17c9e",
+      "scenarios_sha256": "b9e0e9aca5da7e96b051ae610ac0535cf63b53ab2fe50263906f226bc1f60b6f",
+      "folder": "project/model_test/v159_v160_a100/reference_v156/a100/v160_20261216_matched/round_3"
+    },
+    {
+      "round": 3,
+      "variant": "reference_v159",
+      "score": {
+        "label": "Public alpha fixed-historical-median reference estimate, not an organizer leaderboard entry",
+        "median_source": "https://drive.google.com/file/d/1bo0VBOLZ0yrW8OIKv3vT6gaf3bIb_aZD/view",
+        "median_sha256": "804c3432febb88a8f8ee0a8c0ede4b4598a5cf3c109d68de6a6ca86f05d211bd",
+        "official_local_score": 1.0563278024598877,
+        "alpha_reference_score": 0.7394294617219214,
+        "cases": 100,
+        "feasible": 100,
+        "nonnegative_cases": 100,
+        "solve_time": {
+          "total": 15.96797490119934,
+          "mean": 0.15967974901199342,
+          "median": 0.12361955642700195,
+          "p95": 0.4532111644744873,
+          "maximum": 0.64247727394104
+        },
+        "alpha_medians_total": 464.07800000000003,
+        "time_factor_floor_cases": 100,
+        "weighted_terms": {
+          "hpwl_gap": 0.033171353334309595,
+          "area_gap": 0.044347010573100865,
+          "v_relative": 0.007936692864790202,
+          "quality_factor": 1.0387591819537052,
+          "violation_factor": 1.0164794068288883,
+          "time_factor": 0.6999999999999998,
+          "runtime_ratio": 0.034827817394202557
+        },
+        "violation_totals": {
+          "boundary_violations": 27,
+          "grouping_violations": 24,
+          "mib_violations": 0
+        },
+        "score_stages": {
+          "quality_only": 1.0387591819537052,
+          "with_soft_penalties_runtime_neutral": 1.0563278024598877,
+          "with_alpha_runtime": 0.7394294617219214,
+          "soft_penalty_effect": 0.017568620506182464,
+          "runtime_effect": -0.3168983407379663,
+          "current_layout_all_time_factors_at_floor": 0.7394294617219214,
+          "remaining_time_factor_cost": 0.0
+        },
+        "notes": [
+          "Weighted means of factors must not be multiplied together; the official score averages per-case products.",
+          "Library and checkpoint initialization are outside solve; all solve work is included.",
+          "Historical medians are fixed and machine differences remain. Hidden beta medians are not used."
+        ],
+        "source_run": "v159_boundary_slack__my_optimizer__cases_all100__20261216_143728_777428_seed20261011",
+        "summary_sha256": "fd317daf92926f3064a40b4b49c32917371f5f9ab2aeba9e8a9cd00f06fa2ebe",
+        "evaluator_sha256": "76d8690728697eac9632654bc4b28b8fa21703082ca0490ac6bf6c2166cea797"
+      },
+      "summary_sha256": "fd317daf92926f3064a40b4b49c32917371f5f9ab2aeba9e8a9cd00f06fa2ebe",
+      "diagnostics_sha256": "a3eaffd7512cee57d4cce86541e95b69e4a765af4678d2cf1c7b5dfe267f3e1b",
+      "solutions_sha256": "a8aa920ad8156c7158f575d14f64bf599c7b980742ab72b81fc78ddd09492172",
+      "score_sha256": "d2885d981b3ea07e232b8316b9d5a1db5a5e18173197921b4720c4f8b8ab5999",
+      "scenarios_sha256": "d43b42050210667ae0f753d5dd137e058700d48cd320170b7aa30ab4bdd61cac",
+      "folder": "project/model_test/v159_v160_a100/reference_v159/a100/v160_20261216_matched/round_3"
+    }
+  ],
+  "foreign_gpu_process_detected": false,
+  "monitor_errors": 0,
+  "protocol": "Predeclared fully rotated rounds; fresh process and full official100 per variant. No shared layouts, no fastest/best selection. Original official evaluator and complete solve timing; initialization excluded. Saved-coordinate rescore. Historical-alpha estimate is not leaderboard score."
+}

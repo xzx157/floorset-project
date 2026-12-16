@@ -30,6 +30,18 @@
 
 已测源码和预算不覆盖。后续实验应创建新版本；训练修改原Transformer输入/网络/输出，搜索策略修改v142私有合法化链，位置精修改v125私有几何链，算子接口修改v126驱动。当前采用状态始终以SELECTED.json为准。
 
+## v159 / v160新增A100测评（2026-12-16）
+
+本轮只对已有归档版本测试；实际部署入口仍由SELECTED.json指定。同一单张A10080GB PCIe、2线程、每版三轮完整100题，两批共1800次均硬合法、非负且原坐标重评分一致。
+
+| 第二批同机三轮均值 | v159 | v160 |
+|---|---:|---:|
+| 完整100题solve秒 | 15.908400 | 16.002674 |
+| 布局R=1 Cost | 1.056334347 | 1.055322952 |
+| 主时间情景Cost | 0.739721010 | 0.739212914 |
+
+v160布局Cost降低0.0957%、主情景Cost降低0.0687%，平均多用0.094秒；耗时差小于轮间波动。时间项接近0.7下限，主情景仍是Alpha时间缩放估算，不是排行榜实分。[完整报告、时间项、初始化与局限](model_test/v159_v160_a100/RESULTS.md) · [原权重来源与SHA](model_test/v159_v160_a100/ASSET_PROVENANCE.json)
+
 ## 文件介绍
 
 下面逐个列出维护的文件及职责。原始布局、完整日志和内部原数据留服务器；模型通过[Release](https://github.com/xzx157/floorset-project/releases/tag/v020-checkpoint)下载。历史候选和失败保留用于审计，实际推荐入口以SELECTED.json为准。
@@ -2528,6 +2540,253 @@ project/
 │   │   ├── estimated_final_medians.csv  具名实验或官方参考的逐例表
 │   │   ├── score_scenarios.py  该模块对应的数据、模型或几何实现
 │   │   └── sources.json  具名实验、审计或性能证据与指纹
+│   ├── v159_v160_a100/
+│   │   ├── a100/
+│   │   │   ├── v159_20261216_141615/
+│   │   │   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │   │   ├── SOURCE_AUDIT.json  具名实验、审计或性能证据与指纹
+│   │   │   │   ├── TIME_FACTORS.json  具名实验、审计或性能证据与指纹
+│   │   │   │   ├── comparison.json  具名实验、审计或性能证据与指纹
+│   │   │   │   ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │   │   ├── initialization.json  具名实验、审计或性能证据与指纹
+│   │   │   │   ├── monitor.json  具名实验、审计或性能证据与指纹
+│   │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │   └── v160_20261216_matched/
+│   │   │       ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   │       ├── SOURCE_AUDIT.json  具名实验、审计或性能证据与指纹
+│   │   │       ├── TIME_FACTORS.json  具名实验、审计或性能证据与指纹
+│   │   │       ├── comparison.json  具名实验、审计或性能证据与指纹
+│   │   │       ├── config.json  原始命令、数据/源码/权重及环境指纹
+│   │   │       ├── initialization.json  具名实验、审计或性能证据与指纹
+│   │   │       ├── monitor.json  具名实验、审计或性能证据与指纹
+│   │   │       ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │       └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   ├── baseline_v057/
+│   │   │   └── a100/
+│   │   │       └── v159_20261216_141615/
+│   │   │           ├── round_1/
+│   │   │           │   ├── estimated_final/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │           │   ├── run/
+│   │   │           │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── scores/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │           │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │           ├── round_2/
+│   │   │           │   ├── estimated_final/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │           │   ├── run/
+│   │   │           │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── scores/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │           │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │           └── round_3/
+│   │   │               ├── estimated_final/
+│   │   │               │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │               │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │               ├── run/
+│   │   │               │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │               │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │               ├── scores/
+│   │   │               │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │               │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │               └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   ├── candidate_v159/
+│   │   │   └── a100/
+│   │   │       └── v159_20261216_141615/
+│   │   │           ├── round_1/
+│   │   │           │   ├── estimated_final/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │           │   ├── run/
+│   │   │           │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── scores/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │           │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │           ├── round_2/
+│   │   │           │   ├── estimated_final/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │           │   ├── run/
+│   │   │           │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── scores/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │           │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │           └── round_3/
+│   │   │               ├── estimated_final/
+│   │   │               │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │               │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │               ├── run/
+│   │   │               │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │               │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │               ├── scores/
+│   │   │               │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │               │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │               └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   ├── candidate_v160/
+│   │   │   └── a100/
+│   │   │       └── v160_20261216_matched/
+│   │   │           ├── round_1/
+│   │   │           │   ├── estimated_final/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │           │   ├── run/
+│   │   │           │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── scores/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │           │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │           ├── round_2/
+│   │   │           │   ├── estimated_final/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │           │   ├── run/
+│   │   │           │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── scores/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │           │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │           └── round_3/
+│   │   │               ├── estimated_final/
+│   │   │               │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │               │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │               ├── run/
+│   │   │               │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │               │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │               ├── scores/
+│   │   │               │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │               │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │               └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   ├── reference_v156/
+│   │   │   └── a100/
+│   │   │       ├── v159_20261216_141615/
+│   │   │       │   ├── round_1/
+│   │   │       │   │   ├── estimated_final/
+│   │   │       │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │       │   │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │       │   │   ├── run/
+│   │   │       │   │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   ├── scores/
+│   │   │       │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │       │   │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │       │   │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │       │   ├── round_2/
+│   │   │       │   │   ├── estimated_final/
+│   │   │       │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │       │   │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │       │   │   ├── run/
+│   │   │       │   │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │       │   │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │   │   ├── scores/
+│   │   │       │   │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │       │   │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │       │   │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │       │   └── round_3/
+│   │   │       │       ├── estimated_final/
+│   │   │       │       │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │       │       │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │       │       ├── run/
+│   │   │       │       │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │       │       │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │       │       ├── scores/
+│   │   │       │       │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │       │       │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │       │       └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │       └── v160_20261216_matched/
+│   │   │           ├── round_1/
+│   │   │           │   ├── estimated_final/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │           │   ├── run/
+│   │   │           │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── scores/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │           │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │           ├── round_2/
+│   │   │           │   ├── estimated_final/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │           │   ├── run/
+│   │   │           │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── scores/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │           │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │           └── round_3/
+│   │   │               ├── estimated_final/
+│   │   │               │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │               │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │               ├── run/
+│   │   │               │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │               │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │               ├── scores/
+│   │   │               │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │               │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │               └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   ├── reference_v159/
+│   │   │   └── a100/
+│   │   │       └── v160_20261216_matched/
+│   │   │           ├── round_1/
+│   │   │           │   ├── estimated_final/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │           │   ├── run/
+│   │   │           │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── scores/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │           │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │           ├── round_2/
+│   │   │           │   ├── estimated_final/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │           │   ├── run/
+│   │   │           │   │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │           │   │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │           │   ├── scores/
+│   │   │           │   │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │           │   │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │           │   └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   │           └── round_3/
+│   │   │               ├── estimated_final/
+│   │   │               │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │               │   └── scenarios.json  具名实验、审计或性能证据与指纹
+│   │   │               ├── run/
+│   │   │               │   ├── diagnostics.json  官方逐例线长、面积和硬软违反
+│   │   │               │   └── summary.json  逐例本地成本、solve时间与验收状态
+│   │   │               ├── scores/
+│   │   │               │   ├── per_case.csv  逐例绝对指标、参考值、时间与权重
+│   │   │               │   └── score_breakdown.json  官方公式各项、计时、来源与贡献
+│   │   │               └── evaluation_config.json  具名实验、审计或性能证据与指纹
+│   │   ├── .gitignore  数据、权重和完整输出的忽略规则
+│   │   ├── ASSET_PROVENANCE.json  具名实验、审计或性能证据与指纹
+│   │   ├── HARDWARE.json  具名实验、审计或性能证据与指纹
+│   │   ├── PLAN.json  具名实验、审计或性能证据与指纹
+│   │   ├── README.md  目录入口、文件级介绍与修改位置
+│   │   ├── RESULTS.json  具名实验、审计或性能证据与指纹
+│   │   ├── RESULTS.md  实验结果、选择依据及公开验收状态
+│   │   ├── init_audit.py  该模块对应的数据、模型或几何实现
+│   │   ├── job.py  单GPU后台任务、资源日志与明确退出状态
+│   │   ├── run_a100.py  该模块对应的数据、模型或几何实现
+│   │   └── summarize.py  该模块对应的数据、模型或几何实现
 │   ├── .gitattributes  归档源、证据、校准和时间表的字节保护
 │   ├── .gitignore  数据、权重和完整输出的忽略规则
 │   ├── CPU_ARCHIVE_20261202.md  该主题的协议、来源、实施及复现说明

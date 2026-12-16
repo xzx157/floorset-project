@@ -1,0 +1,173 @@
+{
+  "formula": "Feasible min(Q*P*T,9.999999); infeasible10. Q=1+0.5*(positive HPWL_gap+positive area_gap), P=exp(2Vrel), T=max(0.7,max(0.01,runtime/reference_runtime)^0.3), weights exp(N/12).",
+  "primary_scale": 0.26102306306451606,
+  "reference_total_seconds": 121.1350610608545,
+  "note": "Factors separately averaged. Product of factor means is not the mean score. Time-adjustment equals full cost minus R=1 layout cost. Main reference is estimated, not official final medians.",
+  "variants": {
+    "reference_v156": {
+      "rounds": [
+        {
+          "round": 1,
+          "Q": 1.0448989523924683,
+          "P": 1.0288643354622629,
+          "layout_cost": 1.0751377923318532,
+          "T_primary": 0.7075573898774555,
+          "T_alpha": 0.7,
+          "time_adjustment": -0.3138125568756879,
+          "primary_cost": 0.7613252354561654,
+          "alpha_cost": 0.7525964546322973,
+          "primary_time_floor_cases": 88,
+          "primary_time_floor_weight": 0.8225280770285532
+        },
+        {
+          "round": 2,
+          "Q": 1.0449001477653221,
+          "P": 1.0288643354622629,
+          "layout_cost": 1.075139062430281,
+          "T_primary": 0.7075319992285212,
+          "T_alpha": 0.7,
+          "time_adjustment": -0.3138454512884916,
+          "primary_cost": 0.7612936111417894,
+          "alpha_cost": 0.7525973437011967,
+          "primary_time_floor_cases": 88,
+          "primary_time_floor_weight": 0.8225280770285532
+        },
+        {
+          "round": 3,
+          "Q": 1.044898951778761,
+          "P": 1.0288643354622629,
+          "layout_cost": 1.075137791718146,
+          "T_primary": 0.7215848713694611,
+          "T_alpha": 0.7045154283720527,
+          "time_adjustment": -0.2975402765455797,
+          "primary_cost": 0.7775975151725663,
+          "alpha_cost": 0.7578641541874432,
+          "primary_time_floor_cases": 86,
+          "primary_time_floor_weight": 0.8020583792651542
+        }
+      ],
+      "mean": {
+        "Q": 1.044899350645517,
+        "P": 1.0288643354622629,
+        "layout_cost": 1.0751382154934268,
+        "T_primary": 0.7122247534918126,
+        "T_alpha": 0.7015051427906842,
+        "time_adjustment": -0.3083994282365864,
+        "primary_cost": 0.7667387872568403,
+        "alpha_cost": 0.7543526508403124,
+        "primary_time_floor_cases": 87.33333333333333,
+        "primary_time_floor_weight": 0.8157048444407535
+      }
+    },
+    "reference_v159": {
+      "rounds": [
+        {
+          "round": 1,
+          "Q": 1.0387590556881783,
+          "P": 1.0164971653384232,
+          "layout_cost": 1.0563474368948456,
+          "T_primary": 0.7001936250624783,
+          "T_alpha": 0.7,
+          "time_adjustment": -0.31667329432518565,
+          "primary_cost": 0.7396741425696599,
+          "alpha_cost": 0.7394432058263918,
+          "primary_time_floor_cases": 97,
+          "primary_time_floor_weight": 0.9791958556481881
+        },
+        {
+          "round": 2,
+          "Q": 1.0387591819537048,
+          "P": 1.0164794068288883,
+          "layout_cost": 1.0563278024598874,
+          "T_primary": 0.7002293877709165,
+          "T_alpha": 0.7,
+          "time_adjustment": -0.3166255825685712,
+          "primary_cost": 0.7397022198913162,
+          "alpha_cost": 0.7394294617219213,
+          "primary_time_floor_cases": 97,
+          "primary_time_floor_weight": 0.9791958556481881
+        },
+        {
+          "round": 3,
+          "Q": 1.0387591819537048,
+          "P": 1.0164794068288883,
+          "layout_cost": 1.0563278024598874,
+          "T_primary": 0.7003041842687763,
+          "T_alpha": 0.7,
+          "time_adjustment": -0.31654113472873546,
+          "primary_cost": 0.739786667731152,
+          "alpha_cost": 0.7394294617219213,
+          "primary_time_floor_cases": 96,
+          "primary_time_floor_weight": 0.959800279056379
+        }
+      ],
+      "mean": {
+        "Q": 1.0387591398651959,
+        "P": 1.0164853263320666,
+        "layout_cost": 1.05633434727154,
+        "T_primary": 0.700242399034057,
+        "T_alpha": 0.7,
+        "time_adjustment": -0.31661333720749746,
+        "primary_cost": 0.7397210100640427,
+        "alpha_cost": 0.7394340430900781,
+        "primary_time_floor_cases": 96.66666666666667,
+        "primary_time_floor_weight": 0.9727306634509184
+      }
+    },
+    "candidate_v160": {
+      "rounds": [
+        {
+          "round": 1,
+          "Q": 1.0387966563025313,
+          "P": 1.0155270191330446,
+          "layout_cost": 1.0553229683952283,
+          "T_primary": 0.7003993250876206,
+          "T_alpha": 0.7,
+          "time_adjustment": -0.3161282642949559,
+          "primary_cost": 0.7391947041002724,
+          "alpha_cost": 0.7387260778766598,
+          "primary_time_floor_cases": 95,
+          "primary_time_floor_weight": 0.9579194518264065
+        },
+        {
+          "round": 2,
+          "Q": 1.0387966368399253,
+          "P": 1.0155270191330446,
+          "layout_cost": 1.0553229445263357,
+          "T_primary": 0.7004608417770395,
+          "T_alpha": 0.7,
+          "time_adjustment": -0.3160558802038351,
+          "primary_cost": 0.7392670643225006,
+          "alpha_cost": 0.738726061168435,
+          "primary_time_floor_cases": 95,
+          "primary_time_floor_weight": 0.9579194518264065
+        },
+        {
+          "round": 3,
+          "Q": 1.0387966368400035,
+          "P": 1.0155270191330446,
+          "layout_cost": 1.055322944526418,
+          "T_primary": 0.7003803005362397,
+          "T_alpha": 0.7,
+          "time_adjustment": -0.3161459713299487,
+          "primary_cost": 0.7391769731964694,
+          "alpha_cost": 0.7387260611684926,
+          "primary_time_floor_cases": 95,
+          "primary_time_floor_weight": 0.9579194518264065
+        }
+      ],
+      "mean": {
+        "Q": 1.0387966433274867,
+        "P": 1.0155270191330446,
+        "layout_cost": 1.0553229524826606,
+        "T_primary": 0.7004134891336332,
+        "T_alpha": 0.7,
+        "time_adjustment": -0.3161100386095799,
+        "primary_cost": 0.7392129138730807,
+        "alpha_cost": 0.7387260667378625,
+        "primary_time_floor_cases": 95,
+        "primary_time_floor_weight": 0.9579194518264065
+      }
+    }
+  }
+}

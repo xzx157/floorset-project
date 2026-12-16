@@ -1,0 +1,31 @@
+{
+  "source_commit": "c0dce9602fff215e6670c6e7fb2cc3bbfaa5016a",
+  "phases": {
+    "v159": {
+      "baseline_v057": "v057_preserved_refinement",
+      "reference_v156": "v156_cached_position",
+      "candidate_v159": "v159_boundary_slack"
+    },
+    "v160": {
+      "reference_v156": "v156_cached_position",
+      "reference_v159": "v159_boundary_slack",
+      "candidate_v160": "v160_ecbl_room_q"
+    }
+  },
+  "rounds": 3,
+  "seed": 20261011,
+  "threads": 2,
+  "gpu_uuid": "GPU-c2c5e4f7-22e8-2a82-841a-5b2c9d208821",
+  "primary_time_scale": 0.26102306306451606,
+  "assets": {
+    "stage_one": {
+      "path": "project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt",
+      "sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+    },
+    "stage_two": {
+      "path": "project/ml/layout_refinement/experiments/versions/v067_ecbl_room_q/checkpoints/larger12.npz",
+      "sha256": "858ae2c499695df8461538f6cfd070e5658baa077c8a4035ac55f8360b480060"
+    }
+  },
+  "protocol": "Each phase has3 fully rotated complete public100 rounds, a new process per run and all original inputs, complete solve timing, saved-coordinate original rescore. Initialization measured separately. v159 phase may run before the v160 asset is available. The v160 phase cannot start without the original matching stage_two file. No training, fallback weights, parameter changes or automatic deployment selection. Compare v160 vs v159/v156 using the same v160 phase, not across phases. All results retained."
+}

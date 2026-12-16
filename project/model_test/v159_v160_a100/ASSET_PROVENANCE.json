@@ -1,0 +1,11 @@
+{
+  "algorithm_commit": "c0dce9602fff215e6670c6e7fb2cc3bbfaa5016a",
+  "asset_publication_commit": "dbed71e9a675ddf7878955dd0a990388c322da54",
+  "path": "project/ml/layout_refinement/experiments/versions/v067_ecbl_room_q/checkpoints/larger12.npz",
+  "bytes": 10422,
+  "sha256": "858ae2c499695df8461538f6cfd070e5658baa077c8a4035ac55f8360b480060",
+  "git_blob": "d0da55ea936feb523c7618861438afae23772389",
+  "training_sha_matches": true,
+  "origin": "Existing frozen larger12 model published by repository owner; no training or reserialization performed in this test",
+  "note": "Publication commit adds the asset and documentation/index descriptions only. Measurement server retains c0dce960 source until all source-guarded runs and verification complete."
+}

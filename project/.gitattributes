@@ -105,3 +105,7 @@
 /model_test/speed_floor/**/*.json -text -whitespace
 /model_test/speed_floor/**/*.csv -text -whitespace
 /scripts/update_file_inventory.py -text -whitespace
+
+/model_test/v159_v160_a100/**/*.py -text -whitespace
+/model_test/v159_v160_a100/**/*.json -text -whitespace
+/model_test/v159_v160_a100/**/*.csv -text -whitespace

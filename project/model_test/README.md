@@ -2,6 +2,27 @@
 
 当前采用 **v156**，单A100三轮完整100题solve均值 **21.193秒**，比同批v124快36.24%；布局Cost相对固定v57增加4.09%≤5%，主时间情景Cost降低1.02%，900次全部原坐标重评分一致。[本轮完整报告](speed_floor/a100/speed_floor_20261204_165800/RESULTS.md) · [方法与复现](speed_floor/README.md)。
 
+## v159 / v160新增同A100测评
+
+2026-12-16，两批各900次完整正式求解，全部通过原坐标核验。v160与v159只用第二批同卡数据直接比较：solve均值16.003对15.908秒，布局Cost1.055323对1.056334，主时间情景Cost0.739213对0.739721。全部轮次和初始化另列，v156较高耗时轮次保留。
+
+文件介绍：
+
+- `v159_v160_a100/README.md`：完整协议、环境和文件级导航。
+- `v159_v160_a100/RESULTS.md`：主结论、同批比较与局限。
+- `v159_v160_a100/RESULTS.json`：两批所有指标及初始化汇总。
+- `v159_v160_a100/PLAN.json`：固定版本、顺序、种子、单卡与原权重SHA。
+- `v159_v160_a100/ASSET_PROVENANCE.json`：用户发布的larger12原权重、Git对象与SHA。
+- `v159_v160_a100/HARDWARE.json`：CPU/GPU/驱动与线程配置。
+- `v159_v160_a100/run_a100.py`：冻结源/数据/权重、运行与GPU监控。
+- `v159_v160_a100/summarize.py`：原规模和900例公式/坐标证据独立复核。
+- `v159_v160_a100/init_audit.py`：各版三个全新进程构造，计时单列。
+- `v159_v160_a100/job.py`：单GPU锁、资源记录及明确退出状态。
+- `v159_v160_a100/a100/v159_20261216_141615/RESULTS.md`：v057/v156/v159完整结果。
+- `v159_v160_a100/a100/v160_20261216_matched/RESULTS.md`：v156/v159/v160直接比较。
+- 各批 `config.json`、`summary.json`、`comparison.json`、`per_case.csv`：冻结配置、完整运行、独立比较与逐题数值。
+- 各批 `TIME_FACTORS.json`、`monitor.json`、`initialization.json`、`SOURCE_AUDIT.json`：时间因子、GPU采样、构造原记录与源码对应。
+
 ## 当前文件介绍
 
 - `speed_floor/README.md`：本轮目标、环境、复现和完整文件级导航。

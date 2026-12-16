@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/home/zixiang/芯片设计自动化/.venv/bin/python",
+    "-B",
+    "-X",
+    "utf8",
+    "project/scripts/test_optimizer.py",
+    "--optimizer",
+    "/home/zixiang/芯片设计自动化/floorset-project/project/ml/initial_placement/experiments/versions/v159_boundary_slack/my_optimizer.py",
+    "--all",
+    "--threads",
+    "2",
+    "--seed",
+    "20261011",
+    "--require-feasible",
+    "--no-snapshot",
+    "--export-dir",
+    "/home/zixiang/芯片设计自动化/floorset-project/project/model_test/v159_v160_a100/candidate_v159/a100/v159_20261216_141615/round_1/run",
+    "--note",
+    "Fixed A100 rotated comparison v159_20261216_141615 round 1"
+  ],
+  "round": 1,
+  "variant": "candidate_v159",
+  "batch_config": "project/model_test/v159_v160_a100/a100/v159_20261216_141615/config.json"
+}
