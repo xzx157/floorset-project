@@ -1,12 +1,23 @@
 {
-  "version": "v156_cached_position",
-  "optimizer": "project/ml/initial_placement/experiments/versions/v156_cached_position/my_optimizer.py",
+  "version": "v160_ecbl_room_q",
+  "status": "final",
+  "optimizer": "project/ml/initial_placement/experiments/versions/v160_ecbl_room_q/my_optimizer.py",
+  "optimizer_sha256": "92e7a0120e1828effcd9f05bbce33f00343ff78a4072f2f924c5bc3922b4a37a",
   "checkpoint": "project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt",
   "checkpoint_sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27",
-  "baseline_version": "v057_preserved_refinement",
-  "previous_version": "v124_projection_full_qp",
-  "acceptance": "Matched three full public100 rounds: full solve and primary estimated Cost below v124; weighted R1 layout ratio <=1.05 versus fixed v057; all hard/nonnegative/original-coordinate rescore checks pass",
-  "private_backend": "Clarabel0.11.1 QDLDL; original control0.9 unchanged; install separate target per target35 README",
-  "evidence": "project/model_test/speed_floor/a100/speed_floor_20261204_165800/ADOPTION.json",
-  "report": "project/model_test/speed_floor/a100/speed_floor_20261204_165800/RESULTS.md"
+  "checkpoints": {
+    "stage_one": {
+      "path": "project/ml/initial_placement/experiments/versions/v020_refined_reference/checkpoints/model.pt",
+      "sha256": "eace4c2dc2c0c8a4d35ee963f998f023dd473324d460ed7d78315d9243af4b27"
+    },
+    "stage_two": {
+      "path": "project/ml/layout_refinement/experiments/versions/v067_ecbl_room_q/checkpoints/larger12.npz",
+      "sha256": "858ae2c499695df8461538f6cfd070e5658baa077c8a4035ac55f8360b480060"
+    }
+  },
+  "checkpoint_manifest": "project/ml/initial_placement/experiments/versions/v160_ecbl_room_q/CHECKPOINTS.json",
+  "private_backend": "Clarabel 0.11.1 (QDLDL), separate from the base Clarabel 0.9.0 package",
+  "evidence": "project/model_test/v160.json",
+  "report": "project/docs/FINAL_REPORT.md",
+  "guide": "project/GUIDE.md"
 }

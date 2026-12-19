@@ -1,12 +1,1 @@
-# v148_single17_gate06
-
-Combine direct L-BFGS-B, skipped zero-budget work, seed17-only extra quality search with complete17/41 hard-feasibility recovery, and {"exact_gate": 0.06}. Keep full continuous iterations, full position QP, sweep, contact repair, ECBL and final validation. No training or weight change. All policy choices use internal data before frozen public acceptance; fixed v057 +5% layout and lower overall timed Cost gates apply.
-
-## Files
-
-- my_optimizer.py: official input/output entry.
-- CONFIG.json: combined fixed policies.
-- CHECKPOINTS.json: unchanged original weights.
-- DESIGN.md: method and limitations.
-- runs/: local generated evidence, Git ignored.
-- runtime.py: combines private legalizer and geometry graphs.
+[v160 求解器设计](../v160_ecbl_room_q/DESIGN.md) · [此目录的实验设计原文](https://github.com/xzx157/floorset-project/blob/d4fcecc5ff33711df42bc1e0a83284c7e2c81641/project/ml/initial_placement/experiments/versions/v148_single17_gate06/DESIGN.md)

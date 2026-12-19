@@ -1,11 +1,1 @@
-# v145_exact_gate06
-
-Keep full original legalization, position QP, sweep, contact repair and ECBL. Skip exact shape pass if input-derived proxy gap <= 0.06, regardless of current soft count. Existing exact pass mainly preserves existing boundary/contact relations, and later dedicated soft repair remains active. Proxy is not official ground truth; require fixed v057 +5% layout gate and lower full timed Cost before adoption. No public tuning.
-
-## Files
-
-- my_optimizer.py: official entry.
-- CONFIG.json: explicit budgets and exact policy.
-- CHECKPOINTS.json: unchanged weights.
-- DESIGN.md: design and limits.
-- runs/: generated evidence, Git ignored.
+[v160 求解器设计](../v160_ecbl_room_q/DESIGN.md) · [此目录的实验设计原文](https://github.com/xzx157/floorset-project/blob/d4fcecc5ff33711df42bc1e0a83284c7e2c81641/project/ml/initial_placement/experiments/versions/v145_exact_gate06/DESIGN.md)

@@ -1,11 +1,1 @@
-# v143_single_quality41
-
-Keep v126 full iterations and full geometry. If primary seed0 is hard feasible but below the original proxy-quality trigger, evaluate only seed41 for additional quality. If primary has no hard-feasible candidate, always preserve both17/41 recovery seeds. Candidate ranking, final hard validation and fallback are unchanged. The reduced candidate set may worsen quality; fixed v057 +5% and lower combined timed Cost gates are mandatory.
-
-## Files
-
-- my_optimizer.py: official solve entry.
-- CONFIG.json: explicit quality-only seed policy.
-- CHECKPOINTS.json: unchanged original weights.
-- DESIGN.md: method and limitation.
-- runs/: local generated evidence, Git ignored.
+[v160 求解器设计](../v160_ecbl_room_q/DESIGN.md) · [此目录的实验设计原文](https://github.com/xzx157/floorset-project/blob/d4fcecc5ff33711df42bc1e0a83284c7e2c81641/project/ml/initial_placement/experiments/versions/v143_single_quality41/DESIGN.md)

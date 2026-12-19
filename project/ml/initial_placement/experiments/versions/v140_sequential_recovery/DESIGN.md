@@ -1,12 +1,1 @@
-# v140_sequential_recovery
-
-v126 with identical seed set, trigger and candidate ranking. Evaluate secondary seeds17/41 sequentially to test GIL/BLAS contention against original two-worker execution. Changes elapsed-time budgets downstream and therefore may change accepted geometry. No reduction in candidate count. Select only on complete solves.
-
-## Files
-
-- my_optimizer.py: installs instance-owned legalizer and official entry.
-- legalize.py: original recovery policy with sequential scheduling.
-- CONFIG.json: fixed v126 budgets.
-- CHECKPOINTS.json: unchanged original weights.
-- DESIGN.md: scheduling hypothesis and limits.
-- runs/: generated evidence, Git ignored.
+[v160 求解器设计](../v160_ecbl_room_q/DESIGN.md) · [此目录的实验设计原文](https://github.com/xzx157/floorset-project/blob/d4fcecc5ff33711df42bc1e0a83284c7e2c81641/project/ml/initial_placement/experiments/versions/v140_sequential_recovery/DESIGN.md)

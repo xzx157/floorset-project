@@ -1,14 +1,1 @@
-# v102_refinement_short
-
-Internal-only candidate; Clarabel0.11.1 QDLDL, original full continuous iterations and 0/17/41 recovery, v073 final geometry. Initial projection gap=1e-06, feasibility=1e-09, rounds=2, iterative refinement max=2. Actual area, overlap, fixed/preplaced, nonnegative checks remain unchanged. No training or public-data development.
-
-## Files
-
-- my_optimizer.py: single official entry.
-- CONFIG.json: immutable tolerances, budgets, restarts and backend.
-- CHECKPOINTS.json: shared v020 weights.
-- runtime.py (v100): bind private initial projection settings; do not modify archived modules.
-- DESIGN.md: method and roles.
-- runs/: ignored local output.
-
-- INTERNAL_EVIDENCE.json：本候选全部内部比较摘要、原SHA及证据路径。
+[v160 求解器设计](../v160_ecbl_room_q/DESIGN.md) · [此目录的实验设计原文](https://github.com/xzx157/floorset-project/blob/d4fcecc5ff33711df42bc1e0a83284c7e2c81641/project/ml/initial_placement/experiments/versions/v102_refinement_short/DESIGN.md)

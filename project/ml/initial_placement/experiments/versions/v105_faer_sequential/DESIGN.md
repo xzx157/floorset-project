@@ -1,7 +1,1 @@
-# v105 faer sequential
-
-Same algorithm and tolerances as v098, but a single faer thread avoids per-solve parallel scheduling overhead on small KKT systems. Original recovery starts and iteration limits retained.
-
-Files: my_optimizer.py is the official entry via v097 runtime; CONFIG.json freezes backend/thread/budgets; CHECKPOINTS.json references shared weights; DESIGN.md records intent; runs/ holds ignored outputs.
-
-- INTERNAL_EVIDENCE.json：本候选全部内部比较摘要、原SHA及证据路径。
+[v160 求解器设计](../v160_ecbl_room_q/DESIGN.md) · [此目录的实验设计原文](https://github.com/xzx157/floorset-project/blob/d4fcecc5ff33711df42bc1e0a83284c7e2c81641/project/ml/initial_placement/experiments/versions/v105_faer_sequential/DESIGN.md)

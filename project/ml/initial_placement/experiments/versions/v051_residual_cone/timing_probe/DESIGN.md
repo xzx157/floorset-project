@@ -1,11 +1,1 @@
-# v051 配对计时入口
-
-从正式 v051 求解器运行，记录同一次求解中的 v050 布局和锥规划后的布局。两路共用 Transformer、合法化、v049 几何及 v050 房间交换的实耗，各自计入坐标输出转换。v051 额外计入完整精确 HPWL 精修。探针记录写入与评价在计时之外。
-
-运行时将入口、设计和检查点声明复制到 versions 下的临时版本目录，以统一测试脚本的无快照选项执行。
-
-如接口修复只涉及已失败并需要重跑的分支，可用附加的补跑结果和轨迹完成配对。报告验证补跑覆盖所有失败编号，且首轮复用题均跳过修复分支。
-
-- `my_optimizer.py` 记录共同基线和精修输出。
-- `report.py` 验证原坐标和新坐标，用固定官方 Alpha 历史中位数逐题重算含时 Cost。
-- `CHECKPOINTS.json` 声明同一个冻结 Transformer 权重。
+[v160 求解器设计](../../v160_ecbl_room_q/DESIGN.md) · [此目录的实验设计原文](https://github.com/xzx157/floorset-project/blob/d4fcecc5ff33711df42bc1e0a83284c7e2c81641/project/ml/initial_placement/experiments/versions/v051_residual_cone/timing_probe/DESIGN.md)

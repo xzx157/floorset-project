@@ -1,13 +1,1 @@
-# v092_minimal_exact
-
-Internal candidate based on v087. Geometry overrides: {'exact_per_block': 0.0007}. Hard legality and input-only quality acceptance remain unchanged; no training or weight update.
-
-
-## 文件介绍
-
-- `CHECKPOINTS.json`：共享检查点路径与角色。
-- `CONFIG.json`：不可变预算、迭代与起点配置。
-- `DESIGN.md`：算法来源、采用状态与文件职责。
-- `INTERNAL_EVIDENCE.json`：所有涉及本版本的内部比较摘要与证据路径。
-- `my_optimizer.py`：候选入口；公开部署以initial_placement/SELECTED.json为准。
-- `runs/`：服务器本地完整原始记录，Git忽略；全部内部阶段另见 `project/model_test/loop_opt/INTERNAL_RESULTS.md`。
+[v160 求解器设计](../v160_ecbl_room_q/DESIGN.md) · [此目录的实验设计原文](https://github.com/xzx157/floorset-project/blob/d4fcecc5ff33711df42bc1e0a83284c7e2c81641/project/ml/initial_placement/experiments/versions/v092_minimal_exact/DESIGN.md)

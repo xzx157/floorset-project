@@ -1,5 +1,5 @@
-# Measured v057 dependencies, Python 3.10, one A100, CUDA 12.1 PyTorch wheel.
-# The recorded benchmark used the course venv plus isolated official dependencies.
+# v160 base environment for Linux, Python 3.10 and PyTorch CUDA 12.1.
+# Install Clarabel 0.11.1 in a separate target as described in GUIDE.md.
 --extra-index-url https://download.pytorch.org/whl/cu121
 torch==2.1.0+cu121
 numpy==1.24.4

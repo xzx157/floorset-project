@@ -1,3 +1,1 @@
-# v042 合法化后 raw 拓扑搜索
-
-用 v041 的完整求解流程和默认预算，按快评 Cost 最小的未展开节点调度 ECBL。四次展开最多完成 112 次快评，原布局和最多三个入围布局由相同的 v020 几何 A 和质量检查择优。用于与同预算的学习调度对照。[拓扑与几何设计](../v041_topology_a_q/DESIGN.md)
+[v160 求解器设计](../v160_ecbl_room_q/DESIGN.md) · [此目录的实验设计原文](https://github.com/xzx157/floorset-project/blob/d4fcecc5ff33711df42bc1e0a83284c7e2c81641/project/ml/initial_placement/experiments/versions/v042_topology_a_raw/DESIGN.md)

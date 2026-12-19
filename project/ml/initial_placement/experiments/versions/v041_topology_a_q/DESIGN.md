@@ -1,5 +1,1 @@
-# v041 合法化后拓扑 Q 的完整入口
-
-入口用冻结的 v020 Transformer 与合法化器产生初值，并将拓扑调度安排在 v020 的 QP 和形状精修之前。按 v055 拟合 Q 展开 ECBL，最终由统一 A 和参考无关质量检查选择原布局或候选布局。单独记录合法化、拓扑和几何时间，搜索开始于真实合法化矩形。[调度设计](../../../../layout_refinement/experiments/versions/v055_topology_a_q/DESIGN.md) · [交接协议](../../../../../docs/RL_SEARCH_V7.md)
-
-这是 v055 的实验验收入口。四次拓扑扩展、三个候选 A 名额加原布局 A 都计入完整求解。固定工作量便于对照，单次 A 的实际耗时仍受题目和 CPU 求解负载影响。
+[v160 求解器设计](../v160_ecbl_room_q/DESIGN.md) · [此目录的实验设计原文](https://github.com/xzx157/floorset-project/blob/d4fcecc5ff33711df42bc1e0a83284c7e2c81641/project/ml/initial_placement/experiments/versions/v041_topology_a_q/DESIGN.md)

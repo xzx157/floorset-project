@@ -1,3 +1,1 @@
-# v048 与 v049 计时复核
-
-一次合法化后，交替顺序计量两个已冻结的几何器。官方入口输出 v049 布局并检查合法性。两版布局和分段实耗留给独立重评分。入口包含两套几何实耗，供测试框架验收其输出。
+[v160 求解器设计](../../v160_ecbl_room_q/DESIGN.md) · [此目录的实验设计原文](https://github.com/xzx157/floorset-project/blob/d4fcecc5ff33711df42bc1e0a83284c7e2c81641/project/ml/initial_placement/experiments/versions/v049_timed_contact_repair/timing_probe/DESIGN.md)

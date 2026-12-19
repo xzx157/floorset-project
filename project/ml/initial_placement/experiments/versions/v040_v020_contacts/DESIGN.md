@@ -1,7 +1,1 @@
-# v040 残余接触修复入口
-
-本入口将 v020 的合法输出交给 v039 的原搜索，再执行 v050 的接触面重插入。v050 可绕过当前相对顺序来修复贴边与分组，单块尝试受阻时允许挪走一个可移动的邻块。它检查完整矩形、真实软违反与几何质量倍率，仅返回合法且通过守卫的联合候选。
-
-主要预算按实际残余接触决定。没有待修复目标时只测量现有布局。v049 在内部验证中尝试了以 v020 训练的多步 Q 和单轴尺寸 LP，四步 Q 的收益弱于同预算固定顺序。[训练和消融](../../../../layout_refinement/experiments/versions/v049_axis_slack_q/RESULTS.md) · [接触邻域](../../../../layout_refinement/experiments/versions/v050_residual_contacts/DESIGN.md)
-
-v020 的设备、权重与 v039 的策略权重继承原入口。接触修复和 v039 的既有搜索各自计时。三块以上联合移动、锚点冲突及运行时间进入实际比赛分后的表现仍需分别评估。
+[v160 求解器设计](../v160_ecbl_room_q/DESIGN.md) · [此目录的实验设计原文](https://github.com/xzx157/floorset-project/blob/d4fcecc5ff33711df42bc1e0a83284c7e2c81641/project/ml/initial_placement/experiments/versions/v040_v020_contacts/DESIGN.md)

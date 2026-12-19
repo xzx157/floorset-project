@@ -1,7 +1,1 @@
-# v023 两阶段拓扑 PPO 入口
-
-第一阶段调用归档 v020 及其自身检查点，第二阶段加载独立训练的 v003 拓扑 PPO 检查点，在合法初值上执行轮末评价搜索。保持官方七个 solve 输入和原模块编号。两个模型均在初始化时加载。完整 solve 耗时包含第一阶段、交接、拓扑搜索和合法输出。
-
-第二阶段流程、默认配置和验证范围见[算法设计](../../../../layout_refinement/experiments/versions/v003_topology_ppo/DESIGN.md)。公开验收使用统一脚本并需已冻结的两个检查点，算法开发使用合成样本或内部划分。
-
-[CHECKPOINTS.json](CHECKPOINTS.json) 声明第一阶段和 PPO 各自的文件。统一评测器与实际入口使用同一解析规则，分别记录两份权重的 SHA-256，并将按角色组合的指纹与存档核对。环境变量 FLOORSET_RL_CHECKPOINT 可指向另一份 PPO 权重。建议使用绝对路径，相对路径从 v023 目录解析。GPU 上的第一阶段计时前后显式同步，模型初始化单独计时。
+[v160 求解器设计](../v160_ecbl_room_q/DESIGN.md) · [此目录的实验设计原文](https://github.com/xzx157/floorset-project/blob/d4fcecc5ff33711df42bc1e0a83284c7e2c81641/project/ml/initial_placement/experiments/versions/v023_topology_ppo/DESIGN.md)
