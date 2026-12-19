@@ -1,4 +1,6 @@
-# FloorSet 项目报告资料与编写计划
+# FloorSet 项目报告资料与编写计划（前期归档）
+
+课程项目的实际交付见[报告与文件说明](README.md)。以下内容保留早期资料检索和初步设想。正式报告按项目任务、团队分工、实现与验收组织，结果采用 12 月 20 日的[独立复测](../model_test/report_a100/README.md)。
 
 **拟题**　Constraint-Aware SoC Floorplanning with a Relational Transformer and Budgeted Local Search
 

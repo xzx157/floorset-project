@@ -1,0 +1,91 @@
+\section{How we tested the project}
+We froze v160 and its two checkpoints before testing. We used the original 100 public cases, one at each size from 21 to 120 blocks. The host provided one NVIDIA A100 80\,GB PCIe GPU for our job and two CPU computation threads. We used Python 3.10, PyTorch 2.1, SciPy 1.11 and Clarabel 0.11.1 with QDLDL. Other users could share the host. We sampled the selected GPU every two seconds and detected no competing compute process.
+
+We first checked the interface on cases 0, 49 and 99. Each configuration then ran all 100 cases three times in fresh processes, with seed 20261011. We rotated the order so each configuration ran first, second and third once. The evaluator timed the complete \texttt{solve} call including transfer back to host, geometry and search. Loading, compilation at construction and scoring are outside this interval. We saved the rectangles and ran the official scorer again. Every result reproduced its original feasibility status and score.
+
+\begin{table}[t]
+\caption{Public validation. Q in the order column denotes learned ranking. Clean counts outputs with no violations out of 300. Times are means and sample standard deviations for 100 cases over three runs.}
+\label{tab:main}
+\centering\small
+\input{main-table}
+\end{table}
+
+\subsection{Test 1. Does prediction help after repair?}
+We replaced the network outputs with a deterministic starting layout. We solved a weighted graph Laplacian system with pins and preplaced blocks as anchors. A small penalty pulled centers toward a grid to keep weakly connected blocks apart. Free shapes started square and all pair logits were zero. Both runs used the same area decoder, legalizer, refinement and Q search.
+
+Both configurations passed all 300 hard checks. With the analytical start, 42 outputs also satisfied every soft request. With the Transformer, that count rose to 229. The learned start reduced the weighted cost by 46.9\% and the measured time by 35.5\%. The extra forward pass paid for itself in this pipeline. This comparison replaces all four prediction heads together. It cannot tell us how much of the improvement came from better centers alone.
+
+\subsection{Test 2. Does the learned order help?}
+The bottom two rows of Table~\ref{tab:main} include variation in upstream work. The solver checks elapsed time before starting some geometric repairs. Two calls on the same input can therefore reach different parents.
+
+We addressed this in a separate diagnostic run after each rotation. We saved the parent from the instrumented solver and replayed both orders from that exact layout. Both used the same menu generator, the same 12-probe cap and the same stopping rule. We checked that replaying the learned order reproduced the returned coordinates exactly. We also scored the parent without further probes to isolate the value of the extra search.
+
+\begin{table}[t]
+\caption{Intermediate layouts in the three diagnostic runs. Violation counts sum over 300 layouts per row. The final two rows start from the same parent. All scores use $T=1$.}
+\label{tab:paired}
+\centering\small
+\input{paired-table}
+\end{table}
+
+The extra search was triggered 60 times in 300 solves. Across 3,801 candidates, the learned order made 519 probes and accepted 25 edits. The rule made 522 probes and accepted 21. Relative to the parent, the learned policy improved nine designs and tied 91. Against the rule it improved three and tied 97, using the three-run mean per design and a tolerance of $10^{-6}$. The weighted difference was only 0.000434, about 0.04\% of the rule score.
+
+The direction also depends on the dataset. On our separate 125-case internal check, the rule scored 1.193546 and Q scored 1.195367. The public runs support trying a few extra edits. They give us limited evidence for preferring one order on new designs.
+
+\begin{figure}[t]
+\centering
+\input{exchange}
+\caption{Public case 57, first diagnostic run. The two panels show the same window of the 78-block design. Teal blocks belong to contact group 2. The dark line marks the new contact made by block 59. Numbers are zero-based input indices.}
+\Description{Block 59 moves to the left, abutting its group at blocks 17 and 23. Block 12 changes shape to fill part of the vacated space.}
+\label{fig:exchange}
+\end{figure}
+
+\paragraph{A repair we inspected.}
+Figure~\ref{fig:exchange} shows how an exchange can reconnect a group without moving its other members. Block 59 had to keep its shape. We moved it to the left of block 12 and reshaped block 12 within its area tolerance. Block 59's left edge then touched blocks 17 and 23. The group violation disappeared, reducing the local case cost from 1.052355 to 1.002768. Both orders found a repair among 78 proposals. The learned policy succeeded on its first attempt and the rule on its second.
+
+\subsection{Test 3. Where does runtime go?}
+We synchronized CUDA before and after prediction. We subtracted that interval from the first stage to obtain input handling, decoding and legalization time. Later intervals cover geometry refinement, the base room search and the optional Q probes. Diagnostic timing stops before replay and logging. Synchronization can change the wall-clock budgets, so Table~\ref{tab:main} uses the uninstrumented processes.
+
+\begin{figure}[t]
+\centering
+\input{timing}
+\caption{Average time per size range in the diagnostic runs. Each row covers 20 original designs. The right column gives the fraction of the final score weight carried by that range.}
+\Description{Stacked bars separate prediction, legalization, refinement and remaining search and interface time by block count.}
+\label{fig:time}
+\end{figure}
+
+\paragraph{Time breakdown.} The diagnostic runs averaged 17.25\,s per set. The forward pass used 0.98\,s (5.7\%). Input processing and legalization took 10.14\,s (58.8\%) and refinement took 5.62\,s (32.6\%). Room search used 0.43\,s in total. Other tasks took 0.07\,s. The first two designs account for about 0.43\,s of the forward time. Fixed input order puts this startup overhead in the smallest size range.
+
+The 20 largest designs carry 81.13\% of the total weight (Figure~\ref{fig:time}). For these designs the score fell from 1.181722 to 1.051502 during geometry refinement. The learned search accepted just one more edit across the 60 large-design runs. Even so, a single design in this range, case 86 with 107 blocks, accounted for 77.8\% of the entire weighted advantage of Q over the rule in the paired test. The much smaller case 57 in Figure~\ref{fig:exchange} accounted for less than 0.1\% of that advantage.
+
+\balance
+\subsection{How timing changes the result}
+\begin{table}[!ht]
+\caption{Score breakdown for v160. Factors and costs are weighted means over public cases, averaged across three full runs. Timing scenarios use the same measured solve times.}
+\label{tab:terms}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Quantity & Value \\
+\midrule
+Positive HPWL gap & 3.33\% \\
+Positive bounding-box area gap & 4.39\% \\
+Quality factor $Q$ & 1.038588 \\
+Soft penalty $P$ & 1.015193 \\
+\textbf{Official local cost}, $T=1$ & \textbf{1.054746} \\
+\midrule
+Estimated cost with Alpha medians & 0.738322 \\
+Time factor $T$ with scaled medians & 0.702725 \\
+Estimated cost with scaled medians & 0.741502 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:terms} separates layout quality and time. The contest uses a per-case runtime median $m$ across submissions. For solve time $t$ the multiplier is $T=\max(0.7,\max(0.01,t/m)^{0.3})$. The final medians for these public inputs are unknown. For sensitivity analysis, we scaled the published Alpha medians by $25.17/96.4283$, the ratio of the fastest reported totals among the final top three and the Alpha top five~\cite{contest2026}. We applied each time factor before averaging. Under this assumption, v160 scores 0.741502 and the rule scores 0.740433. Timing thus reverses the small advantage of v160 on layout quality. The rule runtime had a standard deviation of 2.29\,s. Three runs cannot establish a consistent speed advantage. Neither scenario is an official leaderboard score.
+
+\section{What we learned}
+We found it useful to encode exact constraints directly. All 900 outputs in the full runs used shared shape variables and had zero MIB violations. Examining the intermediate layouts revealed a trade-off. Refinement removed 306 grouping violations but introduced three more missed boundaries in aggregate (Table~\ref{tab:paired}). Across the 100 cases, the first room pass took 0.22\,s per set and left cost unchanged on all 300 diagnostic outputs. We would test bypassing that pass while retaining its room construction for the learned search.
+
+Our next step would be to diagnose failed searches on large internal designs. For each failure we would try every remaining action offline. A useful edit outside the first twelve would point to a ranking problem. If no edit passes, we would expand the move set. We would reserve fresh designs for the final check.
+
+\subsection{Running the submitted code}
+Follow the \href{\codebase/blob/main/project/GUIDE.md}{setup guide} under \texttt{project/} and download the \href{\codebase/releases/tag/v020-checkpoint}{Transformer weights}. The repository includes the room policy. The \href{\codebase/blob/main/project/ml/initial_placement/SELECTED.json}{release manifest} lists both weight hashes and the path to the solver. The guide gives the full command for running and checking all 100 designs. The test script saves the returned rectangles and verifies their scores independently.

@@ -1,0 +1,122 @@
+% Compile with XeLaTeX and BibTeX in the ACM sigconf layout.
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printacmref=false,printfolios=true}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newfontfamily\namefont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}
+\definecolor{ink}{HTML}{183851}
+\definecolor{teal}{HTML}{006E72}
+\definecolor{amber}{HTML}{C66212}
+\newcommand{\codebase}{https://github.com/xzx157/floorset-project}
+\newcommand{\cost}{C_{\mathrm{loc}}}
+\newcommand{\pos}[1]{[#1]_{+}}
+\acmYear{2026}
+\begin{document}
+\title[VLSI CAD Course Project Report · Fall 2026]{SoC Floorplanning for the FloorSet Challenge}
+\subtitle{VLSI CAD Course Project Report · Fall 2026 · ICCAD Problem C}
+\author{\texorpdfstring{{\namefont 徐子翔}}{徐子翔}}
+\affiliation{\institution{Peking University}\city{Beijing}\country{China}}
+\author{\texorpdfstring{{\namefont 郦查德}}{郦查德}}
+\affiliation{\institution{Peking University}\city{Beijing}\country{China}}
+\renewcommand{\shortauthors}{\texorpdfstring{{\namefont 徐子翔\quad 郦查德}}{徐子翔 and 郦查德}}
+\begin{teaserfigure}
+\centering
+\input{pipeline}
+\caption{Our solver follows a single layout from the input graph to the returned rectangles. In this example, legalization removes overlaps, but the orange block still misses its requested top edge. A local edit moves it into the empty space above.}
+\Description{A graph becomes overlapping predictions, then non-overlapping rectangles. An orange block moves up to the top wall.}
+\end{teaserfigure}
+\maketitle
+
+\section{Project goal and deliverables}
+For course project 2, we built a system-on-chip floorplanner for the ICCAD 2026 FloorSet challenge~\cite{contest2026}. Given block areas, connections and placement constraints, our program returns a rectangle for each block. Our priorities were to pass all hard checks, reduce wiring and wasted space, and satisfy placement requests within a short runtime.
+
+\input{outcome}
+
+\paragraph{What we delivered.}
+We used the FloorSet data~\cite{mallappa2024floorset}, optimizer interface and evaluation code supplied by the organizers. We implemented the data checks, prediction model, geometry solver, local search and repeatable test harness. The final program, \textbf{v160}, exposes the required \texttt{MyOptimizer.solve} method. Its two trained components are loaded once at initialization.
+
+
+\noindent\textbf{Source code}\quad\href{\codebase}{\texttt{github.com/xzx157/floorset-project}}\\
+\textbf{Branch}\enspace\texttt{main}\qquad\textbf{Directory}\enspace\href{\codebase/tree/main/project}{\texttt{project/}}\qquad
+\textbf{Snapshot}\enspace\href{\codebase/tree/992a37b781728974d245b9457718aaacd8de6a82/project}{\texttt{992a37b}}
+
+\subsection{Team responsibilities}
+\textbf{\namefont 徐子翔} implemented the initial placement Transformer and training pipeline, audited the dataset split, and ran the end-to-end acceptance tests on the A100.
+
+\noindent\textbf{\namefont 郦查德} implemented sparse projection and wall penalties, built the room search, and trained and integrated its ranking model.
+
+\section{What the program must do}
+Each design specifies weighted connections between blocks and to fixed pins. The input also supplies block areas, pin coordinates and five constraint fields. We return lower-left coordinates and dimensions $(x,y,w,h)$ in the original block order. The bounding box follows from the returned rectangles.
+
+\paragraph{Hard checks.}
+Blocks must have disjoint interiors. Each flexible block must stay within $1\%$ of its target area. A fixed-shape block retains its width and height. A preplaced block also keeps its original location. We also check nonnegative coordinates and positive dimensions.
+
+\paragraph{Soft requests.}
+A block missing its assigned edge or corner incurs one violation. A group of blocks that should touch incurs one violation for each extra edge-connected component. A multiple-instance block (MIB) group incurs one for each extra distinct shape. We call the total $V$ and its maximum possible value $M$, using a denominator of at least one.
+
+\paragraph{Reading the score.}
+Let $L$ be weighted half-perimeter wirelength (HPWL) and $A$ be bounding-box area. For each case the evaluator compares these with reference values $L_0,A_0$. Writing $\pos{x}=\max(0,x)$, it computes
+\begin{align*}
+Q &= 1+\tfrac12\bigl(\pos{L/L_0-1}+\pos{A/A_0-1}\bigr),\\
+P &= \exp(2V/M).
+\end{align*}
+A feasible case costs $\min(9.999999,QPT)$, where $T$ is the time factor. A hard failure costs 10. We report the official local score $\cost$ with $T=1$. The evaluator weights cases by $\exp(n/12)$ for $n$ blocks. Lower scores are better. Improving wirelength beyond the reference cannot compensate for a large box because each gap is clipped separately.
+
+\section{How we built the solver}
+\subsection{What we learned from the first prototype}
+At the project checkpoint, our scanline placer grouped connected blocks and protected fixed geometry. It could produce a legal solution for all 100 cases. The remaining difficulty was packing groups tightly while keeping their internal contacts. In our archived full-set run, the GroupFlow prototype scored 3.810435. This motivated us to predict a global arrangement before committing to an order of non-overlapping rectangles. We use the earlier run only to describe our starting point. The controlled tests below use the final solver and a common machine.
+
+\subsection{Turning constraints into a prediction}
+We started by deciding which relationships the model should learn and which the program could enforce directly. A request to put a block near a pin affects its preferred location. A prescribed width can simply be copied. We keep these two kinds of information separate throughout decoding.
+
+\paragraph{Input.}
+We scale distances by the square root of total block area. Each block, pin, shape group and contact group receives a token. A global token summarizes the design. Each token has 24 features covering the applicable geometry, boundary requests and connection statistics. Inspired by graph Transformers~\cite{ying2021graphormer}, we adjust the attention score for each pair of tokens using five relations. They indicate net weight, shared shape, shared contact group, block-to-group membership and connection to the global token. Each head learns the weight of each relation. This lets two blocks in the same group exchange information even without a direct wire.
+
+\paragraph{Model and output.}
+The 54.8M-parameter Transformer uses 12 encoder layers, four decoder layers, width 512 and eight attention heads. It runs once per design. Its outputs are centers, log aspect ratios, four relative direction scores per block pair, and a score for whether the two blocks should touch. The last two predictions guide the geometry solver.
+
+\paragraph{One shape for a whole group.}
+Regressing width and height independently can change area. Instead, from area $a$ and predicted log ratio $r$ we recover
+\[
+w=\sqrt{a}\,\exp(r/2),\qquad h=\sqrt{a}\,\exp(-r/2).
+\]
+For a compatible same-shape group, we intersect the members' allowed area intervals and clip the mean area to that range. We read one ratio from the group token. Two blocks with $a=100$ and $r=\log 4$ both become $20\times5$ rectangles and retain independent locations. A compatible fixed shape takes precedence. If the group is inconsistent, we prioritize hard constraints.
+
+\subsection{Training and data checks}
+We trained on 56,000 FloorSet layouts with AdamW, a batch size of 128 and a peak learning rate of $2\times10^{-4}$. The first three epochs taught the model to reproduce centers, shapes, directions and contacts. We then increased the weight on geometry losses by 0.2 per epoch until it reached one. These losses cover excess wirelength and area, overlap, missed boundaries, contact gaps and displacement after four steps of approximate overlap repair. Gradients stop at the repair target. The production solver stays outside backpropagation.
+
+We discovered that splitting by file did not remove duplicate layouts. We therefore sorted the reference rectangles within each instance before comparing sets. We excluded 448 shared targets from 11,200 internal validation cases, leaving 10,752 for checkpoint review. We retained the epoch-ten model. No exact area-vector or reference-layout match with the public set was found. Public cases were excluded from gradient updates and policy fitting. Earlier design choices did use public feedback, which limits claims about generalization.
+
+\subsection{Making the prediction legal}
+We use L-BFGS-B to move centers and adjust shared aspect ratios. Three passes increase the overlap penalty from 30 to 300 to 3,000 to favor separation. Contact scores guide a spanning tree in each group. Direction scores help select constraints such as $x_i+w_i\le x_j$.
+
+We then solve a sparse conic program with Clarabel~\cite{goulart2026clarabel}. Each shared shape has one pair of dimension variables. For allowed area bounds $l,u$ with a numerical margin, we use the current dimensions $w_0,h_0$ to set $\rho=\sqrt{w_0/h_0}$. The program imposes
+\[
+\|(w-h,2\sqrt{l})\|_2\le w+h,\qquad
+w/\rho+\rho h\le 2\sqrt{u}.
+\]
+Squaring the first constraint gives $wh\ge l$. The second implies $wh\le u$ because its left side is at least $2\sqrt{wh}$. This approximation can reject some large changes of shape.
+
+\paragraph{Conflicting requests.}
+If we cannot enforce contacts and wall requests together, we first relax contacts and then walls. Released walls retain linear and quadratic gap penalties. If the first start fails, two perturbed starts and a scanline candidate provide alternatives. We check every candidate. We refine positions and shapes and repair contacts. If this fails, we restore the legal layout.
+
+\subsection{Repairing the last few violations}
+We use an extended corner block list (ECBL)~\cite{dong2002ecbl} to represent occupied and empty rooms. A first pass tries up to 48 exchanges or repartitions. It gets up to 45\,ms or 3.5\% of the time already spent, whichever is smaller. We call its result the \emph{parent}.
+
+\paragraph{Generating edits.}
+When the first pass still reports a missed wall or a disconnected group, we inspect up to ten affected blocks. We look for rooms on the requested edge or next to another group member. We keep up to 96 candidates, favoring short moves and compatible sizes. An edit can insert a block into an empty room, exchange two occupants or split a region. Every attempt starts from the same parent. This prevents a failed edit from corrupting the next attempt.
+
+\paragraph{Learning which edit to try.}
+We tested edits on 432 training layouts. Only 77 yielded candidates. Of 5,388 actions, 201 passed the acceptance checks. Using fitted Q iteration~\cite{ernst2005fqi}, we trained a small linear ranking model for each remaining budget from one to twelve attempts. It combines 24 features of the proposed move with statistics of the alternatives. We rescore the remaining menu after a failure.
+
+\paragraph{Accepting an edit.}
+A candidate must be legal, reduce the total violation count, and avoid increasing any category. We also require
+\[
+B=\max(1,L'/L,A'/A)\,\exp\bigl(2(V'-V)/M\bigr)<1,
+\]
+where primes denote the candidate. This limits the extra wiring or area allowed in return for fewer violations. All terms come from the two layouts and input graph. The training reward is $100(1-B)$ for success. A failure earns $-0.01$ plus 0.9 times the best remaining value. We stop on the first success or keep the parent after at most 12 attempts.
+
+\input{evaluation}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+\end{document}
