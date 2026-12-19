@@ -1,8 +1,25 @@
 # The FloorSet Challenge 课程项目报告
 
-本报告面向 VLSI CAD 课程。正文采用英文和 ACM 双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。成员分工按仓库中可追踪的工作归纳。
+本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。成员分工按仓库中可追踪的工作归纳。
 
 ## 文件介绍
+
+### 中文版
+
+| 文件 | 内容 |
+|---|---|
+| [output/pdf/FloorSet-zh.pdf](output/pdf/FloorSet-zh.pdf) | 中文课程报告，含团队分工、实现过程、三组实验和改进建议 |
+| `output/FloorSet-zh-LaTeX.zip` | 可直接上传 Overleaf 的中文源码包，已包含参考文献库 |
+| [zh/main.tex](zh/main.tex) | 中文编译入口，含项目目标、赛题要求、计分示例、训练及求解过程 |
+| [zh/evaluation.tex](zh/evaluation.tex) | 实验设计、结果解读、总结和复现入口 |
+| [zh/pipeline.tex](zh/pipeline.tex) | 布局求解流程图 |
+| [zh/exchange.tex](zh/exchange.tex) | 第 57 题模块交换前后的局部图 |
+| [zh/timing.tex](zh/timing.tex) | 五个规模区间的阶段耗时与计分权重 |
+| [zh/main-table.tex](zh/main-table.tex) | 官方公开验证集的三种配置对照 |
+| [zh/paired-table.tex](zh/paired-table.tex) | 从合法化到同一父布局配对回放的结果 |
+| [references.bib](references.bib) | 两版共用的英文原始文献条目 |
+
+### 英文版与共用资料
 
 | 文件 | 内容 |
 |---|---|
@@ -31,7 +48,9 @@ python project/model_test/report_a100/summarize.py
 python project/report/figures.py
 ```
 
-在 `project/report/` 内用支持 ACM 模板、TikZ 和 Fandol 中文字体的 TeX Live 编译。已有图表源码可直接编译，不需要训练数据、Python 或 GPU。使用 Overleaf 时上传本目录内所有 `.tex` 和 `.bib` 文件，选择 XeLaTeX，入口为 `main.tex`。
+英文版在 `project/report/` 下编译，中文版在 `project/report/zh/` 下编译。两版均使用 TeX Live 的 ACM 模板、TikZ 和 Fandol 中文字体，中文版还使用 xeCJK。中文版与英文版共用同一批实测结果，图表标签分别维护。上面的图表生成脚本只更新英文版。
+
+编译已有源码不需要训练数据、Python 或 GPU。使用 Overleaf 时上传对应版本的源码压缩包，选择 XeLaTeX，入口为 `main.tex`。本地中文源码默认读取上一级的 `references.bib`，独立压缩包从同目录读取该文件。
 
 ```sh
 xelatex -halt-on-error main.tex
@@ -40,4 +59,4 @@ xelatex -halt-on-error main.tex
 xelatex -halt-on-error main.tex
 ```
 
-编译输出为 `main.pdf`。提交版保存为 `output/pdf/FloorSet.pdf`。页数包含图表和参考资料。课堂展示幻灯片属于独立交付物。
+编译输出为 `main.pdf`。两版的提交文件分别为 `output/pdf/FloorSet.pdf` 和 `output/pdf/FloorSet-zh.pdf`。页数包含图表和参考资料。课堂展示幻灯片属于独立交付物。

@@ -1,0 +1,170 @@
+% 用 XeLaTeX 和 BibTeX 编译，采用 ACM 会议双栏版式。
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printacmref=false,printfolios=true}
+\usepackage{xeCJK}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\setCJKmainfont[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+\setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\setCJKmonofont{FandolFang-Regular.otf}
+\definecolor{ink}{HTML}{183851}
+\definecolor{teal}{HTML}{006E72}
+\definecolor{amber}{HTML}{C66212}
+\newcommand{\codebase}{https://github.com/xzx157/floorset-project}
+\newcommand{\cost}{C_{\mathrm{loc}}}
+\newcommand{\pos}[1]{[#1]_{+}}
+\newcommand{\topic}[1]{\par\addvspace{.6\baselineskip}\noindent\textbf{#1}\enspace}
+\acmYear{2026}
+\begin{document}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\captionsetup{labelsep=quad}
+\title[VLSI CAD 课程项目报告 · 2026 年秋季]{面向 FloorSet 挑战赛的 SoC 布局规划}
+\subtitle{VLSI CAD 课程项目报告 · 2026 年秋季 · ICCAD 赛题 C}
+\author{徐子翔}
+\affiliation{\institution{北京大学}\city{北京}\country{中国}}
+\author{郦查德}
+\affiliation{\institution{北京大学}\city{北京}\country{中国}}
+\renewcommand{\shortauthors}{徐子翔、郦查德}
+
+\begin{teaserfigure}
+\centering
+\input{pipeline}
+\caption{从输入到输出的求解流程。图中橙色模块在合法化后已与其他模块分离，但仍未贴上指定的顶边。局部搜索利用上方空白将它移到顶边。}
+\Description{输入图经过网络预测、几何合法化和局部搜索，得到按输入顺序排列的矩形。橙色矩形向上移动后满足贴边要求。}
+\label{fig:pipeline}
+\end{teaserfigure}
+\maketitle
+
+\section{项目目标与交付成果}
+
+我们选择了课程第 2 项课题，为 ICCAD 2026 赛题 C（FloorSet 挑战赛）~\cite{contest2026} 实现了片上系统（SoC）布局规划程序。给定模块面积、连线和放置约束，程序需要确定每个矩形模块的位置和形状。我们首先保证所有模块都能合法放置，再设法缩短连线、压紧外框，并在有限时间内满足更多贴边和分组要求。
+
+\topic{最终结果}
+在官方公开验证集的 100 道原规模题目上，最终版 \textbf{v160} 连续三轮通过全部硬约束检查，官方本地加权代价平均为 \textbf{1.054746}。使用一张 A100 和两个 CPU 计算线程，平均每轮用时 \textbf{18.25 秒}。
+
+\topic{交付内容}
+我们沿用主办方提供的 FloorSet 数据~\cite{mallappa2024floorset}、优化器接口和评测代码，自行实现了数据核查、初始布局预测、几何求解、局部搜索和自动测试。程序初始化时一次性加载两组权重，随后由官方接口 \texttt{MyOptimizer.solve} 逐题求解。
+
+\noindent\textbf{源码仓库}\quad\href{\codebase}{\texttt{github.com/xzx157/floorset-project}}\\
+\textbf{分支}\enspace\texttt{main}\qquad\textbf{目录}\enspace\href{\codebase/tree/main/project}{\texttt{project/}}\qquad
+\textbf{发布快照}\enspace\href{\codebase/tree/992a37b781728974d245b9457718aaacd8de6a82/project}{\texttt{992a37b}}
+
+\subsection{团队分工}
+\noindent\textbf{徐子翔}\enspace 负责初始布局 Transformer 和训练流程，核查数据划分，并在 A100 上完成端到端验收。
+\par\noindent\textbf{郦查德}\enspace 负责稀疏投影和边距罚项，实现基于房间的局部搜索，训练动作排序模型并将其接入最终求解器。
+
+\section{赛题要求与计分方式}
+
+输入包括模块面积、固定引脚坐标、模块之间及引脚与模块之间的带权连线，以及五列约束。输出按原始模块编号排列，每个模块用 $(x,y,w,h)$ 表示左下角坐标和宽高。包围所有模块的最小外接矩形决定布局外框。
+
+\topic{硬约束}
+模块内部不能重叠。可变形模块的面积相对误差不得超过 $1\%$。固定形状模块须保留原宽高，预放置模块还须保留原位置。测试程序另外核对坐标非负、宽高为正。
+
+\topic{软约束}
+每个未贴到指定边或角的模块计一次违反。接触组按共边关系判断连通性，每多一个连通分量计一次违反。同形组（MIB）每多一种宽高组合计一次违反。
+
+\topic{布局代价}
+令 $V$ 为上述违反总数，$M$ 为最大可能违反数（最小取 1）。用 $L$ 表示加权半周长线长（HPWL），用 $A$ 表示外框面积，参考值分别为 $L_0$ 和 $A_0$。记 $\pos{x}=\max(0,x)$，质量因子 $Q$ 和软约束罚因子 $P$ 为
+\begin{align*}
+Q &= 1+\tfrac12\bigl(\pos{L/L_0-1}+\pos{A/A_0-1}\bigr),\\
+P &= \exp(2V/M).
+\end{align*}
+只有线长和面积超出各自参考值的部分会增加代价。例如，若线长比参考值短 $5\%$，但外框面积大了 $8\%$，线长项取零，质量因子仍为 $1+0.5\times0.08=1.04$。
+
+\topic{从单题到总分}
+设 $T$ 为时间因子。第 $i$ 题的代价为
+\[
+C_i=\begin{cases}
+\min(9.999999,Q_i P_i T_i),&\text{满足全部硬约束，}\\
+10,&\text{存在硬约束违反。}
+\end{cases}
+\]
+官方本地验证固定 $T_i=1$。设第 $i$ 题有 $n_i$ 个模块，评测器对全部题目按规模加权求平均，得到本地代价
+\[
+\cost=\frac{\sum_i \exp(n_i/12)\,C_i}{\sum_i \exp(n_i/12)} .
+\]
+代价越低，布局越好。由于权重随规模指数增长，改善一道大题往往比改善多道小题对总分影响更大。
+
+\section{求解器的实现过程}
+
+\subsection{从扫描线原型到全局预测}
+
+开题阶段的 GroupFlow 原型用扫描线逐步放置模块，将连接紧密的模块分组，并保留固定几何。原型在 100 题上均得到合法解，存档的本地代价为 3.810435。我们发现，逐组排好以后，利用组内空白压缩外框往往会破坏已有接触。因此我们改为先预测全局相对位置，再确定哪些模块应当左右或上下分离。早期成绩只用来说明项目起点，后文的对照实验统一使用最终版的求解流程和同一台机器。
+
+图~\ref{fig:pipeline} 展示了最终方案。初始网络决定从哪里开始放置，几何程序负责把预测变成合法矩形。只有在基础搜索后仍有贴边或分组违反时，第二个学习模型才参与决策，选择优先试探的局部动作。
+
+\clearpage
+\subsection{约束如何进入网络}
+
+若模块与引脚之间的连线权重较大，靠近引脚通常能缩短加权线长，但也要为相邻模块留出空间。这类位置偏好交给网络学习。对于已知的硬约束，例如固定模块的宽高，解码器直接使用题目给定的值。
+
+\topic{输入编码}
+所有距离都除以模块总面积的平方根。我们为每个模块、引脚、同形组和接触组各建立一个输入向量，再用一个全局向量汇总整个设计。每个向量包含 24 维特征，记录几何信息、贴边方向和连接统计等。
+
+借鉴图 Transformer 的结构编码方法~\cite{ying2021graphormer}，我们给注意力分数增加五种关系信息，包括连线权重、是否同形、是否属于同一接触组、模块与组的隶属关系，以及与全局向量的连接。每个注意力头分别学习这五种关系的权重。即使两个模块之间没有直接连线，只要同属一组，也可以通过注意力交换信息。
+
+\topic{网络输出}
+Transformer 约有 5,480 万个参数，包含 12 层编码器和 4 层解码器，隐藏维度为 512，每层使用 8 个注意力头。每个设计只做一次前向计算，预测模块中心、对数宽高比，以及每对模块的四个相对方向得分和接触得分。后两项用于引导几何求解。
+
+\topic{同形组共享尺寸}
+独立预测宽和高容易造成面积偏差。给定面积 $a$，我们只需预测对数宽高比 $r$，即可同时确定宽高。
+\[
+w=\sqrt a\,\exp(r/2),\qquad h=\sqrt a\,\exp(-r/2).
+\]
+若同形组各模块允许的面积区间有交集，我们将平均面积限制在交集内，并从组向量读取同一个 $r$。例如两个模块取 $a=100$、$r=\log 4$ 时，都会解码为 $20\times5$，各自的位置仍能独立调整。若组内存在兼容的固定形状，就沿用其宽高。若约束冲突，优先保证硬约束。
+
+\subsection{训练与数据核查}
+
+我们用 56,000 个 FloorSet 布局训练初始网络，采用 AdamW，批大小为 128，峰值学习率为 $2\times10^{-4}$。前三轮学习参考中心、形状、方向与接触关系。从第四轮起，每轮将几何损失权重增加 0.2，直至达到 1。几何损失包括超出参考值的线长和面积、重叠、贴边距离、组内接触间隙，以及预测位置到四步近似消重叠结果的位移。计算位移损失时对修复目标停止梯度传播，正式求解器不参与反向传播。
+
+仅按文件划分数据仍会留下重复布局。我们将每例的参考矩形排序后再比对，从 11,200 个内部验证样本中剔除与训练集共享参考几何的 448 例，用余下的 10,752 例复核检查点，最终保留第 10 轮权重。
+
+训练集和内部验证集中均未发现与官方公开验证集完全相同的面积向量或参考矩形集合。公开样例没有参与梯度更新和策略拟合。早期方案选择参考过公开结果，因此本报告的表现不能直接外推到隐藏测试集。
+
+\subsection{如何把预测变成合法布局}
+
+我们用 L-BFGS-B 调整模块中心和共享宽高比。三轮优化的重叠罚项系数依次为 30、300 和 3,000，让重叠的模块逐步分开。接触得分用于为每组构造生成树，方向得分帮助选择分离约束。例如，要让模块 $i$ 位于 $j$ 左侧，可要求 $x_i+w_i\le x_j$。
+
+随后用 Clarabel~\cite{goulart2026clarabel} 求解稀疏锥规划。每种共享形状只用一对宽高变量。设预留数值余量后的面积下限为 $l$、上限为 $u$，当前尺寸为 $(w_0,h_0)$，取 $\rho=\sqrt{w_0/h_0}$，加入约束
+\[
+\|(w-h,2\sqrt l)\|_2\le w+h,\qquad
+w/\rho+\rho h\le 2\sqrt u .
+\]
+第一式两边平方可得 $wh\ge l$。第二式左边至少为 $2\sqrt{wh}$，因此 $wh\le u$。这个近似可能排除一部分宽高比变化较大的可行解。
+
+\topic{处理冲突}
+如果无法同时满足接触和贴边要求，就先放松接触，再放松贴边。即使放松了贴边约束，程序仍按实际边距施加线性和二次惩罚。例如，外框宽度为 $W$ 时，要求贴右边的模块需要尽量减小间隙 $W-x-w$。
+
+若首个起点未能产生合法布局，程序再试两个受扰动的起点。若已有合法解但估计代价偏高，则只补试一个起点。我们还将扫描线生成的布局纳入候选，逐一核查硬约束。
+
+\topic{几何精修}
+对仍有贴边或分组违反的布局，首先保持尺寸不变，只优化模块位置。之后最多做一轮位置与形状的联合优化，再进行扫描和接触修复。若精修破坏了合法性，就恢复此前的合法布局。
+
+\subsection{用局部搜索修复剩余违反}
+
+我们用扩展角块列表（ECBL）~\cite{dong2002ecbl} 将布局划分为被模块占据的区域和空白区域，统称为“房间”。基础搜索尝试交换模块或重新划分房间，最多试 48 次。时间预算取 45 毫秒和此前求解耗时的 $3.5\%$ 中的较小值。下文把基础搜索返回的布局称为父布局。
+
+\topic{生成候选}
+如果仍有模块未贴边或组内不连通，就从受影响的模块中选取至多 10 个，在指定边界或同组邻居旁边寻找可用房间。优先保留移动距离短、尺寸匹配的动作，最多保留 96 个。动作可以是插入空白、交换占用者或重新切分局部区域。每次试探均从同一父布局出发，失败的动作不会改变布局。
+
+\topic{学习试探顺序}
+432 个训练布局中有 77 个产生了候选，5,388 个动作中有 201 个通过验收。我们采用拟合 Q 迭代~\cite{ernst2005fqi}，为剩余试探次数从 1 到 12 的每种情况分别训练一个线性模型。
+
+每个动作有 24 维特征，描述房间能否容纳目标模块、移动距离、是否会破坏其他模块的贴边或分组关系等。设标准化特征为 $z$，其余候选的特征均值为 $\bar z$，当前可用动作数为 $k$。将 $z$、$|z|$、$\bar z$、逐维乘积 $z\odot\bar z$、$\log k$ 和常数 1 拼成 98 维向量。每次失败后，程序移除已试动作，更新剩余候选的统计量并重新打分。
+
+\topic{验收动作}
+新布局必须硬合法，违反总数严格下降，且任一类违反均不增加。用带撇号的变量表示新布局的指标，还要求
+\[
+B=\max(1,L'/L,A'/A)\,\exp\bigl(2(V'-V)/M\bigr)<1 .
+\]
+该条件限制了为减少违反而付出的线长和面积代价。所有量均来自输入和两个布局，无需参考答案。验收条件未计入动作耗时，因此接受一个动作不能保证含时得分一定降低。
+
+训练时，成功动作获得 $100(1-B)$ 的奖励。失败动作的目标值为 $-0.01$ 加上后续最大动作价值的 0.9 倍。推理时首次成功即停，最多试探 12 次，全部失败则保留父布局。
+
+\clearpage
+\input{evaluation}
+\bibliographystyle{ACM-Reference-Format}
+\IfFileExists{references.bib}{\bibliography{references}}{\bibliography{../references}}
+\end{document}

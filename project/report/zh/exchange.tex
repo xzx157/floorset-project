@@ -1,0 +1,38 @@
+% Equal-scale crop of test 57, diagnostic rotation 1. Display coordinates are
+% relative to the window origin and rounded to 0.001. No full solutions included.
+\begin{tikzpicture}[x=.87mm,y=.87mm,every node/.style={font=\footnotesize\sffamily},line width=.4pt]
+\foreach \a in {0,48}{
+ \begin{scope}[shift={(\a,0)}]
+  \ifnum\a=0
+    \node[font=\small\sffamily\bfseries] at (22,32.8) {交换前};
+  \else
+    \node[font=\small\sffamily\bfseries] at (22,32.8) {交换后};
+  \fi
+  \clip (0,0) rectangle (44,29.5);
+  \fill[ink!3] (0,0) rectangle (44,29.5);
+  \foreach \x/\y/\xx/\yy in {8.191/-14.611/20.562/.755,
+     -12.362/-14.611/8.191/.755,10.421/24.336/30.782/38.777,
+     30.782/24.336/48.061/33.790,23.306/-2.129/55/14.739}{
+    \draw[draw=ink!60,fill=ink!13] (\x,\y) rectangle (\xx,\yy);}
+  \foreach \x/\y/\xx/\yy in {-12.362/13.791/10.421/38.777,
+     -12.362/.755/10.421/13.791,10.421/.755/22.490/10.352}{
+    \draw[teal,fill=teal!23] (\x,\y) rectangle (\xx,\yy);}
+  \node[teal] at (5.2,21) {17};
+  \node[teal] at (5.2,7.2) {23};
+  \node[teal] at (16.45,5.5) {1};
+  \ifnum\a=0
+    \draw[amber,fill=amber!28] (10.421,10.352) rectangle (23.306,24.336);
+    \node[ink] at (16.86,17.35) {12};
+    \draw[teal,fill=teal] (23.306,14.739) rectangle (35.375,24.336);
+    \node[white,font=\small\sffamily\bfseries] at (29.34,19.54) {59};
+  \else
+    \draw[amber,fill=amber!28] (22.490,14.739) rectangle (41.264,24.336);
+    \node[ink] at (31.88,19.54) {12};
+    \draw[teal,fill=teal] (10.421,12.546) rectangle (22.490,22.143);
+    \node[white,font=\small\sffamily\bfseries] at (16.45,17.34) {59};
+    \draw[ink,line width=1.3pt] (10.421,12.546)--(10.421,22.143);
+  \fi
+ \end{scope}
+ \draw[ink!50,line width=.4pt] (\a,0) rectangle ++(44,29.5);
+}
+\end{tikzpicture}
