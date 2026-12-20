@@ -1,10 +1,10 @@
 \section{测试方法与结果}
 
-按\href{https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2kXXJNW/view}{赛规}与\href{\codebase/blob/main/project/GUIDE.md}{运行指南}，固定 \href{\codebase/blob/main/project/ml/initial_placement/SELECTED.json}{v160} 和\href{\codebase/releases/tag/v020-checkpoint}{权重}，用一张 A100 80\,GB 和两个 CPU 线程测试官方公开验证集。三种配置各跑三轮，轮换顺序，每轮新进程，种子 20261011。计时覆盖完整 \texttt{solve}。所有矩形经官方代码独立重评分，结果一致。
+按\href{https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2kXXJNW/view}{赛规}与\href{\codebase/blob/main/project/GUIDE.md}{运行指南}，冻结 \href{\codebase/blob/main/project/ml/initial_placement/SELECTED.json}{v160} 与\href{\codebase/releases/tag/v020-checkpoint}{权重}。12 月 20 日复测使用一张 A100 80\,GB、两个 CPU 线程和种子 20261011。三种配置轮换顺序，各用新进程跑三轮官方公开验证集，只计完整 \texttt{solve}。900 次均合法且重评分一致。精修受墙钟预算影响，12 月 16 日发布测试另计。
 
 \par\smallskip\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table,skip=4pt}
-\caption{100 题用时的均值与样本标准差。零违反按 300 次统计。}
+\caption{每轮百题用时均值与样本标准差，次数按三轮累计。}
 \label{tab:main}
 \centering\small
 \input{main-table}
@@ -12,38 +12,36 @@
 
 \subsection{实验一　网络初值的收益}
 
-以引脚和预放置模块为锚点，解图拉普拉斯方程求中心。自由模块取正方形，方向与接触分数置零。改用 Transformer 后，零违反从 42 增至 229，代价降低 \textbf{46.9\%}，总用时缩短 \textbf{35.5\%}（表~\ref{tab:main}）。
+对照组以引脚和预放置模块为锚点，解图拉普拉斯方程求中心，自由模块取正方形，方向与接触分数置零。改用 Transformer 后，本地代价降低 \textbf{46.9\%}，用时缩短 \textbf{35.5\%}（表~\ref{tab:main}）。
 
 \subsection{实验二　几何精修与局部搜索}\label{sec:paired}
 
-精修受时间预算影响。为隔离排序收益，在相同父布局与候选上按生成顺序和 $Q_k$ 排序配对回放，均至多试 12 次。
+每题最多试 12 次，因此用 Q 优先测试预计回报高的动作。为隔离排序效果，在相同父布局和候选上与生成顺序配对回放。
 
 \par\smallskip\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table,skip=4pt}
-\caption{配对诊断。每行汇总 300 个布局，末两行共用父布局。}
+\caption{软违反按 300 次回放累计，末两行共享父布局。}
 \label{tab:paired}
 \centering\small
 \input{paired-table}
 \end{minipage}\par\smallskip
 
-表~\ref{tab:paired} 中，精修使代价下降 10.40\%，占合法化至 Q 排序后总降幅的 98.9\%。分组违反减少 80.95\%，贴边违反却从 78 增至 81。基础搜索未改变代价。追加搜索中，规则与 Q 排序分别接受 21 和 25 次，Q 排序再降 0.000434，改善 3 题、持平 97 题。
-
-内部验证集 125 题上，规则以 1.193546 略优于 Q 的 1.195367。
+表~\ref{tab:paired} 中，精修使代价降低 10.40\%，占合法化至 Q 排序后总降幅的 98.9\%。分组违反减少 80.95\%，贴边违反从 78 增至 81。基础搜索未改变代价。规则与 Q 分别接受 21 和 25 次动作。
 
 \par\smallskip\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=figure}
 \centering
-\resizebox{.89\columnwidth}{!}{\input{exchange}}
-\caption{第 57 题首轮回放。模块 59 左移与 17、23 共边，模块 12 调形后移到右侧。深色线为新增接触边。}
+\resizebox{.80\columnwidth}{!}{\input{exchange}}
+\caption{第 57 题首轮，模块 59 左移与 17、23 共边。Q 首试成功，规则第二次成功。本地代价由 1.052355 降至 1.002768。}
 \Description{同尺度局部图中，模块 59 的移动恢复了接触组 2 的连通性。}
 \label{fig:exchange}
 \end{minipage}\par\smallskip
 
-图~\ref{fig:exchange} 有 78 个候选。Q 首试成功，规则第二次成功。$M=25+12+3=40$，违反数从 1 降至 0，$P$ 从 $e^{2/40}$ 降至 1，本地代价由 1.052355 降至 1.002768。
+按题先取三轮均值，Q 比规则仅改善第 53、57、86 题，其余 97 题持平。第 86 题占加权收益的 77.8\%。完整求解中，Q 的本地代价低 0.037\%，平均耗时长 6.6\%，仅三轮无法隔离排序开销。内部验证集 125 题上，规则以 1.193546 略优于 Q 的 1.195367，尚未观察到 Q 排序有稳定的泛化优势。
 
 \subsection{实验三　关键模块的独立消融}\label{sec:modules}
 
-冻结权重，在相同的 100 道公开题上运行完整配置和八个单项变体。为排除后续搜索的影响，在合法化后、精修前以 $T=1$ 评分。900 个布局均合法。表~\ref{tab:modules} 中的 $\Delta\cost$ 为变体与完整配置的加权代价之差，正值表示变差。
+冻结权重，比较合法化后、精修前的代价（表~\ref{tab:modules}，$T=1$）。各配置均测 100 题，900 个布局全部合法。
 
 \clearpage\newcommand{\ablationtopic}[1]{\par\addvspace{.3\baselineskip}\noindent\textbf{#1}\enspace}
 
@@ -71,16 +69,16 @@
 \end{minipage}\par
 
 \ablationtopic{关系注意力}
-仅将 $E$ 的一个通道置零，保留节点特征和几何约束。屏蔽线权使代价上升 24.4\%。屏蔽组与成员关系后，55 题改善，加权代价却上升 0.03323。最大的 20 题贡献了约 95\% 的增幅。
+逐一屏蔽关系通道，去掉线权后代价上升 24.4\%。屏蔽组与成员关系虽改善 55 题，最大 20 题却贡献了加权增幅的 95\%。
 
 \ablationtopic{接触树}
-连续优化前后构树均保留距离项，去掉 $S_{ij}$。第 99 题从 1.1431 降至 1.0450，贡献总降幅的 76\%。接触组有助于注意力，但接触分数对选边的收益不稳定。
+两次构树均去掉 $S_{ij}$ 后，代价反降 0.01030，第 99 题占降幅的 76\%。接触分数选边的收益不稳定。
 
 \ablationtopic{惩罚与投影}
-两组每个起点的迭代上限均为 340 次。惩罚系数按 30、300、3000 递增，在 90 题上优于单轮固定为 3000。相比只平移的扫描线修复，Clarabel 联合调整位置和尺寸，贴边违反从 1,821 减至 26，代价降低 62.4\%。
+每个起点均限 340 步，递增惩罚在 90 题上优于单轮。相比固定尺寸的扫描线修复，Clarabel 联合投影将贴边违反从 1,821 降至 26，代价降低 62.4\%。
 
 \ablationtopic{布局表示}
-对表~\ref{tab:paired} 的 300 个父布局仅更换目标槽，沿用规则排序、验收条件和 12 次试探上限。仅用模块槽时接受 16 次动作，代价为 1.055493。ECBL 增加空房间供插入，接受 21 次，代价降至 1.055436。沿模块左右边界竖切空白后接受 25 次，代价为 1.054911，仅第 74、86 题优于 ECBL。
+v160 复用基础搜索的 ECBL 分区，让 Q 能试探空房间。冻结后，在相同的 300 个父布局上固定规则排序、验收与 12 次上限。仅模块槽接受 16 次（1.055493），ECBL 接受 21 次（1.055436），竖切空白接受 25 次（1.054911）。竖切仅在第 74、86 题更优，未与 Q 联测，不能据此判定哪种组合更好。
 
 \subsection{实验四　各阶段耗时}
 
@@ -94,35 +92,33 @@
 \label{fig:time}
 \end{minipage}\par\smallskip
 
-同步 CUDA 后每轮 17.25 秒，输入与合法化占 10.14 秒，精修 5.62 秒（32.6\%），前向 0.98 秒，其余 0.50 秒。同步影响精修预算，正式计时见表~\ref{tab:main}。最大 20 题占权重的 81.13\%（图~\ref{fig:time}），精修将其代价从 1.181722 降至 1.051502。第 86 题贡献了 Q 排序相对规则排序配对收益的 77.8\%。
+诊断每轮 17.25 秒，输入与合法化占 10.14 秒，精修 5.62 秒（32.6\%），前向 0.98 秒。同步 CUDA 影响预算，故与正式计时分列。最大 20 题占权重的 81.13\%。
 
 \subsection{时间因子与估算代价}\label{sec:timing}
 
 \par\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table,skip=3pt}
-\caption{v160 在两种时间基准下的加权均值。}
+\caption{v160 三种时间情景的加权均值。}
 \label{tab:terms}
 \centering\small\renewcommand{\arraystretch}{.94}
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-时间基准 & 软约束罚因子 $P$ & 质量 $Q$ & 时间因子 $T$ & Cost $\downarrow$ \\
+时间情景 & 软罚 $P$ & 质量 $Q_{\rm geo}$ & 时间 $T$ & Cost $\downarrow$ \\
 \midrule
 Alpha 基准 & 1.015193 & 1.038588 & 0.700000 & 0.738322 \\
-决赛估算 & 1.015193 & 1.038588 & 0.702725 & 0.741502 \\
+Beta 同编号 & 1.015193 & 1.038588 & 0.700003 & 0.738325 \\
+缩放时间 & 1.015193 & 1.038588 & 0.702725 & 0.741502 \\
 \bottomrule
 \end{tabular*}
 \end{minipage}\par
 
-表~\ref{tab:terms} 两行共用布局和实测用时 $t$，故 $P,Q$ 不变。本组实验按 $T=\max\{0.7,(t/m)^{0.3}\}$ 计算，仅参考中位用时 $m$ 不同。
+表~\ref{tab:terms} 固定布局和用时 $t$，只变中位数 $m$。逐题算 $P Q_{\rm geo}T$，按 $e^{n/12}$ 加权后取三轮均值。
 
-\noindent\textbf{Alpha 基准}\enspace $m$ 取官方公布的逐题中位数，便于复算。
-\par\noindent\textbf{决赛估算}\enspace 决赛中位数未知。为模拟更快的对手，取决赛前三与 \href{https://drive.google.com/file/d/1hwEo9sdY3OsBE3KDHEzCHmew5wRCXhXJ/view}{Alpha 前五}的最短总用时之比 $25.17/96.4283\approx26.1\%$~\cite{contest2026}，将各题 $m$ 缩至 Alpha 的这一比例。
-\newpage
+\noindent\textbf{Alpha 与 Beta}\enspace \href{https://drive.google.com/file/d/1bo0VBOLZ0yrW8OIKv3vT6gaf3bIb_aZD/view}{Alpha} 中位数来自相同公开题。\href{https://drive.google.com/file/d/19BvzEwQ_6yZMEiQ7SaUfJht5MqP16PH6/view}{Beta} 使用另一组隐藏题，借用\href{https://drive.google.com/file/d/1NqbQLFai8jJ_l17AMDvEUdNmI1NJ7tpQ/view}{同编号中位数}仅检验时间敏感性，无法推断隐藏集成绩。
+\par\noindent\textbf{缩放时间情景}\enspace 将 Alpha 中位数乘以决赛前三与 \href{https://drive.google.com/file/d/1hwEo9sdY3OsBE3KDHEzCHmew5wRCXhXJ/view}{Alpha 前五}最短总用时之比 $25.17/96.4283\approx26.1\%$~\cite{contest2026}。最快总用时的变化未必代表各题中位数的变化。
 
-$m$ 越小，同一用时对应的 $t/m$ 越大。首轮第 1 题用时 0.3647 秒，$m$ 从 1.629 秒降至 0.4252 秒，$T$ 从 0.7000 升至 0.9550。第 57 题用时 0.2173 秒，$m$ 从 4.943 秒降至 1.2902 秒。此时 $t/m=0.1684$，其 0.3 次方约为 0.586，故 $T$ 仍取下限 0.7。该题仅线长超标，$PQT=1\times(1+0.005535/2)\times0.7\approx0.701937$。
-
-Cost 按 $e^{n_i/12}$ 对逐题乘积 $P_iQ_iT_i$ 加权平均，再取三轮均值。直接将表中均值相乘会有偏差。缩放后，达到下限的次数由 300 降至 273，其余 27 次使代价上升 0.00318。
+首轮第 1 题用时 0.3647 秒，$m$ 从 1.629 秒缩至 0.4252 秒，$T$ 从 0.7000 升至 0.9550。三种情景下分别有 300、297、273 次达到下限。缩放后规则排序为 0.740433，略低于 Q 排序。
 
 \subsection{与官方基线和决赛前三名的比较}
 
@@ -159,13 +155,13 @@ Cost 按 $e^{n_i/12}$ 对逐题乘积 $P_iQ_iT_i$ 加权平均，再取三轮均
 2 & 元智大学 & 0.7530 & 25.17\\
 3 & 阳明交通大学 & 0.7573 & 31.07\\
 \midrule
-估算 & \textbf{本项目 v160} & \textbf{0.741502} & \textbf{18.25}\\
+公开 & 本项目 v160（缩放） & 0.741502 & 18.25\\
 \bottomrule
 \end{tabular*}
 \end{minipage}\par
 
 \section{项目总结}
 
-我们的 FloorSet 求解器用 Transformer 预测布局，再做合法化、几何精修和局部搜索。公开验证集上的布局全部合法，加权代价和总用时均低于解析初值方案。
+我们把约束编码进 Transformer，用几何方法保证布局合法，再对剩余违反做局部修复。三轮公开验证全部合法，学习初值缩短了求解时间，精修贡献了合法化后的主要降幅。
 
-本地代价为 \textbf{1.054746}，含时估分为 \textbf{0.741502}。与决赛前三名对比（表~\ref{tab:finals}），预计排\mbox{\textbf{第 1 位}}。测试集不同，排名仅供参考。
+本地代价 \textbf{1.054746}，缩放情景估分 \textbf{0.741502}，数值低于决赛前三名（表~\ref{tab:finals}）。测试集不同，决赛时间基准未知，早期参考公开集选型也可能引入偏差。实际排名仍需官方评测确认。

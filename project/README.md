@@ -4,6 +4,8 @@ v160 面向 ICCAD 2026 Problem C。给定模块面积、连线、引脚和放置
 
 **[运行指南](GUIDE.md) · [方法与结果](docs/FINAL_REPORT.md) · [求解入口](ml/initial_placement/experiments/versions/v160_ecbl_room_q/my_optimizer.py) · [权重与配置](ml/initial_placement/SELECTED.json)**
 
+**[课程报告](report/README.md) · [中文 PDF](report/output/pdf/FloorSet-zh-v8-roles.pdf) · [English PDF](report/output/pdf/FloorSet-v8.pdf) · [双语源码与复算包](report/output/FloorSet-v8-Final.zip)**
+
 ## 官方公开验证集结果
 
 单张 NVIDIA A100 80GB PCIe，2 个 CPU 计算线程。每轮用新进程求解全部 100 题，每题包含 21 至 120 个模块。下表给出三轮均值，Cost 越低越好。

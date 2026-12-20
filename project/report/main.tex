@@ -23,50 +23,50 @@
 
 \section{Project goal and deliverables}
 
-For course project 2 we built an SoC floorplanner for ICCAD 2026 Problem C. \input{outcome}
+We built \textbf{v160} for FloorSet~\cite{mallappa2024floorset}. Amini et al.~\cite{amini2022generalizable} learn block selection and placement in a corner block list. Our Transformer predicts rectangles from wires and constraints. We legalize using contact trees and shared shapes, refine geometry, then use finite-horizon Q learning to rank ECBL repairs for residual violations.
 
 \smallskip
-\noindent\textbf{Roles}\enspace{\namefont 徐子翔} handled Transformer training, placement legalization and testing. {\namefont 郦查德} implemented geometric projection, local search and action ranking.
+\noindent\textbf{Roles}\enspace{\namefont 徐子翔} trained the Transformer and handled legalization and testing. {\namefont 郦查德} built the projection, search and ranking modules.
 
 \smallskip
 \noindent\textbf{Code}\enspace\href{\codebase}{\textbf{\texttt{github.com/xzx157/floorset-project}}}\\
-\textbf{Path}\enspace\href{\codebase/tree/main/project}{\textbf{\texttt{main/project/}}}\qquad
-\textbf{Snapshot}\enspace\href{\codebase/tree/992a37b781728974d245b9457718aaacd8de6a82/project}{\textbf{\texttt{992a37b}}}
+\textbf{Solver}\enspace\href{\codebase/tree/992a37b781728974d245b9457718aaacd8de6a82/project}{\textbf{\texttt{992a37b}}}\qquad
+\textbf{Experiment}\enspace\href{\codebase/tree/a0d4d1d15105d64e199789e1908084b31b836a0c/project/model_test/report_a100}{\textbf{\texttt{report01} data and scripts}}
 
 \section{Contest requirements and scoring}
 
-The \href{https://drive.google.com/file/d/1gwb6eQo50tS9jITlo5b6Edg1oWYiHV5C/view}{rules}~\cite{contest2026} allow any solver but forbid reverse engineering the generator. FloorSet-Lite has one million training layouts. Public and hidden sets each span 21--120 blocks, one case per size. Hidden scores set rank.
+The \href{https://drive.google.com/file/d/1gwb6eQo50tS9jITlo5b6Edg1oWYiHV5C/view}{rules}~\cite{contest2026} forbid reversing the generator. FloorSet-Lite has a million training layouts. Public and hidden sets each span 21--120 blocks, one case per size. Hidden scores set rank.
 
-Given $n$ areas, pins, weighted edges and constraints, \texttt{solve} returns rectangles $(x,y,w,h)$ in input order with nonnegative lower-left coordinates and positive sizes. The reference layout is hidden.
+\texttt{solve} returns $(x,y,w,h)$ in input order. Lower-left coordinates must be nonnegative and sizes positive. References are hidden.
 
 \paragraph{Hard constraints.}
-Blocks may touch but never overlap. For area $a$, free blocks require $|wh-a|/a\le1\%$. Fixed shapes retain sizes and preplaced blocks also retain coordinates. Both skip the area check. The \href{https://github.com/IntelLabs/FloorSet/blob/main/iccad2026contest/iccad2026_evaluate.py}{evaluator} detects overlap above $10^{-6}$ on both axes and permits $10^{-4}$ error in fixed values.
+The \href{https://github.com/IntelLabs/FloorSet/blob/main/iccad2026contest/iccad2026_evaluate.py}{evaluator} rejects overlaps above $10^{-6}$ on both axes. Free blocks need $|wh-a|/a\le1\%$ for target $a$. Fixed shapes retain sizes and preplaced blocks also retain coordinates (tolerance $10^{-4}$). Both skip area checks.
 
 \paragraph{Soft constraints.}
-Of $b$ blocks with boundary requests, $u$ miss at least one required edge (gap $\ge10^{-6}$). In contact group $G$, positive-length shared edges define $c_G$ connected components. Shape group (MIB) $H$ has $s_H$ distinct sizes after rounding to four decimals. The count and normalizer are
+Of $b$ blocks with wall requests, $u$ miss an edge (gap $\ge10^{-6}$). In group $G$, shared edges of positive length define $c_G$ components. Shape group (MIB) $H$ has $s_H$ sizes rounded to four decimals. Violations and normalizer are
 \begin{align*}
 V &= u+\sum_G(c_G-1)+\sum_H(s_H-1),\\
 M &= \max\!\left\{1,b+\sum_G(|G|-1)+\sum_H(|H|-1)\right\}.
 \end{align*}
 
 \paragraph{Metrics.}
-$L$ is weighted Manhattan wirelength between centers and pins. $A$ is box area. References are $L_0,A_0$. The \href{https://drive.google.com/file/d/1aWoA-xS7mGR_ycrD0yXgN3dvPuU7kDRM/view}{rules} time the full \texttt{solve} call ($t$ seconds) against the case median $m$ across teams.
+$L,A$ denote weighted Manhattan wirelength and box area, with references $L_0,A_0$. The \href{https://drive.google.com/file/d/1aWoA-xS7mGR_ycrD0yXgN3dvPuU7kDRM/view}{rules} compare full \texttt{solve} time $t$ with the median $m$ across teams on the same case.
 
 \newpage
 \paragraph{Scoring.} With $[z]_+=\max(0,z)$,
 \begin{align*}
- Q &=1+\tfrac12\bigl(\pos{L/L_0-1}+\pos{A/A_0-1}\bigr),\quad P=e^{2V/M},\\
+ Q_{\rm geo} &=1+\tfrac12\bigl(\pos{L/L_0-1}+\pos{A/A_0-1}\bigr),\quad P=e^{2V/M},\\
  R &=t/\max(0.01,m),\qquad T=\max\{0.7,\max(0.01,R)^{0.3}\}.
 \end{align*}
 Weight the product of quality, penalty and time per case.
 \[
  C_i=\begin{cases}
- \min(9.999999,Q_iP_iT_i),&\text{feasible},\\
+ \min(9.999999,Q_{{\rm geo},i}P_iT_i),&\text{feasible},\\
  10,&\text{otherwise}.
  \end{cases}
  \quad C=\frac{\sum_i e^{n_i/12}C_i}{\sum_i e^{n_i/12}} .
 \]
-Lower is better. Local cost $\cost$ fixes $T=1$. The contest floor for $T$ is 0.7. Section~\ref{sec:paired} works through case 57.
+Lower is better. Local cost $\cost$ fixes $T=1$. The contest floor for $T$ is 0.7. Section~\ref{sec:timing} illustrates $T$ on case 1.
 
 \section{Solver implementation}
 
@@ -75,7 +75,7 @@ A Transformer maps the constraint graph to rectangles. After legalization, geome
 \subsection{Input relation graph}
 
 \paragraph{Raw inputs.}
-\texttt{solve} takes block count $n$, areas $a_i$, block edges $(i,j,\omega)$, pin-to-block edges $(p,i,\omega)$, pin coordinates, constraints and geometry. Here $\omega$ is the wire weight. Fixed shapes supply $w,h$ and preplaced blocks supply $(x,y,w,h)$. Unknowns are $-1$.
+Inputs include $n$ areas, pin coordinates, weighted block edges $(i,j,\omega)$ and pin edges $(p,i,\omega)$, constraints and geometry. Fixed shapes give $w,h$, preplaced blocks give all four values and unknowns use $-1$.
 
 \paragraph{Nodes.}
 After reindexing $n_p$ valid pins, add a node per positive ID in each group column. With $n$ blocks, $g$ groups and one global node, $N=n+n_p+g+1$. Constraint row $(0,0,7,2,5)$ leaves size and position free, links the block to shape group 7 and contact group 2 and requests left and top edges ($5=1+4$).
@@ -116,7 +116,7 @@ The encoder predicts a log ratio $r$ per node. Compatible shapes share their gro
 \[
  (w,h)=\sqrt a\,(e^{r/2},e^{-r/2}),\qquad p=c-(w,h)/2 .
 \]
-Thus $wh=a$. Prescribed sizes and positions take precedence.
+Thus $wh=a$. Fixed geometry takes priority. The legalizer first matches compatible fixed sizes within each group, then splits the remaining blocks by intersecting area intervals.
 
 \paragraph{Loss.}
 We use reference labels and average over valid entries.
@@ -135,10 +135,10 @@ $\Delta_L,\Delta_A$ are the positive wire and area gaps in Section 2. $O$ is mea
 Gradients flow only through predictions, bypassing the legalizer.
 
 \paragraph{Training.}
-We use 56,000 layouts, batch size 128 and one 80\,GB A100. AdamW warms up to $2\times10^{-4}$ then follows cosine decay. Prediction uses mixed BF16 and geometry FP32. After three epochs at zero, $\lambda$ rises by 0.2 per epoch to 1 at epoch 8. Excluding 448 duplicates leaves 10,752 internal cases with epoch 10 loss 0.07112. Public results informed early choices but stayed out of training.
+We use 56,000 layouts, batch size 128 and one 80\,GB A100. AdamW warms up to $2\times10^{-4}$ then follows cosine decay. Prediction uses mixed BF16 and geometry FP32. After three epochs at zero, $\lambda$ rises by 0.2 per epoch to 1 at epoch 8. Excluding 448 duplicates leaves 10,752 internal cases with epoch 10 loss 0.07112. The official public validation set informed early choices but was excluded from training.
 
 \paragraph{Inference acceleration.}
-In \texttt{inference\_mode}, one FP32 pass serves all restarts. We project $E$ once to an $8\times N\times N$ bias for all 12 layers. Each uses one linear map for queries, keys and values, then PyTorch scaled dot-product attention. Decoding only blocks costs $nN$ scores per cross-attention head. We batch four 32-D dot products via \texttt{einsum} for directions and symmetrize a matrix product for contacts.
+One FP32 pass in \texttt{inference\_mode} serves all restarts. All 12 layers reuse one $8\times N\times N$ projection of $E$. Each projects queries, keys and values together for scaled dot-product attention. Only blocks query the decoder ($nN$ scores per head). We batch direction scores and symmetrize the contact matrix.
 
 \newpage
 \subsection{Geometric legalization}
@@ -149,7 +149,7 @@ We run L-BFGS-B on normalized centers, box size and log aspect ratios. Scaling a
  d_x=\tfrac{w_i+w_j}{2}-|c_{ix}-c_{jx}|,\qquad
  \Phi_{ij}=\mu\,\pos{\min(d_x,d_y)}^2 .
 \]
-Separation on either axis gives zero. With $d_x=0.02$, $d_y=0.05$ and $\mu=30$, the penalty is 0.012 and the gradient pushes horizontally. We smooth $|d|$ to $\sqrt{d^2+10^{-8}}$ for wires and penalize box area, overflow, wall gaps and group separation. Successive warm starts use $\mu=30,300,3000$ for up to 80, 120 and 140 iterations.
+Separation on either axis gives zero. We smooth $|d|$ to $\sqrt{d^2+10^{-8}}$ for wires and penalize box area, overflow, wall gaps and group separation. Successive warm starts use $\mu=30,300,3000$ for up to 80, 120 and 140 iterations.
 
 \paragraph{Ordering and contacts.}
 For each pair, take the largest signed gap allowed by wall constraints, e.g., $x_j-x_i-w_i$ for $i$ left of $j$. The direction head only aids training. With rectangle distance $d_{ij}^{\rm box}$, the contact score enters the tree weight
@@ -161,7 +161,7 @@ Prim's algorithm builds a minimum spanning tree before and after relaxation. Enf
 \paragraph{Sparse conic projection.}
 Clarabel~\cite{goulart2026clarabel} solves jointly for positions, sizes and box limits using a local quadratic wire model and a box expansion cost. If $i$ lies left of $j$, impose $x_i+w_i\le x_j$. A tree edge changes this to equality and requires vertical overlap of at least $0.2\%$ of the smaller current height to exclude corner contact.
 
-Each shared shape uses one pair of size variables. For numerical margin set the lower area limit to $\ell=0.99004\max_i a_i$ and the upper to $u=1.00996\min_i a_i$. With $\rho=\sqrt{w_0/h_0}$ from current sizes,
+Each shared shape has one size pair. Set $\ell=0.99004\max_i a_i$ and $u=1.00996\min_i a_i$ for numerical margin. With $\rho=\sqrt{w_0/h_0}$,
 \[
  \|(w-h,2\sqrt{\ell})\|_2\le w+h,\qquad
  w/\rho+\rho h\le 2\sqrt u .
@@ -169,19 +169,20 @@ Each shared shape uses one pair of size variables. For numerical margin set the 
 Squaring the first gives $wh\ge\ell$. Since $w/\rho+\rho h\ge2\sqrt{wh}$, the second ensures $wh\le u$ but may exclude large shape changes.
 
 \paragraph{Recovery.}
-We relax contacts, then walls if needed, retaining all hard constraints. A relaxed wall gap $d$ costs $2d+12d^2$. We rescale projected and scanline candidates, check feasibility and keep the lowest estimated cost.
-
+We relax contacts, then walls, preserving hard constraints. Wall gaps $d$ cost $2d+12d^2$. We rescale projected and scanline layouts and keep the feasible one with lowest proxy cost.
+\paragraph{Proxy objective.}
+With $L_0,A_0$ hidden, legalization scores candidates against $0.2973s\sum\omega$ and $\sum_i a_i$. We calibrated the wire factor and relaxation fill ratio (0.9715) on 200 training layouts. For refinement, two ridge models predict $\hat L,\hat A$ from 16 standardized features of the input and predicted layout, including wire weights and box area.
 \paragraph{Acceleration.}
-Numba caches cost and gradient kernels. Horizontal separation skips vertical checks. We call SciPy's L-BFGS-B kernel directly where supported. Topological sorting and bit sets remove edges implied by paths. If no feasible start exists, try two more in parallel. If cost exceeds 1.15 times our lower bound, try one.
+Numba caches gradient kernels. We call SciPy's L-BFGS-B kernel directly when supported. Bit sets remove transitive edges. Retry two starts in parallel on failure, or one if cost exceeds $1.15$ times the bound from unavoidable shape violations.
 
 \subsection{Geometric refinement}\label{sec:refine}
 
 \paragraph{Position refinement.}
-For missed walls or disconnected groups, we fix sizes and preplaced blocks, preserving separation and existing tree contacts. Each shift is limited to $0.04s$ per axis, with $s=\sqrt{\sum_i a_i}$. A quadratic program models wirelength by weighted squared distances and penalizes box growth, wall gaps and missing contacts. We allow up to four solves in $(4+0.5n)$ ms. We check both the raw solution and a version snapped to tree contacts. If neither improves the layout, we lower the gap penalty from 2 to 0.2, then to zero.
+For missed walls or disconnected groups, fix sizes and preplaced blocks and preserve separations and tree contacts. Limit shifts to $0.04s$ per axis. A quadratic program penalizes squared wire distances, box growth, wall gaps and missing contacts. Try up to four solves in $(4+0.5n)$ ms. Test each solution before and after snapping to tree contacts. On failure, lower the gap penalty from 2 to 0.2, then zero.
 
 \clearpage
 \paragraph{Joint refinement.}
-We vary positions, shared sizes and box limits, bounding center shifts by $0.015s$ per axis. We preserve satisfied walls and active tree contacts. The area bounds in Section 3.3 now use factors 0.990005 and 1.009995. For center gaps $d$ of uncertain sign, $z\ge\pm d$ models $|d|$. One Clarabel pass with a $2.8n$ ms budget targets excess wirelength and area. Using references $\hat L,\hat A$ estimated from inputs and predictions, we score each layout by
+We vary positions, shared sizes and box limits, bounding center shifts by $0.015s$ per axis. We preserve satisfied walls and active tree contacts. The area bounds in Section 3.3 now use factors 0.990005 and 1.009995. For center gaps $d$ of uncertain sign, $z\ge\pm d$ models $|d|$. One Clarabel pass with a $2.8n$ ms budget targets excess wirelength and area. We score each candidate by
 \[
  \hat C=\left[1+\tfrac12\bigl(\pos{L/\hat L-1}+\pos{A/\hat A-1}\bigr)\right]e^{2V/M}.
 \]

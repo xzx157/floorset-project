@@ -37,7 +37,7 @@ def time_figure():
 
 def formal():
     lines = [r'\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}',
-             r'\toprule',r'Initial prediction / order & $\cost$ & Clean & Solve (s) \\',r'\midrule']
+             r'\toprule',r'Start / order & $\cost$ & Zero soft violations & Solve (s) \\',r'\midrule']
     for key, name in [('laplacian','Laplacian / Q'), ('rule','Transformer / rule'),
                       ('v160',r'\textbf{Transformer / Q}')]:
         x = DATA['formal'][key]

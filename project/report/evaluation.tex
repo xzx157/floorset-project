@@ -1,10 +1,10 @@
 \section{Tests and results}
 
-Following the \href{https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2kXXJNW/view}{rules} and \href{\codebase/blob/main/project/GUIDE.md}{setup guide}, we froze \href{\codebase/blob/main/project/ml/initial_placement/SELECTED.json}{v160} and its \href{\codebase/releases/tag/v020-checkpoint}{weights}. We used one 80\,GB A100 and two CPU threads. Each setup ran three times in fresh processes with seed 20261011 and rotating order. We timed full \texttt{solve} calls and verified all scores by replay.
+Under the \href{https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2kXXJNW/view}{rules} and \href{\codebase/blob/main/project/GUIDE.md}{guide}, we retested \href{\codebase/blob/main/project/ml/initial_placement/SELECTED.json}{v160} with frozen \href{\codebase/releases/tag/v020-checkpoint}{weights} on Dec.\ 20 (one 80\,GB A100, two CPU threads, seed 20261011). We rotated variants over three runs in fresh processes and timed full \texttt{solve} calls. All 900 layouts were legal and rescored identically. Timed refinement can vary, so we separate the Dec.\ 16 release tests.
 
 \par\smallskip\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table,skip=4pt}
-\caption{Time per 100 cases (mean and sample SD). Clean counts violation-free layouts in 300 solves.}
+\caption{Time per 100 cases (mean and SD). Counts span 300.}
 \label{tab:main}
 \centering\small
 \input{main-table}
@@ -12,38 +12,36 @@ Following the \href{https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2k
 
 \subsection{Test 1. Value of learned initialization}
 
-The control uses Laplacian centers anchored by pins and preplaced blocks, square free shapes and zero pair scores. Replacing only this start with the Transformer raises clean solves from 42 to 229, cuts cost by \textbf{46.9\%} and saves \textbf{35.5\%} of total time (Table~\ref{tab:main}).
+The control uses a Laplacian solve anchored at pins and preplaced blocks, square free shapes and zero pair scores. Learned starts cut cost \textbf{46.9\%} and time \textbf{35.5\%}.
 
 \subsection{Test 2. Refinement and local search}\label{sec:paired}
 
-We replayed identical candidates per parent, allowing up to 12 trials in rule or $Q_k$ order.
+With only 12 trials, Q prioritizes high expected returns. We replayed the same moves on identical parents in Q and generation order.
 
 \par\smallskip\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table,skip=4pt}
-\caption{Paired replay over 300 solves with shared parents.}
+\caption{Violations over 300 replays, last rows paired.}
 \label{tab:paired}
 \centering\small
 \input{paired-table}
 \end{minipage}\par\smallskip
 
-Refinement cut cost 10.40\%, or 98.9\% of the drop from legalization through Q ranking (Table~\ref{tab:paired}). Group violations fell 80.95\%, while wall misses rose from 78 to 81. Q beat rule order by 0.000434, with three wins and 97 ties.
-
-On 125 internal cases the rule led, 1.193546 to 1.195367.
+Refinement cut cost 10.40\%, or 98.9\% of the drop from legalization through Q ranking (Table~\ref{tab:paired}). Group violations fell 80.95\%, while wall misses rose from 78 to 81. Rule and Q accepted 21 and 25 moves.
 
 \par\smallskip\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=figure}
 \centering
-\resizebox{.89\columnwidth}{!}{\input{exchange}}
-\caption{Case 57. Fixed-size block 59 moves left to touch 17 and 23. Block 12 changes shape and moves right.}
+\resizebox{.80\columnwidth}{!}{\input{exchange}}
+\caption{Case 57. Block 59 moves left to touch 17 and 23. Q succeeds on trial one, the rule on trial two. Cost falls from 1.052355 to 1.002768.}
 \Description{The same window before and after reconnecting contact group 2.}
 \label{fig:exchange}
 \end{minipage}\par\smallskip
 
-In Figure~\ref{fig:exchange}, Q succeeds on the first of 78 candidates and the rule on the second. With $M=25+12+3=40$, fixing the last violation cuts $P$ from $e^{2/40}$ to 1 and cost from 1.052355 to 1.002768.
+By mean cost over three replays per ID, Q won on cases 53, 57 and 86 and tied on 97 others. Case 86 alone supplied 77.8\% of the weighted gain. In full runs Q reduced local cost by 0.037\% and took 6.6\% longer. Three runs cannot isolate ranking overhead. On 125 internal cases the rule led 1.193546 to 1.195367. We found no consistent advantage for Q across sets.
 
 \subsection{Test 3. Component ablations}\label{sec:modules}
 
-With frozen weights, we tested eight single changes against the control on 100 public cases. All 900 layouts were legal before refinement. Table~\ref{tab:modules} uses $T=1$. Channel masks preserve node features and constraints.
+We froze weights. Table~\ref{tab:modules} compares costs before refinement at $T=1$ on 100 cases. All 900 layouts were legal.
 
 \clearpage\newcommand{\ablationtopic}[1]{\par\addvspace{.3\baselineskip}\noindent\textit{#1}\enspace}
 
@@ -71,16 +69,16 @@ Fixed-size scanline & 3.133746 & $+1.95473$ & 100/0/0 \\
 \end{minipage}\par
 
 \ablationtopic{Relation attention.}
-We zeroed one channel of $E$ at a time. Masking wire weights raised cost by 24.4\%. Masking membership helped 55 cases but raised weighted cost by 0.03323. The largest 20 cases contributed 0.03151, or 95\% of that rise.
+Masking wire weights raised cost 24.4\%. Masking membership helped 55 cases, yet the largest 20 accounted for 95\% of the weighted increase.
 
 \ablationtopic{Contact trees.}
-Both trees used distances only, omitting $S_{ij}$. Case 99 (1.1431 to 1.0450) drove 76\% of the drop. Groups helped attention, but scores did not reliably improve tree selection.
+Omitting $S_{ij}$ in both trees cut cost by 0.01030, with 76\% from case 99. Scores did not reliably help edge selection.
 
 \ablationtopic{Penalties and projection.}
-With a 340-step cap per start, raising $\mu$ in three stages beat a fixed 3000 on 90 cases. Compared with fixed-size scanline repair, joint sizing and placement with Clarabel cut wall violations from 1,821 to 26 and cost by 62.4\%.
+At 340 steps per start, rising penalties beat one pass on 90 cases. Against fixed-size scanline repair, joint projection cut wall misses from 1,821 to 26 and cost by 62.4\%.
 
 \ablationtopic{Layout representation.}
-On 300 parents (Table~\ref{tab:paired}), we fixed rule order, acceptance and the 12-probe cap. Adding ECBL empty rooms to occupied slots raised accepted edits from 16 to 21 and cut cost from 1.055493 to 1.055436. Vertical whitespace strips accepted 25 edits (1.054911), beating ECBL only on cases 74 and 86.
+v160 reuses ECBL rooms so Q can fill gaps. After freezing v160, we replayed 300 parents with rule order and 12 trials. We saw 16 accepted moves for block slots (1.055493), 21 for ECBL (1.055436) and 25 for vertical strips (1.054911). Strips won only on IDs 74 and 86 and remain untested with Q.
 
 \subsection{Test 4. Runtime by stage}
 
@@ -94,35 +92,33 @@ On 300 parents (Table~\ref{tab:paired}), we fixed rule order, acceptance and the
 \label{fig:time}
 \end{minipage}\par\smallskip
 
-With CUDA synchronization, input and legalization took 10.14\,s of 17.25\,s, refinement 5.62 (32.6\%), prediction 0.98 and other work 0.50. See Table~\ref{tab:main} for full runs. On the largest 20 cases (81.13\% of weight, Figure~\ref{fig:time}), refinement cut cost from 1.181722 to 1.051502. Case 86 accounted for 77.8\% of the paired gain from Q ranking.
+Of 17.25\,s per diagnostic run, input and legalization took 10.14\,s, refinement 5.62 (32.6\%) and prediction 0.98. CUDA synchronization affects budgets. The largest 20 cases carry 81.13\% of the weight.
 
 \subsection{Time factor and estimated cost}\label{sec:timing}
 
 \par\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table,skip=3pt}
-\caption{Weighted means for v160 by timing baseline.}
+\caption{Weighted means for the same public v160 runs.}
 \label{tab:terms}
 \centering\small\renewcommand{\arraystretch}{.94}
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-Baseline & Penalty $P$ & Quality $Q$ & Time factor $T$ & Cost $\downarrow$ \\
+Scenario & Penalty $P$ & $Q_{\rm geo}$ & Time $T$ & Cost $\downarrow$ \\
 \midrule
 Alpha & 1.015193 & 1.038588 & 0.700000 & 0.738322 \\
-Final estimate & 1.015193 & 1.038588 & 0.702725 & 0.741502 \\
+Beta by ID & 1.015193 & 1.038588 & 0.700003 & 0.738325 \\
+Scaled time & 1.015193 & 1.038588 & 0.702725 & 0.741502 \\
 \bottomrule
 \end{tabular*}
 \end{minipage}\par
 
-Table~\ref{tab:terms} holds layouts and runtimes $t$ fixed, so $P,Q$ stay the same. Only the median $m$ changes in $T=\max\{0.7,(t/m)^{0.3}\}$.
+Table~\ref{tab:terms} varies only $m$. Weight case products $P Q_{\rm geo}T$ by $e^{n/12}$ and average across runs.
 
-\noindent\textbf{Alpha.} Published case medians give a reproducible baseline.
-\par\noindent\textbf{Final estimate.} Final medians are unknown. To model faster rivals, we scale each Alpha median by $25.17/96.4283\approx26.1\%$, the ratio of the fastest totals in the final top three and \href{https://drive.google.com/file/d/1hwEo9sdY3OsBE3KDHEzCHmew5wRCXhXJ/view}{Alpha top five}~\cite{contest2026}.
-\newpage
+\noindent\textbf{Alpha and Beta.} \href{https://drive.google.com/file/d/1bo0VBOLZ0yrW8OIKv3vT6gaf3bIb_aZD/view}{Alpha medians} cover the same public cases. \href{https://drive.google.com/file/d/19BvzEwQ_6yZMEiQ7SaUfJht5MqP16PH6/view}{Beta} used different hidden designs. We borrow \href{https://drive.google.com/file/d/1NqbQLFai8jJ_l17AMDvEUdNmI1NJ7tpQ/view}{Beta medians} by ID only to probe sensitivity.
+\par\noindent\textbf{Scaled time.} Multiply Alpha medians by $25.17/96.4283\approx26.1\%$, the ratio of fastest total times among the three finalists and the \href{https://drive.google.com/file/d/1hwEo9sdY3OsBE3KDHEzCHmew5wRCXhXJ/view}{Alpha top five}~\cite{contest2026}. This ratio need not track per-case medians.
 
-A smaller $m$ raises $t/m$. In run one, case 1 took 0.3647\,s. Reducing $m$ from 1.629 to 0.4252\,s raised $T$ from 0.7000 to 0.9550. Case 57 took 0.2173\,s. With $m$ down from 4.943 to 1.2902\,s, $t/m=0.1684$. Since $0.1684^{0.3}\approx0.586$, $T$ stayed at 0.7. Only wirelength exceeded its target, giving $1\times(1+0.005535/2)\times0.7\approx0.701937$.
-
-We average $P_iQ_iT_i$ with weights $e^{n_i/12}$, then average across runs. Multiplying column means gives a different result. Scaling left 273 of 300 solves at the floor. The other 27 raised cost by 0.00318.
+In run one, case 1 took 0.3647\,s. Scaling $m$ from 1.629 to 0.4252\,s raised $T$ from 0.7000 to 0.9550. Floor counts were 300, 297 and 273. Scaling favored rule order (0.740433).
 
 \subsection{Official baseline and contest finalists}
 
@@ -159,13 +155,13 @@ Rank & Team & Cost $\downarrow$ & Time (s)\\
 2 & Yuan Ze University & 0.7530 & 25.17\\
 3 & NYCU & 0.7573 & 31.07\\
 \midrule
-Est. & \textbf{Our solver (v160)} & \textbf{0.741502} & \textbf{18.25}\\
+Public & v160 (scaled time) & 0.741502 & 18.25\\
 \bottomrule
 \end{tabular*}
 \end{minipage}\par
 
 \section{Project summary}
 
-We combined Transformer placement, legalization, geometric refinement and local search. All public layouts were legal. Cost and runtime fell relative to the analytic start.
+We combined constraint-aware placement with geometric repair and local search. All 300 public solves were legal. Learned starts saved time and refinement drove most of the gain after legalization.
 
-Local cost was \textbf{1.054746}. Our estimate of \textbf{0.741502} ranks \textbf{first} in Table~\ref{tab:finals}. Different test sets preclude an official rank.
+\input{outcome}Different tests, unknown time medians and potential selection bias from early public results preclude a rank claim.

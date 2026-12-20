@@ -1,10 +1,10 @@
 \renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-初值与动作排序 & $\cost$ & 零违反 & 用时（秒） \\
+初值与排序 & $\cost$ & 零软违反次数 & 用时（秒） \\
 \midrule
-解析初值 + Q 排序 & 1.986765 & 42 & $28.31\pm0.12$ \\
+解析初值 + Q & 1.986765 & 42 & $28.31\pm0.12$ \\
 Transformer + 规则 & 1.055140 & 228 & $17.12\pm2.29$ \\
-\textbf{Transformer + Q 排序} & 1.054746 & 229 & $18.25\pm0.42$ \\
+\textbf{Transformer + Q} & 1.054746 & 229 & $18.25\pm0.42$ \\
 \bottomrule
 \end{tabular*}

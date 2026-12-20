@@ -1,10 +1,14 @@
 # The FloorSet Challenge 课程项目报告
 
-本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。徐子翔负责 Transformer、训练、合法化与验收。郦查德负责几何投影、局部搜索与动作排序。
+本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、[实验数据与复算入口](https://github.com/xzx157/floorset-project/tree/a0d4d1d15105d64e199789e1908084b31b836a0c/project/model_test/report_a100) 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。徐子翔负责 Transformer、训练、合法化与验收。郦查德负责几何投影、局部搜索与动作排序。
 
-**课程提交版 v8**　[中英文最终版 PDF 与 LaTeX 源码包](output/FloorSet-v8-Final.zip) · [中文 PDF](output/pdf/FloorSet-zh-v8-roles.pdf) · [English PDF](output/pdf/FloorSet-v8.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
+**课程提交版 v8**　[中英文 PDF、LaTeX 源码与复算包](output/FloorSet-v8-Final.zip) · [中文 PDF](output/pdf/FloorSet-zh-v8-roles.pdf) · [English PDF](output/pdf/FloorSet-v8.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
 
 两版均为 ACM 双栏四页，含图表与参考文献。第 1 页从项目目标、评分讲到约束转图，页底的图 1 横跨两栏，展示完整求解流程。第 2 页左栏讲解 Transformer 的输入输出、损失函数和推理加速，右栏介绍几何合法化与计算加速，并从固定尺寸的位置精修讲起。第 3 页左栏继续介绍联合精修、接触修复、验收回退，再讲解 ECBL 局部搜索、拟合 Q 迭代与输出，右栏给出初值与排序实验，并介绍独立消融的设置。第 4 页给出消融结果与分析、计时和计分、官方基线、决赛成绩对照、项目总结与参考文献。其他 PDF 留作历史对照。六页版对应的源码保存在提交 `74af7e3`。
+
+**成绩批次**　[12 月 16 日发布记录](../model_test/README.md)的三轮均值为 1.055323、16.003 秒、缩放估分 0.739213。本报告使用 [12 月 20 日复测](../model_test/report_a100/README.md)的 1.054746、18.251 秒、缩放估分 0.741502。两次均使用同一入口和权重，墙钟预算可能改变精修路径。可在仓库根目录或解压后的 `report01/` 目录运行 `python -B project/model_test/report_a100/verify_report.py`，核对主要结果。
+
+**方法来源**　[Amini 等（KDD 2022）](https://doi.org/10.1145/3534678.3539220)让策略选择角块列表中的模块与位置。本项目在连续空间先预测矩形，把连线与分组关系引入注意力，联合处理共享形状和接触树，再对遗留的软违反做有限步动作排序。ECBL、Clarabel 和拟合 Q 迭代分别引用已有的表示、求解器和学习算法。
 
 ## 第 3 节与实现文件
 
@@ -25,6 +29,8 @@
 - **方向与接触。** [投影函数](../ml/initial_placement/experiments/versions/v158_sparse_projection/projection.py)传入方向分数时启用了 `alternative=True`。[分离方向选择](../ml/initial_placement/experiments/versions/v020_refined_reference/kernels.py)在该分支依据几何间距与当前贴边限制确定相对位置。方向头在训练中提供辅助监督。[接触树](../ml/initial_placement/experiments/versions/v053_compiled_contacts/kernels.py)则显式使用接触分数计算边权。
 - **加速与恢复。** [直接调用 L-BFGS-B](../ml/initial_placement/experiments/versions/v126_direct_lbfgsb/driver.py)减少迭代时的包装开销。[分离图约简](../ml/initial_placement/experiments/versions/v052_compiled_geometry/kernels.py)用位集查找可以省去的不等式。放松贴边时，[边距惩罚](../ml/initial_placement/experiments/versions/v159_boundary_slack/my_optimizer.py)给投影目标加入线性项。[求解配置](../ml/initial_placement/experiments/versions/v159_boundary_slack/CONFIG.json)记录各轮迭代上限、精修预算和重试阈值。
 
+**代理目标**　真实参考值仅供评分使用。[校准参数](../ml/initial_placement/experiments/versions/v020_refined_reference/PROXY_CALIBRATION.json)来自 200 个训练布局。合法化按线权和、面积平方根与线距系数的乘积估计参考线长。[候选打分](../ml/initial_placement/experiments/versions/v020_refined_reference/kernels.py)的面积分母是目标面积总和，连续优化另使用校准填充率。精修用[两组岭回归系数](../ml/initial_placement/experiments/versions/v020_refined_reference/proxy.py)从 16 个标准化特征预测线长和面积的归一化对数，再截断、取指数并恢复原尺度。
+
 ### 第 3.4 节的几何精修
 
 图 1 将合法化与精修分别画出。合法化先保证矩形满足硬约束，精修继续减少线长、外框面积和软约束违反。精修不改变求解器权重，使用当前布局、题目输入和网络给出的矩形。各项时间预算来自[实际配置](../ml/initial_placement/experiments/versions/v159_boundary_slack/CONFIG.json)。
@@ -43,6 +49,8 @@
 3. [训练记录](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/TRAINING.json)中发布模型为 `larger12`。432 个训练初值产生 77 组非空候选，5,388 次独立试放中 201 次通过，其中插入 160 次、交换 21 次、切分 20 次。训练时每个动作均在原父布局上实测，推理时最多试 12 次。
 4. [动作价值拟合](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/policy.py)从剩余一次的 $Q_1$ 拟合至 $Q_{12}$。验收成功的即时奖励为 $100(1-B)$，失败为 $-0.01$。当失败后仍可试探时，后续价值取剩余动作的最大预测值，下界为剩余 $k-1$ 步全部失败的折扣回报，上界为训练集最大收益。折扣系数为 0.9，岭回归系数为 5，常数项不受惩罚。推理时删除失败动作会改变候选数量和其他动作的平均特征，因此需要重新打分。
 
+**排序收益**　每个父布局最多试 12 次，Q 排序希望先试高回报动作。三轮按题平均后，仅第 53、57、86 题优于规则，其中第 86 题贡献加权差的 77.8%。独立完整求解时，本地代价低 0.037%，用时长 6.61%。三轮无法分离排序本身的耗时。内部验证的 125 题中规则略优，尚无稳定的泛化优势。
+
 ### 训练与运行记录
 
 - **训练初始布局网络。** [train_transformer.py](../ml/initial_placement/train_transformer.py) 用 AdamW 更新参数，学习率预热后按余弦衰减，权重衰减为 0.01，梯度范数上限为 1。前三轮只拟合参考矩形，之后逐轮引入几何项。每次内部验证都固定几何损失权重为 1，以便跨轮比较。[第 10 轮权重](../ml/initial_placement/experiments/versions/v020_refined_reference/CHECKPOINT.md)的去重内部验证损失为 0.07112。该值只用于核查训练结果，官方本地代价需另行运行评测器计算。[数据使用记录](../docs/DATA_PROTOCOL.md)说明内部验证集如何去重。官方公开验证集未用于模型训练，早期方案选择曾参考公开结果。
@@ -53,7 +61,7 @@
 
 ## 赛题与分数从哪里核对
 
-第 2 节说明约束与评分。第 4.1、4.2 节分别讨论初值以及几何精修与动作排序。第 4.3 节对照八项单独改动及三种布局表示。第 4.4 节分析耗时，第 4.5 节比较两种时间基准下的代价，第 4.6 节对比官方算法基线和决赛前三名。表 1 至表 3 按官方本地口径计分，表 4 列出 Alpha 基准和决赛估算下的软约束罚因子、布局质量、时间因子与含时代价。计分公式中的 $Q$ 表示布局质量，实验表中的“Q 排序”指第二阶段的动作价值模型。
+第 2 节说明约束与评分。第 4.1、4.2 节分别讨论初值以及几何精修与动作排序。第 4.3 节对照八项单独改动及三种布局表示。第 4.4 节分析耗时，第 4.5 节比较三种时间情景下的代价，第 4.6 节对比官方算法基线和决赛前三名。表 1 至表 3 按官方本地口径计分，表 4 列出 Alpha、Beta 同编号与缩放时间情景下的软约束罚因子、布局质量、时间因子与含时代价。计分公式中的 $Q_{\mathrm{geo}}$ 表示布局质量，实验表中的“Q 排序”指第二阶段的动作价值模型。
 
 | 要核对的内容 | 原始依据 |
 |---|---|
@@ -61,46 +69,50 @@
 | 求解器可见的信息 | [优化器模板](../../iccad2026contest/optimizer_template.py)和[评测器的调用代码](../../iccad2026contest/iccad2026_evaluate.py#L852-L890)。训练标签 `fp_sol` 按宽、高、横坐标、纵坐标排列。返回值按横坐标、纵坐标、宽、高排列 |
 | 可行性、违反计数、参考值与加权 | [检查与计分函数](../../iccad2026contest/iccad2026_evaluate.py#L153-L608)、[参考值提取](../../iccad2026contest/iccad2026_evaluate.py#L808-L835)和[本地计时处理](../../iccad2026contest/iccad2026_evaluate.py#L925-L945) |
 | 计时范围与比赛运行要求 | [官方问答](https://drive.google.com/file/d/1aWoA-xS7mGR_ycrD0yXgN3dvPuU7kDRM/view)第 3、5、6、13–16、19、22、28 问和[提交指南](https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2kXXJNW/view)。比赛机器的 CUDA 版本按第 22 问更正为 13.0。报告第 4 节另列课程复测环境 |
-| 时间参照 | [逐题 Alpha 中位数](../docs/official/alpha_median_runtimes.csv)、[Alpha 前五名](https://drive.google.com/file/d/1hwEo9sdY3OsBE3KDHEzCHmew5wRCXhXJ/view)、[官方结果幻灯片](https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit)第 17–19 页、[情景计算脚本](../model_test/timing_reference/score_scenarios.py) |
+| 时间参照 | [逐题 Alpha 中位数](../docs/official/alpha_median_runtimes.csv)、[Beta 时间表](../model_test/report_a100/evidence/beta_medians.csv)、[Alpha 前五名](https://drive.google.com/file/d/1hwEo9sdY3OsBE3KDHEzCHmew5wRCXhXJ/view)、[官方结果幻灯片](https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit)第 17–19 页、[情景计算脚本](../model_test/timing_reference/score_scenarios.py) |
 
 ### 如何阅读第 4.3 节
 
 表 3 的各项改动单独运行，增量均相对于同一模型在合法化后的本地代价 1.179017。正值表示改动使代价升高。升、降、平按 100 道题逐题统计。屏蔽组与成员关系后，最大 20 题贡献的加权增量为 0.03151，约占总增量 0.03323 的 95%。布局表示的比较取自表 2 的 300 个父布局，保持相同的排序、试探上限和验收逻辑。详见[实验方法与局限](../model_test/report_a100/README.md)、[逐题代价和动作数](../model_test/report_a100/evidence/modules.csv)及[复算脚本](../model_test/report_a100/module_scores.py)。
 
-### 表 4 的两种时间基准
+v160 已在引入竖切消融前冻结。基础交换与追加搜索共享同一套 ECBL 房间，可以复用未改变的父布局分区。竖切空白在规则下仅第 74 和 86 题更好，另 98 题持平。未实测竖切与 Q 的组合。
 
-表 4 使用同一批 A100 实测记录，布局和求解时间 $t$ 均固定，只有逐题参考中位用时 $m$ 不同。本批参考时间均大于 0.01 秒，按第 2 节公式可写成 $T=\max\{0.7,(t/m)^{0.3}\}$。表 1 的本地代价固定 $T=1$，不参与这两种含时估算。
+### 表 4 的三种时间情景
 
-| 时间基准 | 软约束罚因子 P | 质量 Q | 时间因子 T | Cost ↓ |
+表 4 使用同一批 A100 实测记录，布局和求解时间 $t$ 均固定，只有逐题参考中位用时 $m$ 不同。本批参考时间均大于 0.01 秒，按第 2 节公式可写成 $T=\max\{0.7,(t/m)^{0.3}\}$。表 1 的本地代价固定 $T=1$，不参与这三种含时估算。
+
+| 时间基准 | 软约束罚因子 P | 质量 Q_geo | 时间因子 T | Cost ↓ |
 |---|---:|---:|---:|---:|
 | Alpha 基准 | 1.015193 | 1.038588 | 0.700000 | 0.738322 |
-| 决赛估算 | 1.015193 | 1.038588 | 0.702725 | 0.741502 |
+| Beta 同编号 | 1.015193 | 1.038588 | 0.700003 | 0.738325 |
+| 缩放时间 | 1.015193 | 1.038588 | 0.702725 | 0.741502 |
 
 - **Alpha 基准**采用[官方公布的逐题中位用时](../docs/official/alpha_median_runtimes.csv)，便于复算已知基准下的表现。
-- **决赛估算**用于考察对手提速后的表现。决赛逐题中位用时未知。决赛前三名中的最短总用时为 25.17 秒，Alpha 前五名中为 96.4282608 秒。假设每题的参考时间均缩至 Alpha 的 $25.17/96.4282608\approx26.1\%$，实际求解时间保持不变。
+- **Beta 同编号**借用[官方 Beta 逐题中位数](https://drive.google.com/file/d/1NqbQLFai8jJ_l17AMDvEUdNmI1NJ7tpQ/view)，按编号 0–99 对齐。297 次达到下限。[官方说明](https://drive.google.com/file/d/19BvzEwQ_6yZMEiQ7SaUfJht5MqP16PH6/view)确认 Beta 使用另外的隐藏设计，因此该行只反映分母变化的影响。
+- **缩放时间**用于考察对手提速后的表现。决赛逐题中位用时未知。决赛前三名中的最短总用时为 25.17 秒，Alpha 前五名中为 96.4282608 秒。假设每题的参考时间均缩至 Alpha 的 $25.17/96.4282608\approx26.1\%$，实际求解时间保持不变。该比值只取自两个公布子集的最快总用时，无法验证各题中位数是否同比变化。
 
 首轮第 1 题用时 0.364661 秒，参考中位用时从 1.629 秒缩至 0.425207 秒。用时比从 0.2239 升至 0.8576，时间因子从 0.7000 升至 0.9550。第 57 题在两种基准下都达到了时间因子下限。
 
 ### 第 57 题复算
 
-按从零开始的编号取 `test_id=57`，对应 78 个模块。第 4.2 和 4.5 节分别采用两次独立运行的结果。
+按从零开始的编号取 `test_id=57`，对应 78 个模块。以下补充例子区分诊断回放和正式计时，正文第 4.5 节只列第 1 题。
 
 1. [配对诊断记录](../model_test/report_a100/evidence/paired.csv)的 `repeat=1` 记录了修复前后的状态。输入中有 25 个贴边要求，接触组和同形组的最大违反数分别为 12 和 3，故 $M=40$。父布局有一个接触组违反，$P=\exp(2/40)$。修复后 $P=1$。几何位置也随动作改变，因此前后的 $Q$ 各自计算。
 2. [完整计时记录](../model_test/report_a100/evidence/public.csv)的 `repeat=1, variant=v160` 给出线长正差距 0.0055350056、面积正差距 0 和零软违反。本地代价为 1.0027675028。该次完整求解用时 0.21731114 秒。按缩放情景，中位时间取 $4.943\times25.17/96.4282608\approx1.290237$ 秒。用时比为 $0.21731114/1.290237\approx0.1684$，其 0.3 次方约为 0.586，低于 0.7。取下限 $T=0.7$ 后，含时代价为 $1.0027675028\times0.7\approx0.701937$。两次运行分别用来解释几何修复和计时，诊断插桩的用时未混入表 1 或表 4。
 
-每轮都先算各题代价，再以 $\exp(n/12)$ 为权重求加权平均，最后对三轮取均值。评测器对参考线长和面积的相对差距采用 $(x-x_0)/\max(x_0,10^{-6})$，报告按本批数据的正参考值写成等价形式。数值实现中以 $M=\max(1,N_{\rm soft})$ 防止除零，报告中的 $M$ 仅用于软约束归一化，硬约束违反的代价单列为 10。隐藏测试的逐题用时和布局均未取得，两个含时情景只能用于比较时间假设对同一组公开结果的影响。
+每轮都先算各题代价，再以 $\exp(n/12)$ 为权重求加权平均，最后对三轮取均值。评测器对参考线长和面积的相对差距采用 $(x-x_0)/\max(x_0,10^{-6})$，报告按本批数据的正参考值写成等价形式。数值实现中以 $M=\max(1,N_{\rm soft})$ 防止除零，报告中的 $M$ 仅用于软约束归一化，硬约束违反的代价单列为 10。隐藏测试的逐题用时和布局均未取得，三种含时情景只能用于比较时间假设对同一组公开结果的影响。
 
-用原始 Alpha 中位用时计算，v160 的 300 次求解均达到时间因子下限，含时估分为 0.738322。按上述比例缩放后，273 次仍达到下限，其余 27 次使估分升至 0.741502。规则排序用时更短，缩放后的估分为 0.740433。Cost 先逐题计算 $P_iQ_iT_i$，再做规模加权和跨轮平均。直接将表 4 的三个因子均值相乘会得到不同的结果。详见[时间分析脚本](../model_test/timing_reference/score_scenarios.py)和[三轮测量记录](../model_test/report_a100/evidence/public.csv)。
+用原始 Alpha 中位用时计算，v160 的 300 次求解均达到时间因子下限，含时估分为 0.738322。按上述比例缩放后，273 次仍达到下限，其余 27 次使估分升至 0.741502。规则排序用时更短，缩放后的估分为 0.740433。Cost 先逐题计算 $P_iQ_{\mathrm{geo},i}T_i$，再做规模加权和跨轮平均。直接将表 4 的三个因子均值相乘会得到不同的结果。详见[时间分析脚本](../model_test/timing_reference/score_scenarios.py)和[三轮测量记录](../model_test/report_a100/evidence/public.csv)。
 
 ### 如何阅读第 4.6 节
 
-表 5 只展示预先选定的第 0、49、99 题。官方 B* 树模拟退火与 v160 各独立实测一次，代价都固定 $T=1$，时间单列。决赛前三名的分数与时间来自[官方 Presentation](https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit) 的获奖页，对应 PDF 第 17–19 页，按[官网获奖名单](https://www.iccad-contest.org/2026/Winners.html)核对队伍。冠军台湾大学（NTU）得分最低，亚军元智大学在前三名中总时间最短，第三名为阳明交通大学（NYCU）。获奖队使用 100 道隐藏题，成绩已经计入逐题相对用时。表 6 将官方成绩与 v160 的公开验证估算放在一起。只按数值排序，主情景的 0.741502 在四组数值中为第 1 位。公开验证和隐藏测试的题目与时间基准不同，无法据此确定实际比赛名次。
+表 5 只展示预先选定的第 0、49、99 题。官方 B* 树模拟退火与 v160 各独立实测一次，代价都固定 $T=1$，时间单列。决赛前三名的分数与时间来自[官方 Presentation](https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit) 的获奖页，对应 PDF 第 17–19 页，按[官网获奖名单](https://www.iccad-contest.org/2026/Winners.html)核对队伍。冠军台湾大学（NTU）得分最低，亚军元智大学在前三名中总时间最短，第三名为阳明交通大学（NYCU）。获奖队使用 100 道隐藏题，成绩已经计入逐题相对用时。表 6 将官方成绩与 v160 的公开验证估算放在一起。缩放估分低于三队公布的分数，但题集和计时基准不同，且早期方案选择参考过公开集，可能引入选择偏差。实际排名仍需官方评测确认。
 
 [官方模板](../../iccad2026contest/optimizer_template.py)的独立测试沿用主实验的样例顺序、线程和种子，保留不可行布局。计分参照 $L_0,A_0$ 来自每题的参考指标。若没有任何违反且用时等于该题中位数，达到两项参考指标即可得 1 分。这是公式的参照点，模板实际表现见[逐题记录](../model_test/report_a100/evidence/bstar.json)和[复测说明](../model_test/report_a100/README.md)。
 
 ## 文件介绍
 
-[output/FloorSet-v8-Final.zip](output/FloorSet-v8-Final.zip) 收录最终版 `zh/FloorSet-v8-zh.pdf` 和 `en/FloorSet-v8-en.pdf`。两份报告的源码分别位于 `zh/tex/` 和 `en/tex/`，各自包含 `main.tex`、图表与正文子文件和 `references.bib`，可独立编译。
+[output/FloorSet-v8-Final.zip](output/FloorSet-v8-Final.zip) 收录最终版 `zh/FloorSet-v8-zh.pdf` 和 `en/FloorSet-v8-en.pdf`。两份报告的源码分别位于 `zh/tex/` 和 `en/tex/`，各自包含 `main.tex`、图表与正文子文件和 `references.bib`，可独立编译。另附离线复算目录 `report01/`。`report01/README.md` 列明逐题数据、配置、校验脚本和官方模板的用途。
 
 ### 中文版
 
@@ -147,7 +159,7 @@
 | `output/FloorSet-v8-LaTeX.zip` | 英文 v8 源码包，包含所有编译所需的 tex 和 bib 文件 |
 | `output/FloorSet-LaTeX.zip` | 英文源码包的无版本号副本 |
 | [main.tex](main.tex) | 英文四页版入口，包含课程任务、团队工作、计分规则与实现过程 |
-| [outcome.tex](outcome.tex) | 首页的最终验收结果 |
+| [outcome.tex](outcome.tex) | 第 5 节的本地分数与缩放情景对照 |
 | [pipeline.tex](pipeline.tex) | 包含几何精修的六步求解流程图 |
 | [evaluation.tex](evaluation.tex) | 测试设置、初值、几何精修与排序、独立消融、阶段计时、含时估算、基线与决赛对照、项目总结 |
 | [exchange.tex](exchange.tex) | 诊断第一轮第 57 题的同尺度局部图，平移与裁剪后保留三位小数 |
