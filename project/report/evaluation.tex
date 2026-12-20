@@ -48,24 +48,25 @@ The 25 boundary requests plus at most 12 contact and three MIB violations give $
 In the first independent timed run the area gap was zero after clipping and wirelength exceeded its reference by $0.5535\%$. Thus $Q=1+0.005535/2\approx1.002768$, also the local cost since $P=T=1$. With $t=0.2173$\,s and the scaled median of 1.2902\,s defined below, $R\approx0.168$ gives $T=0.7$. The estimated cost is $1.0027675\times0.7\approx0.701937$. This design carries $0.242\%$ of the total weight.
 
 \subsection{Test 3. Where does runtime go?}
-We synchronized CUDA before and after prediction. We subtracted that interval from the first stage to obtain input handling, decoding and legalization time. Later intervals cover geometry refinement, the base room search and the optional Q probes. Diagnostic timing stops before replay and logging. Synchronization can change the wall-clock budgets, so Table~\ref{tab:main} uses the uninstrumented processes.
+We isolated prediction with CUDA synchronization, excluding replay and logging. Synchronization affects search budgets, so Table~\ref{tab:main} uses uninstrumented runs.
 
 \begin{figure}[t]
 \centering
 \input{timing}
-\caption{Average time per size range in the diagnostic runs. Each row covers 20 original designs. The right column gives the fraction of the final score weight carried by that range.}
+\caption{Mean diagnostic time and weight per 20 designs.}
 \Description{Stacked bars separate prediction, legalization, refinement and remaining search and interface time by block count.}
 \label{fig:time}
 \end{figure}
 
-\paragraph{Time breakdown.} The diagnostic runs averaged 17.25\,s per set. The forward pass used 0.98\,s (5.7\%). Input processing and legalization took 10.14\,s (58.8\%) and refinement took 5.62\,s (32.6\%). Room search used 0.43\,s in total. Other tasks took 0.07\,s. The first two designs account for about 0.43\,s of the forward time. Fixed input order puts this startup overhead in the smallest size range.
+\paragraph{Time breakdown.}
+Of 17.25\,s per diagnostic run, input and legalization took 10.14\,s (58.8\%), refinement 5.62\,s (32.6\%), prediction 0.98\,s (5.7\%), room search 0.43\,s and other work 0.07\,s.
 
-The 20 largest designs carry 81.13\% of the total weight (Figure~\ref{fig:time}). For these designs the score fell from 1.181722 to 1.051502 during geometry refinement. The learned search accepted just one more edit across the 60 large-design runs. Even so, a single design in this range, case 86 with 107 blocks, accounted for 77.8\% of the entire weighted advantage of Q over the rule in the paired test. The much smaller case 57 in Figure~\ref{fig:exchange} accounted for less than 0.1\% of that advantage.
+The 20 largest designs carry 81.13\% of total weight (Figure~\ref{fig:time}). Refinement cut their cost from 1.181722 to 1.051502. Q accepted only one extra edit across those 60 runs. Yet case 86 (107 blocks) contributed 77.8\% of the paired advantage of Q over the rule. Case 57 contributed less than 0.1\%.
 
-\balance
 \subsection{How timing changes the result}
-\begin{table}[!ht]
-\caption{Score breakdown for v160. Factors and costs are weighted means over public cases, averaged across three full runs. Timing scenarios use the same measured solve times.}
+\par\noindent\begin{minipage}{\columnwidth}
+\captionsetup{type=table}
+\caption{Weighted means for v160 across three runs.}
 \label{tab:terms}
 \centering\small
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lr@{}}
@@ -83,16 +84,47 @@ Time factor $T$ with scaled medians & 0.702725 \\
 Estimated cost with scaled medians & 0.741502 \\
 \bottomrule
 \end{tabular*}
-\end{table}
+\end{minipage}\par\smallskip
 
-The contest ranks teams on different, hidden designs. We used the public Alpha medians as one scenario in Table~\ref{tab:terms}. For the second we scaled every median by $25.17/96.4283$, the ratio of the fastest reported totals among the final top three and the Alpha top five~\cite{contest2026}. We multiplied the factors within each case before weighting. Under this assumption, v160 scores 0.741502 and the rule scores 0.740433. Timing thus reverses the small advantage of v160 on layout quality. The rule runtime had a standard deviation of 2.29\,s. Three runs cannot establish a consistent speed advantage. Neither scenario is an official leaderboard score.
+Table~\ref{tab:terms} uses Alpha medians, then scales each by $25.17/96.4283$ ($26.1\%$), the ratio of the fastest totals among the final top three and Alpha top five~\cite{contest2026}. We multiply factors per case before weighting. With scaling, the rule scores 0.740433 versus 0.741502 for v160, reversing their local order. The rule's 2.29\,s sample SD limits confidence in this lead.
+
+With 273/300 solves at the time floor, faster execution alone could cut v160's estimate by at most 0.00318.
+
+\subsection{Official baseline and contest finalists}
+
+\paragraph{Matched cases.}
+We ran the unmodified \href{https://github.com/IntelLabs/FloorSet/blob/main/iccad2026contest/optimizer_template.py}{B$^*$-tree template} on the same host and inputs as the v160 interface check. Its CPU implementation uses simulated annealing to minimize $L+0.01A$. It reads prescribed sizes but allows rotation and leaves preplaced blocks free to move. It passed overlap and area checks but moved 1, 4 and 6 preplaced blocks respectively. Only v160 passed all three designs.
+
+\newpage
+\par\noindent\begin{minipage}{\columnwidth}
+\captionsetup{type=table}
+\caption{One run per solver on three public cases at original size. Both used two CPU threads. Only v160 used the A100.}
+\label{tab:bstar}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Local cost ($T=1$)} & \multicolumn{2}{c}{Solve time (s)} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+ID & Blocks & B$^*$-tree & v160 & B$^*$-tree & v160 \\
+\midrule
+0 & 21 & 10 & 1.044005 & 2.785 & 0.133 \\
+49 & 70 & 10 & 1.083019 & 15.347 & 0.383 \\
+99 & 120 & 10 & 1.037102 & 187.881 & 0.646 \\
+\bottomrule
+\end{tabular*}
+\end{minipage}\par\smallskip
+
+The template evaluates wiring at each of 880 trial moves. Hard failures incur 10 regardless of wiring quality (Table~\ref{tab:bstar}). A single run per solver cannot establish a full-set speedup.
+
+\paragraph{Final standings.}
+On 100 hidden cases the \href{https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit}{official top three} were National Taiwan University (\textbf{0.7495}, 28.20\,s), Yuan Ze University (0.7530, 25.17\,s) and National Yang Ming Chiao Tung University (0.7573, 31.07\,s). The winner took 3.03\,s longer yet scored 0.0035 lower. Total time hides per-case weights and medians.
+
+On 100 public cases v160 took 18.25\,s on average. Its estimated cost of 0.741502 is 0.0080 below the winning score. Changing only the medians to $20\%$ of Alpha gives 0.751843, above that score. Different cases and time references preclude a ranking claim.
 
 \section{What we learned}
-We found it useful to encode exact constraints directly. All 900 outputs in the full runs used shared shape variables and had zero MIB violations. Examining the intermediate layouts revealed a trade-off. Refinement removed 306 grouping violations but introduced three more missed boundaries in aggregate (Table~\ref{tab:paired}). Across the 100 cases, the first room pass took 0.22\,s per set and left cost unchanged on all 300 diagnostic outputs. We would test bypassing that pass while retaining its room construction for the learned search.
+Shared shapes avoided MIB violations in 900 solves. Refinement removed 306 grouping violations at the cost of three boundary misses. The 0.22\,s base search never improved cost. For large internal cases we would test every untried edit after failure. Late successes suggest a ranking problem. If none succeed, we need new moves.
 
-Our next step would be to diagnose failed searches on large internal designs. For each failure we would try every remaining action offline. A useful edit outside the first twelve would point to a ranking problem. If no edit passes, we would expand the move set. We would reserve fresh designs for the final check.
+\paragraph{Reproduction.}
+The \href{https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2kXXJNW/view}{contest} runs offline, one design at a time, with one 80\,GB A100, up to 48 CPU cores and no time limit. The \texttt{.tar.gz} bundles code, weights and dependencies.
 
-\subsection{Running the submitted code}
-The \href{https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2kXXJNW/view}{contest guidelines} specify offline execution, one 80\,GB A100, up to 48 CPU cores and no fixed time limit. Designs run sequentially with parallelism allowed within a design. A contest archive (\texttt{.tar.gz}) supplies the optimizer, weights and dependencies.
-
-For our course project, follow the \href{\codebase/blob/main/project/GUIDE.md}{setup guide} under \texttt{project/} and download the \href{\codebase/releases/tag/v020-checkpoint}{Transformer weights}. The repository includes the room policy. The \href{\codebase/blob/main/project/ml/initial_placement/SELECTED.json}{release manifest} lists both weight hashes and the path to the solver. The guide gives the full command for running and checking all 100 designs. The test script saves the returned rectangles and verifies their scores independently.
+Use the \href{\codebase/blob/main/project/GUIDE.md}{setup guide} and \href{\codebase/releases/tag/v020-checkpoint}{Transformer weights}. The repository includes the room policy. The \href{\codebase/blob/main/project/ml/initial_placement/SELECTED.json}{manifest} lists both hashes and the entry point. The test script saves and rescores all 100 layouts.

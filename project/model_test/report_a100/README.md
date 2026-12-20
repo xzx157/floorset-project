@@ -25,10 +25,55 @@
 - **分段诊断**在每轮三个正式进程结束后另开新进程。模型前向两端同步 CUDA。以原程序的首段统计减去前向时间，得到包含输入编码、数据传输、解码与合法化的合计。单列几何精修、基础交换、追加动作与其余开销。单题内部时钟停止后，在同一父布局上重放规则和学习排序。核对候选数量、学习重放坐标、接受状态和试探数。每种中间布局另用原评测器按时间因子 1 计分。诊断进程含回放与写文件，严禁把它的外层计时混入正式成绩。
 - 先按每题的原始差距、违反和时间计算，再按 `exp(N/12)` 聚合。[时间情景脚本](../timing_reference/score_scenarios.py) 采用逐题 Alpha 中位数乘以 `25.17/96.4282608`。这个假定比例来自两个公布子集的最短总时间。含时间情景只用于敏感性分析，无法代表隐藏集或排行榜。按题比较先取三轮均值，绝对差不超过 0.000001 记为持平。
 
+## 第 4.5 节的官方算法基线
+
+我们选用官方 [optimizer_template.py](../../../iccad2026contest/optimizer_template.py) 的 `MyOptimizer` 做独立对照。它通过 B* 树模拟退火优化 $L+0.01A$。初温 100，每档尝试 20 次旋转或删除后重新插入，温度逐档乘 0.9，降到 1 或以下时停止。模板用指定宽高初始化，但允许旋转固定形状模块，且没有固定预放置位置。实验保留原代码和参数，没有加装 v160 的修复步骤。评测器的 `--baseline` 用于提取计分参照，运行模板才会得到算法基线的实测结果。
+
+按主实验预先选定的接口检查题号，两个求解器各用独立进程按 0、49、99 的顺序求解一次。v160 使用原先 `report01/smoke/v160/run` 的独立记录，官方模板使用本次 `bstar01/smoke` 的记录。两者在同一台服务器的不同时段运行。两份 `comparison_key` 一致，覆盖样例、数据文件、评测代码、环境、种子和线程数。模板在 CPU 上运行，v160 另用一张 A100。每题用时为单次完整 `solve` 墙钟时间，加载与重评分另计。复核六个布局的保存坐标后，合法性和代价均与首次评测一致。
+
+| 题号 | 模块数 | B* 树本地代价 | v160 本地代价 | B* 树用时（秒） | v160 用时（秒） | 模板移动的预放置模块数 | 模板改变规定宽高的模块数 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 21 | 10 | 1.044005 | 2.785 | 0.133 | 1 | 0 |
+| 49 | 70 | 10 | 1.083019 | 15.347 | 0.383 | 4 | 4 |
+| 99 | 120 | 10 | 1.037102 | 187.881 | 0.646 | 6 | 5 |
+
+三题中两种算法都无重叠与面积违反。官方模板在三题中均违反预放置要求，故每题计 10 分。最后两列按模块统计，允许同一模块同时违反两项，官方固定几何检查按并集计数，三题分别为 1、5、7。v160 三题均合法。第 49 和 99 题仍各有一次软违反。单次运行、硬约束罚分及硬件使用方式的差异限制了结论，这三题不能代表全套胜率或平均加速比。三题记录不并入原有的 900 次完整版测试，也不使用中断的全量模拟退火任务数据。
+
+### 复核与复测
+
+在仓库根目录运行 `python project/model_test/report_a100/bstar.py`，用标准库校验两组记录、复算逐题代价与第 4.5 节的时间敏感性。完整复测以下列命令为例，使用与主实验一致的课程环境，配置 `PYTHONPATH`、单卡可见性及依赖，使用新的批次目录。优化器模板在本地按原样复制到传统路线的测试入口，不修改官方目录。第一次创建入口后，重复测试前核对文件内容。命令不对模板启用 `--require-feasible`，从而保留不可行结果。
+
+```sh
+set -eu
+D=project/model_test/report_a100
+V=project/traditional/experiments/versions/report_official_bstar
+OUT="$D/runs/repeat-bstar"
+if [ ! -d "$V" ]; then
+  mkdir "$V"
+  printf '%s\n' '# Official B*-tree SA' 'Unmodified template. Rotations and preplaced coordinates are not restricted.' >"$V/DESIGN.md"
+  cp iccad2026contest/optimizer_template.py "$V/my_optimizer.py"
+fi
+cmp iccad2026contest/optimizer_template.py "$V/my_optimizer.py"
+mkdir -p "$D/runs"
+mkdir "$OUT"
+run_three_cases() {
+  ../.venv/bin/python -B project/scripts/test_optimizer.py --case-ids 0 49 99 \
+    --threads 2 --seed 20261011 --no-snapshot "$@"
+}
+run_three_cases --optimizer "$V/my_optimizer.py" --export-dir "$OUT/smoke"
+run_three_cases --optimizer project/ml/initial_placement/experiments/versions/v160_ecbl_room_q/my_optimizer.py \
+    --require-feasible --export-dir "$OUT/v160"
+../.venv/bin/python -B "$D/bstar.py" --collect "$OUT/smoke" "$OUT/v160" "$OUT/bstar.json"
+```
+
+补测时复用了相同三题的 v160 结果。复用时将最后一条命令中的第二个输入目录改为 `"$D/runs/report01/smoke/v160/run"`，跳过 v160 运行命令即可。原始 `summary.json`、`solutions.json` 和 `rescore.json` 留在私有课程目录。提交的标量证据不含布局坐标。
+
 ## 文件介绍
 
 | 文件 | 用途 |
 |---|---|
+| [bstar.py](bstar.py) | 从两组已保存输出核对布局、导出标量，或仅用标准库复算第 4.5 节的三题对照和时间敏感性 |
+| [evidence/bstar.json](evidence/bstar.json) | 三道原规模题两种求解器的实测代价、用时、违规原因、重评分结果及校验值 |
 | [run.py](run.py) | 固定单卡与环境、入口、权重和数据指纹，轮转启动官方测试并记录监控结果 |
 | [extract.py](extract.py) | 完成后核对历史指纹、复评分阶段布局，调用原始评分与估分脚本导出逐题统计 |
 | [summarize.py](summarize.py) | 用标准库复核校验和、逐题分数、试探预算、计时之和以及输出聚合 |

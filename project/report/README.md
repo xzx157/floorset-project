@@ -4,7 +4,7 @@
 
 ## 赛题与分数从哪里核对
 
-两版第 1 页的第 2 节给出完整规则，第 3 页的第 4.2 节以第 57 题演示单题计算，第 4 页的第 4.4 节给出全套测试的时间估算。表 1 和表 2 均使用官方本地口径。表 3 同时列出本地结果和两种含时估算。计分公式中的 $Q$ 表示布局质量，实验表中的“Q 排序”指第二阶段的动作价值模型。
+两版第 1 页的第 2 节给出完整规则，第 3 页的第 4.2 节以第 57 题演示单题计算，第 4 页的第 4.4 节给出全套测试的时间估算，第 4.5 节分别比较官方算法基线和决赛前三名。表 1 和表 2 均使用官方本地口径。表 3 同时列出本地结果和两种含时估算。计分公式中的 $Q$ 表示布局质量，实验表中的“Q 排序”指第二阶段的动作价值模型。
 
 | 要核对的内容 | 原始依据 |
 |---|---|
@@ -23,17 +23,25 @@
 
 每轮都先算各题代价，再以 $\exp(n/12)$ 为权重求加权平均，最后对三轮取均值。评测器对参考线长和面积的相对差距采用 $(x-x_0)/\max(x_0,10^{-6})$，报告按本批数据的正参考值写成等价形式。数值实现中以 $M=\max(1,N_{\rm soft})$ 防止除零，报告中的 $M$ 仅用于软约束归一化，硬约束违反的代价单列为 10。隐藏测试的逐题用时和布局均未取得，两个含时情景只能用于比较时间假设对同一组公开结果的影响。
 
+### 如何阅读第 4.5 节
+
+表 4 只展示预先选定的第 0、49、99 题。官方 B* 树模拟退火与 v160 各独立实测一次，代价都固定 $T=1$，时间单列。决赛前三名的分数与时间来自[官方 Presentation](https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit) 的获奖页，对应 PDF 第 17–19 页，按[官网获奖名单](https://www.iccad-contest.org/2026/Winners.html)核对队伍。冠军台湾大学（NTU）得分最低，亚军元智大学在前三名中总时间最短，第三名为阳明交通大学（NYCU）。获奖队使用 100 道隐藏题，成绩已经计入逐题相对用时。两组分数不能直接用于排位。
+
+[官方模板](../../iccad2026contest/optimizer_template.py)的独立测试沿用主实验的样例顺序、线程和种子，保留不可行布局。计分参照 $L_0,A_0$ 来自每题的参考指标。若没有任何违反且用时等于该题中位数，达到两项参考指标即可得 1 分。这是公式的参照点，模板实际表现见[逐题记录](../model_test/report_a100/evidence/bstar.json)和[复测说明](../model_test/report_a100/README.md)。
+
+保持 300 次 v160 的布局与用时不变，仅调整 Alpha 逐题时间中位数的倍率。主情景倍率为 $25.17/96.4282608$，另取[既有时间分析脚本](../model_test/timing_reference/score_scenarios.py)的严格情景 $0.20$，逐题重算后加权。两组估算分别为 0.741502 和 0.751843。后者有 241 次触及时间因子下限，前者有 273 次。若全部 300 次都触及下限，固定布局的估算代价下限为 $0.7\times1.05474591\approx0.738322$，从主情景还能降低约 0.00318。
+
 ## 文件介绍
 
 ### 中文版
 
 | 文件 | 内容 |
 |---|---|
-| [output/pdf/FloorSet-zh-v2.pdf](output/pdf/FloorSet-zh-v2.pdf) | **当前中文版**，含赛题要求、逐项计分、算例、团队分工、实现过程和三组实验 |
-| `output/pdf/FloorSet-zh.pdf` | 首版中文报告，仅供修订对照 |
+| [output/pdf/FloorSet-zh.pdf](output/pdf/FloorSet-zh.pdf) | **当前中文版**，含赛题与计分、实现与三组实验、第 4.5 节算法基线及决赛比较 |
+| `output/pdf/FloorSet-zh-v2.pdf` | 上一版中文报告，保留供对照，尚无第 4.5 节 |
 | `output/FloorSet-zh-LaTeX.zip` | 可直接上传 Overleaf 的中文源码包，已包含参考文献库 |
 | [zh/main.tex](zh/main.tex) | 中文编译入口，含项目目标、赛题要求、计分示例、训练及求解过程 |
-| [zh/evaluation.tex](zh/evaluation.tex) | 实验设计、第 57 题计分示例、含时估算、总结和复现入口 |
+| [zh/evaluation.tex](zh/evaluation.tex) | 实验设计、第 57 题计分示例、含时估算、官方基线与决赛比较、总结和复现入口 |
 | [zh/pipeline.tex](zh/pipeline.tex) | 布局求解流程图 |
 | [zh/exchange.tex](zh/exchange.tex) | 第 57 题模块交换前后的局部图 |
 | [zh/timing.tex](zh/timing.tex) | 五个规模区间的阶段耗时与计分权重 |
@@ -51,7 +59,7 @@
 | [main.tex](main.tex) | 课程任务、团队工作、计分规则与实现过程，文档编译入口 |
 | [outcome.tex](outcome.tex) | 首页的最终验收结果 |
 | [pipeline.tex](pipeline.tex) | 从输入图到输出矩形的示意图 |
-| [evaluation.tex](evaluation.tex) | 测试设计、第 57 题计分示例、含时估算、课程总结和复现入口 |
+| [evaluation.tex](evaluation.tex) | 测试设计、第 57 题计分示例、含时估算、官方基线与决赛比较、课程总结和复现入口 |
 | [exchange.tex](exchange.tex) | 诊断第一轮第 57 题的同尺度局部图，平移与裁剪后保留三位小数 |
 | [figures.py](figures.py) | 从实测摘要生成结果表、配对表和分规模耗时图 |
 | [main-table.tex](main-table.tex) | 独立完整运行的三轮得分、无违反数量与实际用时 |
@@ -63,10 +71,11 @@
 
 ## 复现与编译
 
-从仓库根目录运行以下两条命令，先从逐题 CSV 核对统计，再生成两个数据表与耗时图。原有的 12 月 16 日发布数据只作历史参照。课程报告主表使用 12 月 20 日的独立复测。开发阶段的 GroupFlow 起点来自[原始独立测试摘要](../traditional/experiments/versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/summary.json)，只作项目进展背景。
+从仓库根目录运行以下命令，复核全套实验和三题基线，再生成前两个数据表与耗时图。原有的 12 月 16 日发布数据只作历史参照。课程报告主表使用 12 月 20 日的独立复测。开发阶段的 GroupFlow 起点来自[原始独立测试摘要](../traditional/experiments/versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/summary.json)，只作项目进展背景。
 
 ```sh
 python project/model_test/report_a100/summarize.py
+python project/model_test/report_a100/bstar.py
 python project/report/figures.py
 ```
 
@@ -81,4 +90,4 @@ xelatex -halt-on-error main.tex
 xelatex -halt-on-error main.tex
 ```
 
-编译输出为 `main.pdf`。两版的提交文件分别为 `output/pdf/FloorSet.pdf` 和 `output/pdf/FloorSet-zh-v2.pdf`。页数包含图表和参考资料。课堂展示幻灯片属于独立交付物。
+编译输出为 `main.pdf`。两版的提交文件分别为 `output/pdf/FloorSet.pdf` 和 `output/pdf/FloorSet-zh.pdf`。页数包含图表和参考资料。课堂展示幻灯片属于独立交付物。

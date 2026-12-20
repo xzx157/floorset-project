@@ -1,0 +1,150 @@
+{
+  "bstar": {
+    "started_at": "2026-12-20T13:11:17.361693+08:00",
+    "finished_at": "2026-12-20T13:14:48.314260+08:00",
+    "optimizer_sha256": "24bb34ad4935a671c23abee33de7780956212787de57a9652fce66c41de638e3",
+    "comparison_key": "a2ded21d077f939a3bf44f51875052b9d43195ccaad7f1e57343819759b91f87",
+    "seed": 20261011,
+    "cpu_threads": 2,
+    "packages": {
+      "torch": "2.1.0",
+      "numpy": "1.24.4",
+      "shapely": "2.0.5",
+      "matplotlib": "3.9.0",
+      "tqdm": "4.66.4",
+      "requests": "2.33.0"
+    },
+    "cases": [
+      {
+        "test_id": 0,
+        "block_count": 21,
+        "is_feasible": false,
+        "cost": 10.0,
+        "runtime_seconds": 2.7852370738983154,
+        "rescore_consistent": true,
+        "overlap_violations": 0,
+        "area_violations": 0,
+        "dimension_violations": 1,
+        "moved_preplaced": 1,
+        "resized_prescribed": 0,
+        "hpwl_gap": 1.300107583856066,
+        "area_gap": 0.23585452231990647,
+        "soft": 15,
+        "soft_max": 23
+      },
+      {
+        "test_id": 49,
+        "block_count": 70,
+        "is_feasible": false,
+        "cost": 10.0,
+        "runtime_seconds": 15.347331047058105,
+        "rescore_consistent": true,
+        "overlap_violations": 0,
+        "area_violations": 0,
+        "dimension_violations": 5,
+        "moved_preplaced": 4,
+        "resized_prescribed": 4,
+        "hpwl_gap": 1.6301145573572224,
+        "area_gap": 0.28693610092783506,
+        "soft": 44,
+        "soft_max": 48
+      },
+      {
+        "test_id": 99,
+        "block_count": 120,
+        "is_feasible": false,
+        "cost": 10.0,
+        "runtime_seconds": 187.8808512687683,
+        "rescore_consistent": true,
+        "overlap_violations": 0,
+        "area_violations": 0,
+        "dimension_violations": 7,
+        "moved_preplaced": 6,
+        "resized_prescribed": 5,
+        "hpwl_gap": 1.2959586419402171,
+        "area_gap": 0.5187332818965427,
+        "soft": 54,
+        "soft_max": 67
+      }
+    ],
+    "sha256": {
+      "summary.json": "246b5945354981f43938ff4c046a78816f6b87b1931011da21642c8019113ed3",
+      "solutions.json": "75706882854d8ed1e67f7a57382dc6f49d960cf9072d1e13238310929edc2daa",
+      "rescore.json": "86252ade02b67fd2b40159bf903569f969489c87b9cabbb70edd700c8df31a79"
+    }
+  },
+  "v160": {
+    "started_at": "2026-12-20T00:26:41.178518+08:00",
+    "finished_at": "2026-12-20T00:26:53.396515+08:00",
+    "optimizer_sha256": "92e7a0120e1828effcd9f05bbce33f00343ff78a4072f2f924c5bc3922b4a37a",
+    "comparison_key": "a2ded21d077f939a3bf44f51875052b9d43195ccaad7f1e57343819759b91f87",
+    "seed": 20261011,
+    "cpu_threads": 2,
+    "packages": {
+      "torch": "2.1.0",
+      "numpy": "1.24.4",
+      "shapely": "2.0.5",
+      "matplotlib": "3.9.0",
+      "tqdm": "4.66.4",
+      "requests": "2.33.0"
+    },
+    "cases": [
+      {
+        "test_id": 0,
+        "block_count": 21,
+        "is_feasible": true,
+        "cost": 1.0440048378412876,
+        "runtime_seconds": 0.13294076919555664,
+        "rescore_consistent": true,
+        "overlap_violations": 0,
+        "area_violations": 0,
+        "dimension_violations": 0,
+        "moved_preplaced": 0,
+        "resized_prescribed": 0,
+        "hpwl_gap": -0.013448735500058635,
+        "area_gap": 0.08800967568257502,
+        "soft": 0,
+        "soft_max": 23
+      },
+      {
+        "test_id": 49,
+        "block_count": 70,
+        "is_feasible": true,
+        "cost": 1.083019332645708,
+        "runtime_seconds": 0.38289451599121094,
+        "rescore_consistent": true,
+        "overlap_violations": 0,
+        "area_violations": 0,
+        "dimension_violations": 0,
+        "moved_preplaced": 0,
+        "resized_prescribed": 0,
+        "hpwl_gap": 0.04232968439368256,
+        "area_gap": 0.03531176704459305,
+        "soft": 1,
+        "soft_max": 48
+      },
+      {
+        "test_id": 99,
+        "block_count": 120,
+        "is_feasible": true,
+        "cost": 1.0371023606137126,
+        "runtime_seconds": 0.6461904048919678,
+        "rescore_consistent": true,
+        "overlap_violations": 0,
+        "area_violations": 0,
+        "dimension_violations": 0,
+        "moved_preplaced": 0,
+        "resized_prescribed": 0,
+        "hpwl_gap": 0.013203163041797113,
+        "area_gap": -0.0003064035802855376,
+        "soft": 1,
+        "soft_max": 67
+      }
+    ],
+    "sha256": {
+      "summary.json": "93dbb2f141cc9d62f6e3857d91a68fce86def73a2d2060a554145ff54c9940b7",
+      "solutions.json": "ed26b3023147f2bdbfcd6732f914149cdde192e014b39540c0732fe9ebd98bda",
+      "rescore.json": "989998ec13126cdc62a89a0245ec08120a066f765db3c1c15637f3466b03160b"
+    }
+  }
+}
