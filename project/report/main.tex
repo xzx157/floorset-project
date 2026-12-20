@@ -26,7 +26,7 @@
 For course project 2 we built an SoC floorplanner for ICCAD 2026 Problem C. \input{outcome}
 
 \smallskip
-\noindent\textbf{Roles}\enspace{\namefont\bfseries 徐子翔} trained and tested the Transformer. {\namefont\bfseries 郦查德} implemented geometric projection, local search and action ranking.
+\noindent\textbf{Roles}\enspace{\namefont 徐子翔} trained and tested the Transformer. {\namefont 郦查德} implemented geometric projection, local search and action ranking.
 
 \smallskip
 \noindent\textbf{Code}\enspace\href{\codebase}{\textbf{\texttt{github.com/xzx157/floorset-project}}}\\
@@ -93,30 +93,41 @@ Sum duplicate weights on valid edges and divide by each table's maximum. In $E$,
 \captionsetup{type=figure}
 \centering
 \input{pipeline}
-\caption{Legalization separates overlapping blocks. A local move then takes the orange block to the requested top edge.}
-\Description{A graph becomes overlapping predictions, then non-overlapping rectangles. An orange block moves up to the top wall.}
+\caption{Solver pipeline}
+\Description{Graph encoding, prediction, legalization and local search produce rectangles in input order.}
 \label{fig:pipeline}
 \end{minipage}%
 }\par
 \clearpage
+\paragraph{From graph to batch.}
+\texttt{encode} orders blocks, pins, shape groups, contact groups and the global node by type (0 to 4). $X$, types $t$ and both node axes of $E$ share this order. Mask 5 puts $(1,0,1,0)$ into the block's feature row. Pairwise links go into $E$.
+
+For three blocks, one pin and both groups, $t=(0,0,0,1,2,3,4)$. With one sample, \texttt{collate} gives $X,t,E$ the batch shapes $1\times7\times24$, $1\times7$ and $1\times7\times7\times5$. We pad to the longest graph per batch. The masks \texttt{padding} and \texttt{valid} mark extra nodes and real blocks before transfer to the GPU.
+
+\paragraph{Encoder inputs.}
+We project 24 features to 512 dimensions and add a type embedding. A second linear map gives one bias per attention head from five relations.
+\[
+ H_i^{(0)}=W_X X_i+b_X+\operatorname{Emb}(t_i),\quad
+ Z_{ij}^{h}=\theta_h^\top e_{ij}.
+\]
+Here $H^{(0)}$ is $1\times7\times512$ and $Z$ is $1\times8\times7\times7$. For the pair on page 1, only wire and contact terms contribute. The first head's learned weights give a bias of $0.5(-0.81749)+0.08835\approx-0.3204$. Setting bias columns for padded keys to $-\infty$ excludes them while allowing unwired nodes to interact.
+
 \subsection{Transformer}
 
-\paragraph{Input and architecture.}
-We project features $X\in\mathbb R^{N\times24}$ to width 512 and add embeddings for five node types. The 12 encoder layers use eight heads, pre-norm, residuals and a GELU feedforward layer of width 2,048. From relations $E\in\mathbb R^{N\times N\times5}$, each head $h$ weights 64-D values by~\cite{ying2021graphormer}
+\paragraph{Architecture.}
+Our 54,829,419-parameter model has 12 pre-norm encoder layers with residuals, eight heads and 2,048-unit GELU feedforward networks. Each head weights values by~\cite{ying2021graphormer}
 \[
  \alpha_{ij}^{h}=\operatorname{softmax}_{j}\!
- \left(\frac{(q_i^h)^\top k_j^h}{\sqrt{64}}+\theta_h^\top e_{ij}\right).
+ \bigl((q_i^h)^\top k_j^h/\sqrt{64}+Z_{ij}^{h}\bigr).
 \]
-The five learned weights $\theta_h$ let group ties affect attention even without wires.
 
 \paragraph{Four outputs.}
-In four decoder layers the $n$ block queries use self-attention, then cross-attention over all $N$ nodes. The model has 54,829,419 parameters. Decoder heads return centers ($n\times2$), direction scores ($n\times n\times4$) and symmetric contact scores $S$ ($n\times n$).
+Four decoder layers let $n$ block queries attend to each other, then to all nodes. Heads return centers ($n\times2$), directions ($n\times n\times4$) and symmetric contacts $S$ ($n\times n$).
 
-The encoder predicts a log ratio $r$ per node. Compatible shapes share their group node's $r$ and mean area clipped to the common range. Other free blocks use their own values. For area $a$, center $c$ and $r$ clipped to $[-8,8]$, size and lower-left position are
+Each node predicts a log ratio $r$ clipped to $[-8,8]$. Compatible blocks use their group's $r$ and mean area clipped to the common range. Fixed data override sizes and positions decoded from center $c$ and area $a$.
 \[
  (w,h)=\sqrt a\,(e^{r/2},e^{-r/2}),\qquad p=c-(w,h)/2 .
 \]
-Thus $wh=a$. Prescribed sizes and positions take precedence.
 
 \paragraph{Loss.}
 We use reference labels and average over valid entries.
@@ -125,38 +136,33 @@ We use reference labels and average over valid entries.
  \mathcal L_{\rm sup}&= S_c+0.1S_r+0.05D+0.02F,\\
  \mathcal L_{\rm geo}&=0.15\Delta_L+0.1\Delta_A+3O+W+0.5G+2U .
 \end{align*}
-Smooth L1 terms $S_c,S_r$ fit movable centers and free log ratios. $D$ is cross-entropy for the direction of largest signed reference gap. $F$ is binary cross-entropy for contacts within groups, weighting positives by 5.
+Smooth L1 fits movable centers ($S_c$) and free log ratios ($S_r$). Cross-entropy fits the widest gap direction ($D$) and within-group contacts ($F$, binary with positive weight 5).
 
-$\Delta_L,\Delta_A$ are the positive wire and area gaps in Section 2. $O$ is mean overlap area times the padded block count, $W$ mean squared boundary gap and $G$ mean absolute normal gap at reference contacts. For each collision, split the shortest separating shift among movable blocks. Average shifts per block and repeat four times. The resulting $p^{(4)}$ supplies a fixed target for repair effort,
+$\Delta_L,\Delta_A$ measure excess wire length and area. $O$ is mean overlap area times the padded block count, $W$ mean squared wall gap and $G$ mean absolute normal gap at reference contacts. For each collision, movable blocks split the shortest separating shift. Averaging per block for four steps gives a fixed target $p^{(4)}$.
 \[
  U=\operatorname{mean}_{i\ {\rm movable}}
  \|p_i-\operatorname{stopgrad}(p_i^{(4)})\|_2^2 .
 \]
-Gradients flow only through predictions, bypassing the legalizer.
 
 \paragraph{Training.}
-We use 56,000 layouts, batch size 128 and one 80\,GB A100. AdamW warms up to $2\times10^{-4}$ then follows cosine decay. Prediction uses mixed BF16 and geometry FP32. After three epochs at zero, $\lambda$ rises by 0.2 per epoch to 1 at epoch 8. Excluding 448 duplicates leaves 10,752 internal cases with epoch 10 loss 0.07112. Public results informed early choices but stayed out of training.
-
-\paragraph{Inference acceleration.}
-In \texttt{inference\_mode}, one FP32 pass serves all restarts. We project $E$ once to an $8\times N\times N$ bias for all 12 layers. Each uses one linear map for queries, keys and values, then PyTorch scaled dot-product attention. Decoding only blocks costs $nN$ scores per cross-attention head. We batch four 32-D dot products via \texttt{einsum} for directions and symmetrize a matrix product for contacts.
+We train on 56,000 cases (one 80\,GB A100, batches of 128, mixed BF16, FP32 geometry). AdamW warms to $2\times10^{-4}$ then decays by cosine. After three epochs at zero, $\lambda$ rises by 0.2 per epoch to 1. Removing 448 duplicates leaves 10,752 internal cases with epoch 10 loss 0.07112. Public cases served only for evaluation and early model selection.
 
 \newpage
+\paragraph{Inference acceleration.}
+One FP32 pass in \texttt{inference\_mode} serves all retries. All 12 layers reuse $Z$, project queries, keys and values jointly and call PyTorch scaled dot-product attention. Decoding blocks alone costs $nN$ scores per cross-attention head. We batch four 32-D direction products via \texttt{einsum} and symmetrize contact scores.
+
 \subsection{Geometric legalization}
 
 \paragraph{Continuous relaxation.}
-We use L-BFGS-B on normalized centers, box dimensions and one log-ratio increment $\delta$ per free shape. Scaling width and height by $e^{\delta/2}$ and $e^{-\delta/2}$ preserves area. Groups share increments. Fixed sizes stay constant. Equal bounds lock preplaced centers.
-
-Let $d_x,d_y$ be the shifts needed to separate a pair along each axis. The overlap penalty is
+We use L-BFGS-B to optimize normalized centers, box size and log ratios. Width and height scale by $e^{\delta/2}$ and $e^{-\delta/2}$, preserving area. Shape groups share $\delta$, fixed shapes use zero and equal bounds lock preplaced centers. For axial separation shifts $d_x,d_y$, the overlap penalty is
 \[
  d_x=\tfrac{w_i+w_j}{2}-|c_{ix}-c_{jx}|,\qquad
  \Phi_{ij}=\mu\,\pos{\min(d_x,d_y)}^2 .
 \]
-Separation on either axis gives zero. For $d_x=0.02$, $d_y=0.05$ and $\mu=30$, we get $\Phi_{ij}=30\times0.02^2=0.012$. The gradient pushes horizontally. We smooth wire distances $|d|$ as $\sqrt{d^2+10^{-8}}$ and penalize box area, overflow, wall gaps and group separation. Successive passes use $\mu=30,300,3000$ with limits of 80, 120 and 140 iterations, each starting from the last result.
+Separation on either axis suffices. At $d_x=0.02$, $d_y=0.05$, the first pass costs $30(0.02)^2=0.012$ and pushes horizontally. We smooth $|d|$ to $\sqrt{d^2+10^{-8}}$ and penalize box area, overflow, wall gaps and group separation. Three warm-started passes use $\mu=30,300,3000$ for up to 80, 120 and 140 iterations.
 
 \paragraph{Ordering and contacts.}
-We compute four signed gaps per pair, e.g., $x_j-x_i-w_i$ for $i$ left of $j$. We mask conflicts with strict boundary requests and choose the largest remaining gap. The direction head provides auxiliary supervision. Projection uses geometry alone to select directions.
-
-Contact scores directly affect edge selection. For minimum rectangle distance $d_{ij}^{\rm box}$ the edge weight is
+Of four signed gaps, such as $x_j-x_i-w_i$ for $i$ left of $j$, we choose the largest consistent with enforced wall requests. Direction scores only guide training. Contact scores and minimum rectangle distance $d_{ij}^{\rm box}$ give edge weight
 \[
  d_{ij}^{\rm box}+0.005\|c_i-c_j\|_2-0.0002\,S_{ij}.
 \]
@@ -176,7 +182,7 @@ Squaring the first gives $wh\ge\ell$. Since $w/\rho+\rho h\ge2\sqrt{wh}$, the se
 On failure we relax contacts, then boundaries, preserving hard constraints. A relaxed wall gap $d$ costs $2d+12d^2$. We rescale projected and scanline candidates and keep the feasible one with lowest estimated cost. For residual violations we refine positions at fixed sizes by quadratic programming, then try joint refinement. Failure restores the legal start.
 
 \paragraph{Acceleration.}
-Numba caches code for the cost and its gradient. We skip the vertical test for horizontally disjoint pairs. Where SciPy permits, we call the L-BFGS-B kernel directly. For each axis we use a topological sort and bit sets for reachability. If $i$ precedes $j$ and $j$ precedes $k$, we drop the implied $i$ to $k$ row.
+Numba caches cost and gradient code. Horizontal separation skips vertical tests. We call SciPy's L-BFGS-B kernel directly where supported. Topological sorting and bit sets remove implied rows on each axis, e.g., $i\to k$ given $i\to j\to k$.
 
 Failure triggers two parallel retries. A cost above 1.15 times our lower bound triggers one. Position and joint refinement get $(4+0.5n)$ and $2.8n$ milliseconds, with at most one joint pass.
 
