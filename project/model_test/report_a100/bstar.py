@@ -1,4 +1,4 @@
-"""Export and verify the three matched public examples in section 4.5."""
+"""Export and verify the three matched public examples for the official baseline."""
 import argparse
 import csv
 import hashlib

@@ -2,9 +2,9 @@
 
 本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。成员分工按仓库中可追踪的工作归纳。
 
-**课程提交版**　[中文 PDF](output/pdf/FloorSet-zh-v7-ablation.pdf) · [English PDF](output/pdf/FloorSet.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
+**课程提交版**　[中文 PDF](output/pdf/FloorSet-zh-v7-revised.pdf) · [English PDF](output/pdf/FloorSet.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
 
-两版均为 ACM 双栏四页，含图表与参考文献。第 1 页从项目目标、评分讲到约束转图，页底的图 1 横跨两栏，展示完整求解流程。第 2 页左栏讲解 Transformer 的输入输出、损失函数和推理加速，右栏介绍几何合法化与计算加速。第 3 页左栏讲解 ECBL 房间、候选动作、拟合 Q 迭代与输出，右栏给出初值与排序实验。第 4 页包含计时、官方基线、决赛成绩对照、关键模块消融、项目总结和参考文献。其他 PDF 留作历史对照。六页版对应的源码保存在提交 `74af7e3`。
+两版均为 ACM 双栏四页，含图表与参考文献。第 1 页从项目目标、评分讲到约束转图，页底的图 1 横跨两栏，展示完整求解流程。第 2 页左栏讲解 Transformer 的输入输出、损失函数和推理加速，右栏介绍几何合法化与计算加速。第 3 页左栏讲解 ECBL 房间、候选动作、拟合 Q 迭代与输出，右栏给出初值与排序实验，并介绍独立消融的设置。第 4 页给出消融结果与分析、计时和计分、官方基线、决赛成绩对照、项目总结与参考文献。其他 PDF 留作历史对照。六页版对应的源码保存在提交 `74af7e3`。
 
 ## 第 3 节与实现文件
 
@@ -41,7 +41,7 @@
 
 ## 赛题与分数从哪里核对
 
-第 2 节给出核心约束和评分公式，第 4.2 节以第 57 题演示接触修复，第 4.4 节复算其含时得分并给出全套测试的时间估算，第 4.5 节分别比较官方算法基线和决赛前三名。第 4.6 节用表 6 汇总八项独立消融，并在相同父布局上比较三种布局表示。表 1 和表 2 均使用官方本地口径。表 3 同时列出本地结果和两种含时估算。计分公式中的 $Q$ 表示布局质量，实验表中的“Q 排序”指第二阶段的动作价值模型。
+第 2 节说明约束与评分。第 4.1、4.2 节分别讨论初值和动作排序。第 4.3 节对照八项单独改动及三种布局表示。第 4.4 节分析耗时，第 4.5 节复算第 57 题含时得分并估算总分，第 4.6 节对比官方算法基线和决赛前三名。表 1 至表 3 按官方本地口径计分，表 4 同时列出本地结果与两种含时估算。计分公式中的 $Q$ 表示布局质量，实验表中的“Q 排序”指第二阶段的动作价值模型。
 
 | 要核对的内容 | 原始依据 |
 |---|---|
@@ -51,26 +51,26 @@
 | 计时范围与比赛运行要求 | [官方问答](https://drive.google.com/file/d/1aWoA-xS7mGR_ycrD0yXgN3dvPuU7kDRM/view)第 3、5、6、13–16、19、22、28 问和[提交指南](https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2kXXJNW/view)。比赛机器的 CUDA 版本按第 22 问更正为 13.0。报告第 4 节另列课程复测环境 |
 | 时间参照 | [逐题 Alpha 中位数](../docs/official/alpha_median_runtimes.csv)、[Alpha 前五名](https://drive.google.com/file/d/1hwEo9sdY3OsBE3KDHEzCHmew5wRCXhXJ/view)、[官方结果幻灯片](https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit)第 17–19 页、[情景计算脚本](../model_test/timing_reference/score_scenarios.py) |
 
+### 如何阅读第 4.3 节
+
+表 3 的各项改动单独运行，增量均相对于同一模型在合法化后的本地代价 1.179017。正值表示改动使代价升高。升、降、平按 100 道题逐题统计。屏蔽组与成员关系后，最大 20 题贡献的加权增量为 0.03151，约占总增量 0.03323 的 95%。布局表示的比较取自表 2 的 300 个父布局，保持相同的排序、试探上限和验收逻辑。详见[实验方法与局限](../model_test/report_a100/README.md)、[逐题代价和动作数](../model_test/report_a100/evidence/modules.csv)及[复算脚本](../model_test/report_a100/module_scores.py)。
+
 ### 复算第 57 题
 
-按从零开始的编号取 `test_id=57`，对应 78 个模块。第 4.2 和 4.4 节分别采用两次独立运行的结果。
+按从零开始的编号取 `test_id=57`，对应 78 个模块。第 4.2 和 4.5 节分别采用两次独立运行的结果。
 
 1. [配对诊断记录](../model_test/report_a100/evidence/paired.csv)的 `repeat=1` 记录了修复前后的状态。输入中有 25 个贴边要求，接触组和同形组的最大违反数分别为 12 和 3，故 $M=40$。父布局有一个接触组违反，$P=\exp(2/40)$。修复后 $P=1$。几何位置也随动作改变，因此前后的 $Q$ 各自计算。
-2. [完整计时记录](../model_test/report_a100/evidence/public.csv)的 `repeat=1, variant=v160` 给出线长正差距 0.0055350056、面积正差距 0 和零软违反。本地代价为 1.0027675028。该次完整求解用时 0.21731114 秒。按缩放情景，中位时间取 $4.943\times25.17/96.4282608\approx1.290237$ 秒，$T=0.7$，估算代价约 0.701937。两次运行分别用来解释几何修复和计时，诊断插桩的用时未混入表 1 或表 3。
+2. [完整计时记录](../model_test/report_a100/evidence/public.csv)的 `repeat=1, variant=v160` 给出线长正差距 0.0055350056、面积正差距 0 和零软违反。本地代价为 1.0027675028。该次完整求解用时 0.21731114 秒。按缩放情景，中位时间取 $4.943\times25.17/96.4282608\approx1.290237$ 秒，$T=0.7$，估算代价约 0.701937。两次运行分别用来解释几何修复和计时，诊断插桩的用时未混入表 1 或表 4。
 
 每轮都先算各题代价，再以 $\exp(n/12)$ 为权重求加权平均，最后对三轮取均值。评测器对参考线长和面积的相对差距采用 $(x-x_0)/\max(x_0,10^{-6})$，报告按本批数据的正参考值写成等价形式。数值实现中以 $M=\max(1,N_{\rm soft})$ 防止除零，报告中的 $M$ 仅用于软约束归一化，硬约束违反的代价单列为 10。隐藏测试的逐题用时和布局均未取得，两个含时情景只能用于比较时间假设对同一组公开结果的影响。
 
-### 如何阅读第 4.5 节
+### 如何阅读第 4.6 节
 
-表 4 只展示预先选定的第 0、49、99 题。官方 B* 树模拟退火与 v160 各独立实测一次，代价都固定 $T=1$，时间单列。决赛前三名的分数与时间来自[官方 Presentation](https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit) 的获奖页，对应 PDF 第 17–19 页，按[官网获奖名单](https://www.iccad-contest.org/2026/Winners.html)核对队伍。冠军台湾大学（NTU）得分最低，亚军元智大学在前三名中总时间最短，第三名为阳明交通大学（NYCU）。获奖队使用 100 道隐藏题，成绩已经计入逐题相对用时。表 5 将官方成绩与 v160 的公开验证估算放在一起。只按数值排序，主情景的 0.741502 在四组数值中为第 1 位。公开验证和隐藏测试的题目与时间基准不同，无法据此确定实际比赛名次。
+表 5 只展示预先选定的第 0、49、99 题。官方 B* 树模拟退火与 v160 各独立实测一次，代价都固定 $T=1$，时间单列。决赛前三名的分数与时间来自[官方 Presentation](https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit) 的获奖页，对应 PDF 第 17–19 页，按[官网获奖名单](https://www.iccad-contest.org/2026/Winners.html)核对队伍。冠军台湾大学（NTU）得分最低，亚军元智大学在前三名中总时间最短，第三名为阳明交通大学（NYCU）。获奖队使用 100 道隐藏题，成绩已经计入逐题相对用时。表 6 将官方成绩与 v160 的公开验证估算放在一起。只按数值排序，主情景的 0.741502 在四组数值中为第 1 位。公开验证和隐藏测试的题目与时间基准不同，无法据此确定实际比赛名次。
 
 [官方模板](../../iccad2026contest/optimizer_template.py)的独立测试沿用主实验的样例顺序、线程和种子，保留不可行布局。计分参照 $L_0,A_0$ 来自每题的参考指标。若没有任何违反且用时等于该题中位数，达到两项参考指标即可得 1 分。这是公式的参照点，模板实际表现见[逐题记录](../model_test/report_a100/evidence/bstar.json)和[复测说明](../model_test/report_a100/README.md)。
 
 保持 300 次 v160 的布局与用时不变，仅调整 Alpha 逐题时间中位数的倍率。[时间分析脚本](../model_test/timing_reference/score_scenarios.py)按主情景倍率 $25.17/96.4282608$ 逐题重算并加权，得到估算代价 0.741502。其中 273 次触及时间因子下限。若全部 300 次都触及下限，固定布局的估算代价下限为 $0.7\times1.05474591\approx0.738322$，从主情景还能降低约 0.00318。
-
-### 如何阅读第 4.6 节
-
-表 6 的各项改动单独运行，增量均相对于同一模型在合法化后的本地代价 1.179017。正值表示改动使代价升高。布局表示的比较取自表 2 的 300 个父布局，保持相同的排序、试探上限和验收逻辑。详见[实验方法与局限](../model_test/report_a100/README.md)、[逐题代价和动作数](../model_test/report_a100/evidence/modules.csv)及[复算脚本](../model_test/report_a100/module_scores.py)。
 
 ## 文件介绍
 
@@ -87,12 +87,13 @@
 | [output/pdf/FloorSet-zh-v5.pdf](output/pdf/FloorSet-zh-v5.pdf) | 历史四页中文版，展开 ECBL、动作生成和拟合 Q 迭代 |
 | [output/pdf/FloorSet-zh-v6.pdf](output/pdf/FloorSet-zh-v6.pdf) | 历史四页中文版，图 1 位于首页底部，表 5 对照主情景估分与决赛前三名成绩 |
 | [output/pdf/FloorSet-zh-v7.pdf](output/pdf/FloorSet-zh-v7.pdf) | 消融前的中文四页报告，当前报告沿用其前三页 |
-| [output/pdf/FloorSet-zh-v7-ablation.pdf](output/pdf/FloorSet-zh-v7-ablation.pdf) | **当前中文四页报告**，第 4.6 节新增关键模块消融和布局表示对照 |
-| [output/pdf/FloorSet-zh-v8.pdf](output/pdf/FloorSet-zh-v8.pdf) | 历史四页中文版，包含注意力偏置的计算示例，源码见提交 `2bdec66` |
+| [output/pdf/FloorSet-zh-v7-ablation.pdf](output/pdf/FloorSet-zh-v7-ablation.pdf) | 上一版四页报告，消融位于第 4.6 节 |
+| [output/pdf/FloorSet-zh-v7-revised.pdf](output/pdf/FloorSet-zh-v7-revised.pdf) | **当前中文四页报告**，第 4.3 节详解消融与布局表示对照，表 3 列出逐项代价和升降题数 |
+| `output/pdf/FloorSet-zh-v8.pdf` | 历史四页中文版，包含注意力偏置的计算示例，文件和源码见提交 `2bdec66` |
 | `output/pdf/FloorSet-zh-v2.pdf` | 早期中文报告，尚无第 4.5 节 |
 | `output/FloorSet-zh-LaTeX.zip` | 可直接上传 Overleaf 的中文四页版源码包，已包含参考文献库 |
 | [zh/main.tex](zh/main.tex) | 中文四页版入口，含项目目标、赛题要求、计分示例、训练及求解过程 |
-| [zh/evaluation.tex](zh/evaluation.tex) | 测试设置与复现链接、第 57 题示例、含时估算、算法基线、前三名成绩对照、独立消融和项目总结 |
+| [zh/evaluation.tex](zh/evaluation.tex) | 测试设置、初值与排序、独立消融、阶段计时、含时估算、基线与决赛对照、项目总结 |
 | [zh/pipeline.tex](zh/pipeline.tex) | 布局求解流程图 |
 | [zh/exchange.tex](zh/exchange.tex) | 第 57 题模块交换前后的局部图 |
 | [zh/timing.tex](zh/timing.tex) | 五个规模区间的阶段耗时与计分权重 |
@@ -113,7 +114,7 @@
 | [main.tex](main.tex) | 英文四页版入口，包含课程任务、团队工作、计分规则与实现过程 |
 | [outcome.tex](outcome.tex) | 首页的最终验收结果 |
 | [pipeline.tex](pipeline.tex) | 从输入图到输出矩形的示意图 |
-| [evaluation.tex](evaluation.tex) | 测试设置与复现链接、第 57 题示例、含时估算、算法基线、前三名成绩对照、独立消融和项目总结 |
+| [evaluation.tex](evaluation.tex) | 测试设置、初值与排序、独立消融、阶段计时、含时估算、基线与决赛对照、项目总结 |
 | [exchange.tex](exchange.tex) | 诊断第一轮第 57 题的同尺度局部图，平移与裁剪后保留三位小数 |
 | [figures.py](figures.py) | 从实测摘要生成结果表、配对表和分规模耗时图 |
 | [main-table.tex](main-table.tex) | 独立完整运行的三轮得分、无违反数量与实际用时 |

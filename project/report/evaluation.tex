@@ -2,8 +2,8 @@
 
 Following the \href{https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2kXXJNW/view}{rules} and \href{\codebase/blob/main/project/GUIDE.md}{setup guide}, we froze \href{\codebase/blob/main/project/ml/initial_placement/SELECTED.json}{v160} and its \href{\codebase/releases/tag/v020-checkpoint}{weights}. We used one 80\,GB A100 and two CPU threads. Each setup ran three times in fresh processes with seed 20261011 and rotating order. We timed full \texttt{solve} calls and verified all scores by replay.
 
-\par\medskip\noindent\begin{minipage}{\columnwidth}
-\captionsetup{type=table}
+\par\smallskip\noindent\begin{minipage}{\columnwidth}
+\captionsetup{type=table,skip=4pt}
 \caption{Time per 100 cases (mean and sample SD). Clean counts violation-free layouts in 300 solves.}
 \label{tab:main}
 \centering\small
@@ -16,67 +16,105 @@ The control uses Laplacian centers anchored by pins and preplaced blocks, square
 
 \subsection{Test 2. Search and action ranking}\label{sec:paired}
 
-Timed refinement can change the parent. We replay the same candidates on each saved parent in generation order or by $Q_k$, with 12 trials each.
+On each saved parent we tested the same candidates in rule or $Q_k$ order, allowing up to 12 trials per method.
 
-\par\medskip\noindent\begin{minipage}{\columnwidth}
-\captionsetup{type=table}
+\par\smallskip\noindent\begin{minipage}{\columnwidth}
+\captionsetup{type=table,skip=4pt}
 \caption{Paired replay over 300 solves with shared parents.}
 \label{tab:paired}
 \centering\small
 \input{paired-table}
-\end{minipage}\par\medskip
+\end{minipage}\par\smallskip
 
 In 60 searches over 3,801 candidates (Table~\ref{tab:paired}), the rule accepted 21 of 522 trials and Q accepted 25 of 519. The rule saved 0.000909. Q saved another 0.000434, improving three cases and tying 97.
 
 On 125 internal cases the rule led, 1.193546 to 1.195367.
 
-\par\medskip\noindent\begin{minipage}{\columnwidth}
+\par\smallskip\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=figure}
 \centering
-\input{exchange}
+\resizebox{.89\columnwidth}{!}{\input{exchange}}
 \caption{Case 57. Fixed-size block 59 moves left to touch 17 and 23. Block 12 changes shape and moves right.}
 \Description{The same window before and after reconnecting contact group 2.}
 \label{fig:exchange}
-\end{minipage}\par\medskip
+\end{minipage}\par\smallskip
 
-In Figure~\ref{fig:exchange}, both methods find a repair among 78 candidates. Q succeeds on trial one and the rule on trial two. With $M=25+12+3=40$, fixing the last violation cuts $P$ from $e^{2/40}$ to 1 and cost from 1.052355 to 1.002768.
+In Figure~\ref{fig:exchange}, Q succeeds on the first of 78 candidates and the rule on the second. With $M=25+12+3=40$, fixing the last violation cuts $P$ from $e^{2/40}$ to 1 and cost from 1.052355 to 1.002768.
+
+\subsection{Test 3. Component ablations}\label{sec:modules}
+
+We froze the weights and ran the control and eight single changes on the same 100 public cases. When masking attention channels, we kept node features and constraints. We scored layouts before refinement at $T=1$. All 900 were feasible. Positive changes from the control in Table~\ref{tab:modules} indicate higher cost.
 
 \clearpage
-\subsection{Test 3. Runtime by stage}
+\noindent\begin{minipage}{\columnwidth}
+\captionsetup{type=table,skip=4pt}
+\caption{Stage-one cost relative to 1.179017. Counts show cases with higher, lower or tied cost (tolerance $10^{-6}$).}
+\label{tab:modules}
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Single change & $\cost$ & $\Delta\cost$ & Up/Down/Tie \\
+\midrule
+Mask wire weight & 1.466683 & $+0.28767$ & 89/11/0 \\
+Mask shape group & 1.206494 & $+0.02748$ & 52/48/0 \\
+Mask contact group & 1.246599 & $+0.06758$ & 60/40/0 \\
+Mask membership & 1.212244 & $+0.03323$ & 45/55/0 \\
+Mask global links & 1.210677 & $+0.03166$ & 52/48/0 \\
+\midrule
+Omit $S_{ij}$ in MSTs & 1.168717 & $-0.01030$ & 21/22/57 \\
+One pass, $\mu=3000$ & 1.274405 & $+0.09539$ & 90/10/0 \\
+Fixed-size scanline & 3.133746 & $+1.95473$ & 100/0/0 \\
+\bottomrule
+\end{tabular*}
+\end{minipage}\par
 
-\begin{figure}[t]
+\paragraph{Relation attention.}
+We zeroed one channel of $E$ at a time. Masking wire weights raised cost by 24.4\%. Masking membership helped 55 cases but raised weighted cost by 0.03323. The largest 20 cases contributed 0.03151, or 95\% of that rise.
+
+\paragraph{Contact trees.}
+We kept the distance terms and omitted $S_{ij}$ in both trees. Case 99 (1.1431 to 1.0450) drove 76\% of the drop. Contact groups helped attention, but the predicted scores did not consistently improve tree selection.
+
+\paragraph{Penalties and projection.}
+Under the same 340-iteration cap per start, raising $\mu$ in three stages beat a fixed 3000 on 90 cases. Compared with fixed-size scanline repair, joint sizing and placement with Clarabel cut wall violations from 1,821 to 26 and cost by 62.4\%.
+
+\paragraph{Layout representation.}
+On 300 parents (Table~\ref{tab:paired}), we fixed rule order, acceptance and the 12-probe cap. Adding ECBL empty rooms to occupied slots raised accepted edits from 16 to 21 and cut cost from 1.055493 to 1.055436. Vertical whitespace strips accepted 25 edits (1.054911), beating ECBL only on cases 74 and 86.
+
+\subsection{Test 4. Runtime by stage}
+
+\par\smallskip\noindent\begin{minipage}{\columnwidth}
+\captionsetup{type=figure,skip=4pt}
+\tikzset{every picture/.append style={yscale=.8}}
 \centering
 \input{timing}
 \caption{Mean diagnostic time and weight per 20 designs.}
 \Description{Bars separate prediction, input and legalization, refinement and other work by block count.}
 \label{fig:time}
-\end{figure}
+\end{minipage}\par\smallskip
 
 With CUDA synchronization, input and legalization took 10.14\,s of 17.25\,s, refinement 5.62, prediction 0.98 and other work 0.50. See Table~\ref{tab:main} for full runs. On the largest 20 cases (81.13\% of weight, Figure~\ref{fig:time}), refinement cut cost from 1.181722 to 1.051502. Case 86 accounted for 77.8\% of the paired gain from Q ranking.
 
 \subsection{Time factor and estimated cost}\label{sec:timing}
 
 \par\noindent\begin{minipage}{\columnwidth}
-\captionsetup{type=table}
+\captionsetup{type=table,skip=4pt}
 \caption{Weighted means for v160 across three runs.}
 \label{tab:terms}
 \centering\small
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lr@{}}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrlr@{}}
 \toprule
-Quantity & Value \\
+Local metric & Mean & Scoring metric & Mean \\
 \midrule
-Positive HPWL gap & 3.33\% \\
-Positive bounding-box area gap & 4.39\% \\
-Quality factor $Q$ & 1.038588 \\
-Soft penalty $P$ & 1.015193 \\
-\textbf{Official local cost}, $T=1$ & \textbf{1.054746} \\
-\midrule
-Estimated cost with Alpha medians & 0.738322 \\
-Time factor $T$ with scaled medians & 0.702725 \\
-Estimated cost with scaled medians & 0.741502 \\
+Positive wire gap & 3.33\% & Local cost ($T=1$) & 1.054746 \\
+Positive area gap & 4.39\% & Alpha estimate & 0.738322 \\
+Quality $Q$ & 1.038588 & Scaled $T$ & 0.702725 \\
+Soft penalty $P$ & 1.015193 & Scaled estimate & 0.741502 \\
 \bottomrule
 \end{tabular*}
-\end{minipage}\par\medskip
+\end{minipage}\par
+\newpage
 
 Table~\ref{tab:terms} scales Alpha medians by $25.17/96.4283$ (26.1\%), the ratio of the fastest totals among the final top three and Alpha top five~\cite{contest2026}. We multiply before weighting. The rule scored 0.740433. v160 hit $T=0.7$ in 273/300 solves. Case 57 took 0.2173\,s against a median estimate of 1.2902\,s. Only wirelength exceeded its target, giving $(1+0.005535/2)\times0.7\approx0.701937$.
 
@@ -85,7 +123,7 @@ Table~\ref{tab:terms} scales Alpha medians by $25.17/96.4283$ (26.1\%), the rati
 The official \href{https://github.com/IntelLabs/FloorSet/blob/main/iccad2026contest/optimizer_template.py}{B$^*$-tree annealer} tried 880 rotations or reinsertions for $L+0.01A$. Area and overlap checks passed, but it moved 1, 4 and 6 preplaced blocks, costing 10 each. v160 passed all three (Table~\ref{tab:bstar}).
 
 \par\noindent\begin{minipage}{\columnwidth}
-\captionsetup{type=table}
+\captionsetup{type=table,skip=4pt}
 \caption{One run per solver on each full-size case. Both used two CPU threads. Only v160 used the A100.}
 \label{tab:bstar}
 \centering\small
@@ -102,10 +140,8 @@ ID & Blocks & B$^*$-tree & v160 & B$^*$-tree & v160 \\
 \end{tabular*}
 \end{minipage}\par\medskip
 
-\newpage
-
 \par\noindent\begin{minipage}{\columnwidth}
-\captionsetup{type=table}
+\captionsetup{type=table,skip=4pt}
 \caption{\href{https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit}{Finalists} on 100 hidden cases. Last row shows estimated cost and measured time on 100 public cases.}
 \label{tab:finals}
 \centering\small
@@ -124,33 +160,6 @@ Est. & \textbf{Our solver (v160)} & \textbf{0.741502} & \textbf{18.25}\\
 
 Our estimate ranks \textbf{first} in Table~\ref{tab:finals} by 0.0080. Different tests and timing baselines preclude an official rank.
 
-\subsection{Component ablations}
-
-We froze weights and varied one step per run on 100 cases. All 900 layouts were legal when scored before refinement (Table~\ref{tab:modules}).
-
-\par\smallskip\noindent\begin{minipage}{\columnwidth}
-\captionsetup{type=table}
-\caption{Weighted cost change from the 1.179017 control.}
-\label{tab:modules}
-\centering\small
-\setlength{\tabcolsep}{2pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrlr@{}}
-\toprule
-Mask & $\Delta\cost$ & Single change & $\Delta\cost$ \\
-\midrule
-Wire weight & $+0.28767$ & Mask global links & $+0.03166$ \\
-Shape group & $+0.02748$ & No $S_{ij}$ in MST & $-0.01030$ \\
-Contact group & $+0.06758$ & One pass, $\mu=3000$ & $+0.09539$ \\
-Membership & $+0.03323$ & Fixed-size scanline & $+1.95473$ \\
-\bottomrule
-\end{tabular*}
-\end{minipage}\par\smallskip
-
-Wire weights mattered most. Omitting $S_{ij}$ from both trees helped 22 cases and hurt 21. With the same 340-iteration cap per start, three penalty stages beat one in 90 cases. Clarabel cut cost by 62.4\% over fixed-size scanline repair.
-
-\paragraph{Layout representation.}
-On 300 shared parents we kept rule ordering and a 12-probe cap. Occupied slots, ECBL and vertical whitespace strips accepted 16, 21 and 25 edits at costs 1.055493, 1.055436 and 1.054911. Strips beat ECBL only on cases 74 and 86.
-
 \section{Project summary}
 
-Transformer placement, geometric repair and local search yielded 300 legal layouts, 229 free of soft violations. Mean local cost was 1.054746 and mean time was 18.25\,s per 100 cases.
+Transformer placement, geometric repair and local search yielded 300 legal layouts, 229 free of soft violations. Mean local cost was 1.054746 and mean time was 18.25\,s per 100 cases. Initialization and refinement contributed more than action ranking.
