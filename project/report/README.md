@@ -2,9 +2,11 @@
 
 本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。成员分工按仓库中可追踪的工作归纳。
 
+[中文扩展版](output/pdf/FloorSet-zh-expanded.pdf)和[英文扩展版](output/pdf/FloorSet-expanded.pdf)各 6 页。第 3 节从第 2 页开始，先介绍全局预测与局部修复怎样衔接，再按图 1 逐步说明实现。第 3 页解释网络训练、几何损失和合法化，第 4 页解释局部搜索、动作排序和验收。第 5 至 6 页保留实验与比较。需要满足课程四页限制时可使用[中文四页版](output/pdf/FloorSet-zh-v3.pdf)或[英文四页版](output/pdf/FloorSet.pdf)。
+
 ## 按图 1 查阅第 3 节的实现
 
-两版报告的第 2 页从左到右介绍 v160 的两个阶段。先看[求解器入口](../ml/initial_placement/experiments/versions/v160_ecbl_room_q/my_optimizer.py)和[完整调用顺序](../ml/initial_placement/experiments/versions/v160_ecbl_room_q/DESIGN.md)。入口继承已有的几何求解流程，下表链接到 v160 实际调用的文件。
+图 1 从左到右画出了 v160 两个阶段中的五个步骤。先看[求解器入口](../ml/initial_placement/experiments/versions/v160_ecbl_room_q/my_optimizer.py)和[完整调用顺序](../ml/initial_placement/experiments/versions/v160_ecbl_room_q/DESIGN.md)。入口继承已有的几何求解流程，下表链接到 v160 实际调用的文件。
 
 | 图 1 与报告小节 | 代码与训练资料 | 如何减少求解时间 |
 |---|---|---|
@@ -28,7 +30,7 @@
 
 ## 赛题与分数从哪里核对
 
-两版第 1 页的第 2 节给出完整规则，第 3 页的第 4.2 节以第 57 题演示单题计算，第 4 页的第 4.4 节给出全套测试的时间估算，第 4.5 节分别比较官方算法基线和决赛前三名。表 1 和表 2 均使用官方本地口径。表 3 同时列出本地结果和两种含时估算。计分公式中的 $Q$ 表示布局质量，实验表中的“Q 排序”指第二阶段的动作价值模型。
+第 2 节给出完整规则，第 4.2 节以第 57 题演示单题计算，第 4.4 节给出全套测试的时间估算，第 4.5 节分别比较官方算法基线和决赛前三名。表 1 和表 2 均使用官方本地口径。表 3 同时列出本地结果和两种含时估算。计分公式中的 $Q$ 表示布局质量，实验表中的“Q 排序”指第二阶段的动作价值模型。
 
 | 要核对的内容 | 原始依据 |
 |---|---|
@@ -61,11 +63,14 @@
 
 | 文件 | 内容 |
 |---|---|
-| [output/pdf/FloorSet-zh-v3.pdf](output/pdf/FloorSet-zh-v3.pdf) | **当前中文版**，含赛题与计分、按图 1 讲解的两阶段架构、模型训练与求解加速、三组实验、第 4.5 节算法基线及决赛比较 |
+| [output/pdf/FloorSet-zh-expanded.pdf](output/pdf/FloorSet-zh-expanded.pdf) | **中文扩展版**，第 3 节补充各步骤的约束处理、模型训练、加速措施和算例 |
+| `output/FloorSet-zh-expanded-LaTeX.zip` | 中文扩展版的本地源码包，含四页版入口与参考文献 |
+| [zh/compact.tex](zh/compact.tex) | 中文四页版入口，与扩展版共用正文 |
+| [output/pdf/FloorSet-zh-v3.pdf](output/pdf/FloorSet-zh-v3.pdf) | 中文四页版，含赛题与计分、按图 1 讲解的两阶段架构、模型训练与求解加速、三组实验、第 4.5 节算法基线及决赛比较 |
 | [output/pdf/FloorSet-zh.pdf](output/pdf/FloorSet-zh.pdf) | 上一版中文报告，保留用于对照第 3 节 |
 | `output/pdf/FloorSet-zh-v2.pdf` | 早期中文报告，尚无第 4.5 节 |
-| `output/FloorSet-zh-LaTeX.zip` | 可直接上传 Overleaf 的中文源码包，已包含参考文献库 |
-| [zh/main.tex](zh/main.tex) | 中文编译入口，含项目目标、赛题要求、计分示例、训练及求解过程 |
+| `output/FloorSet-zh-LaTeX.zip` | 可直接上传 Overleaf 的中文四页版源码包，已包含参考文献库 |
+| [zh/main.tex](zh/main.tex) | 中文扩展版入口，含项目目标、赛题要求、计分示例、训练及求解过程 |
 | [zh/evaluation.tex](zh/evaluation.tex) | 实验设计、第 57 题计分示例、含时估算、官方基线与决赛比较、总结和复现入口 |
 | [zh/pipeline.tex](zh/pipeline.tex) | 布局求解流程图 |
 | [zh/exchange.tex](zh/exchange.tex) | 第 57 题模块交换前后的局部图 |
@@ -78,10 +83,13 @@
 
 | 文件 | 内容 |
 |---|---|
-| [output/pdf/FloorSet.pdf](output/pdf/FloorSet.pdf) | 双栏报告，包含源代码链接、实验图表与参考资料 |
+| [output/pdf/FloorSet-expanded.pdf](output/pdf/FloorSet-expanded.pdf) | **英文扩展版**，按图 1 讲解两个阶段、训练与求解加速 |
+| `output/FloorSet-expanded-LaTeX.zip` | 英文扩展版的本地源码包，含四页版入口与参考文献 |
+| [compact.tex](compact.tex) | 英文四页版入口，与扩展版共用正文 |
+| [output/pdf/FloorSet.pdf](output/pdf/FloorSet.pdf) | 英文四页版，包含源代码链接、实验图表与参考资料 |
 | [.gitignore](.gitignore) | 忽略 LaTeX 编译缓存和本地预览 |
-| `output/FloorSet-LaTeX.zip` | 本地打包的 LaTeX 源码，包含所有编译所需的 tex 和 bib 文件 |
-| [main.tex](main.tex) | 课程任务、团队工作、计分规则与实现过程，文档编译入口 |
+| `output/FloorSet-LaTeX.zip` | 本地打包的英文四页版 LaTeX 源码，包含所有编译所需的 tex 和 bib 文件 |
+| [main.tex](main.tex) | 英文扩展版入口，包含课程任务、团队工作、计分规则与实现过程 |
 | [outcome.tex](outcome.tex) | 首页的最终验收结果 |
 | [pipeline.tex](pipeline.tex) | 从输入图到输出矩形的示意图 |
 | [evaluation.tex](evaluation.tex) | 测试设计、第 57 题计分示例、含时估算、官方基线与决赛比较、课程总结和复现入口 |
@@ -106,7 +114,7 @@ python project/report/figures.py
 
 英文版在 `project/report/` 下编译，中文版在 `project/report/zh/` 下编译。两版均使用 TeX Live 的 ACM 模板、TikZ 和 Fandol 中文字体，中文版还使用 xeCJK。中文版与英文版共用同一批实测结果，图表标签分别维护。上面的图表生成脚本只更新英文版。
 
-编译已有源码不需要训练数据、Python 或 GPU。使用 Overleaf 时上传对应版本的源码压缩包，选择 XeLaTeX，入口为 `main.tex`。本地中文源码默认读取上一级的 `references.bib`，独立压缩包从同目录读取该文件。
+编译已有源码不需要训练数据、Python 或 GPU。使用 Overleaf 时上传对应语言的扩展版源码包，选择 XeLaTeX。以 `main.tex` 为入口编译六页扩展版，以 `compact.tex` 为入口编译四页版。本地中文源码默认读取上一级的 `references.bib`，独立压缩包从同目录读取该文件。
 
 ```sh
 xelatex -halt-on-error main.tex
@@ -115,4 +123,4 @@ xelatex -halt-on-error main.tex
 xelatex -halt-on-error main.tex
 ```
 
-编译输出为 `main.pdf`。两版的提交文件分别为 `output/pdf/FloorSet.pdf` 和 `output/pdf/FloorSet-zh-v3.pdf`。页数包含图表和参考资料。课堂展示幻灯片属于独立交付物。
+扩展版编译输出为 `main.pdf`。若要编译四页版，将上述四条命令中的 `main` 均替换为 `compact`，得到 `compact.pdf`。两种长度共用图表、评分公式、实验和参考资料。第 3 节中 `\detail{...}` 包含扩展说明，四页版编译时会跳过这些段落。页数包含图表和参考资料。课堂展示幻灯片属于独立交付物。
