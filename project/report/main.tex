@@ -10,12 +10,6 @@
 \newcommand{\codebase}{https://github.com/xzx157/floorset-project}
 \newcommand{\cost}{C_{\mathrm{loc}}}
 \newcommand{\pos}[1]{[#1]_{+}}
-% main.tex includes the full implementation. compact.tex selects the four-page report.
-\ifdefined\CompactReport
-  \newcommand{\detail}[1]{}
-\else
-  \newcommand{\detail}[1]{#1}
-\fi
 \acmYear{2026}
 \begin{document}
 \title[VLSI CAD Course Project Report · Fall 2026]{SoC Floorplanning for the FloorSet Challenge}
@@ -96,233 +90,76 @@ Any hard violation makes case $i$ infeasible. For block count $n_i$, the evaluat
 Adding 12 blocks multiplies the weight by $e$. Lower is better. The minimum is 1 locally ($\cost$) and 0.7 in competition. Section~\ref{sec:paired} works through case 57.
 
 \clearpage
-\section{How we built the solver}
-\paragraph{Architecture.}
-In stage one a Transformer predicts a layout and a geometric solver removes overlaps (Figure~\ref{fig:pipeline}). In stage two we try local exchanges, then a linear Q model ranks extra edits. The legal orange block can move into the gap above to reach its requested edge without another network pass. We train the models separately and load each once.
+\section{Solver implementation}
 
-\detail{%
-\paragraph{How the stages interact.}
-The first stage decides where blocks belong and which should touch. A global view lets the network consider distant connections. Predictions can overlap, so we pass both rectangles and pair scores to the geometric solver. Only hard-feasible layouts enter stage two.
+In the first stage of v160 (Figure~\ref{fig:pipeline}), a Transformer reads a graph of connections and constraints to predict a global layout. A geometric solver makes the rectangles feasible. In the second stage, local search proposes boundary and contact repairs. A separately trained policy ranks the edits. Both stages run without a reference layout.
 
-The second stage looks for room to move one or two blocks near a missed wall or a disconnected group. The model picks a trial, geometry determines coordinates and a cost comparison decides whether to keep the change. Failure leaves the parent intact.
+\subsection{Input relation graph}
 
-\paragraph{Training and deployment.}
-After fitting the network on reference layouts, we freeze it and run training cases to collect outcomes for the action model. The constructor loads both models and warms up geometry kernels. Each \texttt{solve} call sees only the inputs in Section 2. It has no access to reference rectangles, wirelength or area.
+We remove padding and invalid edges, sum duplicate edge weights and divide coordinates and lengths by $\sqrt{\sum_i a_i}$. We compute the weighted centroid of the pins connected to each block. We create nodes for blocks, pins, shape groups, contact groups and the whole design. A node has 24 features, including relative area, known geometry, fixed flags, connection statistics and four boundary bits. Code 5 becomes $(1,0,1,0)$ in left, right, top, bottom order.
 
-\paragraph{Early design.}
-}
+Group IDs define membership. Five entries in $e_{ij}$ encode normalized edge weight, shared shape and contact groups, membership links and global links.
 
-Our GroupFlow scanline prototype placed all 100 cases legally at local cost 3.810435. Compaction often broke contacts, so we now predict positions before choosing separation axes. Section 4 compares methods on the same machine.
+\subsection{Transformer}
 
-\subsection{Input graph}
-We drop padding and invalid edges, then divide lengths by the square root of total block area. Nodes represent blocks, pins, shape groups, contact groups and the whole design. The 24 geometry and connectivity features include a weighted pin centroid and wall bits, one for the orange block's top request.
+\paragraph{Architecture and predictions.}
+Our model has 54.83 million parameters. Its 12 encoder and four decoder layers each use eight heads, hidden width 512 and feedforward width 2,048. We project node features to 512 dimensions and add type embeddings. Each encoder head adds a learned bias $\theta^\top e_{ij}$ to $q_i^\top k_j/\sqrt{64}$~\cite{ying2021graphormer} so group ties affect attention even without a wire.
 
-\detail{%
-\paragraph{Encoding constraints.}
-For $s=\sqrt{\sum_i a_i}$, we divide pin coordinates and known dimensions by $s$ and areas by $s^2$. This makes a block's share of the design comparable across scales. Separate flags indicate a prescribed shape and a prescribed position. Wall bits can be combined. A code of 5 turns on both the left and top requests.
-
-Group numbers identify members. If blocks 2 and 7 share a contact group, they have a direct relation and each links to the same group node. That node summarizes the member features and group size. Changing the group identifier from 3 to 9 would leave these relationships intact.
-}
-
-Following graph Transformers~\cite{ying2021graphormer}, each head learns weights for wire strength, shared shape, shared contact group, membership and global links. All encoder layers reuse this bias. Group members can interact without a direct wire.
-
-\detail{%
-\paragraph{From relations to attention.}
-Let $e_{ij}$ contain the five relations between nodes $i$ and $j$. In head $h$, queries and keys each have 64 components. Before normalization over valid nodes $j$, the attention score is
+Block queries read the encoded graph to predict centers, four relative directions and pairwise contact scores. A shape head reads the encoder to predict $r=\log(w/h)$. For area $a$ we set
 \[
- s^{(h)}_{ij}=\frac{q_i^\top k_j}{\sqrt{64}}+\theta_h^\top e_{ij}.
+ (w,h)=\sqrt a\,\bigl(e^{r/2},e^{-r/2}\bigr).
 \]
-Training updates the coefficients $\theta_h$ of each head. A shape relation can therefore affect the information a block receives. Shared shape variables in the decoder enforce equal dimensions.
+Compatible groups share the group node's $r$ and an area in their common range, or use a member's prescribed size. We preserve preplaced coordinates.
 
-\paragraph{Graph construction cost.}
-We accumulate edge weights into matrices and compute weighted pin positions for all blocks in one matrix product. A separate flag distinguishes a block without pins from a centroid at the origin. Since the relation bias is independent of layer queries, we build it just once for all twelve layers.
-}
+\paragraph{Loss.}
+We minimize $\mathcal L_{\rm sup}+\lambda\mathcal L_{\rm geo}$. From reference rectangles we learn movable centers and free ratios $r$ by smooth L1, the direction of largest separation by cross-entropy and within-group contacts by binary cross-entropy. Weights are $1,0.1,0.05,0.02$, respectively.
 
-\subsection{Transformer prediction and training}
-\paragraph{One forward pass.}
-Our 54.8M-parameter model uses width 512 and eight heads. Twelve layers encode the graph. Four decoder layers query only blocks. One FP32 pass gives centers and log aspect ratios $r$, plus four direction scores and one contact score per pair.
-
-\detail{%
-\paragraph{What the outputs control.}
-We project the 24 features into 512 dimensions and add a node type embedding. Each encoder layer combines attention with a feedforward layer of width 2,048. Only blocks query the graph. Pins are fixed and groups take no space.
-
-A linear head reads centers from decoded blocks. Another reads shape from an encoded block or group node. For each ordered pair the model takes a dot product of two 32-dimensional vectors per direction. Contact scores average both orders because contact is symmetric. Direction scores keep their order to guide separation.
-}
-
-\paragraph{Decoding shapes.}
-For area $a$ we preserve $wh=a$ by setting
-\[
- w=\sqrt a\,e^{r/2},\qquad h=\sqrt a\,e^{-r/2}.
-\]
-For compatible groups we clip mean area to the common range and use one $r$ from the group node. At $a=100$, $r=\log 4$, all are $20\times5$ yet move independently. Fixed sizes take priority. We convert centers to lower left corners and restore preplaced coordinates.
-
-\detail{%
-\paragraph{When shapes can be shared.}
-Each flexible member contributes an interval $[0.9901a_i,1.0099a_i]$, leaving a small margin inside the official tolerance. If any shapes are prescribed, we check that they agree and that their common area lies in every flexible member's interval. An incompatible group retains distinct shapes when sharing would violate a hard constraint.
-}
+Geometry terms penalize excess wirelength and box area over the reference, overlaps, boundary and contact gaps, and squared repair displacement. Four simulated separation steps supply fixed targets. Gradients bypass the legalizer.
 
 \paragraph{Training.}
-We trained on 56,000 FloorSet layouts on one 80\,GB A100 using AdamW, batches of 128 and a peak learning rate of $2\times10^{-4}$ with warmup and cosine decay. We used BF16 mixed precision for forward passes and FP32 for geometry. Our loss was $\mathcal L_{\rm sup}+\lambda\mathcal L_{\rm geo}$.
+We train on 56,000 layouts in batches of 128 on one 80\,GB A100. AdamW uses warmup and cosine decay with peak rate $2\times10^{-4}$. We use BF16 mixed precision for prediction and FP32 for geometry. For three epochs we set $\lambda=0$, then add 0.2 per epoch until it reaches 1 at epoch 8. Excluding 448 duplicates leaves 10,752 internal validation cases. The epoch 10 checkpoint gives a validation loss of 0.07112. We excluded public cases from training. Public results informed early design choices.
 
-\detail{%
-\paragraph{From a training example to labels.}
-Training files store reference rectangles as $(w,h,x,y)$. We reorder their fields and normalize them on the input scale. The center target is $(x+w/2,y+h/2)$ and the shape target is $\log(w/h)$. We mask out preplaced centers, prescribed dimensions and padded entries in each batch.
-}
+\paragraph{Inference acceleration.}
+One FP32 pass serves all restarts. The 12 encoder layers share a single relation bias. We decode only block queries and score pairs by batched dot products.
 
-For three epochs $\lambda=0$. Reference rectangles supplied four labels. We used smooth $L_1$ for movable centers and free log ratios and cross-entropy for the largest gap direction and within-group contact. Weights were 1, 0.1, 0.05 and 0.02, respectively.
+\newpage
+\subsection{Geometric legalization}
 
-\detail{%
-For example, the signed gap for $i$ to the left of $j$ is $x_j-(x_i+w_i)$. We compute three analogous gaps and count each real pair only once, with $i<j$. Contact labels cover only pairs in the same contact group. A positive pair needs matching edges on one axis and positive overlap on the other. We weight a positive contact five times as heavily as a negative one.
-}
+\paragraph{Algorithm.}
+L-BFGS-B moves centers and adjusts shared ratios as the overlap penalty rises from 30 to 300 to 3,000. Geometry and direction scores set pairwise constraints such as $x_i+w_i\le x_j$ for $i$ left of $j$. Distances and contact scores guide each group’s spanning tree. A tree edge between $i,j$ calls for equality and positive vertical overlap.
 
-In epochs four to eight we raised $\lambda$ by 0.2 per epoch, then held it at one. Geometry penalizes relative excess wirelength and area, overlap, wall distance, contact gaps and squared displacement with weights 0.15, 0.1, 3, 1, 0.5 and 2. Four approximate overlap repair steps give target positions. Gradients stop at these targets. The production solver stays outside backpropagation.
+Clarabel~\cite{goulart2026clarabel} solves a sparse conic program for positions, sizes and box limits with area and anchor constraints. We relax contacts, then boundary requests if needed, keeping gap penalties. We include a scanline candidate and refine the feasible layout of least estimated cost.
 
-\detail{%
-\paragraph{Why we also train on geometry.}
-Small center errors can turn a shared edge into either an overlap or a gap. Center loss alone barely distinguishes them. For each decoded pair we multiply the positive parts of the two overlap lengths. For group members that touch in the target we also measure the absolute gap along the target separation axis.
+\paragraph{Acceleration.}
+Numba compiles the objective and gradient. We skip overlap tests for disjoint pairs, share shape variables and remove redundant inequalities. We retry twice in parallel if no solution is feasible, or once if the estimated cost exceeds 1.15 times our internal lower bound.
 
-Consider the orange block in Figure~\ref{fig:pipeline}. If its top edge is $d$ below the current box top, its wall loss contribution is $d^2$. The evaluator counts one missed request regardless of its distance. Squaring the gap gives a stronger training signal to blocks farther away. The wirelength and box terms penalize only relative excess over the training reference.
+\subsection{Local search}
 
-\paragraph{How repair guides the gradient.}
-For each collision we choose the axis requiring less separation. Suppose an isolated pair needs two units horizontally or five vertically. Two movable blocks each shift horizontally by one unit. If one is preplaced, the other takes both units. A block with multiple collisions averages its suggested shifts.
+\paragraph{ECBL representation.}
+The extended corner block list (ECBL)~\cite{dong2002ecbl} divides the box into occupied and empty rooms bounded by shared walls. Up to 48 exchanges or repartitions produce a feasible parent.
 
-Let $p_i$ be the predicted lower left corner, $\tilde p_i$ its location after four parallel updates and $\mathcal U$ the movable blocks. For nonempty $\mathcal U$ we use
+\paragraph{Candidate generation.}
+For up to ten blocks missing a boundary or contact, we seek rooms at target walls or group members’ edges. We insert into vacant rooms or swap or split occupied rooms. Distance, size fit and risk to constraints narrow the list to 96 edits at most. With one edge fixed, we clip the weighted median of wire endpoints to the free interval to reduce wirelength.
+
+\paragraph{Reinforcement learning model.}
+The state records untried actions and $k$ trials left. Let $z$ be 24 standardized features of an action and $\bar z$ the mean for its alternatives. A linear $Q_k$ predicts return from 98 inputs formed by $z,|z|,\bar z,z\odot\bar z$, the log action count and a constant.
+
+\paragraph{Training.}
+With stage one frozen, 432 training layouts yield 77 sets of actions. Of 5,388 trials, 201 pass. Fitted Q iteration~\cite{ernst2005fqi} learns $Q_1$ to $Q_{12}$ in order by ridge regression. Success earns $100(1-B)$ as defined below. Failure earns $-0.01$ plus 0.9 times the best remaining value if another trial is possible.
+
+\paragraph{Inference.}
+We try the highest $Q_k$ first. On failure we remove the action and rerank at $k-1$ on the same parent. We stop on success or keep the parent after at most 12 trials.
+
+\paragraph{Action acceptance.}
+We check moved blocks and nonnegative coordinates. No violation count may rise and their sum must fall. For a trial (primed), we require
 \[
- \mathcal L_{\rm move}=\frac{1}{|\mathcal U|}
- \sum_{i\in\mathcal U}\|p_i-\operatorname{stopgrad}(\tilde p_i)\|_2^2 .
+ B=\max(1,L'/L,A'/A)\exp\!\bigl(2(V'-V)/M\bigr)<1 .
 \]
-Holding $\tilde p_i$ constant during backpropagation encourages the network to start closer to the repaired layout. These four updates supply training targets. At inference the full legalizer in Section 3.3 still checks the result.
+This bounds the untimed cost ratio without reference data. If $L=0$, we require $L'=0$ and use ratio 1. We recheck all hard constraints.
 
-\paragraph{Parameter updates.}
-We clear gradients, run the model and sum losses on decoded rectangles in FP32. After backpropagation we clip the gradient norm to one and use AdamW with weight decay 0.01. We fit reference layouts first to initialize positions before geometry gains weight. Validation always uses $\lambda=1$ for comparability.
-}
+\subsection{Output layout}
 
-\paragraph{Data checks.}
-Sorting reference rectangles revealed 448 training matches in 11,200 internal validation cases. The epoch-ten model had loss 0.07112 on the remaining 10,752. Neither split matched any public area vector or layout. Public cases never entered fitting. Early use of public feedback limits claims about hidden cases.
-
-\detail{%
-\paragraph{Inference cost.}
-Batched dot products score every pair in one pass. Retries and local edits reuse the predictions. The loss of 0.07112 measures training objectives. We score the output separately with the official evaluator.
-}
-
-\ifdefined\CompactReport\newpage\fi
-\subsection{Legalization}
-\paragraph{Separation and projection.}
-L-BFGS-B moves centers and adjusts shared ratios. Overlap penalties of 30, 300 and 3,000 have iteration caps of 80, 120 and 140. Contact scores guide group spanning trees. Direction scores guide separation, e.g., $x_i+w_i\le x_j$. Cached Numba kernels skip separated pairs in analytic overlap gradients.
-
-\detail{%
-\paragraph{Choosing a relative order.}
-To avoid four discrete alternatives per overlapping pair, we first move all free blocks in continuous space. The positions and pair scores then guide the choice of separation axis and order, which we can express as a linear constraint.
-
-We account for wires, box size, overlap, boundary crossings and group contacts. For each collision we square the shorter separation distance. A low initial penalty lets neighbors rearrange. The next two passes increase pressure to separate them. Prescribed coordinates and sizes stay fixed.
-
-\paragraph{Choosing contacts.}
-A tree of $m-1$ shared edges connects $m$ blocks. Distance and predicted contact scores guide tree selection, which we repeat after continuous optimization. To join the right edge of $i$ to the left edge of $j$, we require equality in the separation constraint and a positive vertical overlap. This excludes corner contact.
-}
-
-We prune implied constraints and use one $(w,h)$ per shared shape. With a safety margin on area bounds $l,u$ and $\rho=\sqrt{w_0/h_0}$ from current dimensions, our sparse Clarabel~\cite{goulart2026clarabel} program enforces
-\[
- \|(w-h,2\sqrt l)\|_2\le w+h,\qquad w/\rho+\rho h\le 2\sqrt u .
-\]
-Squaring the first gives $wh\ge l$. Since $w/\rho+\rho h\ge 2\sqrt{wh}$, the second gives $wh\le u$ but may exclude large shape changes.
-
-\detail{%
-\paragraph{Keeping the projection sparse.}
-If $i$ is left of $j$ and $j$ is left of $k$, we can omit a separate row for $i$ and $k$. Each retained row involves only the relevant coordinates, dimensions or box edges. Direct shape sharing avoids pairwise equalities.
-
-We approximate wire and box costs near the continuous solution and solve jointly for corners, dimensions and box size. The cone gives an exact area minimum but the upper bound is conservative. Failure under one ordering and approximation leaves other solutions open.
-}
-
-\paragraph{Selective retries.}
-Anchors stay fixed as we relax contacts, then walls. Gaps like $W-x-w$ retain linear and quadratic penalties. Failure triggers two parallel retries. A legal cost estimate above $1.15$ times our lower bound triggers one. We check all candidates, including a scanline layout, and keep the legal one with lowest estimated cost.
-
-\detail{%
-\paragraph{When to stop early.}
-A legal result with all tree edges and walls enforced skips both relaxed solves. For a relaxed wall we add $2d$ to the quadratic penalty on gap $d$. The linear term still pulls toward the wall when the quadratic slope is small.
-
-We scale costs using wire and fill statistics from 200 training layouts and estimate unavoidable violations from known conflicts. After seed 0 we add seed 17 for poor quality or try 17 and 41 in parallel for infeasibility. All starts reuse network outputs. If every candidate including the scanline fallback fails, the solver reports failure.
-}
-
-Only missed walls or contacts trigger position-only refinement. We allow one joint shape and position pass, scan and repair contacts, then undo illegal edits.
-
-\detail{%
-\paragraph{Refinement budgets.}
-Position refinement uses a quadratic program with $(4+0.5n)$ milliseconds for $n$ blocks. Joint refinement gets $2.8n$ milliseconds. For 78 blocks these budgets are 43 and 218.4 milliseconds. The solver checks elapsed time before continuing. Passes can finish early or cross a threshold, so these allowances do not measure runtime.
-
-\paragraph{Handoff to search.}
-Every rectangle now passes the hard checks. The gap above the orange block in Figure~\ref{fig:pipeline} shows why we allow room changes. A fixed neighbor order can prevent further progress.
-}
-
-\subsection{Room search}
-\paragraph{Proposing edits.}
-An extended corner block list (ECBL)~\cite{dong2002ecbl} records occupied and empty rooms. We budget the lesser of 45\,ms and 3.5\% of elapsed time for up to 48 swaps or repartitions. We call the result the \emph{parent} and reuse rooms if unchanged.
-
-\detail{%
-\paragraph{From a violation to a room.}
-For the orange block we look along the top wall. For disconnected groups we instead look beside a member and record the edge to touch. A wall request fixes one edge of the moved block. A contact request also needs a shared segment along that edge.
-
-An empty room permits direct insertion. For an occupied room we temporarily lift both blocks and merge adjacent free strips without crossing other rectangles. After placing the target we try the displaced block in the vacated source room or a remaining slice. If neither works we discard this trial.
-}
-
-Missed walls or contacts trigger insertions, exchanges or splits near target walls or peers for up to ten blocks. We keep up to 96 edits, favoring short moves and good fits.
-
-\detail{%
-\paragraph{Which dimensions may change.}
-Preplaced blocks stay put. Fixed shapes and shape group members can move but keep their dimensions. When refitting another block we use area $0.99001a_i$, just inside the tolerance. We first check available area, keep the original dimension along the chosen axis as closely as possible and derive the other one from area.
-}
-
-\paragraph{Local placement.}
-With other blocks fixed, we minimize wirelength per axis by clipping the weighted median of connected endpoints to the feasible interval. For a pair we alternate once.
-
-\detail{%
-For horizontal center $c$, endpoints $t_j$ and weights $\omega_j$, we minimize $\sum_j\omega_j|c-t_j|$. For endpoints 2, 6 and 11 with weights 1, 3 and 1, the weighted median is 6. If room and contact constraints limit the center to $[7,9]$, we use 7. The same calculation on the vertical axis avoids another global solve for every trial.
-}
-
-\paragraph{Learning the order.}
-With stage one frozen, 77 of 432 training layouts yielded 5,388 edits. We accepted 201. For $k$ edits, 24 standardized features $z$ (distance, fit, wall and group risks) and the mean $\bar z$ of alternatives give 98 inputs $(z,|z|,\bar z,z\odot\bar z,\log k,1)$.
-
-\detail{%
-\paragraph{Measuring the targets.}
-We run each edit once from its own parent, recording feasibility, violation changes and the bound in Section 3.5. The 201 accepted edits came from just 28 parents. The value of trying an edit depends both on its geometry and on the alternatives left if it fails. Inputs use only information known before the trial. The measured outcome supplies the target.
-}
-
-Fitted Q iteration~\cite{ernst2005fqi} learns one linear model per budget of one to twelve probes. Success earns $100(1-B)$, defined below. Failure earns $-0.01$ plus 0.9 times the best future value, if any.
-
-\detail{%
-\paragraph{Fitting longer horizons.}
-With a single probe, the target equals the gain or failure cost. With two, we use the fitted one-step model to value the remaining choice after a failure. We repeat up to twelve steps on complete sets and sets with randomly sampled failures removed.
-
-We fit each horizon by ridge regression with penalty 5, exempting the intercept. Features use training statistics and are clipped to $[-5,5]$ after standardization. The action value determines trial order. Section 2 uses $Q$ separately for layout quality.
-}
-
-Batched dot products rank edits. We try the best, remove failures and rescore from the same parent until success or 12 probes.
-
-\detail{%
-\paragraph{Search cost and validation.}
-We build geometric features once. After a failure we update the remaining set and switch to the next coefficient vector. No additional Transformer call is needed. An internal check retained 125 cases after removing seven overlaps with development. Of the 28 with a wall or contact issue, the policy improved six. This alone cannot establish an advantage over rules at the same budget. Section 4 gives a paired comparison.
-}
-
-\subsection{Output}
-We screen moved blocks first. Violations must fall with no category worse. We check legality only if the edit (primed) satisfies
-\[
- B=\max(1,L'/L,A'/A)\,\exp\bigl(2(V'-V)/M\bigr)<1 .
-\]
-If $L=0$ we reject $L'>0$ and use a ratio of one if both are zero. This limits wire and area growth without labels. It excludes time, so timed cost may rise. If all edits fail we keep the parent. We return $(x,y,w,h)$ in block order.
-
-\detail{%
-\paragraph{Bounding cost without the reference.}
-From Section 2,
-\[
- Q=\tfrac12\bigl(\max(1,L/L_0)+\max(1,A/A_0)\bigr).
-\]
-Set $\gamma=\max(1,L'/L,A'/A)$. Neither wirelength nor area grows by more than a factor of $\gamma$. Since $\gamma\ge1$, each maximum in this expression also grows by at most that factor, even when crossing its reference. Hence $Q'/Q\le\gamma$. Multiplying by the known penalty ratio $P'/P$ gives $B$ as an upper bound on the local cost ratio. This sufficient condition can reject some beneficial edits.
-
-\paragraph{Example decision.}
-Suppose $M=40$ and an edit removes one violation with unchanged box area. With a 1\% wire increase, $B=1.01e^{-2/40}\approx0.9607$, so we proceed to the hard checks. At 6\%, $B\approx1.0083$ and we discard the trial. These are illustrative values. Section~\ref{sec:paired} reports measurements on case 57.
-
-\paragraph{Avoiding repeated checks.}
-Local geometry, violation counts and the bound eliminate poor candidates before full validation. The output includes only real blocks in input order. We recount wall, contact and shape violations on the returned rectangles. Section 4 measures time per stage, with no separate timings for individual optimizations.
-}
+We return $n$ tuples $(x_i,y_i,w_i,h_i)$ in input order and original units. Center $(8,6)$ and size $(4,2)$ yield $(6,5,4,2)$ using the lower-left corner. We omit pins, groups and empty rooms.
 
 \clearpage
 \input{evaluation}

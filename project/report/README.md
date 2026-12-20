@@ -2,29 +2,27 @@
 
 本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。成员分工按仓库中可追踪的工作归纳。
 
-[中文扩展版](output/pdf/FloorSet-zh-expanded.pdf)和[英文扩展版](output/pdf/FloorSet-expanded.pdf)各 6 页。第 3 节从第 2 页开始，先介绍全局预测与局部修复怎样衔接，再按图 1 逐步说明实现。第 3 页解释网络训练、几何损失和合法化，第 4 页解释局部搜索、动作排序和验收。第 5 至 6 页保留实验与比较。需要满足课程四页限制时可使用[中文四页版](output/pdf/FloorSet-zh-v3.pdf)或[英文四页版](output/pdf/FloorSet.pdf)。
+**课程提交版**　[中文 PDF](output/pdf/FloorSet-zh.pdf) · [English PDF](output/pdf/FloorSet.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
 
-## 按图 1 查阅第 3 节的实现
+两版均为 ACM 双栏四页，含图表与参考文献。第 1 页介绍项目、赛题和评分。第 2 页完整讲解求解器。第 3 至 4 页给出实测、与官方基线及决赛结果的比较、课程总结和参考文献。带有 `expanded`、`v2` 或 `v3` 的文件仅用于历史对照。六页版对应的源码保存在提交 `74af7e3`。
 
-图 1 从左到右画出了 v160 两个阶段中的五个步骤。先看[求解器入口](../ml/initial_placement/experiments/versions/v160_ecbl_room_q/my_optimizer.py)和[完整调用顺序](../ml/initial_placement/experiments/versions/v160_ecbl_room_q/DESIGN.md)。入口继承已有的几何求解流程，下表链接到 v160 实际调用的文件。
+## 第 3 节与实现文件
 
-| 图 1 与报告小节 | 代码与训练资料 | 如何减少求解时间 |
+从 [v160 入口](../ml/initial_placement/experiments/versions/v160_ecbl_room_q/my_optimizer.py)和[调用顺序](../ml/initial_placement/experiments/versions/v160_ecbl_room_q/DESIGN.md)可以看到两个阶段的分工。第一阶段把题目输入转换为可行布局。第二阶段在该布局上试探局部动作，用单独训练的线性 Q 模型排序，并对选中的动作做几何与代价检查。
+
+| 小节 | 实现过程 | 对应文件 |
 |---|---|---|
-| 3.1 输入关系图 | [input.py](../ml/initial_placement/experiments/versions/v020_refined_reference/input.py) 构造节点、五类关系和同形组的尺寸映射 | 去掉填充引脚和无效边，所有编码层复用同一份关系偏置 |
-| 3.2 Transformer 预测与训练 | [model.py](../ml/initial_placement/experiments/versions/v020_refined_reference/model.py) 定义编码器和解码器，[output.py](../ml/initial_placement/experiments/versions/v020_refined_reference/output.py) 恢复尺寸与坐标，[loss.py](../ml/initial_placement/experiments/versions/v020_refined_reference/loss.py) 实现监督和几何损失。[训练记录](../docs/TRANSFORMER_TRAINING.md)给出损失权重、数据核查与检查点选择 | 仅模块需要位置查询，每题只做一次网络前向计算 |
-| 3.3 几何合法化 | [energy.py](../ml/initial_placement/experiments/versions/v157_lean_legalization/energy.py) 计算目标和梯度，[projection.py](../ml/initial_placement/experiments/versions/v158_sparse_projection/projection.py) 联合求解位置和形状，[legalize.py](../ml/initial_placement/experiments/versions/v142_single_quality17/legalize.py) 决定是否重试 | 编译并缓存几何内核，删除冗余分离约束，按需增加起点 |
-| 3.4 局部搜索 | [基础搜索](../ml/initial_placement/experiments/versions/v050_ecbl_slot_search/search.py) 产生父布局，[rooms.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/rooms.py) 构造并解码候选，[train.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/train.py) 与 [policy.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/policy.py) 拟合线性 Q 模型并给动作排序 | 基础搜索至多 48 次。仅在贴边或接触仍有问题时追加至多 12 次试探，父布局未变时复用房间划分 |
-| 3.5 输出布局 | [search.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/search.py) 的 `probe` 和 `refine` 验收追加动作并保留可行布局 | 先检查移动模块、软违反和质量上界，再做完整硬约束检查。首次成功即停 |
+| 3.1 输入关系图 | 清理填充项、缩放坐标与尺寸、生成节点和五类关系 | [input.py](../ml/initial_placement/experiments/versions/v020_refined_reference/input.py) |
+| 3.2 Transformer | 编码器和解码器、输入输出与参数量、监督和几何损失、训练配置与过程、单次前向推理 | [model.py](../ml/initial_placement/experiments/versions/v020_refined_reference/model.py)、[output.py](../ml/initial_placement/experiments/versions/v020_refined_reference/output.py)、[loss.py](../ml/initial_placement/experiments/versions/v020_refined_reference/loss.py)、[训练记录](../docs/TRANSFORMER_TRAINING.md) |
+| 3.3 几何合法化 | 连续优化、分离与接触约束、稀疏锥规划、几何内核编译和按需重试 | [continuous.py](../ml/initial_placement/experiments/versions/v059_compiled_pipeline/continuous.py)、[projection.py](../ml/initial_placement/experiments/versions/v158_sparse_projection/projection.py)、[energy.py](../ml/initial_placement/experiments/versions/v157_lean_legalization/energy.py)、[legalize.py](../ml/initial_placement/experiments/versions/v142_single_quality17/legalize.py) |
+| 3.4 局部搜索 | ECBL 房间表示、候选动作、强化学习模型、离线训练、推理顺序与动作验收 | [slots.py](../ml/initial_placement/experiments/versions/v050_ecbl_slot_search/slots.py)、[基础搜索](../ml/initial_placement/experiments/versions/v050_ecbl_slot_search/search.py)、[rooms.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/rooms.py)、[policy.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/policy.py)、[train.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/train.py)、[动作验收](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/search.py) |
+| 3.5 输出布局 | 沿用模块编号，以原始尺度返回左下角坐标、宽和高。每个模块对应一个四元组 | [求解入口的装配](../ml/initial_placement/experiments/versions/v059_compiled_pipeline/runtime.py)、[返回矩形列表的 solve](../ml/initial_placement/experiments/versions/v050_ecbl_slot_search/my_optimizer.py) |
 
-### 从训练到求解
+### 训练与运行记录
 
-图 1 中的橙色模块把五步连起来。输入图把贴顶要求编码成二值特征，Transformer 预测它的中心和形状。几何合法化优先消除重叠，允许它与顶边之间暂时留有间隙。局部搜索找到上方空白后，先检查能否减少违反，再检查新布局的几何合法性。整个过程只运行一次 Transformer。图 1 是流程示意，第 4.2 节的第 57 题是实际发生的模块交换。
-
-- **训练初始布局网络。** [train_transformer.py](../ml/initial_placement/train_transformer.py) 用 AdamW 更新参数，学习率预热后按余弦衰减，权重衰减为 0.01，梯度范数上限为 1。前三轮只拟合参考矩形，之后逐轮引入几何项。每次内部验证都固定几何损失权重为 1，以便跨轮比较。[第 10 轮权重](../ml/initial_placement/experiments/versions/v020_refined_reference/CHECKPOINT.md)的去重内部验证损失为 0.07112。该值只用于核查训练结果，官方本地代价需另行运行评测器计算。
+- **训练初始布局网络。** [train_transformer.py](../ml/initial_placement/train_transformer.py) 用 AdamW 更新参数，学习率预热后按余弦衰减，权重衰减为 0.01，梯度范数上限为 1。前三轮只拟合参考矩形，之后逐轮引入几何项。每次内部验证都固定几何损失权重为 1，以便跨轮比较。[第 10 轮权重](../ml/initial_placement/experiments/versions/v020_refined_reference/CHECKPOINT.md)的去重内部验证损失为 0.07112。该值只用于核查训练结果，官方本地代价需另行运行评测器计算。[数据使用记录](../docs/DATA_PROTOCOL.md)说明内部验证集如何去重。官方公开验证集未用于模型训练，早期方案选择曾参考公开结果。
 - **训练动作排序模型。** 固定第一阶段，用训练分片的布局生成候选，逐个执行并记录验收结果。将每个动作的 24 维标准化特征、其绝对值、其余候选的特征均值、二者逐维乘积、可选动作数的对数和常数项拼成 98 维输入。[动作策略](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/DESIGN.md)为剩余 1 至 12 次试探分别拟合线性模型。失败后，只更新可选集合和排名，父布局保持不变。
 - **控制求解开销。** [v160 的执行顺序](../ml/initial_placement/experiments/versions/v160_ecbl_room_q/DESIGN.md)将权重加载与内核预热放在构造阶段。对含 $n$ 个模块的设计，位置精修预算为 $0.004+0.0005n$ 秒，联合精修预算为 $0.0028n$ 秒。预算决定是否继续试探，实际用时受机器负载影响。追加搜索以[质量上界](../ml/initial_placement/experiments/versions/v020_refined_reference/polish.py)提前筛选候选，只有通过筛选才执行完整硬约束检查。
-
-[GroupFlow 原型记录](../traditional/experiments/versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/summary.json)说明了改用全局预测的开发背景。它与第 4.5 节独立实测的官方 B* 树模拟退火基线是两种不同的算法。
 
 第 4 节的分阶段计时统计各模块的实际用时。没有逐项关闭上述优化进行计时，因此不能据此给单项优化分配加速比。
 
@@ -63,14 +61,14 @@
 
 | 文件 | 内容 |
 |---|---|
-| [output/pdf/FloorSet-zh-expanded.pdf](output/pdf/FloorSet-zh-expanded.pdf) | **中文扩展版**，第 3 节补充各步骤的约束处理、模型训练、加速措施和算例 |
-| `output/FloorSet-zh-expanded-LaTeX.zip` | 中文扩展版的本地源码包，含四页版入口与参考文献 |
-| [zh/compact.tex](zh/compact.tex) | 中文四页版入口，与扩展版共用正文 |
-| [output/pdf/FloorSet-zh-v3.pdf](output/pdf/FloorSet-zh-v3.pdf) | 中文四页版，含赛题与计分、按图 1 讲解的两阶段架构、模型训练与求解加速、三组实验、第 4.5 节算法基线及决赛比较 |
-| [output/pdf/FloorSet-zh.pdf](output/pdf/FloorSet-zh.pdf) | 上一版中文报告，保留用于对照第 3 节 |
+| [output/pdf/FloorSet-zh-expanded.pdf](output/pdf/FloorSet-zh-expanded.pdf) | 历史六页中文扩展版 |
+| `output/FloorSet-zh-expanded-LaTeX.zip` | 中文扩展版的历史源码包 |
+| [zh/compact.tex](zh/compact.tex) | 中文兼容入口，直接载入同目录的 `main.tex` |
+| [output/pdf/FloorSet-zh-v3.pdf](output/pdf/FloorSet-zh-v3.pdf) | 历史四页中文版，保留上一版第 3 节 |
+| [output/pdf/FloorSet-zh.pdf](output/pdf/FloorSet-zh.pdf) | **当前中文四页报告**，含第 3 节五个实现步骤、独立实验、官方基线和决赛比较 |
 | `output/pdf/FloorSet-zh-v2.pdf` | 早期中文报告，尚无第 4.5 节 |
 | `output/FloorSet-zh-LaTeX.zip` | 可直接上传 Overleaf 的中文四页版源码包，已包含参考文献库 |
-| [zh/main.tex](zh/main.tex) | 中文扩展版入口，含项目目标、赛题要求、计分示例、训练及求解过程 |
+| [zh/main.tex](zh/main.tex) | 中文四页版入口，含项目目标、赛题要求、计分示例、训练及求解过程 |
 | [zh/evaluation.tex](zh/evaluation.tex) | 实验设计、第 57 题计分示例、含时估算、官方基线与决赛比较、总结和复现入口 |
 | [zh/pipeline.tex](zh/pipeline.tex) | 布局求解流程图 |
 | [zh/exchange.tex](zh/exchange.tex) | 第 57 题模块交换前后的局部图 |
@@ -83,13 +81,13 @@
 
 | 文件 | 内容 |
 |---|---|
-| [output/pdf/FloorSet-expanded.pdf](output/pdf/FloorSet-expanded.pdf) | **英文扩展版**，按图 1 讲解两个阶段、训练与求解加速 |
-| `output/FloorSet-expanded-LaTeX.zip` | 英文扩展版的本地源码包，含四页版入口与参考文献 |
-| [compact.tex](compact.tex) | 英文四页版入口，与扩展版共用正文 |
-| [output/pdf/FloorSet.pdf](output/pdf/FloorSet.pdf) | 英文四页版，包含源代码链接、实验图表与参考资料 |
+| [output/pdf/FloorSet-expanded.pdf](output/pdf/FloorSet-expanded.pdf) | 历史六页英文扩展版 |
+| `output/FloorSet-expanded-LaTeX.zip` | 英文扩展版的历史源码包 |
+| [compact.tex](compact.tex) | 英文兼容入口，直接载入同目录的 `main.tex` |
+| [output/pdf/FloorSet.pdf](output/pdf/FloorSet.pdf) | **当前英文四页报告**，结构、计算示例及实验数据与中文版一致 |
 | [.gitignore](.gitignore) | 忽略 LaTeX 编译缓存和本地预览 |
 | `output/FloorSet-LaTeX.zip` | 本地打包的英文四页版 LaTeX 源码，包含所有编译所需的 tex 和 bib 文件 |
-| [main.tex](main.tex) | 英文扩展版入口，包含课程任务、团队工作、计分规则与实现过程 |
+| [main.tex](main.tex) | 英文四页版入口，包含课程任务、团队工作、计分规则与实现过程 |
 | [outcome.tex](outcome.tex) | 首页的最终验收结果 |
 | [pipeline.tex](pipeline.tex) | 从输入图到输出矩形的示意图 |
 | [evaluation.tex](evaluation.tex) | 测试设计、第 57 题计分示例、含时估算、官方基线与决赛比较、课程总结和复现入口 |
@@ -114,7 +112,7 @@ python project/report/figures.py
 
 英文版在 `project/report/` 下编译，中文版在 `project/report/zh/` 下编译。两版均使用 TeX Live 的 ACM 模板、TikZ 和 Fandol 中文字体，中文版还使用 xeCJK。中文版与英文版共用同一批实测结果，图表标签分别维护。上面的图表生成脚本只更新英文版。
 
-编译已有源码不需要训练数据、Python 或 GPU。使用 Overleaf 时上传对应语言的扩展版源码包，选择 XeLaTeX。以 `main.tex` 为入口编译六页扩展版，以 `compact.tex` 为入口编译四页版。本地中文源码默认读取上一级的 `references.bib`，独立压缩包从同目录读取该文件。
+编译已有源码无需训练数据或 GPU。使用 Overleaf 时，上传本地生成的 `output/FloorSet-zh-LaTeX.zip` 或 `output/FloorSet-LaTeX.zip`，选择 XeLaTeX 和 `main.tex`。中文版在本地默认读取上一级的 `references.bib`，独立压缩包从同目录读取该文件。
 
 ```sh
 xelatex -halt-on-error main.tex
@@ -123,4 +121,4 @@ xelatex -halt-on-error main.tex
 xelatex -halt-on-error main.tex
 ```
 
-扩展版编译输出为 `main.pdf`。若要编译四页版，将上述四条命令中的 `main` 均替换为 `compact`，得到 `compact.pdf`。两种长度共用图表、评分公式、实验和参考资料。第 3 节中 `\detail{...}` 包含扩展说明，四页版编译时会跳过这些段落。页数包含图表和参考资料。课堂展示幻灯片属于独立交付物。
+两版的默认编译结果都是四页的 `main.pdf`。`compact.tex` 是供原有构建命令使用的兼容入口，载入相同的正文。
