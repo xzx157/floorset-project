@@ -19,13 +19,6 @@
 \author{\texorpdfstring{{\namefont 郦查德}}{郦查德}}
 \affiliation{\institution{Peking University}\city{Beijing}\country{China}}
 \renewcommand{\shortauthors}{\texorpdfstring{{\namefont 徐子翔\quad 郦查德}}{徐子翔 and 郦查德}}
-\begin{teaserfigure}
-\centering
-\input{pipeline}
-\caption{Legalization separates overlapping blocks. A local move then takes the orange block to the requested top edge.}
-\Description{A graph becomes overlapping predictions, then non-overlapping rectangles. An orange block moves up to the top wall.}
-\label{fig:pipeline}
-\end{teaserfigure}
 \maketitle
 
 \section{Project goal and deliverables}
@@ -89,6 +82,18 @@ Row $(0,0,7,2,5)$ allows resizing and motion and links the block to shape group 
 
 Each node pair gets five entries $e_{ij}$ for normalized wire weight, common shape group, common contact group, membership and global links. For unwired blocks sharing only a contact group, $e_{ij}=(0,0,1,0,0)$.
 
+% The first column ends before scoring. Anchor the full-width figure to the foot of column two.
+\par\vfill
+\noindent\makebox[\columnwidth][r]{%
+\begin{minipage}{\textwidth}
+\captionsetup{type=figure}
+\centering
+\input{pipeline}
+\caption{Legalization separates overlapping blocks. A local move then takes the orange block to the requested top edge.}
+\Description{A graph becomes overlapping predictions, then non-overlapping rectangles. An orange block moves up to the top wall.}
+\label{fig:pipeline}
+\end{minipage}%
+}\par
 \clearpage
 \subsection{Transformer}
 

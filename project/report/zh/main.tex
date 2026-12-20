@@ -28,13 +28,6 @@
 \affiliation{\institution{北京大学}\city{北京}\country{中国}}
 \renewcommand{\shortauthors}{徐子翔、郦查德}
 
-\begin{teaserfigure}
-\centering
-\input{pipeline}
-\caption{求解流程。合法化消除重叠后，橙色模块仍未贴到指定的顶边。局部搜索利用上方空白将它移到顶边。}
-\Description{输入图经过网络预测、几何合法化和局部搜索，得到按输入顺序排列的矩形。橙色矩形向上移动后满足贴边要求。}
-\label{fig:pipeline}
-\end{teaserfigure}
 \maketitle
 
 \section{项目目标与交付成果}
@@ -98,6 +91,18 @@ $L$ 为模块中心和引脚之间的加权曼哈顿线长，$A$ 为所有模块
 
 每对节点的五维向量 $e_{ij}$ 记录归一化边权和四种关系，即共享同形组、共享接触组、组与成员相连、与全局节点相连。若两模块仅同属接触组且没有连线，便有 $e_{ij}=(0,0,1,0,0)$。
 
+% 首页已在计分公式前分栏。将通栏图右对齐到第二栏底部。
+\par\vfill
+\noindent\makebox[\columnwidth][r]{%
+\begin{minipage}{\textwidth}
+\captionsetup{type=figure}
+\centering
+\input{pipeline}
+\caption{求解流程。合法化消除重叠后，橙色模块仍未贴到指定的顶边。局部搜索利用上方空白将它移到顶边。}
+\Description{输入图经过网络预测、几何合法化和局部搜索，得到按输入顺序排列的矩形。橙色矩形向上移动后满足贴边要求。}
+\label{fig:pipeline}
+\end{minipage}%
+}\par
 \clearpage
 \subsection{Transformer}
 
