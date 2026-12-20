@@ -2,7 +2,7 @@
 
 本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。成员分工按仓库中可追踪的工作归纳。
 
-**课程提交版**　[中文 PDF](output/pdf/FloorSet-zh-v7-revised.pdf) · [English PDF](output/pdf/FloorSet.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
+**课程提交版 v8**　[中文 PDF](output/pdf/FloorSet-zh-v8.pdf) · [English PDF](output/pdf/FloorSet-v8.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
 
 两版均为 ACM 双栏四页，含图表与参考文献。第 1 页从项目目标、评分讲到约束转图，页底的图 1 横跨两栏，展示完整求解流程。第 2 页左栏讲解 Transformer 的输入输出、损失函数和推理加速，右栏介绍几何合法化与计算加速。第 3 页左栏讲解 ECBL 房间、候选动作、拟合 Q 迭代与输出，右栏给出初值与排序实验，并介绍独立消融的设置。第 4 页给出消融结果与分析、计时和计分、官方基线、决赛成绩对照、项目总结与参考文献。其他 PDF 留作历史对照。六页版对应的源码保存在提交 `74af7e3`。
 
@@ -86,12 +86,13 @@
 | [output/pdf/FloorSet-zh-v4.pdf](output/pdf/FloorSet-zh-v4.pdf) | 上一版中文报告，补充构图过程、损失公式、合法化与加速 |
 | [output/pdf/FloorSet-zh-v5.pdf](output/pdf/FloorSet-zh-v5.pdf) | 历史四页中文版，展开 ECBL、动作生成和拟合 Q 迭代 |
 | [output/pdf/FloorSet-zh-v6.pdf](output/pdf/FloorSet-zh-v6.pdf) | 历史四页中文版，图 1 位于首页底部，表 5 对照主情景估分与决赛前三名成绩 |
-| [output/pdf/FloorSet-zh-v7.pdf](output/pdf/FloorSet-zh-v7.pdf) | 消融前的中文四页报告，当前报告沿用其前三页 |
+| [output/pdf/FloorSet-zh-v7.pdf](output/pdf/FloorSet-zh-v7.pdf) | 消融前的中文四页报告，v8 在此基础上补充实验 |
 | [output/pdf/FloorSet-zh-v7-ablation.pdf](output/pdf/FloorSet-zh-v7-ablation.pdf) | 上一版四页报告，消融位于第 4.6 节 |
-| [output/pdf/FloorSet-zh-v7-revised.pdf](output/pdf/FloorSet-zh-v7-revised.pdf) | **当前中文四页报告**，第 4.3 节详解消融与布局表示对照，表 3 列出逐项代价和升降题数 |
-| `output/pdf/FloorSet-zh-v8.pdf` | 历史四页中文版，包含注意力偏置的计算示例，文件和源码见提交 `2bdec66` |
+| [output/pdf/FloorSet-zh-v7-revised.pdf](output/pdf/FloorSet-zh-v7-revised.pdf) | 中文修订稿，内容与 v8 相同，保留原链接 |
+| [output/pdf/FloorSet-zh-v8.pdf](output/pdf/FloorSet-zh-v8.pdf) | **当前中文四页报告 v8**，第 4.3 节详解消融与布局表示对照，表 3 列出逐项代价和升降题数 |
 | `output/pdf/FloorSet-zh-v2.pdf` | 早期中文报告，尚无第 4.5 节 |
-| `output/FloorSet-zh-LaTeX.zip` | 可直接上传 Overleaf 的中文四页版源码包，已包含参考文献库 |
+| `output/FloorSet-zh-v8-LaTeX.zip` | 中文 v8 源码包，含参考文献库，可直接上传 Overleaf |
+| `output/FloorSet-zh-LaTeX.zip` | 中文源码包的无版本号副本 |
 | [zh/main.tex](zh/main.tex) | 中文四页版入口，含项目目标、赛题要求、计分示例、训练及求解过程 |
 | [zh/evaluation.tex](zh/evaluation.tex) | 测试设置、初值与排序、独立消融、阶段计时、含时估算、基线与决赛对照、项目总结 |
 | [zh/pipeline.tex](zh/pipeline.tex) | 布局求解流程图 |
@@ -108,9 +109,11 @@
 | [output/pdf/FloorSet-expanded.pdf](output/pdf/FloorSet-expanded.pdf) | 历史六页英文扩展版 |
 | `output/FloorSet-expanded-LaTeX.zip` | 英文扩展版的历史源码包 |
 | [compact.tex](compact.tex) | 英文兼容入口，直接载入同目录的 `main.tex` |
-| [output/pdf/FloorSet.pdf](output/pdf/FloorSet.pdf) | **当前英文四页报告**，结构、计算示例及实验数据与中文版一致 |
+| [output/pdf/FloorSet-v8.pdf](output/pdf/FloorSet-v8.pdf) | **当前英文四页报告 v8**，结构、计算示例及实验数据与中文版一致 |
+| [output/pdf/FloorSet.pdf](output/pdf/FloorSet.pdf) | 英文四页报告的无版本号副本 |
 | [.gitignore](.gitignore) | 忽略 LaTeX 编译缓存和本地预览 |
-| `output/FloorSet-LaTeX.zip` | 本地打包的英文四页版 LaTeX 源码，包含所有编译所需的 tex 和 bib 文件 |
+| `output/FloorSet-v8-LaTeX.zip` | 英文 v8 源码包，包含所有编译所需的 tex 和 bib 文件 |
+| `output/FloorSet-LaTeX.zip` | 英文源码包的无版本号副本 |
 | [main.tex](main.tex) | 英文四页版入口，包含课程任务、团队工作、计分规则与实现过程 |
 | [outcome.tex](outcome.tex) | 首页的最终验收结果 |
 | [pipeline.tex](pipeline.tex) | 从输入图到输出矩形的示意图 |
@@ -137,7 +140,7 @@ python project/report/figures.py
 
 英文版在 `project/report/` 下编译，中文版在 `project/report/zh/` 下编译。两版均使用 TeX Live 的 ACM 模板、TikZ 和 Fandol 中文字体，中文版还使用 xeCJK。中文版与英文版共用同一批实测结果，图表标签分别维护。上面的图表生成脚本只更新英文版。
 
-编译已有源码无需训练数据或 GPU。使用 Overleaf 时，上传本地生成的 `output/FloorSet-zh-LaTeX.zip` 或 `output/FloorSet-LaTeX.zip`，选择 XeLaTeX 和 `main.tex`。中文版在本地默认读取上一级的 `references.bib`，独立压缩包从同目录读取该文件。
+编译已有源码无需训练数据或 GPU。使用 Overleaf 时，上传本地生成的 `output/FloorSet-zh-v8-LaTeX.zip` 或 `output/FloorSet-v8-LaTeX.zip`，选择 XeLaTeX 和 `main.tex`。中文版在本地默认读取上一级的 `references.bib`，独立压缩包从同目录读取该文件。
 
 ```sh
 xelatex -halt-on-error main.tex
