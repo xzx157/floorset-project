@@ -2,9 +2,9 @@
 
 本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。成员分工按仓库中可追踪的工作归纳。
 
-**课程提交版**　[中文 PDF](output/pdf/FloorSet-zh.pdf) · [English PDF](output/pdf/FloorSet.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
+**课程提交版**　[中文 PDF](output/pdf/FloorSet-zh-v4.pdf) · [English PDF](output/pdf/FloorSet.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
 
-两版均为 ACM 双栏四页，含图表与参考文献。第 1 页介绍项目、赛题和评分。第 2 页完整讲解求解器。第 3 至 4 页给出实测、与官方基线及决赛结果的比较、课程总结和参考文献。带有 `expanded`、`v2` 或 `v3` 的文件仅用于历史对照。六页版对应的源码保存在提交 `74af7e3`。
+两版均为 ACM 双栏四页，含图表与参考文献。第 1 页从项目目标、评分讲到约束转图。第 2 页左栏讲解 Transformer 的输入输出、损失函数和推理加速，右栏介绍几何合法化与计算加速。第 3 页接续局部搜索和输出格式，给出初值与排序实验。第 4 页包含计时、官方基线与决赛比较、总结和参考文献。带有 `expanded`、`v2` 或 `v3` 的文件仅用于历史对照。六页版对应的源码保存在提交 `74af7e3`。
 
 ## 第 3 节与实现文件
 
@@ -12,11 +12,17 @@
 
 | 小节 | 实现过程 | 对应文件 |
 |---|---|---|
-| 3.1 输入关系图 | 清理填充项、缩放坐标与尺寸、生成节点和五类关系 | [input.py](../ml/initial_placement/experiments/versions/v020_refined_reference/input.py) |
-| 3.2 Transformer | 编码器和解码器、输入输出与参数量、监督和几何损失、训练配置与过程、单次前向推理 | [model.py](../ml/initial_placement/experiments/versions/v020_refined_reference/model.py)、[output.py](../ml/initial_placement/experiments/versions/v020_refined_reference/output.py)、[loss.py](../ml/initial_placement/experiments/versions/v020_refined_reference/loss.py)、[训练记录](../docs/TRANSFORMER_TRAINING.md) |
-| 3.3 几何合法化 | 连续优化、分离与接触约束、稀疏锥规划、几何内核编译和按需重试 | [continuous.py](../ml/initial_placement/experiments/versions/v059_compiled_pipeline/continuous.py)、[projection.py](../ml/initial_placement/experiments/versions/v158_sparse_projection/projection.py)、[energy.py](../ml/initial_placement/experiments/versions/v157_lean_legalization/energy.py)、[legalize.py](../ml/initial_placement/experiments/versions/v142_single_quality17/legalize.py) |
+| 3.1 输入关系图 | 从两张边表和五列约束生成节点特征与成对关系，用示例说明如何编码组号和贴边要求 | [input.py](../ml/initial_placement/experiments/versions/v020_refined_reference/input.py) |
+| 3.2 Transformer | 图张量与注意力、四路输出、监督与几何损失公式、四步位移目标、训练配置和批量推理 | [model.py](../ml/initial_placement/experiments/versions/v020_refined_reference/model.py)、[output.py](../ml/initial_placement/experiments/versions/v020_refined_reference/output.py)、[loss.py](../ml/initial_placement/experiments/versions/v020_refined_reference/loss.py)、[训练记录](../docs/TRANSFORMER_TRAINING.md) |
+| 3.3 几何合法化 | 连续优化、接触树、分离和面积约束、稀疏锥投影、冲突处理、计算加速和按需重试 | [continuous.py](../ml/initial_placement/experiments/versions/v059_compiled_pipeline/continuous.py)、[projection.py](../ml/initial_placement/experiments/versions/v158_sparse_projection/projection.py)、[energy.py](../ml/initial_placement/experiments/versions/v157_lean_legalization/energy.py)、[legalize.py](../ml/initial_placement/experiments/versions/v142_single_quality17/legalize.py) |
 | 3.4 局部搜索 | ECBL 房间表示、候选动作、强化学习模型、离线训练、推理顺序与动作验收 | [slots.py](../ml/initial_placement/experiments/versions/v050_ecbl_slot_search/slots.py)、[基础搜索](../ml/initial_placement/experiments/versions/v050_ecbl_slot_search/search.py)、[rooms.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/rooms.py)、[policy.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/policy.py)、[train.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/train.py)、[动作验收](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/search.py) |
 | 3.5 输出布局 | 沿用模块编号，以原始尺度返回左下角坐标、宽和高。每个模块对应一个四元组 | [求解入口的装配](../ml/initial_placement/experiments/versions/v059_compiled_pipeline/runtime.py)、[返回矩形列表的 solve](../ml/initial_placement/experiments/versions/v050_ecbl_slot_search/my_optimizer.py) |
+
+### 第 2 页公式与求解路径
+
+- **预测与修复。** [输出解码](../ml/initial_placement/experiments/versions/v020_refined_reference/output.py)用面积和对数宽高比恢复矩形。[损失函数](../ml/initial_placement/experiments/versions/v020_refined_reference/loss.py)中的 `relaxed_positions` 生成四步位移目标。该目标停止梯度，几何合法化器单独运行。
+- **方向与接触。** [投影函数](../ml/initial_placement/experiments/versions/v158_sparse_projection/projection.py)传入方向分数时启用了 `alternative=True`。[分离方向选择](../ml/initial_placement/experiments/versions/v020_refined_reference/kernels.py)在该分支依据几何间距与当前贴边限制确定相对位置。方向头在训练中提供辅助监督。[接触树](../ml/initial_placement/experiments/versions/v053_compiled_contacts/kernels.py)则显式使用接触分数计算边权。
+- **加速与恢复。** [直接调用 L-BFGS-B](../ml/initial_placement/experiments/versions/v126_direct_lbfgsb/driver.py)减少迭代时的包装开销。[分离图约简](../ml/initial_placement/experiments/versions/v052_compiled_geometry/kernels.py)用位集查找可以省去的不等式。放松贴边时，[边距惩罚](../ml/initial_placement/experiments/versions/v159_boundary_slack/my_optimizer.py)给投影目标加入线性项。[求解配置](../ml/initial_placement/experiments/versions/v159_boundary_slack/CONFIG.json)记录各轮迭代上限、精修预算和重试阈值。
 
 ### 训练与运行记录
 
@@ -28,7 +34,7 @@
 
 ## 赛题与分数从哪里核对
 
-第 2 节给出完整规则，第 4.2 节以第 57 题演示单题计算，第 4.4 节给出全套测试的时间估算，第 4.5 节分别比较官方算法基线和决赛前三名。表 1 和表 2 均使用官方本地口径。表 3 同时列出本地结果和两种含时估算。计分公式中的 $Q$ 表示布局质量，实验表中的“Q 排序”指第二阶段的动作价值模型。
+第 2 节给出核心约束和评分公式，第 4.2 节以第 57 题演示单题计算，第 4.4 节给出全套测试的时间估算，第 4.5 节分别比较官方算法基线和决赛前三名。表 1 和表 2 均使用官方本地口径。表 3 同时列出本地结果和两种含时估算。计分公式中的 $Q$ 表示布局质量，实验表中的“Q 排序”指第二阶段的动作价值模型。
 
 | 要核对的内容 | 原始依据 |
 |---|---|
@@ -64,8 +70,9 @@
 | [output/pdf/FloorSet-zh-expanded.pdf](output/pdf/FloorSet-zh-expanded.pdf) | 历史六页中文扩展版 |
 | `output/FloorSet-zh-expanded-LaTeX.zip` | 中文扩展版的历史源码包 |
 | [zh/compact.tex](zh/compact.tex) | 中文兼容入口，直接载入同目录的 `main.tex` |
-| [output/pdf/FloorSet-zh-v3.pdf](output/pdf/FloorSet-zh-v3.pdf) | 历史四页中文版，保留上一版第 3 节 |
-| [output/pdf/FloorSet-zh.pdf](output/pdf/FloorSet-zh.pdf) | **当前中文四页报告**，含第 3 节五个实现步骤、独立实验、官方基线和决赛比较 |
+| [output/pdf/FloorSet-zh-v3.pdf](output/pdf/FloorSet-zh-v3.pdf) | 早期四页中文版，含三组实验与基线对照 |
+| [output/pdf/FloorSet-zh.pdf](output/pdf/FloorSet-zh.pdf) | 上一版四页中文报告，五个步骤集中在第 2 页 |
+| [output/pdf/FloorSet-zh-v4.pdf](output/pdf/FloorSet-zh-v4.pdf) | **当前中文四页报告**，补充构图过程、损失公式、合法化算法和计算加速方法 |
 | `output/pdf/FloorSet-zh-v2.pdf` | 早期中文报告，尚无第 4.5 节 |
 | `output/FloorSet-zh-LaTeX.zip` | 可直接上传 Overleaf 的中文四页版源码包，已包含参考文献库 |
 | [zh/main.tex](zh/main.tex) | 中文四页版入口，含项目目标、赛题要求、计分示例、训练及求解过程 |

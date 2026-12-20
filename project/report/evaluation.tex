@@ -1,69 +1,70 @@
-\section{How we tested the project}
-We froze v160 and its two checkpoints before testing. We used the original 100 public cases, one at each size from 21 to 120 blocks. The host provided one NVIDIA A100 80\,GB PCIe GPU for our job and two CPU computation threads. We used Python 3.10, PyTorch 2.1, SciPy 1.11 and Clarabel 0.11.1 with QDLDL. Other users could share the host. We sampled the selected GPU every two seconds and detected no competing compute process.
+\section{Tests and results}
 
-We first checked the interface on cases 0, 49 and 99. Each configuration then ran all 100 cases three times in fresh processes, with seed 20261011. We rotated the order so each configuration ran first, second and third once. The evaluator timed the complete \texttt{solve} call including transfer back to host, geometry and search. Loading, compilation at construction and scoring are outside this interval. We saved the rectangles and ran the official scorer again. Every result reproduced its original feasibility status and score.
+We froze v160 and both checkpoints. Each of three configurations ran all public cases at full scale three times on one 80\,GB A100 and two CPU threads. We rotated the order, restarting each run with seed 20261011. We timed \texttt{solve} excluding setup and scoring. Independent rescoring of saved rectangles matched every result.
 
-\begin{table}[t]
-\caption{Public validation. Q in the order column denotes learned ranking. Clean counts outputs with no violations out of 300. Times are means and sample standard deviations for 100 cases over three runs.}
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionsetup{type=table}
+\caption{Time per 100 cases, mean and sample SD. Clean counts layouts with no violations in 300 solves.}
 \label{tab:main}
 \centering\small
 \input{main-table}
-\end{table}
+\end{minipage}
 
-\subsection{Test 1. Does prediction help after repair?}
-We replaced the network outputs with a deterministic starting layout. We solved a weighted graph Laplacian system with pins and preplaced blocks as anchors. A small penalty pulled centers toward a grid to keep weakly connected blocks apart. Free shapes started square and all pair logits were zero. Both runs used the same area decoder, legalizer, refinement and Q search.
+\newpage
+\subsection{Test 1. Value of learned initialization}
 
-Both configurations passed all 300 hard checks. With the analytical start, 42 outputs also satisfied every soft request. With the Transformer, that count rose to 229. The learned start reduced the weighted cost by 46.9\% and the measured time by 35.5\%. The extra forward pass paid for itself in this pipeline. This comparison replaces all four prediction heads together. It cannot tell us how much of the improvement came from better centers alone.
+For the control we solve a graph Laplacian for centers with pins and preplaced blocks as anchors, use square free shapes and zero the direction and contact scores. Downstream steps stay fixed. In Table~\ref{tab:main} the Transformer raises clean solves from 42 to 229, cuts cost by \textbf{46.9\%} and saves \textbf{35.5\%} of total time including inference. This measures all four predictions together.
 
-\subsection{Test 2. Does the learned order help?}\label{sec:paired}
-The bottom two rows of Table~\ref{tab:main} include variation in upstream work. The solver checks elapsed time before starting some geometric repairs. Two calls on the same input can therefore reach different parents.
+\subsection{Test 2. Search and action ranking}\label{sec:paired}
 
-We addressed this in a separate diagnostic run after each rotation. We saved the parent from the instrumented solver and replayed both orders from that exact layout. Both used the same menu generator, the same 12-probe cap and the same stopping rule. We checked that replaying the learned order reproduced the returned coordinates exactly. We also scored the parent without further probes to isolate the value of the extra search.
+Timed refinement can yield different parents in separate runs. For a paired comparison we replayed the same actions from each saved parent, using generation order or $Q_k$ ranking with a 12-trial limit.
 
-\begin{table}[t]
-\caption{Intermediate layouts in the three diagnostic runs. Violation counts sum over 300 layouts per row. The final two rows start from the same parent. All scores use $T=1$.}
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionsetup{type=table}
+\caption{Local costs and violation totals over 300 diagnostic layouts. The final two rows use identical parents.}
 \label{tab:paired}
 \centering\small
 \input{paired-table}
-\end{table}
+\end{minipage}\par\medskip
 
-The extra search was triggered 60 times in 300 solves. Across 3,801 candidates, the learned order made 519 probes and accepted 25 edits. The rule made 522 probes and accepted 21. Relative to the parent, the learned policy improved nine designs and tied 91. Against the rule it improved three and tied 97, using the three-run mean per design and a tolerance of $10^{-6}$. The weighted difference was only 0.000434, about 0.04\% of the rule score.
+Extra search ran 60 times, generating 3,801 candidates (Table~\ref{tab:paired}). The rule accepted 21 edits in 522 trials and Q accepted 25 in 519 trials. Rule-based search cut cost by 0.000909. Q saved a further 0.000434, improving three cases and tying 97.
 
-The direction also depends on the dataset. On our separate 125-case internal check, the rule scored 1.193546 and Q scored 1.195367. The public runs support trying a few extra edits. They give us limited evidence for preferring one order on new designs.
+On 125 internal cases the rule scored 1.193546 versus 1.195367 for Q. The ranking advantage did not transfer consistently.
 
-\begin{figure}[t]
+\par\medskip\noindent\begin{minipage}{\columnwidth}
+\captionsetup{type=figure}
 \centering
 \input{exchange}
-\caption{Public case 57, first diagnostic run. The two panels show the same window of the 78-block design. Teal blocks belong to contact group 2. The dark line marks the new contact made by block 59. Numbers are zero-based input indices.}
-\Description{Block 59 moves to the left, abutting its group at blocks 17 and 23. Block 12 changes shape to fill part of the vacated space.}
+\caption{Public case 57, first diagnostic run. Fixed-size block 59 moves left to touch 17 and 23 along the dark edge. Block 12 changes shape and moves right.}
+\Description{The same window before and after reconnecting contact group 2.}
 \label{fig:exchange}
-\end{figure}
+\end{minipage}\par\medskip
 
-\paragraph{A repair we inspected.}
-Block 59 in Figure~\ref{fig:exchange} had fixed dimensions. We moved it left of block 12 and reshaped block 12 within tolerance. Touching blocks 17 and 23 reconnected the group. Among 78 proposals, Q succeeded on its first attempt and the rule on its second.
+In Figure~\ref{fig:exchange} both methods find a repair among 78 candidates. Q succeeds on its first trial and the rule on its second. Here $M=25+12+3=40$. Removing the last violation lowers $P$ from $e^{2/40}$ to 1 and local cost from 1.052355 to 1.002768.
 
-\paragraph{Scoring case 57.}
-The 25 boundary requests plus at most 12 contact and three MIB violations give $M=40$. The repair cut $V$ from one to zero, reducing $P$ from $e^{2/40}\approx1.05127$ to 1. Local cost fell from 1.052355 to 1.002768.
+\paragraph{Checking the score.}
+In the first timed run only wirelength exceeded its reference, by $0.5535\%$. Measured time was 0.2173\,s. The estimated median of 1.2902\,s (Section~\ref{sec:timing}) gives $R\approx0.168$ and $T=0.7$.
+\[
+ QPT=(1+0.005535/2)\times1\times0.7\approx0.701937 .
+\]
 
-In the first independent timed run the area gap was zero after clipping and wirelength exceeded its reference by $0.5535\%$. Thus $Q=1+0.005535/2\approx1.002768$, also the local cost since $P=T=1$. With $t=0.2173$\,s and the scaled median of 1.2902\,s defined below, $R\approx0.168$ gives $T=0.7$. The estimated cost is $1.0027675\times0.7\approx0.701937$. This design carries $0.242\%$ of the total weight.
-
-\subsection{Test 3. Where does runtime go?}
-We isolated prediction with CUDA synchronization, excluding replay and logging. Synchronization affects search budgets, so Table~\ref{tab:main} uses uninstrumented runs.
+\clearpage
+\subsection{Test 3. Runtime by stage}
 
 \begin{figure}[t]
 \centering
 \input{timing}
 \caption{Mean diagnostic time and weight per 20 designs.}
-\Description{Stacked bars separate prediction, legalization, refinement and remaining search and interface time by block count.}
+\Description{Bars separate prediction, input and legalization, refinement and other work by block count.}
 \label{fig:time}
 \end{figure}
 
-\paragraph{Time breakdown.}
-Of 17.25\,s per diagnostic run, input and legalization took 10.14\,s (58.8\%), refinement 5.62\,s (32.6\%), prediction 0.98\,s (5.7\%), room search 0.43\,s and other work 0.07\,s.
+With CUDA synchronized around the forward pass, a diagnostic run averaged 17.25\,s. Input and legalization took 10.14\,s (58.8\%), refinement 5.62\,s (32.6\%), prediction 0.98\,s (5.7\%) and other work about 0.50\,s. Synchronization affects the refinement budget, so Table~\ref{tab:main} uses uninstrumented runs.
 
-The 20 largest designs carry 81.13\% of total weight (Figure~\ref{fig:time}). Refinement cut their cost from 1.181722 to 1.051502. Q accepted only one extra edit across those 60 runs. Yet case 86 (107 blocks) contributed 77.8\% of the paired advantage of Q over the rule. Case 57 contributed less than 0.1\%.
+The 20 largest designs carry 81.13\% of the weight (Figure~\ref{fig:time}). Refinement cut their cost from 1.181722 to 1.051502. Case 86 alone contributed 77.8\% of the paired advantage of Q over the rule.
 
-\subsection{How timing changes the result}
+\subsection{Time factor and estimated cost}\label{sec:timing}
+
 \par\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table}
 \caption{Weighted means for v160 across three runs.}
@@ -84,21 +85,19 @@ Time factor $T$ with scaled medians & 0.702725 \\
 Estimated cost with scaled medians & 0.741502 \\
 \bottomrule
 \end{tabular*}
-\end{minipage}\par\smallskip
+\end{minipage}\par\medskip
 
-Table~\ref{tab:terms} uses Alpha medians, then scales each by $25.17/96.4283$ ($26.1\%$), the ratio of the fastest totals among the final top three and Alpha top five~\cite{contest2026}. We multiply factors per case before weighting. With scaling, the rule scores 0.740433 versus 0.741502 for v160, reversing their local order. The rule's 2.29\,s sample SD limits confidence in this lead.
-
-With 273/300 solves at the time floor, faster execution alone could cut v160's estimate by at most 0.00318.
+Table~\ref{tab:terms} uses Alpha medians, then scales each by $25.17/96.4283$ ($26.1\%$), the ratio of the fastest totals among the final top three and Alpha top five~\cite{contest2026}. We multiply factors before weighting. With scaling the rule scores 0.740433, slightly below v160, but its runtime SD is 2.29\,s. With 273/300 solves at the time floor, faster execution alone could lower v160's estimate by at most 0.00318.
 
 \subsection{Official baseline and contest finalists}
 
 \paragraph{Matched cases.}
-We ran the unmodified \href{https://github.com/IntelLabs/FloorSet/blob/main/iccad2026contest/optimizer_template.py}{B$^*$-tree template} on the same host and inputs as the v160 interface check. Its CPU implementation uses simulated annealing to minimize $L+0.01A$. It reads prescribed sizes but allows rotation and leaves preplaced blocks free to move. It passed overlap and area checks but moved 1, 4 and 6 preplaced blocks respectively. Only v160 passed all three designs.
+We ran the official \href{https://github.com/IntelLabs/FloorSet/blob/main/iccad2026contest/optimizer_template.py}{B$^*$-tree annealing template} on the same host. It tests 880 rotations or reinsertions per case to minimize $L+0.01A$. It allows fixed shapes to rotate and leaves preplaced blocks unlocked. Overlap and area checks passed, but moving 1, 4 and 6 preplaced blocks respectively incurred cost 10 in each case. All three v160 layouts were legal.
 
 \newpage
 \par\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table}
-\caption{One run per solver on three public cases at original size. Both used two CPU threads. Only v160 used the A100.}
+\caption{One run per solver on each full-size case. Both used two CPU threads. Only v160 used the A100.}
 \label{tab:bstar}
 \centering\small
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrrr@{}}
@@ -112,14 +111,14 @@ ID & Blocks & B$^*$-tree & v160 & B$^*$-tree & v160 \\
 99 & 120 & 10 & 1.037102 & 187.881 & 0.646 \\
 \bottomrule
 \end{tabular*}
-\end{minipage}\par\smallskip
+\end{minipage}\par\medskip
 
-The template evaluates wiring at each of 880 trial moves. Hard failures incur 10 regardless of wiring quality (Table~\ref{tab:bstar}). A single run per solver cannot establish a full-set speedup.
+Three single runs cannot establish a full-set speedup (Table~\ref{tab:bstar}).
 
 \paragraph{Final standings.}
-On 100 hidden cases the \href{https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit}{official top three} were National Taiwan University (\textbf{0.7495}, 28.20\,s), Yuan Ze University (0.7530, 25.17\,s) and National Yang Ming Chiao Tung University (0.7573, 31.07\,s). The winner took 3.03\,s longer yet scored 0.0035 lower. Total time hides per-case weights and medians.
+On 100 hidden cases the \href{https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit}{official top three} were National Taiwan University (\textbf{0.7495}, 28.20\,s), Yuan Ze University (0.7530, 25.17\,s) and National Yang Ming Chiao Tung University (0.7573, 31.07\,s). The winner took 3.03\,s longer but scored 0.0035 lower. Total time hides per-case weights and medians.
 
-On 100 public cases v160 took 18.25\,s on average. Its estimated cost of 0.741502 is 0.0080 below the winning score. Changing only the medians to $20\%$ of Alpha gives 0.751843, above that score. Different cases and time references preclude a ranking claim.
+On public cases our estimate is 0.741502, about 0.0080 below the winning score. At $20\%$ of the Alpha medians it rises to 0.751843. Different cases and time references preclude a ranking claim.
 
 \section{What we learned}
 Shared shapes avoided MIB violations in 900 solves. Refinement removed 306 grouping violations at the cost of three boundary misses. The 0.22\,s base search never improved cost. For large internal cases we would test every untried edit after failure. Late successes suggest a ranking problem. If none succeed, we need new moves.
