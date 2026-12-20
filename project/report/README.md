@@ -2,7 +2,7 @@
 
 本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。徐子翔负责 Transformer、训练、合法化与验收。郦查德负责几何投影、局部搜索与动作排序。
 
-**课程提交版 v8**　[中文 PDF](output/pdf/FloorSet-zh-v8-roles.pdf) · [English PDF](output/pdf/FloorSet-v8.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
+**课程提交版 v8**　[中英文最终版 PDF 与 LaTeX 源码包](output/FloorSet-v8-Final.zip) · [中文 PDF](output/pdf/FloorSet-zh-v8-roles.pdf) · [English PDF](output/pdf/FloorSet-v8.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
 
 两版均为 ACM 双栏四页，含图表与参考文献。第 1 页从项目目标、评分讲到约束转图，页底的图 1 横跨两栏，展示完整求解流程。第 2 页左栏讲解 Transformer 的输入输出、损失函数和推理加速，右栏介绍几何合法化与计算加速。第 3 页左栏讲解 ECBL 房间、候选动作、拟合 Q 迭代与输出，右栏给出初值与排序实验，并介绍独立消融的设置。第 4 页给出消融结果与分析、计时和计分、官方基线、决赛成绩对照、项目总结与参考文献。其他 PDF 留作历史对照。六页版对应的源码保存在提交 `74af7e3`。
 
@@ -87,6 +87,8 @@
 [官方模板](../../iccad2026contest/optimizer_template.py)的独立测试沿用主实验的样例顺序、线程和种子，保留不可行布局。计分参照 $L_0,A_0$ 来自每题的参考指标。若没有任何违反且用时等于该题中位数，达到两项参考指标即可得 1 分。这是公式的参照点，模板实际表现见[逐题记录](../model_test/report_a100/evidence/bstar.json)和[复测说明](../model_test/report_a100/README.md)。
 
 ## 文件介绍
+
+[output/FloorSet-v8-Final.zip](output/FloorSet-v8-Final.zip) 收录最终版 `zh/FloorSet-v8-zh.pdf` 和 `en/FloorSet-v8-en.pdf`。两份报告的源码分别位于 `zh/tex/` 和 `en/tex/`，各自包含 `main.tex`、图表与正文子文件和 `references.bib`，可独立编译。
 
 ### 中文版
 
