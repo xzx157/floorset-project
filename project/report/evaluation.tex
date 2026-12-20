@@ -15,7 +15,7 @@ We replaced the network outputs with a deterministic starting layout. We solved 
 
 Both configurations passed all 300 hard checks. With the analytical start, 42 outputs also satisfied every soft request. With the Transformer, that count rose to 229. The learned start reduced the weighted cost by 46.9\% and the measured time by 35.5\%. The extra forward pass paid for itself in this pipeline. This comparison replaces all four prediction heads together. It cannot tell us how much of the improvement came from better centers alone.
 
-\subsection{Test 2. Does the learned order help?}
+\subsection{Test 2. Does the learned order help?}\label{sec:paired}
 The bottom two rows of Table~\ref{tab:main} include variation in upstream work. The solver checks elapsed time before starting some geometric repairs. Two calls on the same input can therefore reach different parents.
 
 We addressed this in a separate diagnostic run after each rotation. We saved the parent from the instrumented solver and replayed both orders from that exact layout. Both used the same menu generator, the same 12-probe cap and the same stopping rule. We checked that replaying the learned order reproduced the returned coordinates exactly. We also scored the parent without further probes to isolate the value of the extra search.
@@ -40,7 +40,12 @@ The direction also depends on the dataset. On our separate 125-case internal che
 \end{figure}
 
 \paragraph{A repair we inspected.}
-Figure~\ref{fig:exchange} shows how an exchange can reconnect a group without moving its other members. Block 59 had to keep its shape. We moved it to the left of block 12 and reshaped block 12 within its area tolerance. Block 59's left edge then touched blocks 17 and 23. The group violation disappeared, reducing the local case cost from 1.052355 to 1.002768. Both orders found a repair among 78 proposals. The learned policy succeeded on its first attempt and the rule on its second.
+Block 59 in Figure~\ref{fig:exchange} had fixed dimensions. We moved it left of block 12 and reshaped block 12 within tolerance. Touching blocks 17 and 23 reconnected the group. Among 78 proposals, Q succeeded on its first attempt and the rule on its second.
+
+\paragraph{Scoring case 57.}
+The 25 boundary requests plus at most 12 contact and three MIB violations give $M=40$. The repair cut $V$ from one to zero, reducing $P$ from $e^{2/40}\approx1.05127$ to 1. Local cost fell from 1.052355 to 1.002768.
+
+In the first independent timed run the area gap was zero after clipping and wirelength exceeded its reference by $0.5535\%$. Thus $Q=1+0.005535/2\approx1.002768$, also the local cost since $P=T=1$. With $t=0.2173$\,s and the scaled median of 1.2902\,s defined below, $R\approx0.168$ gives $T=0.7$. The estimated cost is $1.0027675\times0.7\approx0.701937$. This design carries $0.242\%$ of the total weight.
 
 \subsection{Test 3. Where does runtime go?}
 We synchronized CUDA before and after prediction. We subtracted that interval from the first stage to obtain input handling, decoding and legalization time. Later intervals cover geometry refinement, the base room search and the optional Q probes. Diagnostic timing stops before replay and logging. Synchronization can change the wall-clock budgets, so Table~\ref{tab:main} uses the uninstrumented processes.
@@ -80,7 +85,7 @@ Estimated cost with scaled medians & 0.741502 \\
 \end{tabular*}
 \end{table}
 
-Table~\ref{tab:terms} separates layout quality and time. The contest uses a per-case runtime median $m$ across submissions. For solve time $t$ the multiplier is $T=\max(0.7,\max(0.01,t/m)^{0.3})$. The final medians for these public inputs are unknown. For sensitivity analysis, we scaled the published Alpha medians by $25.17/96.4283$, the ratio of the fastest reported totals among the final top three and the Alpha top five~\cite{contest2026}. We applied each time factor before averaging. Under this assumption, v160 scores 0.741502 and the rule scores 0.740433. Timing thus reverses the small advantage of v160 on layout quality. The rule runtime had a standard deviation of 2.29\,s. Three runs cannot establish a consistent speed advantage. Neither scenario is an official leaderboard score.
+The contest ranks teams on different, hidden designs. We used the public Alpha medians as one scenario in Table~\ref{tab:terms}. For the second we scaled every median by $25.17/96.4283$, the ratio of the fastest reported totals among the final top three and the Alpha top five~\cite{contest2026}. We multiplied the factors within each case before weighting. Under this assumption, v160 scores 0.741502 and the rule scores 0.740433. Timing thus reverses the small advantage of v160 on layout quality. The rule runtime had a standard deviation of 2.29\,s. Three runs cannot establish a consistent speed advantage. Neither scenario is an official leaderboard score.
 
 \section{What we learned}
 We found it useful to encode exact constraints directly. All 900 outputs in the full runs used shared shape variables and had zero MIB violations. Examining the intermediate layouts revealed a trade-off. Refinement removed 306 grouping violations but introduced three more missed boundaries in aggregate (Table~\ref{tab:paired}). Across the 100 cases, the first room pass took 0.22\,s per set and left cost unchanged on all 300 diagnostic outputs. We would test bypassing that pass while retaining its room construction for the learned search.
@@ -88,4 +93,6 @@ We found it useful to encode exact constraints directly. All 900 outputs in the 
 Our next step would be to diagnose failed searches on large internal designs. For each failure we would try every remaining action offline. A useful edit outside the first twelve would point to a ranking problem. If no edit passes, we would expand the move set. We would reserve fresh designs for the final check.
 
 \subsection{Running the submitted code}
-Follow the \href{\codebase/blob/main/project/GUIDE.md}{setup guide} under \texttt{project/} and download the \href{\codebase/releases/tag/v020-checkpoint}{Transformer weights}. The repository includes the room policy. The \href{\codebase/blob/main/project/ml/initial_placement/SELECTED.json}{release manifest} lists both weight hashes and the path to the solver. The guide gives the full command for running and checking all 100 designs. The test script saves the returned rectangles and verifies their scores independently.
+The \href{https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2kXXJNW/view}{contest guidelines} specify offline execution, one 80\,GB A100, up to 48 CPU cores and no fixed time limit. Designs run sequentially with parallelism allowed within a design. A contest archive (\texttt{.tar.gz}) supplies the optimizer, weights and dependencies.
+
+For our course project, follow the \href{\codebase/blob/main/project/GUIDE.md}{setup guide} under \texttt{project/} and download the \href{\codebase/releases/tag/v020-checkpoint}{Transformer weights}. The repository includes the room policy. The \href{\codebase/blob/main/project/ml/initial_placement/SELECTED.json}{release manifest} lists both weight hashes and the path to the solver. The guide gives the full command for running and checking all 100 designs. The test script saves the returned rectangles and verifies their scores independently.

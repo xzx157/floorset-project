@@ -2,16 +2,38 @@
 
 本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。成员分工按仓库中可追踪的工作归纳。
 
+## 赛题与分数从哪里核对
+
+两版第 1 页的第 2 节给出完整规则，第 3 页的第 4.2 节以第 57 题演示单题计算，第 4 页的第 4.4 节给出全套测试的时间估算。表 1 和表 2 均使用官方本地口径。表 3 同时列出本地结果和两种含时估算。计分公式中的 $Q$ 表示布局质量，实验表中的“Q 排序”指第二阶段的动作价值模型。
+
+| 要核对的内容 | 原始依据 |
+|---|---|
+| 任务、四项硬约束、三类软约束与数据划分 | [ICCAD 2026 题目页](https://www.iccad-contest.org/2026/Problems.html)中的 [Problem C 题面](https://drive.google.com/file/d/1gwb6eQo50tS9jITlo5b6Edg1oWYiHV5C/view)第 3–9 页和[比赛仓库说明](../../iccad2026contest/README.md) |
+| 求解器可见的信息 | [优化器模板](../../iccad2026contest/optimizer_template.py)和[评测器的调用代码](../../iccad2026contest/iccad2026_evaluate.py#L852-L890)。训练标签 `fp_sol` 按宽、高、横坐标、纵坐标排列。返回值按横坐标、纵坐标、宽、高排列 |
+| 可行性、违反计数、参考值与加权 | [检查与计分函数](../../iccad2026contest/iccad2026_evaluate.py#L153-L608)、[参考值提取](../../iccad2026contest/iccad2026_evaluate.py#L808-L835)和[本地计时处理](../../iccad2026contest/iccad2026_evaluate.py#L925-L945) |
+| 计时范围与比赛运行要求 | [官方问答](https://drive.google.com/file/d/1aWoA-xS7mGR_ycrD0yXgN3dvPuU7kDRM/view)第 3、5、6、13–16、19、22、28 问和[提交指南](https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2kXXJNW/view)。比赛机器的 CUDA 版本按第 22 问更正为 13.0。报告第 4 节另列课程复测环境 |
+| 时间参照 | [逐题 Alpha 中位数](../docs/official/alpha_median_runtimes.csv)、[Alpha 前五名](https://drive.google.com/file/d/1hwEo9sdY3OsBE3KDHEzCHmew5wRCXhXJ/view)、[官方结果幻灯片](https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit)第 17–19 页、[情景计算脚本](../model_test/timing_reference/score_scenarios.py) |
+
+### 复算第 57 题
+
+按从零开始的编号取 `test_id=57`，对应 78 个模块。第 4.2 节的示例分为两次独立运行。
+
+1. [配对诊断记录](../model_test/report_a100/evidence/paired.csv)的 `repeat=1` 记录了修复前后的状态。输入中有 25 个贴边要求，接触组和同形组的最大违反数分别为 12 和 3，故 $M=40$。父布局有一个接触组违反，$P=\exp(2/40)$。修复后 $P=1$。几何位置也随动作改变，因此前后的 $Q$ 各自计算。
+2. [完整计时记录](../model_test/report_a100/evidence/public.csv)的 `repeat=1, variant=v160` 给出线长正差距 0.0055350056、面积正差距 0 和零软违反。本地代价为 1.0027675028。该次完整求解用时 0.21731114 秒。按缩放情景，中位时间取 $4.943\times25.17/96.4282608\approx1.290237$ 秒，$T=0.7$，估算代价约 0.701937。两次运行分别用来解释几何修复和计时，诊断插桩的用时未混入表 1 或表 3。
+
+每轮都先算各题代价，再以 $\exp(n/12)$ 为权重求加权平均，最后对三轮取均值。评测器对参考线长和面积的相对差距采用 $(x-x_0)/\max(x_0,10^{-6})$，报告按本批数据的正参考值写成等价形式。数值实现中以 $M=\max(1,N_{\rm soft})$ 防止除零，报告中的 $M$ 仅用于软约束归一化，硬约束违反的代价单列为 10。隐藏测试的逐题用时和布局均未取得，两个含时情景只能用于比较时间假设对同一组公开结果的影响。
+
 ## 文件介绍
 
 ### 中文版
 
 | 文件 | 内容 |
 |---|---|
-| [output/pdf/FloorSet-zh.pdf](output/pdf/FloorSet-zh.pdf) | 中文课程报告，含团队分工、实现过程、三组实验和改进建议 |
+| [output/pdf/FloorSet-zh-v2.pdf](output/pdf/FloorSet-zh-v2.pdf) | **当前中文版**，含赛题要求、逐项计分、算例、团队分工、实现过程和三组实验 |
+| `output/pdf/FloorSet-zh.pdf` | 首版中文报告，仅供修订对照 |
 | `output/FloorSet-zh-LaTeX.zip` | 可直接上传 Overleaf 的中文源码包，已包含参考文献库 |
 | [zh/main.tex](zh/main.tex) | 中文编译入口，含项目目标、赛题要求、计分示例、训练及求解过程 |
-| [zh/evaluation.tex](zh/evaluation.tex) | 实验设计、结果解读、总结和复现入口 |
+| [zh/evaluation.tex](zh/evaluation.tex) | 实验设计、第 57 题计分示例、含时估算、总结和复现入口 |
 | [zh/pipeline.tex](zh/pipeline.tex) | 布局求解流程图 |
 | [zh/exchange.tex](zh/exchange.tex) | 第 57 题模块交换前后的局部图 |
 | [zh/timing.tex](zh/timing.tex) | 五个规模区间的阶段耗时与计分权重 |
@@ -29,7 +51,7 @@
 | [main.tex](main.tex) | 课程任务、团队工作、计分规则与实现过程，文档编译入口 |
 | [outcome.tex](outcome.tex) | 首页的最终验收结果 |
 | [pipeline.tex](pipeline.tex) | 从输入图到输出矩形的示意图 |
-| [evaluation.tex](evaluation.tex) | 测试设计、结果、案例、课程总结和复现入口 |
+| [evaluation.tex](evaluation.tex) | 测试设计、第 57 题计分示例、含时估算、课程总结和复现入口 |
 | [exchange.tex](exchange.tex) | 诊断第一轮第 57 题的同尺度局部图，平移与裁剪后保留三位小数 |
 | [figures.py](figures.py) | 从实测摘要生成结果表、配对表和分规模耗时图 |
 | [main-table.tex](main-table.tex) | 独立完整运行的三轮得分、无违反数量与实际用时 |
@@ -59,4 +81,4 @@ xelatex -halt-on-error main.tex
 xelatex -halt-on-error main.tex
 ```
 
-编译输出为 `main.pdf`。两版的提交文件分别为 `output/pdf/FloorSet.pdf` 和 `output/pdf/FloorSet-zh.pdf`。页数包含图表和参考资料。课堂展示幻灯片属于独立交付物。
+编译输出为 `main.pdf`。两版的提交文件分别为 `output/pdf/FloorSet.pdf` 和 `output/pdf/FloorSet-zh-v2.pdf`。页数包含图表和参考资料。课堂展示幻灯片属于独立交付物。

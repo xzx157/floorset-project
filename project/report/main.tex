@@ -22,55 +22,82 @@
 \begin{teaserfigure}
 \centering
 \input{pipeline}
-\caption{Our solver follows a single layout from the input graph to the returned rectangles. In this example, legalization removes overlaps, but the orange block still misses its requested top edge. A local edit moves it into the empty space above.}
+\caption{Legalization separates overlapping blocks. A local move then takes the orange block to the requested top edge.}
 \Description{A graph becomes overlapping predictions, then non-overlapping rectangles. An orange block moves up to the top wall.}
+\label{fig:pipeline}
 \end{teaserfigure}
 \maketitle
 
 \section{Project goal and deliverables}
-For course project 2, we built a system-on-chip floorplanner for the ICCAD 2026 FloorSet challenge~\cite{contest2026}. Given block areas, connections and placement constraints, our program returns a rectangle for each block. Our priorities were to pass all hard checks, reduce wiring and wasted space, and satisfy placement requests within a short runtime.
+For course project 2 we built a fast SoC floorplanner for ICCAD 2026 Problem C. We seek legal, compact layouts with short wires and few placement violations.
 
 \input{outcome}
 
-\paragraph{What we delivered.}
-We used the FloorSet data~\cite{mallappa2024floorset}, optimizer interface and evaluation code supplied by the organizers. We implemented the data checks, prediction model, geometry solver, local search and repeatable test harness. The final program, \textbf{v160}, exposes the required \texttt{MyOptimizer.solve} method. Its two trained components are loaded once at initialization.
+\paragraph{Team contributions.}
+We used the organizers' FloorSet data~\cite{mallappa2024floorset}, interface and evaluator. {\namefont 徐子翔} built and trained the placement Transformer, audited the data and ran the A100 tests. {\namefont 郦查德} implemented sparse projection, wall penalties and room search, then trained and integrated the action ranking model.
 
-
+\medskip
 \noindent\textbf{Source code}\quad\href{\codebase}{\texttt{github.com/xzx157/floorset-project}}\\
 \textbf{Branch}\enspace\texttt{main}\qquad\textbf{Directory}\enspace\href{\codebase/tree/main/project}{\texttt{project/}}\qquad
 \textbf{Snapshot}\enspace\href{\codebase/tree/992a37b781728974d245b9457718aaacd8de6a82/project}{\texttt{992a37b}}
 
-\subsection{Team responsibilities}
-\textbf{\namefont 徐子翔} implemented the initial placement Transformer and training pipeline, audited the dataset split, and ran the end-to-end acceptance tests on the A100.
+\section{Contest requirements and scoring}
 
-\noindent\textbf{\namefont 郦查德} implemented sparse projection and wall penalties, built the room search, and trained and integrated its ranking model.
+\paragraph{Task and data.}
+The \href{https://drive.google.com/file/d/1gwb6eQo50tS9jITlo5b6Edg1oWYiHV5C/view}{rules} permit any algorithm but forbid reverse engineering the generator~\cite{contest2026}. FloorSet-Lite has one million training layouts. Public validation and hidden testing each have 100 cases, one per size from 21 to 120 blocks. Only hidden cases determine rank.
 
-\section{What the program must do}
-Each design specifies weighted connections between blocks and to fixed pins. The input also supplies block areas, pin coordinates and five constraint fields. We return lower-left coordinates and dimensions $(x,y,w,h)$ in the original block order. The bounding box follows from the returned rectangles.
+\paragraph{Interface.}
+\texttt{MyOptimizer.solve} receives $n$ block areas, fixed pins and block--block and pin--block edges (two IDs and a weight). Five columns encode fixed shape, preplacement, MIB ID, contact group ID and boundary mask. Zero means no request. Only prescribed geometry appears in \texttt{target\_positions}, with $-1$ elsewhere. The reference layout stays hidden.
 
-\paragraph{Hard checks.}
-Blocks must have disjoint interiors. Each flexible block must stay within $1\%$ of its target area. A fixed-shape block retains its width and height. A preplaced block also keeps its original location. We also check nonnegative coordinates and positive dimensions.
+Return $(x,y,w,h)$ per block in order. Lower-left coordinates are nonnegative, dimensions positive. Floats are allowed. Free shapes have no ratio limit. The box fits the blocks alone.
 
-\paragraph{Soft requests.}
-A block missing its assigned edge or corner incurs one violation. A group of blocks that should touch incurs one violation for each extra edge-connected component. A multiple-instance block (MIB) group incurs one for each extra distinct shape. We call the total $V$ and its maximum possible value $M$, using a denominator of at least one.
+\paragraph{Four hard checks.}
+Interiors must be disjoint. Free blocks satisfy $|wh-a|/a\le 1\%$ for target area $a$. Fixed shapes keep $(w,h)$ and preplaced blocks keep all four values. Both skip the area test. The \href{https://github.com/IntelLabs/FloorSet/blob/main/iccad2026contest/iccad2026_evaluate.py}{evaluator} detects overlap above $10^{-6}$ on both axes and allows $10^{-4}$ absolute error on prescribed values.
 
-\paragraph{Reading the score.}
-Let $L$ be weighted half-perimeter wirelength (HPWL) and $A$ be bounding-box area. For each case the evaluator compares these with reference values $L_0,A_0$. Writing $\pos{x}=\max(0,x)$, it computes
+\paragraph{Three soft constraints.}
+Of $b$ boundary requests, let $u$ fail. Bits 1, 2, 4 and 8 select left, right, top and bottom. Gaps must be below $10^{-6}$. For mask 5, missing left, top or both costs one violation.
+
+Each contact group $G$ has $c_G$ components linked by positive-length shared edges. Corners do not count. Each multiple-instance block (MIB) group $H$ has $s_H$ distinct $(w,h)$ pairs rounded to four decimals. The violation count $V$ and its denominator $M$ are
 \begin{align*}
-Q &= 1+\tfrac12\bigl(\pos{L/L_0-1}+\pos{A/A_0-1}\bigr),\\
-P &= \exp(2V/M).
+V &= u+\sum_G(c_G-1)+\sum_H(s_H-1),\\
+M &= \max\!\left\{1,b+\sum_G(|G|-1)+\sum_H(|H|-1)\right\}.
 \end{align*}
-A feasible case costs $\min(9.999999,QPT)$, where $T$ is the time factor. A hard failure costs 10. We report the official local score $\cost$ with $T=1$. The evaluator weights cases by $\exp(n/12)$ for $n$ blocks. Lower scores are better. Improving wirelength beyond the reference cannot compensate for a large box because each gap is clipped separately.
 
+\paragraph{Layout cost.}
+The weighted half-perimeter wirelength $L$ sums the Manhattan distance of each block--block and pin--block edge times its weight. We use block centers and fixed pin locations. Let $A$ be box area. Given baselines $L_0,A_0$ and $\pos{z}=\max(0,z)$, the quality and soft penalty factors are
+\[
+ Q=1+\tfrac12\bigl(\pos{L/L_0-1}+\pos{A/A_0-1}\bigr),\quad
+ P=e^{2V/M}.
+\]
+With $5\%$ shorter wires and $8\%$ more area, $Q=1+0.08/2=1.04$.
+
+\paragraph{Timing.}
+The \href{https://drive.google.com/file/d/1aWoA-xS7mGR_ycrD0yXgN3dvPuU7kDRM/view}{official Q\&A} defines $t$ as seconds spent in \texttt{solve}, excluding initialization. For the median $m$ in seconds across submissions on that same case, the evaluator uses
+\[
+ R=\frac{t}{\max(0.01,m)},\qquad T=\max\{0.7,\max(0.01,R)^{0.3}\}.
+\]
+The discount saturates at $R\approx0.305$. Local validation fixes $T=1$.
+
+\paragraph{From case to score.}
+Any hard violation makes case $i$ infeasible. For block count $n_i$, the evaluator computes
+\[
+ C_i=\begin{cases}
+ \min(9.999999,Q_i P_i T_i),&\text{feasible},\\
+ 10,&\text{otherwise}.
+ \end{cases}
+ \quad C=\frac{\sum_i e^{n_i/12}C_i}{\sum_i e^{n_i/12}} .
+\]
+Adding 12 blocks multiplies the weight by $e$. Lower is better. The minimum is 1 locally ($\cost$) and 0.7 in competition. Section~\ref{sec:paired} works through case 57.
+
+\clearpage
 \section{How we built the solver}
-\subsection{What we learned from the first prototype}
-At the project checkpoint, our scanline placer grouped connected blocks and protected fixed geometry. It could produce a legal solution for all 100 cases. The remaining difficulty was packing groups tightly while keeping their internal contacts. In our archived full-set run, the GroupFlow prototype scored 3.810435. This motivated us to predict a global arrangement before committing to an order of non-overlapping rectangles. We use the earlier run only to describe our starting point. The controlled tests below use the final solver and a common machine.
+Our early GroupFlow scanline placer solved all 100 cases legally at local cost 3.810435. Packing groups more tightly often broke contacts. We therefore predict the global layout before choosing which blocks to separate horizontally or vertically (Figure~\ref{fig:pipeline}). The prototype is historical context. We compare the final methods on one machine.
 
 \subsection{Turning constraints into a prediction}
-We started by deciding which relationships the model should learn and which the program could enforce directly. A request to put a block near a pin affects its preferred location. A prescribed width can simply be copied. We keep these two kinds of information separate throughout decoding.
+The network learns preferences such as proximity to a heavily connected pin. The decoder enforces prescribed dimensions directly.
 
 \paragraph{Input.}
-We scale distances by the square root of total block area. Each block, pin, shape group and contact group receives a token. A global token summarizes the design. Each token has 24 features covering the applicable geometry, boundary requests and connection statistics. Inspired by graph Transformers~\cite{ying2021graphormer}, we adjust the attention score for each pair of tokens using five relations. They indicate net weight, shared shape, shared contact group, block-to-group membership and connection to the global token. Each head learns the weight of each relation. This lets two blocks in the same group exchange information even without a direct wire.
+We divide distances by the square root of total block area. Each block, pin, shape group and contact group gets a token. A global token summarizes the design. Each token has 24 geometry, boundary and connectivity features. Following graph Transformers~\cite{ying2021graphormer}, we bias attention with five relations. Each head weights edge strength, shared shape, common contact group, membership links and links to the global token. Group members can exchange information even without a direct wire.
 
 \paragraph{Model and output.}
 The 54.8M-parameter Transformer uses 12 encoder layers, four decoder layers, width 512 and eight attention heads. It runs once per design. Its outputs are centers, log aspect ratios, four relative direction scores per block pair, and a score for whether the two blocks should touch. The last two predictions guide the geometry solver.
@@ -85,7 +112,7 @@ For a compatible same-shape group, we intersect the members' allowed area interv
 \subsection{Training and data checks}
 We trained on 56,000 FloorSet layouts with AdamW, a batch size of 128 and a peak learning rate of $2\times10^{-4}$. The first three epochs taught the model to reproduce centers, shapes, directions and contacts. We then increased the weight on geometry losses by 0.2 per epoch until it reached one. These losses cover excess wirelength and area, overlap, missed boundaries, contact gaps and displacement after four steps of approximate overlap repair. Gradients stop at the repair target. The production solver stays outside backpropagation.
 
-We discovered that splitting by file did not remove duplicate layouts. We therefore sorted the reference rectangles within each instance before comparing sets. We excluded 448 shared targets from 11,200 internal validation cases, leaving 10,752 for checkpoint review. We retained the epoch-ten model. No exact area-vector or reference-layout match with the public set was found. Public cases were excluded from gradient updates and policy fitting. Earlier design choices did use public feedback, which limits claims about generalization.
+Different files sometimes contained identical layouts. Comparing sorted reference rectangles removed 448 training matches from 11,200 internal validation cases. We checked the model on the remaining 10,752 and kept epoch ten. Neither split matched a public area vector or reference layout exactly. Public cases never entered gradient updates or policy fitting. Earlier design choices used public feedback, limiting claims about generalization.
 
 \subsection{Making the prediction legal}
 We use L-BFGS-B to move centers and adjust shared aspect ratios. Three passes increase the overlap penalty from 30 to 300 to 3,000 to favor separation. Contact scores guide a spanning tree in each group. Direction scores help select constraints such as $x_i+w_i\le x_j$.
