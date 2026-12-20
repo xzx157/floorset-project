@@ -100,28 +100,29 @@
 
 \par\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table,skip=3pt}
-\caption{v160 的本地代价与两种时间基准下的估分。}
+\caption{v160 在两种时间基准下的加权均值。}
 \label{tab:terms}
 \centering\small\renewcommand{\arraystretch}{.94}
 \setlength{\tabcolsep}{2pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrlr@{}}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-本地指标 & 均值 & 计分指标 & 均值 \\
+时间基准 & 软约束罚因子 $P$ & 质量 $Q$ & 时间因子 $T$ & Cost $\downarrow$ \\
 \midrule
-线长正差距 & 3.33\% & 本地代价 $T=1$ & 1.054746 \\
-外框面积正差距 & 4.39\% & Alpha 估分 & 0.738322 \\
-质量因子 $Q$ & 1.038588 & 缩放后 $T$ & 0.702725 \\
-软约束罚因子 $P$ & 1.015193 & 缩放后估分 & 0.741502 \\
+Alpha 基准 & 1.015193 & 1.038588 & 0.700000 & 0.738322 \\
+决赛估算 & 1.015193 & 1.038588 & 0.702725 & 0.741502 \\
 \bottomrule
 \end{tabular*}
 \end{minipage}\par
 
-决赛逐题用时中位数未知。表~\ref{tab:terms} 取决赛前三与 \href{https://drive.google.com/file/d/1hwEo9sdY3OsBE3KDHEzCHmew5wRCXhXJ/view}{Alpha 前五}的最短总用时之比 $25.17/96.4283\approx26.1\%$~\cite{contest2026}，假设每题中位数均缩至 Alpha 的这一比例。实测用时 $t$ 不变，中位数 $m$ 越小，$t/m$ 越大，越难达到时间因子下限。
+表~\ref{tab:terms} 两行共用布局和实测用时 $t$，故 $P,Q$ 不变。本组实验按 $T=\max\{0.7,(t/m)^{0.3}\}$ 计算，仅参考中位用时 $m$ 不同。
+
+\noindent\textbf{Alpha 基准}\enspace $m$ 取官方公布的逐题中位数，便于复算。
+\par\noindent\textbf{决赛估算}\enspace 决赛中位数未知。为模拟更快的对手，取决赛前三与 \href{https://drive.google.com/file/d/1hwEo9sdY3OsBE3KDHEzCHmew5wRCXhXJ/view}{Alpha 前五}的最短总用时之比 $25.17/96.4283\approx26.1\%$~\cite{contest2026}，将各题 $m$ 缩至 Alpha 的这一比例。
 \newpage
 
-第 57 题首轮用时 0.2173 秒。将 Alpha 中位数从 4.943 秒缩至 1.2902 秒后，$t/m=0.1684$。因 $0.1684^{0.3}\approx0.586<0.7$，时间因子取下限 0.7。该布局无软违反，面积未超标，只有线长超出参考值 $0.5535\%$，故代价为 $(1+0.005535/2)\times1\times0.7\approx0.701937$。
+$m$ 越小，同一用时对应的 $t/m$ 越大。首轮第 1 题用时 0.3647 秒，$m$ 从 1.629 秒降至 0.4252 秒，$T$ 从 0.7000 升至 0.9550。第 57 题用时 0.2173 秒，$m$ 从 4.943 秒降至 1.2902 秒。此时 $t/m=0.1684$，其 0.3 次方约为 0.586，故 $T$ 仍取下限 0.7。该题仅线长超标，$PQT=1\times(1+0.005535/2)\times0.7\approx0.701937$。
 
-每轮先逐题计算 $Q_iP_iT_i$，按 $e^{n_i/12}$ 加权平均，最后取三轮均值。用 Alpha 中位数时，300 次均达到下限。缩放后仅 273 次达到下限，其余 27 次使估分从 0.738322 升至 0.741502。规则排序用时更短，含时估分 0.740433，略优于 v160。
+Cost 按 $e^{n_i/12}$ 对逐题乘积 $P_iQ_iT_i$ 加权平均，再取三轮均值。直接将表中均值相乘会有偏差。缩放后，达到下限的次数由 300 降至 273，其余 27 次使代价上升 0.00318。
 
 \subsection{与官方基线和决赛前三名的比较}
 

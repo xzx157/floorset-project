@@ -100,28 +100,29 @@ With CUDA synchronization, input and legalization took 10.14\,s of 17.25\,s, ref
 
 \par\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table,skip=3pt}
-\caption{Weighted means for v160 across three runs.}
+\caption{Weighted means for v160 by timing baseline.}
 \label{tab:terms}
 \centering\small\renewcommand{\arraystretch}{.94}
 \setlength{\tabcolsep}{2pt}
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrlr@{}}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-Local metric & Mean & Scoring metric & Mean \\
+Baseline & Penalty $P$ & Quality $Q$ & Time factor $T$ & Cost $\downarrow$ \\
 \midrule
-Positive wire gap & 3.33\% & Local cost ($T=1$) & 1.054746 \\
-Positive area gap & 4.39\% & Alpha estimate & 0.738322 \\
-Quality $Q$ & 1.038588 & Scaled $T$ & 0.702725 \\
-Soft penalty $P$ & 1.015193 & Scaled estimate & 0.741502 \\
+Alpha & 1.015193 & 1.038588 & 0.700000 & 0.738322 \\
+Final estimate & 1.015193 & 1.038588 & 0.702725 & 0.741502 \\
 \bottomrule
 \end{tabular*}
 \end{minipage}\par
 
-Final medians are unknown. Table~\ref{tab:terms} scales each Alpha median by $25.17/96.4283\approx26.1\%$, the ratio of the fastest totals in the final top three and \href{https://drive.google.com/file/d/1hwEo9sdY3OsBE3KDHEzCHmew5wRCXhXJ/view}{Alpha top five}~\cite{contest2026}. For fixed runtime $t$, a lower median $m$ raises $t/m$, making the time floor harder to reach.
+Table~\ref{tab:terms} holds layouts and runtimes $t$ fixed, so $P,Q$ stay the same. Only the median $m$ changes in $T=\max\{0.7,(t/m)^{0.3}\}$.
+
+\noindent\textbf{Alpha.} Published case medians give a reproducible baseline.
+\par\noindent\textbf{Final estimate.} Final medians are unknown. To model faster rivals, we scale each Alpha median by $25.17/96.4283\approx26.1\%$, the ratio of the fastest totals in the final top three and \href{https://drive.google.com/file/d/1hwEo9sdY3OsBE3KDHEzCHmew5wRCXhXJ/view}{Alpha top five}~\cite{contest2026}.
 \newpage
 
-For case 57 the median falls from 4.943 to 1.2902\,s. Run one took 0.2173\,s, so $(0.2173/1.2902)^{0.3}\approx0.586$ gives the floor $T=0.7$. With $P=1$ and only a 0.5535\% wirelength excess, cost was $(1+0.005535/2)\times1\times0.7\approx0.701937$.
+A smaller $m$ raises $t/m$. In run one, case 1 took 0.3647\,s. Reducing $m$ from 1.629 to 0.4252\,s raised $T$ from 0.7000 to 0.9550. Case 57 took 0.2173\,s. With $m$ down from 4.943 to 1.2902\,s, $t/m=0.1684$. Since $0.1684^{0.3}\approx0.586$, $T$ stayed at 0.7. Only wirelength exceeded its target, giving $1\times(1+0.005535/2)\times0.7\approx0.701937$.
 
-We weighted each $Q_iP_iT_i$ by $e^{n_i/12}$ and averaged the three run means. All 300 solves hit the floor with Alpha medians. After scaling, 273 did. The other 27 raised cost from 0.738322 to 0.741502. The faster rule scored slightly better at 0.740433.
+We average $P_iQ_iT_i$ with weights $e^{n_i/12}$, then average across runs. Multiplying column means gives a different result. Scaling left 273 of 300 solves at the floor. The other 27 raised cost by 0.00318.
 
 \subsection{Official baseline and contest finalists}
 
