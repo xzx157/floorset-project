@@ -14,6 +14,16 @@
 | 3.4 局部搜索 | [基础搜索](../ml/initial_placement/experiments/versions/v050_ecbl_slot_search/search.py) 产生父布局，[rooms.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/rooms.py) 构造并解码候选，[train.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/train.py) 与 [policy.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/policy.py) 拟合线性 Q 模型并给动作排序 | 基础搜索至多 48 次。仅在贴边或接触仍有问题时追加至多 12 次试探，父布局未变时复用房间划分 |
 | 3.5 输出布局 | [search.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/search.py) 的 `probe` 和 `refine` 验收追加动作并保留可行布局 | 先检查移动模块、软违反和质量上界，再做完整硬约束检查。首次成功即停 |
 
+### 从训练到求解
+
+图 1 中的橙色模块把五步连起来。输入图把贴顶要求编码成二值特征，Transformer 预测它的中心和形状。几何合法化优先消除重叠，允许它与顶边之间暂时留有间隙。局部搜索找到上方空白后，先检查能否减少违反，再检查新布局的几何合法性。整个过程只运行一次 Transformer。图 1 是流程示意，第 4.2 节的第 57 题是实际发生的模块交换。
+
+- **训练初始布局网络。** [train_transformer.py](../ml/initial_placement/train_transformer.py) 用 AdamW 更新参数，学习率预热后按余弦衰减，权重衰减为 0.01，梯度范数上限为 1。前三轮只拟合参考矩形，之后逐轮引入几何项。每次内部验证都固定几何损失权重为 1，以便跨轮比较。[第 10 轮权重](../ml/initial_placement/experiments/versions/v020_refined_reference/CHECKPOINT.md)的去重内部验证损失为 0.07112。该值只用于核查训练结果，官方本地代价需另行运行评测器计算。
+- **训练动作排序模型。** 固定第一阶段，用训练分片的布局生成候选，逐个执行并记录验收结果。将每个动作的 24 维标准化特征、其绝对值、其余候选的特征均值、二者逐维乘积、可选动作数的对数和常数项拼成 98 维输入。[动作策略](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/DESIGN.md)为剩余 1 至 12 次试探分别拟合线性模型。失败后，只更新可选集合和排名，父布局保持不变。
+- **控制求解开销。** [v160 的执行顺序](../ml/initial_placement/experiments/versions/v160_ecbl_room_q/DESIGN.md)将权重加载与内核预热放在构造阶段。对含 $n$ 个模块的设计，位置精修预算为 $0.004+0.0005n$ 秒，联合精修预算为 $0.0028n$ 秒。预算决定是否继续试探，实际用时受机器负载影响。追加搜索以[质量上界](../ml/initial_placement/experiments/versions/v020_refined_reference/polish.py)提前筛选候选，只有通过筛选才执行完整硬约束检查。
+
+[GroupFlow 原型记录](../traditional/experiments/versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/summary.json)说明了改用全局预测的开发背景。它与第 4.5 节独立实测的官方 B* 树模拟退火基线是两种不同的算法。
+
 第 4 节的分阶段计时统计各模块的实际用时。没有逐项关闭上述优化进行计时，因此不能据此给单项优化分配加速比。
 
 ## 赛题与分数从哪里核对
@@ -51,8 +61,9 @@
 
 | 文件 | 内容 |
 |---|---|
-| [output/pdf/FloorSet-zh.pdf](output/pdf/FloorSet-zh.pdf) | **当前中文版**，含赛题与计分、实现与三组实验、第 4.5 节算法基线及决赛比较 |
-| `output/pdf/FloorSet-zh-v2.pdf` | 上一版中文报告，保留供对照，尚无第 4.5 节 |
+| [output/pdf/FloorSet-zh-v3.pdf](output/pdf/FloorSet-zh-v3.pdf) | **当前中文版**，含赛题与计分、按图 1 讲解的两阶段架构、模型训练与求解加速、三组实验、第 4.5 节算法基线及决赛比较 |
+| [output/pdf/FloorSet-zh.pdf](output/pdf/FloorSet-zh.pdf) | 上一版中文报告，保留用于对照第 3 节 |
+| `output/pdf/FloorSet-zh-v2.pdf` | 早期中文报告，尚无第 4.5 节 |
 | `output/FloorSet-zh-LaTeX.zip` | 可直接上传 Overleaf 的中文源码包，已包含参考文献库 |
 | [zh/main.tex](zh/main.tex) | 中文编译入口，含项目目标、赛题要求、计分示例、训练及求解过程 |
 | [zh/evaluation.tex](zh/evaluation.tex) | 实验设计、第 57 题计分示例、含时估算、官方基线与决赛比较、总结和复现入口 |
@@ -104,4 +115,4 @@ xelatex -halt-on-error main.tex
 xelatex -halt-on-error main.tex
 ```
 
-编译输出为 `main.pdf`。两版的提交文件分别为 `output/pdf/FloorSet.pdf` 和 `output/pdf/FloorSet-zh.pdf`。页数包含图表和参考资料。课堂展示幻灯片属于独立交付物。
+编译输出为 `main.pdf`。两版的提交文件分别为 `output/pdf/FloorSet.pdf` 和 `output/pdf/FloorSet-zh-v3.pdf`。页数包含图表和参考资料。课堂展示幻灯片属于独立交付物。
