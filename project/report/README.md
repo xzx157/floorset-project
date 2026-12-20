@@ -2,9 +2,9 @@
 
 本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。成员分工按仓库中可追踪的工作归纳。
 
-**课程提交版**　[中文 PDF](output/pdf/FloorSet-zh-v4.pdf) · [English PDF](output/pdf/FloorSet.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
+**课程提交版**　[中文 PDF](output/pdf/FloorSet-zh-v5.pdf) · [English PDF](output/pdf/FloorSet.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
 
-两版均为 ACM 双栏四页，含图表与参考文献。第 1 页从项目目标、评分讲到约束转图。第 2 页左栏讲解 Transformer 的输入输出、损失函数和推理加速，右栏介绍几何合法化与计算加速。第 3 页接续局部搜索和输出格式，给出初值与排序实验。第 4 页包含计时、官方基线与决赛比较、总结和参考文献。带有 `expanded`、`v2` 或 `v3` 的文件仅用于历史对照。六页版对应的源码保存在提交 `74af7e3`。
+两版均为 ACM 双栏四页，含图表与参考文献。第 1 页从项目目标、评分讲到约束转图。第 2 页左栏讲解 Transformer 的输入输出、损失函数和推理加速，右栏介绍几何合法化与计算加速。第 3 页左栏讲解 ECBL 房间、候选动作、拟合 Q 迭代与输出，右栏给出初值与排序实验。第 4 页包含计时、官方基线、决赛成绩对照、项目总结和参考文献。其他 PDF 留作历史对照。六页版对应的源码保存在提交 `74af7e3`。
 
 ## 第 3 节与实现文件
 
@@ -15,7 +15,7 @@
 | 3.1 输入关系图 | 从两张边表和五列约束生成节点特征与成对关系，用示例说明如何编码组号和贴边要求 | [input.py](../ml/initial_placement/experiments/versions/v020_refined_reference/input.py) |
 | 3.2 Transformer | 图张量与注意力、四路输出、监督与几何损失公式、四步位移目标、训练配置和批量推理 | [model.py](../ml/initial_placement/experiments/versions/v020_refined_reference/model.py)、[output.py](../ml/initial_placement/experiments/versions/v020_refined_reference/output.py)、[loss.py](../ml/initial_placement/experiments/versions/v020_refined_reference/loss.py)、[训练记录](../docs/TRANSFORMER_TRAINING.md) |
 | 3.3 几何合法化 | 连续优化、接触树、分离和面积约束、稀疏锥投影、冲突处理、计算加速和按需重试 | [continuous.py](../ml/initial_placement/experiments/versions/v059_compiled_pipeline/continuous.py)、[projection.py](../ml/initial_placement/experiments/versions/v158_sparse_projection/projection.py)、[energy.py](../ml/initial_placement/experiments/versions/v157_lean_legalization/energy.py)、[legalize.py](../ml/initial_placement/experiments/versions/v142_single_quality17/legalize.py) |
-| 3.4 局部搜索 | ECBL 房间表示、候选动作、强化学习模型、离线训练、推理顺序与动作验收 | [slots.py](../ml/initial_placement/experiments/versions/v050_ecbl_slot_search/slots.py)、[基础搜索](../ml/initial_placement/experiments/versions/v050_ecbl_slot_search/search.py)、[rooms.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/rooms.py)、[policy.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/policy.py)、[train.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/train.py)、[动作验收](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/search.py) |
+| 3.4 局部搜索 | 空白分区、角块插入与墙坐标、候选动作、状态与奖励、Q 值拟合、推理与验收 | [ecbl.py](../ml/layout_refinement/experiments/versions/v003_topology_ppo/ecbl.py)、[slots.py](../ml/initial_placement/experiments/versions/v050_ecbl_slot_search/slots.py)、[基础搜索](../ml/initial_placement/experiments/versions/v050_ecbl_slot_search/search.py)、[rooms.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/rooms.py)、[policy.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/policy.py)、[train.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/train.py)、[动作验收](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/search.py) |
 | 3.5 输出布局 | 沿用模块编号，以原始尺度返回左下角坐标、宽和高。每个模块对应一个四元组 | [求解入口的装配](../ml/initial_placement/experiments/versions/v059_compiled_pipeline/runtime.py)、[返回矩形列表的 solve](../ml/initial_placement/experiments/versions/v050_ecbl_slot_search/my_optimizer.py) |
 
 ### 第 2 页公式与求解路径
@@ -23,6 +23,13 @@
 - **预测与修复。** [输出解码](../ml/initial_placement/experiments/versions/v020_refined_reference/output.py)用面积和对数宽高比恢复矩形。[损失函数](../ml/initial_placement/experiments/versions/v020_refined_reference/loss.py)中的 `relaxed_positions` 生成四步位移目标。该目标停止梯度，几何合法化器单独运行。
 - **方向与接触。** [投影函数](../ml/initial_placement/experiments/versions/v158_sparse_projection/projection.py)传入方向分数时启用了 `alternative=True`。[分离方向选择](../ml/initial_placement/experiments/versions/v020_refined_reference/kernels.py)在该分支依据几何间距与当前贴边限制确定相对位置。方向头在训练中提供辅助监督。[接触树](../ml/initial_placement/experiments/versions/v053_compiled_contacts/kernels.py)则显式使用接触分数计算边权。
 - **加速与恢复。** [直接调用 L-BFGS-B](../ml/initial_placement/experiments/versions/v126_direct_lbfgsb/driver.py)减少迭代时的包装开销。[分离图约简](../ml/initial_placement/experiments/versions/v052_compiled_geometry/kernels.py)用位集查找可以省去的不等式。放松贴边时，[边距惩罚](../ml/initial_placement/experiments/versions/v159_boundary_slack/my_optimizer.py)给投影目标加入线性项。[求解配置](../ml/initial_placement/experiments/versions/v159_boundary_slack/CONFIG.json)记录各轮迭代上限、精修预算和重试阈值。
+
+### 第 3 页局部搜索的实现
+
+1. [ECBL 编码](../ml/layout_refinement/experiments/versions/v003_topology_ppo/ecbl.py)按模块边界分区，用相邻网格行中跨度相同的空段构成空房间。依次删除右上角房间，反转记录即可得到房间、插入方向与覆盖数量三列。`ReferenceSlots.from_layout` 将真实模块的边界坐标传播到水平和竖直墙图。基础搜索没有改变矩形时，追加搜索复用原有墙图。
+2. [动作构造与解码](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/rooms.py)为目标模块列出可贴合的外框边和组内邻边。每个候选指定目标模块、房间、轴、贴合侧、边坐标与邻居。先按距离、尺寸与约束风险保留至多 96 个。执行时再尝试插入空白、交换或切分，只有一小部分候选需要实际解码。
+3. [训练记录](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/TRAINING.json)中发布模型为 `larger12`。432 个训练初值产生 77 组非空候选，5,388 次独立试放中 201 次通过，其中插入 160 次、交换 21 次、切分 20 次。训练时每个动作均在原父布局上实测，推理时最多试 12 次。
+4. [动作价值拟合](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/policy.py)从剩余一次的 $Q_1$ 拟合至 $Q_{12}$。验收成功的即时奖励为 $100(1-B)$，失败为 $-0.01$。当失败后仍可试探时，后续价值取剩余动作的最大预测值，下界为剩余 $k-1$ 步全部失败的折扣回报，上界为训练集最大收益。折扣系数为 0.9，岭回归系数为 5，常数项不受惩罚。推理时删除失败动作会改变候选数量和其他动作的平均特征，因此需要重新打分。
 
 ### 训练与运行记录
 
@@ -34,7 +41,7 @@
 
 ## 赛题与分数从哪里核对
 
-第 2 节给出核心约束和评分公式，第 4.2 节以第 57 题演示单题计算，第 4.4 节给出全套测试的时间估算，第 4.5 节分别比较官方算法基线和决赛前三名。表 1 和表 2 均使用官方本地口径。表 3 同时列出本地结果和两种含时估算。计分公式中的 $Q$ 表示布局质量，实验表中的“Q 排序”指第二阶段的动作价值模型。
+第 2 节给出核心约束和评分公式，第 4.2 节以第 57 题演示接触修复，第 4.4 节复算其含时得分并给出全套测试的时间估算，第 4.5 节分别比较官方算法基线和决赛前三名。表 1 和表 2 均使用官方本地口径。表 3 同时列出本地结果和两种含时估算。计分公式中的 $Q$ 表示布局质量，实验表中的“Q 排序”指第二阶段的动作价值模型。
 
 | 要核对的内容 | 原始依据 |
 |---|---|
@@ -46,7 +53,7 @@
 
 ### 复算第 57 题
 
-按从零开始的编号取 `test_id=57`，对应 78 个模块。第 4.2 节的示例分为两次独立运行。
+按从零开始的编号取 `test_id=57`，对应 78 个模块。第 4.2 和 4.4 节分别采用两次独立运行的结果。
 
 1. [配对诊断记录](../model_test/report_a100/evidence/paired.csv)的 `repeat=1` 记录了修复前后的状态。输入中有 25 个贴边要求，接触组和同形组的最大违反数分别为 12 和 3，故 $M=40$。父布局有一个接触组违反，$P=\exp(2/40)$。修复后 $P=1$。几何位置也随动作改变，因此前后的 $Q$ 各自计算。
 2. [完整计时记录](../model_test/report_a100/evidence/public.csv)的 `repeat=1, variant=v160` 给出线长正差距 0.0055350056、面积正差距 0 和零软违反。本地代价为 1.0027675028。该次完整求解用时 0.21731114 秒。按缩放情景，中位时间取 $4.943\times25.17/96.4282608\approx1.290237$ 秒，$T=0.7$，估算代价约 0.701937。两次运行分别用来解释几何修复和计时，诊断插桩的用时未混入表 1 或表 3。
@@ -55,7 +62,7 @@
 
 ### 如何阅读第 4.5 节
 
-表 4 只展示预先选定的第 0、49、99 题。官方 B* 树模拟退火与 v160 各独立实测一次，代价都固定 $T=1$，时间单列。决赛前三名的分数与时间来自[官方 Presentation](https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit) 的获奖页，对应 PDF 第 17–19 页，按[官网获奖名单](https://www.iccad-contest.org/2026/Winners.html)核对队伍。冠军台湾大学（NTU）得分最低，亚军元智大学在前三名中总时间最短，第三名为阳明交通大学（NYCU）。获奖队使用 100 道隐藏题，成绩已经计入逐题相对用时。两组分数不能直接用于排位。
+表 4 只展示预先选定的第 0、49、99 题。官方 B* 树模拟退火与 v160 各独立实测一次，代价都固定 $T=1$，时间单列。决赛前三名的分数与时间来自[官方 Presentation](https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit) 的获奖页，对应 PDF 第 17–19 页，按[官网获奖名单](https://www.iccad-contest.org/2026/Winners.html)核对队伍。冠军台湾大学（NTU）得分最低，亚军元智大学在前三名中总时间最短，第三名为阳明交通大学（NYCU）。获奖队使用 100 道隐藏题，成绩已经计入逐题相对用时。表 5 将官方成绩与 v160 的公开验证估算放在一起。只按数值排序，主情景的 0.741502 在四组数值中为第 1 位，严格情景的 0.751843 在冠军和亚军之间，为第 2 位。两个情景均无法确定实际隐藏测试名次。
 
 [官方模板](../../iccad2026contest/optimizer_template.py)的独立测试沿用主实验的样例顺序、线程和种子，保留不可行布局。计分参照 $L_0,A_0$ 来自每题的参考指标。若没有任何违反且用时等于该题中位数，达到两项参考指标即可得 1 分。这是公式的参照点，模板实际表现见[逐题记录](../model_test/report_a100/evidence/bstar.json)和[复测说明](../model_test/report_a100/README.md)。
 
@@ -72,11 +79,12 @@
 | [zh/compact.tex](zh/compact.tex) | 中文兼容入口，直接载入同目录的 `main.tex` |
 | [output/pdf/FloorSet-zh-v3.pdf](output/pdf/FloorSet-zh-v3.pdf) | 早期四页中文版，含三组实验与基线对照 |
 | [output/pdf/FloorSet-zh.pdf](output/pdf/FloorSet-zh.pdf) | 上一版四页中文报告，五个步骤集中在第 2 页 |
-| [output/pdf/FloorSet-zh-v4.pdf](output/pdf/FloorSet-zh-v4.pdf) | **当前中文四页报告**，补充构图过程、损失公式、合法化算法和计算加速方法 |
+| [output/pdf/FloorSet-zh-v4.pdf](output/pdf/FloorSet-zh-v4.pdf) | 上一版中文报告，补充构图过程、损失公式、合法化与加速 |
+| [output/pdf/FloorSet-zh-v5.pdf](output/pdf/FloorSet-zh-v5.pdf) | **当前中文四页报告**，展开 ECBL、动作生成和拟合 Q 迭代，含决赛前三名对照与项目总结 |
 | `output/pdf/FloorSet-zh-v2.pdf` | 早期中文报告，尚无第 4.5 节 |
 | `output/FloorSet-zh-LaTeX.zip` | 可直接上传 Overleaf 的中文四页版源码包，已包含参考文献库 |
 | [zh/main.tex](zh/main.tex) | 中文四页版入口，含项目目标、赛题要求、计分示例、训练及求解过程 |
-| [zh/evaluation.tex](zh/evaluation.tex) | 实验设计、第 57 题计分示例、含时估算、官方基线与决赛比较、总结和复现入口 |
+| [zh/evaluation.tex](zh/evaluation.tex) | 测试设置与复现链接、第 57 题示例、含时估算、算法基线、前三名成绩对照和项目总结 |
 | [zh/pipeline.tex](zh/pipeline.tex) | 布局求解流程图 |
 | [zh/exchange.tex](zh/exchange.tex) | 第 57 题模块交换前后的局部图 |
 | [zh/timing.tex](zh/timing.tex) | 五个规模区间的阶段耗时与计分权重 |
@@ -97,7 +105,7 @@
 | [main.tex](main.tex) | 英文四页版入口，包含课程任务、团队工作、计分规则与实现过程 |
 | [outcome.tex](outcome.tex) | 首页的最终验收结果 |
 | [pipeline.tex](pipeline.tex) | 从输入图到输出矩形的示意图 |
-| [evaluation.tex](evaluation.tex) | 测试设计、第 57 题计分示例、含时估算、官方基线与决赛比较、课程总结和复现入口 |
+| [evaluation.tex](evaluation.tex) | 测试设置与复现链接、第 57 题示例、含时估算、算法基线、前三名成绩对照和项目总结 |
 | [exchange.tex](exchange.tex) | 诊断第一轮第 57 题的同尺度局部图，平移与裁剪后保留三位小数 |
 | [figures.py](figures.py) | 从实测摘要生成结果表、配对表和分规模耗时图 |
 | [main-table.tex](main-table.tex) | 独立完整运行的三轮得分、无违反数量与实际用时 |

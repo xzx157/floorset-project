@@ -175,31 +175,48 @@ Failure triggers two parallel retries. A cost above 1.15 times our lower bound t
 \subsection{Local search}
 
 \paragraph{ECBL representation.}
-The extended corner block list (ECBL)~\cite{dong2002ecbl} divides the box into occupied and empty rooms bounded by shared walls. Up to 48 exchanges or repartitions produce a feasible parent.
+We grid the layout at block edges to build an extended corner block list (ECBL)~\cite{dong2002ecbl}. Matching gaps in adjacent rows merge into empty rooms. We remove the top-right room and extend its left or lower neighbors. Reversing these steps gives room order, insertion side (right or top) and count of rooms covered. Replay restores shared walls. We propagate coordinates in topological order on both axes to get room bounds.
 
 \paragraph{Candidate generation.}
-For up to ten blocks missing a boundary or contact, we seek rooms at target walls or group members’ edges. We insert into vacant rooms or swap or split occupied rooms. Distance, size fit and risk to constraints narrow the list to 96 edits at most. With one edge fixed, we clip the weighted median of wire endpoints to the free interval to reduce wirelength.
+Up to 48 swaps or repartitions yield a parent. We select up to ten movable blocks with boundary or contact violations, prioritizing boundary misses, then smaller area and lower ID.
 
-\paragraph{Reinforcement learning model.}
-The state records untried actions and $k$ trials left. Let $z$ be 24 standardized features of an action and $\bar z$ the mean for its alternatives. A linear $Q_k$ predicts return from 98 inputs formed by $z,|z|,\bar z,z\odot\bar z$, the log action count and a constant.
+Rooms must align with a requested wall or overlap a peer edge in another group component. We exclude the source and preplaced blocks. We rank actions (block, room, axis, side, coordinate, peer) by distance, fit, corner gap and constraint risk, keeping up to 96.
 
-\paragraph{Training.}
-With stage one frozen, 432 training layouts yield 77 sets of actions. Of 5,388 trials, 201 pass. Fitted Q iteration~\cite{ernst2005fqi} learns $Q_1$ to $Q_{12}$ in order by ridge regression. Success earns $100(1-B)$ as defined below. Failure earns $-0.01$ plus 0.9 times the best remaining value if another trial is possible.
+We vacate both rooms, expand into free strips and insert the target. Any occupant moves to the source or a residual slice. We preserve fixed and shared sizes, align the edge and clip the weighted median of wire endpoints to the free interval.
+
+\paragraph{Reinforcement learning.}
+For a fixed parent, $s=(\mathcal A,k)$ records untried edits and trials left. We estimate return for action $a$ from 98 inputs using its 24 standardized features $z$ and the other edits' mean $\bar z$.
+\[
+ \phi(s,a)=[z,|z|,\bar z,z\odot\bar z,\log|\mathcal A|,1],
+ \quad Q_k(s,a)=\theta_k^\top\phi(s,a).
+\]
+
+\paragraph{Reward and Q update.}
+Success ends search with $r=100(1-B)$ for the bound below. Failure earns $-0.01$ and leaves $s'=(\mathcal A',k-1)$ with $\mathcal A'=\mathcal A\setminus\{a\}$. At termination $v'=0$. Otherwise $v'$ is $\max_{b\in\mathcal A'}Q_{k-1}(s',b)$ clipped between the return of repeated failures and the best training gain. Fitted Q iteration~\cite{ernst2005fqi} uses ridge regression with a free intercept.
+\begin{align*}
+ y_k&=r+0.9\,v',\\
+ \theta_k&=\arg\min_{\theta}\left\{
+ \sum_{s,a}(\theta^\top\phi(s,a)-y_k)^2+5\|\theta_{1:97}\|_2^2\right\}.
+\end{align*}
+
+\paragraph{Offline training.}
+With stage one frozen, 432 layouts yield 77 sets. Of 5,388 edits, 201 pass. We fit $Q_1$ through $Q_{12}$ in order on full sets and subsets formed by randomly dropping failed edits.
 
 \paragraph{Inference.}
-We try the highest $Q_k$ first. On failure we remove the action and rerank at $k-1$ on the same parent. We stop on success or keep the parent after at most 12 trials.
+Starting at $k=12$, we try the largest $Q_k$. On failure we remove the action, update means and rerank with $Q_{k-1}$. We stop on success or keep the parent when trials or actions run out.
 
-\paragraph{Action acceptance.}
-We check moved blocks and nonnegative coordinates. No violation count may rise and their sum must fall. For a trial (primed), we require
+\paragraph{Acceptance.}
+Check moved blocks and nonnegative positions. No count may rise. Total violations must fall. For a trial (primed),
 \[
  B=\max(1,L'/L,A'/A)\exp\!\bigl(2(V'-V)/M\bigr)<1 .
 \]
-This bounds the untimed cost ratio without reference data. If $L=0$, we require $L'=0$ and use ratio 1. We recheck all hard constraints.
+This bound excludes time. If $L=0$, require $L'=0$ and use ratio 1. Recheck every hard constraint.
 
 \subsection{Output layout}
 
-We return $n$ tuples $(x_i,y_i,w_i,h_i)$ in input order and original units. Center $(8,6)$ and size $(4,2)$ yield $(6,5,4,2)$ using the lower-left corner. We omit pins, groups and empty rooms.
+Return $(x_i,y_i,w_i,h_i)$ in input order and original units. Center $(8,6)$ and size $(4,2)$ give $(6,5,4,2)$. Omit empty rooms.
 
+\newpage
 \input{evaluation}
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}

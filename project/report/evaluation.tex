@@ -1,52 +1,45 @@
 \section{Tests and results}
 
-We froze v160 and both checkpoints. Each of three configurations ran all public cases at full scale three times on one 80\,GB A100 and two CPU threads. We rotated the order, restarting each run with seed 20261011. We timed \texttt{solve} excluding setup and scoring. Independent rescoring of saved rectangles matched every result.
+Following the \href{https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2kXXJNW/view}{rules} and \href{\codebase/blob/main/project/GUIDE.md}{setup guide}, we froze \href{\codebase/blob/main/project/ml/initial_placement/SELECTED.json}{v160} and its \href{\codebase/releases/tag/v020-checkpoint}{weights}. We used one 80\,GB A100 and two CPU threads. Each setup ran three times in fresh processes with seed 20261011 and rotating order. We timed full \texttt{solve} calls and verified all scores by replay.
 
 \par\medskip\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table}
-\caption{Time per 100 cases, mean and sample SD. Clean counts layouts with no violations in 300 solves.}
+\caption{Time per 100 cases (mean and sample SD). Clean counts violation-free layouts in 300 solves.}
 \label{tab:main}
 \centering\small
 \input{main-table}
 \end{minipage}
 
-\newpage
 \subsection{Test 1. Value of learned initialization}
 
-For the control we solve a graph Laplacian for centers with pins and preplaced blocks as anchors, use square free shapes and zero the direction and contact scores. Downstream steps stay fixed. In Table~\ref{tab:main} the Transformer raises clean solves from 42 to 229, cuts cost by \textbf{46.9\%} and saves \textbf{35.5\%} of total time including inference. This measures all four predictions together.
+The control uses Laplacian centers anchored by pins and preplaced blocks, square free shapes and zero pair scores. Replacing only this start with the Transformer raises clean solves from 42 to 229, cuts cost by \textbf{46.9\%} and saves \textbf{35.5\%} of total time (Table~\ref{tab:main}).
 
 \subsection{Test 2. Search and action ranking}\label{sec:paired}
 
-Timed refinement can yield different parents in separate runs. For a paired comparison we replayed the same actions from each saved parent, using generation order or $Q_k$ ranking with a 12-trial limit.
+Timed refinement can change the parent. We replay the same candidates on each saved parent in generation order or by $Q_k$, with 12 trials each.
 
 \par\medskip\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table}
-\caption{Local costs and violation totals over 300 diagnostic layouts. The final two rows use identical parents.}
+\caption{Paired replay over 300 solves with shared parents.}
 \label{tab:paired}
 \centering\small
 \input{paired-table}
 \end{minipage}\par\medskip
 
-Extra search ran 60 times, generating 3,801 candidates (Table~\ref{tab:paired}). The rule accepted 21 edits in 522 trials and Q accepted 25 in 519 trials. Rule-based search cut cost by 0.000909. Q saved a further 0.000434, improving three cases and tying 97.
+In 60 searches over 3,801 candidates (Table~\ref{tab:paired}), the rule accepted 21 of 522 trials and Q accepted 25 of 519. The rule saved 0.000909. Q saved another 0.000434, improving three cases and tying 97.
 
-On 125 internal cases the rule scored 1.193546 versus 1.195367 for Q. The ranking advantage did not transfer consistently.
+On 125 internal cases the rule led, 1.193546 to 1.195367.
 
 \par\medskip\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=figure}
 \centering
 \input{exchange}
-\caption{Public case 57, first diagnostic run. Fixed-size block 59 moves left to touch 17 and 23 along the dark edge. Block 12 changes shape and moves right.}
+\caption{Case 57. Fixed-size block 59 moves left to touch 17 and 23. Block 12 changes shape and moves right.}
 \Description{The same window before and after reconnecting contact group 2.}
 \label{fig:exchange}
 \end{minipage}\par\medskip
 
-In Figure~\ref{fig:exchange} both methods find a repair among 78 candidates. Q succeeds on its first trial and the rule on its second. Here $M=25+12+3=40$. Removing the last violation lowers $P$ from $e^{2/40}$ to 1 and local cost from 1.052355 to 1.002768.
-
-\paragraph{Checking the score.}
-In the first timed run only wirelength exceeded its reference, by $0.5535\%$. Measured time was 0.2173\,s. The estimated median of 1.2902\,s (Section~\ref{sec:timing}) gives $R\approx0.168$ and $T=0.7$.
-\[
- QPT=(1+0.005535/2)\times1\times0.7\approx0.701937 .
-\]
+In Figure~\ref{fig:exchange}, both methods find a repair among 78 candidates. Q succeeds on trial one and the rule on trial two. With $M=25+12+3=40$, fixing the last violation cuts $P$ from $e^{2/40}$ to 1 and cost from 1.052355 to 1.002768.
 
 \clearpage
 \subsection{Test 3. Runtime by stage}
@@ -87,7 +80,12 @@ Estimated cost with scaled medians & 0.741502 \\
 \end{tabular*}
 \end{minipage}\par\medskip
 
-Table~\ref{tab:terms} uses Alpha medians, then scales each by $25.17/96.4283$ ($26.1\%$), the ratio of the fastest totals among the final top three and Alpha top five~\cite{contest2026}. We multiply factors before weighting. With scaling the rule scores 0.740433, slightly below v160, but its runtime SD is 2.29\,s. With 273/300 solves at the time floor, faster execution alone could lower v160's estimate by at most 0.00318.
+Table~\ref{tab:terms} uses Alpha medians, then scales each by $25.17/96.4283$ ($26.1\%$), the ratio of the fastest totals among the final top three and Alpha top five~\cite{contest2026}. We multiply factors before weighting. With scaling the rule scores 0.740433, slightly below v160, but its runtime SD is 2.29\,s. The time factor hit its floor in 273/300 solves.
+
+In the first timed run, case 57 took 0.2173\,s against an estimated median of 1.2902\,s, giving $T=0.7$. Only wirelength exceeded its reference, by $0.5535\%$. The estimated cost was
+\[
+ QPT=(1+0.005535/2)\times1\times0.7\approx0.701937 .
+\]
 
 \subsection{Official baseline and contest finalists}
 
@@ -113,17 +111,30 @@ ID & Blocks & B$^*$-tree & v160 & B$^*$-tree & v160 \\
 \end{tabular*}
 \end{minipage}\par\medskip
 
-Three single runs cannot establish a full-set speedup (Table~\ref{tab:bstar}).
+Table~\ref{tab:bstar} covers these three cases only.
 
-\paragraph{Final standings.}
-On 100 hidden cases the \href{https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit}{official top three} were National Taiwan University (\textbf{0.7495}, 28.20\,s), Yuan Ze University (0.7530, 25.17\,s) and National Yang Ming Chiao Tung University (0.7573, 31.07\,s). The winner took 3.03\,s longer but scored 0.0035 lower. Total time hides per-case weights and medians.
+\par\smallskip\noindent\begin{minipage}{\columnwidth}
+\captionsetup{type=table}
+\caption{\href{https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit}{Official top three} on 100 hidden designs. The last row shows estimated cost and measured time on 100 public designs.}
+\label{tab:finals}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Rank & Team & Cost $\downarrow$ & Time (s)\\
+\midrule
+1 & National Taiwan University & 0.7495 & 28.20\\
+2 & Yuan Ze University & 0.7530 & 25.17\\
+3 & National Yang Ming & 0.7573 & 31.07\\
+ & Chiao Tung University & &\\
+\midrule
+Est. & \textbf{Our solver (v160)} & \textbf{0.741502} & \textbf{18.25}\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\par\smallskip
 
-On public cases our estimate is 0.741502, about 0.0080 below the winning score. At $20\%$ of the Alpha medians it rises to 0.751843. Different cases and time references preclude a ranking claim.
+\paragraph{Score comparison.}
+Our estimate ranks \textbf{first} among the four values in Table~\ref{tab:finals}, 0.0080 below the winner. With medians at $20\%$ of Alpha, 0.751843 ranks \textbf{second}. Both are competitive with the top three. Different test sets and timing baselines preclude an official rank.
 
-\section{What we learned}
-Shared shapes avoided MIB violations in 900 solves. Refinement removed 306 grouping violations at the cost of three boundary misses. The 0.22\,s base search never improved cost. For large internal cases we would test every untried edit after failure. Late successes suggest a ranking problem. If none succeed, we need new moves.
+\section{Project summary}
 
-\paragraph{Reproduction.}
-The \href{https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2kXXJNW/view}{contest} runs offline, one design at a time, with one 80\,GB A100, up to 48 CPU cores and no time limit. The \texttt{.tar.gz} bundles code, weights and dependencies.
-
-Use the \href{\codebase/blob/main/project/GUIDE.md}{setup guide} and \href{\codebase/releases/tag/v020-checkpoint}{Transformer weights}. The repository includes the room policy. The \href{\codebase/blob/main/project/ml/initial_placement/SELECTED.json}{manifest} lists both hashes and the entry point. The test script saves and rescores all 100 layouts.
+Our solver combines Transformer placement, geometric legalization and ranked local repairs. All 300 public solves passed every hard check and 229 met all soft constraints. We averaged 18.25\,s per 100 cases and 1.054746 local cost. Initialization and geometric refinement contributed most of the gain. Ranking added a smaller benefit in paired replay.

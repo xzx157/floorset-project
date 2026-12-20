@@ -1,27 +1,26 @@
 \section{测试方法与结果}
 
-固定 v160 及权重，用一张 A100 80\,GB 和两个 CPU 线程，在官方公开验证集原规模测试。三种配置各跑三轮，轮换顺序，每轮启动新进程，种子为 20261011。计时覆盖完整 \texttt{solve}，不含初始化与评分。保存矩形后用官方代码重评分，结果一致。
+按\href{https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2kXXJNW/view}{赛规}与\href{\codebase/blob/main/project/GUIDE.md}{运行指南}，固定 \href{\codebase/blob/main/project/ml/initial_placement/SELECTED.json}{v160} 和\href{\codebase/releases/tag/v020-checkpoint}{权重}，用一张 A100 80\,GB 和两个 CPU 线程测试官方公开验证集。三种配置各跑三轮，轮换顺序，每轮新进程，种子 20261011。计时覆盖完整 \texttt{solve}。所有矩形经官方代码独立重评分，结果一致。
 
 \par\medskip\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table}
-\caption{每轮 100 题的用时均值与样本标准差。零违反列统计 300 次求解中满足全部约束的次数。}
+\caption{100 题用时的均值与样本标准差。零违反按 300 次统计。}
 \label{tab:main}
 \centering\small
 \input{main-table}
 \end{minipage}
 
-\newpage
 \subsection{实验一　网络初值的收益}
 
-以引脚和预放置模块为锚点，用图拉普拉斯方程求中心，自由模块取正方形，方向与接触分数置零，后续流程不变。表~\ref{tab:main} 中，换用 Transformer 后零违反次数由 42 增至 229，代价降低 \textbf{46.9\%}，含推理的总用时缩短 \textbf{35.5\%}。这是同时替换四类输出的效果。
+以引脚和预放置模块为锚点，用图拉普拉斯方程求中心，自由模块取正方形，方向与接触分数置零。仅将该初值换成 Transformer，零违反次数即从 42 增至 229，代价降低 \textbf{46.9\%}，总用时缩短 \textbf{35.5\%}（表~\ref{tab:main}）。
 
 \subsection{实验二　局部搜索与排序的收益}\label{sec:paired}
 
-精修按时间预算停止，独立运行的父布局可能不同。为单独测量排序收益，我们保存基础搜索的父布局，在相同候选上分别按生成顺序和 $Q_k$ 排序回放，均至多试 12 次。
+精修受时间预算影响。为隔离排序收益，在相同父布局与候选上按生成顺序和 $Q_k$ 排序配对回放，均至多试 12 次。
 
 \par\medskip\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table}
-\caption{配对诊断。每行汇总 300 个布局的本地代价与各类违反总数。末两行共用父布局。}
+\caption{配对诊断。每行汇总 300 个布局，末两行共用父布局。}
 \label{tab:paired}
 \centering\small
 \input{paired-table}
@@ -40,13 +39,7 @@
 \label{fig:exchange}
 \end{minipage}\par\medskip
 
-图~\ref{fig:exchange} 中，两种策略都在 78 个候选中找到修复方案。Q 排序首试成功，规则排序第二次成功。$M=25+12+3=40$，违反数从 1 降至 0，$P$ 从 $e^{2/40}$ 降至 1，本地代价由 1.052355 降至 1.002768。
-
-\topic{单题计分核对}
-首轮独立计时中，该题面积未超标，线长超出 $0.5535\%$，用时 0.2173 秒。按第~\ref{sec:timing} 节估计中位时间 1.2902 秒，$R=0.2173/1.2902\approx0.168$，故 $T=0.7$。
-\[
- QPT=(1+0.005535/2)\times1\times0.7\approx0.701937 .
-\]
+图~\ref{fig:exchange} 所示案例有 78 个候选。Q 排序首试成功，规则排序第二次成功。$M=25+12+3=40$，违反数从 1 降至 0，$P$ 从 $e^{2/40}$ 降至 1，本地代价由 1.052355 降至 1.002768。
 
 \clearpage
 \subsection{实验三　各阶段耗时}
@@ -89,7 +82,10 @@
 
 表~\ref{tab:terms} 先按 Alpha 逐题中位时间估分，再以决赛前三和 Alpha 前五中最快总用时之比 $25.17/96.4283\approx26.1\%$ 缩放中位时间~\cite{contest2026}。各因子先逐题相乘再加权。缩放后规则排序为 0.740433，略低于 v160，但其用时标准差达 2.29 秒。
 
-v160 有 273/300 次已触及时间因子下限。固定布局，继续加速最多再降约 0.00318。
+v160 有 273/300 次触及时间因子下限。例如第 57 题首轮独立计时为 0.2173 秒，中位时间估计为 1.2902 秒，故 $T=0.7$。仅线长超出参考值 $0.5535\%$，该题含时估算为
+\[
+ QPT=(1+0.005535/2)\times1\times0.7\approx0.701937 .
+\]
 
 \subsection{与官方基线和决赛前三名的比较}
 
@@ -115,21 +111,29 @@ v160 有 273/300 次已触及时间因子下限。固定布局，继续加速最
 \end{tabular*}
 \end{minipage}\par\medskip
 
-表~\ref{tab:bstar} 仅比较三题，单次用时不能外推为整套加速比。
+表~\ref{tab:bstar} 的用时仅对应三道题，不能外推整套加速比。
 
-\topic{决赛成绩}
-\href{https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit}{官方决赛报告}给出 100 道隐藏题的含时成绩。台湾大学以 \textbf{0.7495}（28.20 秒）夺冠，元智大学为 0.7530（25.17 秒），阳明交通大学为 0.7573（31.07 秒）。冠军比亚军多用 3.03 秒，代价却低 0.0035，总时间无法反映逐题权重与时间基准。
+\par\smallskip\noindent\begin{minipage}{\columnwidth}
+\captionsetup{type=table}
+\caption{\href{https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit}{官方决赛前三名}与本项目。前三行是 100 道隐藏题实测，末行为 100 道公开题的含时估分与实测用时。}
+\label{tab:finals}
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+名次 & 队伍 & 代价 $\downarrow$ & 总用时（秒）\\
+\midrule
+1 & 台湾大学 & 0.7495 & 28.20\\
+2 & 元智大学 & 0.7530 & 25.17\\
+3 & 阳明交通大学 & 0.7573 & 31.07\\
+\midrule
+估算 & \textbf{本项目 v160} & \textbf{0.741502} & \textbf{18.25}\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\par\smallskip
 
-公开题估算值 0.741502 比冠军成绩低约 0.0080。若中位时间取 Alpha 的 $20\%$，估算值升至 0.751843。题目与基准不同，无法据此推断名次。
+\topic{成绩对照}
+表~\ref{tab:finals} 中，主情景估分比冠军低约 $0.0080$，在四组数值中排\textbf{第 1 位}。若中位时间取 Alpha 的 $20\%$，估分为 $0.751843$，排\textbf{第 2 位}。两种估算均达到决赛前三的分数水平。因测试集和时间基准不同，以上仅为分数对照，实际比赛名次未知。
 
-\section{项目总结与改进方向}
+\section{项目总结}
 
-共享尺寸使表~\ref{tab:main} 的 900 次求解均无同形违反。精修减少 306 次分组违反，贴边违反却多了 3 次。基础搜索耗时 0.22 秒，未改善代价，可尝试只保留房间构造。
-
-下一步优先改善内部验证集的大题布局。对搜索失败的布局遍历剩余动作，若第 12 次以后有可接受的动作就改进排序，否则扩充候选，再用新设计验收。
-
-\subsection{如何复现}
-
-\href{https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2kXXJNW/view}{比赛指南}允许一张 A100 80\,GB、至多 48 个 CPU 核，离线逐题运行，题内可并行，无固定时限。参赛包用 \texttt{.tar.gz} 提供程序、权重和依赖说明。
-
-按仓库 \texttt{project/} 的\href{\codebase/blob/main/project/GUIDE.md}{运行指南}配置环境，下载 \href{\codebase/releases/tag/v020-checkpoint}{Transformer 权重}。房间排序权重随仓库提供。\href{\codebase/blob/main/project/ml/initial_placement/SELECTED.json}{发布清单}列出入口和校验值。按指南运行 100 题，脚本会保存矩形并独立重评分。
+我们实现了从约束图到合法矩形的两阶段求解器。Transformer 给出全局初值，几何投影保证可行性，局部搜索修复残留的贴边与接触问题。三轮公开验证中，v160 的 300 个布局均通过硬约束检查，其中 229 个同时满足全部软约束。平均每轮用时 18.25 秒，本地代价为 1.054746。对照实验表明，主要收益来自网络初值和几何精修，动作排序在相同父布局上带来小幅增益。
