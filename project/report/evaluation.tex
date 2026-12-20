@@ -45,12 +45,13 @@ In Figure~\ref{fig:exchange}, Q succeeds on the first of 78 candidates and the r
 
 We froze the weights and ran the control and eight single changes on the same 100 public cases. When masking attention channels, we kept node features and constraints. We scored layouts before refinement at $T=1$. All 900 were feasible. Positive changes from the control in Table~\ref{tab:modules} indicate higher cost.
 
-\clearpage
+\clearpage\newcommand{\ablationtopic}[1]{\par\addvspace{.3\baselineskip}\noindent\textit{#1}\enspace}
+
 \noindent\begin{minipage}{\columnwidth}
-\captionsetup{type=table,skip=4pt}
-\caption{Stage-one cost relative to 1.179017. Counts show cases with higher, lower or tied cost (tolerance $10^{-6}$).}
+\captionsetup{type=table,skip=3pt}
+\caption{Control cost 1.179017. Tie tolerance $10^{-6}$.}
 \label{tab:modules}
-\centering\small
+\centering\small\renewcommand{\arraystretch}{.94}
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
@@ -69,23 +70,23 @@ Fixed-size scanline & 3.133746 & $+1.95473$ & 100/0/0 \\
 \end{tabular*}
 \end{minipage}\par
 
-\paragraph{Relation attention.}
+\ablationtopic{Relation attention.}
 We zeroed one channel of $E$ at a time. Masking wire weights raised cost by 24.4\%. Masking membership helped 55 cases but raised weighted cost by 0.03323. The largest 20 cases contributed 0.03151, or 95\% of that rise.
 
-\paragraph{Contact trees.}
-We kept the distance terms and omitted $S_{ij}$ in both trees. Case 99 (1.1431 to 1.0450) drove 76\% of the drop. Contact groups helped attention, but the predicted scores did not consistently improve tree selection.
+\ablationtopic{Contact trees.}
+Both trees used distances only, omitting $S_{ij}$. Case 99 (1.1431 to 1.0450) drove 76\% of the drop. Groups helped attention, but scores did not reliably improve tree selection.
 
-\paragraph{Penalties and projection.}
-Under the same 340-iteration cap per start, raising $\mu$ in three stages beat a fixed 3000 on 90 cases. Compared with fixed-size scanline repair, joint sizing and placement with Clarabel cut wall violations from 1,821 to 26 and cost by 62.4\%.
+\ablationtopic{Penalties and projection.}
+With a 340-step cap per start, raising $\mu$ in three stages beat a fixed 3000 on 90 cases. Compared with fixed-size scanline repair, joint sizing and placement with Clarabel cut wall violations from 1,821 to 26 and cost by 62.4\%.
 
-\paragraph{Layout representation.}
+\ablationtopic{Layout representation.}
 On 300 parents (Table~\ref{tab:paired}), we fixed rule order, acceptance and the 12-probe cap. Adding ECBL empty rooms to occupied slots raised accepted edits from 16 to 21 and cut cost from 1.055493 to 1.055436. Vertical whitespace strips accepted 25 edits (1.054911), beating ECBL only on cases 74 and 86.
 
 \subsection{Test 4. Runtime by stage}
 
 \par\smallskip\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=figure,skip=4pt}
-\tikzset{every picture/.append style={yscale=.8}}
+\tikzset{every picture/.append style={yscale=.74}}
 \centering
 \input{timing}
 \caption{Mean diagnostic time and weight per 20 designs.}
@@ -98,10 +99,10 @@ With CUDA synchronization, input and legalization took 10.14\,s of 17.25\,s, ref
 \subsection{Time factor and estimated cost}\label{sec:timing}
 
 \par\noindent\begin{minipage}{\columnwidth}
-\captionsetup{type=table,skip=4pt}
+\captionsetup{type=table,skip=3pt}
 \caption{Weighted means for v160 across three runs.}
 \label{tab:terms}
-\centering\small
+\centering\small\renewcommand{\arraystretch}{.94}
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrlr@{}}
 \toprule
@@ -114,9 +115,13 @@ Soft penalty $P$ & 1.015193 & Scaled estimate & 0.741502 \\
 \bottomrule
 \end{tabular*}
 \end{minipage}\par
+
+Final medians are unknown. Table~\ref{tab:terms} scales each Alpha median by $25.17/96.4283\approx26.1\%$, the ratio of the fastest totals in the final top three and \href{https://drive.google.com/file/d/1hwEo9sdY3OsBE3KDHEzCHmew5wRCXhXJ/view}{Alpha top five}~\cite{contest2026}. For fixed runtime $t$, a lower median $m$ raises $t/m$, making the time floor harder to reach.
 \newpage
 
-Table~\ref{tab:terms} scales Alpha medians by $25.17/96.4283$ (26.1\%), the ratio of the fastest totals among the final top three and Alpha top five~\cite{contest2026}. We multiply before weighting. The rule scored 0.740433. v160 hit $T=0.7$ in 273/300 solves. Case 57 took 0.2173\,s against a median estimate of 1.2902\,s. Only wirelength exceeded its target, giving $(1+0.005535/2)\times0.7\approx0.701937$.
+For case 57 the median falls from 4.943 to 1.2902\,s. Run one took 0.2173\,s, so $(0.2173/1.2902)^{0.3}\approx0.586$ gives the floor $T=0.7$. With $P=1$ and only a 0.5535\% wirelength excess, cost was $(1+0.005535/2)\times1\times0.7\approx0.701937$.
+
+We weighted each $Q_iP_iT_i$ by $e^{n_i/12}$ and averaged the three run means. All 300 solves hit the floor with Alpha medians. After scaling, 273 did. The other 27 raised cost from 0.738322 to 0.741502. The faster rule scored slightly better at 0.740433.
 
 \subsection{Official baseline and contest finalists}
 
@@ -156,12 +161,10 @@ Rank & Team & Cost $\downarrow$ & Time (s)\\
 Est. & \textbf{Our solver (v160)} & \textbf{0.741502} & \textbf{18.25}\\
 \bottomrule
 \end{tabular*}
-\end{minipage}\par\smallskip
-
-Our estimate ranks \textbf{first} in Table~\ref{tab:finals} by 0.0080. Different tests and timing baselines preclude an official rank.
+\end{minipage}\par
 
 \section{Project summary}
 
 Our FloorSet solver combines a Transformer, geometric projection and local search. All public cases passed legality checks. Weighted cost and runtime fell relative to analytic initialization.
 
-We learned to separate prediction from verification. The model proposes neighbors, and we check for a shared edge segment.
+Local cost was \textbf{1.054746}. Our estimate of \textbf{0.741502} ranks \textbf{first} in Table~\ref{tab:finals}. Different test sets preclude an official rank.

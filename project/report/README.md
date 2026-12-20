@@ -2,7 +2,7 @@
 
 本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。成员分工按仓库中可追踪的工作归纳。
 
-**课程提交版 v8**　[中文 PDF](output/pdf/FloorSet-zh-v8-revised.pdf) · [English PDF](output/pdf/FloorSet-v8.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
+**课程提交版 v8**　[中文 PDF](output/pdf/FloorSet-zh-v8-scoring.pdf) · [English PDF](output/pdf/FloorSet-v8.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
 
 两版均为 ACM 双栏四页，含图表与参考文献。第 1 页从项目目标、评分讲到约束转图，页底的图 1 横跨两栏，展示完整求解流程。第 2 页左栏讲解 Transformer 的输入输出、损失函数和推理加速，右栏介绍几何合法化与计算加速。第 3 页左栏讲解 ECBL 房间、候选动作、拟合 Q 迭代与输出，右栏给出初值与排序实验，并介绍独立消融的设置。第 4 页给出消融结果与分析、计时和计分、官方基线、决赛成绩对照、项目总结与参考文献。其他 PDF 留作历史对照。六页版对应的源码保存在提交 `74af7e3`。
 
@@ -55,22 +55,24 @@
 
 表 3 的各项改动单独运行，增量均相对于同一模型在合法化后的本地代价 1.179017。正值表示改动使代价升高。升、降、平按 100 道题逐题统计。屏蔽组与成员关系后，最大 20 题贡献的加权增量为 0.03151，约占总增量 0.03323 的 95%。布局表示的比较取自表 2 的 300 个父布局，保持相同的排序、试探上限和验收逻辑。详见[实验方法与局限](../model_test/report_a100/README.md)、[逐题代价和动作数](../model_test/report_a100/evidence/modules.csv)及[复算脚本](../model_test/report_a100/module_scores.py)。
 
-### 复算第 57 题
+### 表 4 的时间假设与第 57 题复算
+
+决赛的逐题中位用时未知。决赛前三名中的最短总用时为 25.17 秒，Alpha 前五名中为 96.4282608 秒。表 4 假设每题的中位用时都按两者之比缩至原来的 26.1%，保留同一批布局和实测用时。基准缩短后，同一题的用时比增大，时间因子更难达到下限。
 
 按从零开始的编号取 `test_id=57`，对应 78 个模块。第 4.2 和 4.5 节分别采用两次独立运行的结果。
 
 1. [配对诊断记录](../model_test/report_a100/evidence/paired.csv)的 `repeat=1` 记录了修复前后的状态。输入中有 25 个贴边要求，接触组和同形组的最大违反数分别为 12 和 3，故 $M=40$。父布局有一个接触组违反，$P=\exp(2/40)$。修复后 $P=1$。几何位置也随动作改变，因此前后的 $Q$ 各自计算。
-2. [完整计时记录](../model_test/report_a100/evidence/public.csv)的 `repeat=1, variant=v160` 给出线长正差距 0.0055350056、面积正差距 0 和零软违反。本地代价为 1.0027675028。该次完整求解用时 0.21731114 秒。按缩放情景，中位时间取 $4.943\times25.17/96.4282608\approx1.290237$ 秒，$T=0.7$，估算代价约 0.701937。两次运行分别用来解释几何修复和计时，诊断插桩的用时未混入表 1 或表 4。
+2. [完整计时记录](../model_test/report_a100/evidence/public.csv)的 `repeat=1, variant=v160` 给出线长正差距 0.0055350056、面积正差距 0 和零软违反。本地代价为 1.0027675028。该次完整求解用时 0.21731114 秒。按缩放情景，中位时间取 $4.943\times25.17/96.4282608\approx1.290237$ 秒。用时比为 $0.21731114/1.290237\approx0.1684$，其 0.3 次方约为 0.586，低于 0.7。取下限 $T=0.7$ 后，含时代价为 $1.0027675028\times0.7\approx0.701937$。两次运行分别用来解释几何修复和计时，诊断插桩的用时未混入表 1 或表 4。
 
 每轮都先算各题代价，再以 $\exp(n/12)$ 为权重求加权平均，最后对三轮取均值。评测器对参考线长和面积的相对差距采用 $(x-x_0)/\max(x_0,10^{-6})$，报告按本批数据的正参考值写成等价形式。数值实现中以 $M=\max(1,N_{\rm soft})$ 防止除零，报告中的 $M$ 仅用于软约束归一化，硬约束违反的代价单列为 10。隐藏测试的逐题用时和布局均未取得，两个含时情景只能用于比较时间假设对同一组公开结果的影响。
+
+用原始 Alpha 中位用时计算，v160 的 300 次求解均达到时间因子下限，含时估分为 0.738322。按上述比例缩放后，273 次仍达到下限，其余 27 次使估分升至 0.741502。规则排序用时更短，缩放后的估分为 0.740433。各项均用逐题乘积计算，直接将表 4 中不同列的均值相乘会得到不同的结果。详见[时间分析脚本](../model_test/timing_reference/score_scenarios.py)和[三轮测量记录](../model_test/report_a100/evidence/public.csv)。
 
 ### 如何阅读第 4.6 节
 
 表 5 只展示预先选定的第 0、49、99 题。官方 B* 树模拟退火与 v160 各独立实测一次，代价都固定 $T=1$，时间单列。决赛前三名的分数与时间来自[官方 Presentation](https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit) 的获奖页，对应 PDF 第 17–19 页，按[官网获奖名单](https://www.iccad-contest.org/2026/Winners.html)核对队伍。冠军台湾大学（NTU）得分最低，亚军元智大学在前三名中总时间最短，第三名为阳明交通大学（NYCU）。获奖队使用 100 道隐藏题，成绩已经计入逐题相对用时。表 6 将官方成绩与 v160 的公开验证估算放在一起。只按数值排序，主情景的 0.741502 在四组数值中为第 1 位。公开验证和隐藏测试的题目与时间基准不同，无法据此确定实际比赛名次。
 
 [官方模板](../../iccad2026contest/optimizer_template.py)的独立测试沿用主实验的样例顺序、线程和种子，保留不可行布局。计分参照 $L_0,A_0$ 来自每题的参考指标。若没有任何违反且用时等于该题中位数，达到两项参考指标即可得 1 分。这是公式的参照点，模板实际表现见[逐题记录](../model_test/report_a100/evidence/bstar.json)和[复测说明](../model_test/report_a100/README.md)。
-
-保持 300 次 v160 的布局与用时不变，仅调整 Alpha 逐题时间中位数的倍率。[时间分析脚本](../model_test/timing_reference/score_scenarios.py)按主情景倍率 $25.17/96.4282608$ 逐题重算并加权，得到估算代价 0.741502。其中 273 次触及时间因子下限。若全部 300 次都触及下限，固定布局的估算代价下限为 $0.7\times1.05474591\approx0.738322$，从主情景还能降低约 0.00318。
 
 ## 文件介绍
 
@@ -90,7 +92,8 @@
 | [output/pdf/FloorSet-zh-v7-ablation.pdf](output/pdf/FloorSet-zh-v7-ablation.pdf) | 上一版四页报告，消融位于第 4.6 节 |
 | [output/pdf/FloorSet-zh-v7-revised.pdf](output/pdf/FloorSet-zh-v7-revised.pdf) | 中文修订稿，保留重写项目总结前的版本 |
 | [output/pdf/FloorSet-zh-v8.pdf](output/pdf/FloorSet-zh-v8.pdf) | 中文 v8 初稿，第 4.3 节详解消融与布局表示对照，表 3 列出逐项代价和升降题数 |
-| [output/pdf/FloorSet-zh-v8-revised.pdf](output/pdf/FloorSet-zh-v8-revised.pdf) | **当前中文四页报告 v8**，第 5 节概括求解方法、整体成果及处理接触约束的收获 |
+| [output/pdf/FloorSet-zh-v8-revised.pdf](output/pdf/FloorSet-zh-v8-revised.pdf) | 中文 v8 修订稿，第 5 节以接触组为例说明预测与验证的分工 |
+| [output/pdf/FloorSet-zh-v8-scoring.pdf](output/pdf/FloorSet-zh-v8-scoring.pdf) | **当前中文四页报告 v8**，第 4.5 节解释时间基准和逐题计分，第 5 节汇总本地代价、含时估分与预估排名 |
 | `output/pdf/FloorSet-zh-v2.pdf` | 早期中文报告，尚无第 4.5 节 |
 | `output/FloorSet-zh-v8-LaTeX.zip` | 中文 v8 源码包，含参考文献库，可直接上传 Overleaf |
 | `output/FloorSet-zh-LaTeX.zip` | 中文源码包的无版本号副本 |

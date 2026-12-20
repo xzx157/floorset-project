@@ -45,12 +45,13 @@
 
 冻结权重，在相同的 100 道公开题上运行完整配置和八个单项变体。为排除后续搜索的影响，在合法化后、精修前以 $T=1$ 评分。900 个布局均合法。表~\ref{tab:modules} 中的 $\Delta\cost$ 为变体与完整配置的加权代价之差，正值表示变差。
 
-\clearpage
+\clearpage\newcommand{\ablationtopic}[1]{\par\addvspace{.3\baselineskip}\noindent\textbf{#1}\enspace}
+
 \noindent\begin{minipage}{\columnwidth}
-\captionsetup{type=table,skip=4pt}
+\captionsetup{type=table,skip=3pt}
 \caption{基准为 1.179017。逐题差值在 $10^{-6}$ 内记为持平。}
 \label{tab:modules}
-\centering\small
+\centering\small\renewcommand{\arraystretch}{.94}
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
@@ -69,23 +70,23 @@
 \end{tabular*}
 \end{minipage}\par
 
-\topic{关系注意力}
+\ablationtopic{关系注意力}
 仅将 $E$ 的一个通道置零，保留节点特征和几何约束。屏蔽线权使代价上升 24.4\%。屏蔽组与成员关系后，55 题改善，加权代价却上升 0.03323。最大的 20 题贡献了约 95\% 的增幅。
 
-\topic{接触树}
-在连续优化前后构建最小生成树时，保留距离项，仅去掉接触分数 $S_{ij}$。第 99 题的代价从 1.1431 降至 1.0450，贡献了总降幅的 76\%。接触组关系有助于注意力，但接触分数对选边的收益不稳定。
+\ablationtopic{接触树}
+连续优化前后构树均保留距离项，去掉 $S_{ij}$。第 99 题从 1.1431 降至 1.0450，贡献总降幅的 76\%。接触组有助于注意力，但接触分数对选边的收益不稳定。
 
-\topic{惩罚与投影}
+\ablationtopic{惩罚与投影}
 两组每个起点的迭代上限均为 340 次。惩罚系数按 30、300、3000 递增，在 90 题上优于单轮固定为 3000。相比只平移的扫描线修复，Clarabel 联合调整位置和尺寸，贴边违反从 1,821 减至 26，代价降低 62.4\%。
 
-\topic{布局表示}
+\ablationtopic{布局表示}
 对表~\ref{tab:paired} 的 300 个父布局仅更换目标槽，沿用规则排序、验收条件和 12 次试探上限。仅用模块槽时接受 16 次动作，代价为 1.055493。ECBL 增加空房间供插入，接受 21 次，代价降至 1.055436。沿模块左右边界竖切空白后接受 25 次，代价为 1.054911，仅第 74、86 题优于 ECBL。
 
 \subsection{实验四　各阶段耗时}
 
 \par\smallskip\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=figure,skip=4pt}
-\tikzset{every picture/.append style={yscale=.8}}
+\tikzset{every picture/.append style={yscale=.74}}
 \centering
 \input{timing}
 \caption{每组 20 题的平均总用时与计分权重。}
@@ -98,10 +99,10 @@
 \subsection{时间因子与估算代价}\label{sec:timing}
 
 \par\noindent\begin{minipage}{\columnwidth}
-\captionsetup{type=table,skip=4pt}
-\caption{v160 得分分解。逐题计分，按规模加权后取三轮均值。}
+\captionsetup{type=table,skip=3pt}
+\caption{v160 的本地代价与两种时间基准下的估分。}
 \label{tab:terms}
-\centering\small
+\centering\small\renewcommand{\arraystretch}{.94}
 \setlength{\tabcolsep}{2pt}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrlr@{}}
 \toprule
@@ -114,13 +115,17 @@
 \bottomrule
 \end{tabular*}
 \end{minipage}\par
+
+决赛逐题用时中位数未知。表~\ref{tab:terms} 取决赛前三与 \href{https://drive.google.com/file/d/1hwEo9sdY3OsBE3KDHEzCHmew5wRCXhXJ/view}{Alpha 前五}的最短总用时之比 $25.17/96.4283\approx26.1\%$~\cite{contest2026}，假设每题中位数均缩至 Alpha 的这一比例。实测用时 $t$ 不变，中位数 $m$ 越小，$t/m$ 越大，越难达到时间因子下限。
 \newpage
 
-表~\ref{tab:terms} 将 Alpha 中位时间乘以 $25.17/96.4283\approx26.1\%$，比例取自决赛前三和 Alpha 前五的最短总用时~\cite{contest2026}。逐题相乘后加权。规则排序估分 0.740433，略低于 v160。v160 有 273/300 次达到 $T=0.7$。第 57 题首轮用时 0.2173 秒，估计中位时间 1.2902 秒，仅线长超出参考值，含时估分为 $(1+0.005535/2)\times0.7\approx0.701937$。
+第 57 题首轮用时 0.2173 秒。将 Alpha 中位数从 4.943 秒缩至 1.2902 秒后，$t/m=0.1684$。因 $0.1684^{0.3}\approx0.586<0.7$，时间因子取下限 0.7。该布局无软违反，面积未超标，只有线长超出参考值 $0.5535\%$，故代价为 $(1+0.005535/2)\times1\times0.7\approx0.701937$。
+
+每轮先逐题计算 $Q_iP_iT_i$，按 $e^{n_i/12}$ 加权平均，最后取三轮均值。用 Alpha 中位数时，300 次均达到下限。缩放后仅 273 次达到下限，其余 27 次使估分从 0.738322 升至 0.741502。规则排序用时更短，含时估分 0.740433，略优于 v160。
 
 \subsection{与官方基线和决赛前三名的比较}
 
-官方 \href{https://github.com/IntelLabs/FloorSet/blob/main/iccad2026contest/optimizer_template.py}{B$^*$ 树模拟退火}每题试 880 次旋转或重插入，优化 $L+0.01A$。模板未锁定预放置模块。三题均通过重叠和面积检查，但分别移动了 1、4、6 个预放置模块，各得 10 分。v160 三题均合法。用时仅供三题对照（表~\ref{tab:bstar}）。
+官方 \href{https://github.com/IntelLabs/FloorSet/blob/main/iccad2026contest/optimizer_template.py}{B$^*$ 树模拟退火}每题试 880 次旋转或重插入，优化 $L+0.01A$。三题均无重叠、面积合规，但分别移动了 1、4、6 个预放置模块，代价均为 10。v160 三题均合法（表~\ref{tab:bstar}）。
 
 \par\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table,skip=3pt}
@@ -156,12 +161,10 @@
 估算 & \textbf{本项目 v160} & \textbf{0.741502} & \textbf{18.25}\\
 \bottomrule
 \end{tabular*}
-\end{minipage}\par\smallskip
-
-仅按表~\ref{tab:finals} 的四个数值排序，估分排\textbf{第 1 位}，比冠军低约 0.0080。题目和时间基准不同，无法据此确定正式名次。
+\end{minipage}\par
 
 \section{项目总结}
 
 我们为 FloorSet 开发了芯片布局求解器，用 Transformer 预测初始布局，再用几何投影和局部搜索修复冲突。公开验证集上的布局全部合法，加权代价和总用时均低于解析初值方案。
 
-处理接触组时，我们学会了把预测与验证分开。模型判断哪些模块适合相邻，几何算法检查它们是否共享一段边。
+本地代价为 \textbf{1.054746}，含时估分为 \textbf{0.741502}。与决赛前三名对比（表~\ref{tab:finals}），预计排\mbox{\textbf{第 1 位}}。测试集不同，排名仅供参考。
