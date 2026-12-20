@@ -123,10 +123,10 @@ Table~\ref{tab:terms} scales Alpha medians by $25.17/96.4283$ (26.1\%), the rati
 The official \href{https://github.com/IntelLabs/FloorSet/blob/main/iccad2026contest/optimizer_template.py}{B$^*$-tree annealer} tried 880 rotations or reinsertions for $L+0.01A$. Area and overlap checks passed, but it moved 1, 4 and 6 preplaced blocks, costing 10 each. v160 passed all three (Table~\ref{tab:bstar}).
 
 \par\noindent\begin{minipage}{\columnwidth}
-\captionsetup{type=table,skip=4pt}
+\captionsetup{type=table,skip=3pt}
 \caption{One run per solver on each full-size case. Both used two CPU threads. Only v160 used the A100.}
 \label{tab:bstar}
-\centering\small
+\centering\small\renewcommand{\arraystretch}{.94}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrrr@{}}
 \toprule
  & & \multicolumn{2}{c}{Local cost ($T=1$)} & \multicolumn{2}{c}{Solve time (s)} \\
@@ -138,13 +138,13 @@ ID & Blocks & B$^*$-tree & v160 & B$^*$-tree & v160 \\
 99 & 120 & 10 & 1.037102 & 187.881 & 0.646 \\
 \bottomrule
 \end{tabular*}
-\end{minipage}\par\medskip
+\end{minipage}\par\smallskip
 
 \par\noindent\begin{minipage}{\columnwidth}
-\captionsetup{type=table,skip=4pt}
+\captionsetup{type=table,skip=3pt}
 \caption{\href{https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit}{Finalists} on 100 hidden cases. Last row shows estimated cost and measured time on 100 public cases.}
 \label{tab:finals}
-\centering\small
+\centering\small\renewcommand{\arraystretch}{.94}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
 \toprule
 Rank & Team & Cost $\downarrow$ & Time (s)\\
@@ -162,4 +162,6 @@ Our estimate ranks \textbf{first} in Table~\ref{tab:finals} by 0.0080. Different
 
 \section{Project summary}
 
-Transformer placement, geometric repair and local search yielded 300 legal layouts, 229 free of soft violations. Mean local cost was 1.054746 and mean time was 18.25\,s per 100 cases. Initialization and refinement contributed more than action ranking.
+Our FloorSet solver combines a Transformer, geometric projection and local search. All public cases passed legality checks. Weighted cost and runtime fell relative to analytic initialization.
+
+We learned to separate prediction from verification. The model proposes neighbors, and we check for a shared edge segment.

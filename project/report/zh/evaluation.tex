@@ -123,10 +123,10 @@
 官方 \href{https://github.com/IntelLabs/FloorSet/blob/main/iccad2026contest/optimizer_template.py}{B$^*$ 树模拟退火}每题试 880 次旋转或重插入，优化 $L+0.01A$。模板未锁定预放置模块。三题均通过重叠和面积检查，但分别移动了 1、4、6 个预放置模块，各得 10 分。v160 三题均合法。用时仅供三题对照（表~\ref{tab:bstar}）。
 
 \par\noindent\begin{minipage}{\columnwidth}
-\captionsetup{type=table,skip=4pt}
+\captionsetup{type=table,skip=3pt}
 \caption{三道原规模公开题，各独立运行一次，$T=1$。均用两个 CPU 线程，v160 另用一张 A100。}
 \label{tab:bstar}
-\centering\small
+\centering\small\renewcommand{\arraystretch}{.94}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}rrrrrr@{}}
 \toprule
  & & \multicolumn{2}{c}{本地代价} & \multicolumn{2}{c}{求解用时（秒）} \\
@@ -138,13 +138,13 @@
 99 & 120 & 10 & 1.037102 & 187.881 & 0.646 \\
 \bottomrule
 \end{tabular*}
-\end{minipage}\par\medskip
+\end{minipage}\par\smallskip
 
 \par\noindent\begin{minipage}{\columnwidth}
-\captionsetup{type=table,skip=4pt}
+\captionsetup{type=table,skip=3pt}
 \caption{\href{https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit}{决赛前三名}为 100 道隐藏题实测，末行为 100 道公开题的含时估分与实测用时。}
 \label{tab:finals}
-\centering\small
+\centering\small\renewcommand{\arraystretch}{.94}
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
 \toprule
 名次 & 队伍 & 代价 $\downarrow$ & 总用时（秒）\\
@@ -162,4 +162,6 @@
 
 \section{项目总结}
 
-Transformer 给出初值，几何投影消除重叠，局部搜索修复剩余贴边与接触违反。300 次求解全部合法，229 次满足全部软约束。每轮平均 18.25 秒，本地代价 1.054746。主要收益来自网络初值与几何精修，Q 排序贡献较小。
+我们为 FloorSet 开发了芯片布局求解器，用 Transformer 预测初始布局，再用几何投影和局部搜索修复冲突。公开验证集上的布局全部合法，加权代价和总用时均低于解析初值方案。
+
+处理接触组时，我们学会了把预测与验证分开。模型判断哪些模块适合相邻，几何算法检查它们是否共享一段边。
