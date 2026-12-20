@@ -74,15 +74,17 @@ In stage one a Transformer predicts rectangles from a constraint graph, then geo
 
 \subsection{Input relation graph}
 
-\paragraph{Edges and nodes.}
-We drop padding and invalid edges and reindex $n_p$ pins. We sum duplicate weights in the symmetric block matrix and the block-to-pin matrix, then scale each by its maximum. Nonzero IDs in the shape and contact columns give $g$ group nodes. One global node brings the total to $N=n+n_p+g+1$.
+\paragraph{Raw inputs.}
+\texttt{solve} takes block count $n$, areas $a_i$, block edges $(i,j,\omega)$, pin-to-block edges $(p,i,\omega)$, pin coordinates, constraints and geometry. Here $\omega$ is the wire weight. Fixed shapes supply $w,h$ and preplaced blocks supply $(x,y,w,h)$. Unknowns are $-1$.
 
-\paragraph{Constraint features.}
-We scale lengths by $s=\sqrt{\sum_i a_i}$. We keep only prescribed sizes and positions from \texttt{target\_positions}, skipping $-1$. Features include $\sqrt{a_i}/s$, $\log(a_i/s^2)$, fixed flags, known geometry, degree and the weighted centroid of incident pins. Group and global nodes average their members' features.
+\paragraph{Nodes.}
+After reindexing $n_p$ valid pins, add a node per positive ID in each group column. With $n$ blocks, $g$ groups and one global node, $N=n+n_p+g+1$. Constraint row $(0,0,7,2,5)$ leaves size and position free, links the block to shape group 7 and contact group 2 and requests left and top edges ($5=1+4$).
 
-Row $(0,0,7,2,5)$ allows resizing and motion and links the block to shape group 7 and contact group 2. Left, right, top and bottom have weights $1,2,4,8$, so 5 maps to $(1,0,1,0)$.
+\paragraph{Features.}
+Divide coordinates and lengths by $s=\sqrt{\sum_i a_i}$. Each row of $X$ stores pin coordinates or block features including $\sqrt{a_i}/s$, $\log(a_i/s^2)$, flags, known geometry, weighted degree and weighted pin centroid. Group and global nodes average features over members and all blocks, respectively.
 
-Each node pair gets five entries $e_{ij}$ for normalized wire weight, common shape group, common contact group, membership and global links. For unwired blocks sharing only a contact group, $e_{ij}=(0,0,1,0,0)$.
+\paragraph{Relations.}
+Sum duplicate weights on valid edges and divide by each table's maximum. In $E$, $e_{ij}$ gives weight, shared shape and contact groups, membership and global links. For two blocks sharing only a contact group, $(2+3)/10$ gives $e_{ij}=(0.5,0,1,0,0)$.
 
 % The first column ends before scoring. Anchor the full-width figure to the foot of column two.
 \par\vfill
