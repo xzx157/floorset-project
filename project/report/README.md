@@ -2,7 +2,7 @@
 
 本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。成员分工按仓库中可追踪的工作归纳。
 
-**课程提交版**　[中文 PDF](output/pdf/FloorSet-zh-v6.pdf) · [English PDF](output/pdf/FloorSet.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
+**课程提交版**　[中文 PDF](output/pdf/FloorSet-zh-v7.pdf) · [English PDF](output/pdf/FloorSet.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
 
 两版均为 ACM 双栏四页，含图表与参考文献。第 1 页从项目目标、评分讲到约束转图，页底的图 1 横跨两栏，展示完整求解流程。第 2 页左栏讲解 Transformer 的输入输出、损失函数和推理加速，右栏介绍几何合法化与计算加速。第 3 页左栏讲解 ECBL 房间、候选动作、拟合 Q 迭代与输出，右栏给出初值与排序实验。第 4 页包含计时、官方基线、决赛成绩对照、项目总结和参考文献。其他 PDF 留作历史对照。六页版对应的源码保存在提交 `74af7e3`。
 
@@ -81,7 +81,8 @@
 | [output/pdf/FloorSet-zh.pdf](output/pdf/FloorSet-zh.pdf) | 上一版四页中文报告，五个步骤集中在第 2 页 |
 | [output/pdf/FloorSet-zh-v4.pdf](output/pdf/FloorSet-zh-v4.pdf) | 上一版中文报告，补充构图过程、损失公式、合法化与加速 |
 | [output/pdf/FloorSet-zh-v5.pdf](output/pdf/FloorSet-zh-v5.pdf) | 历史四页中文版，展开 ECBL、动作生成和拟合 Q 迭代 |
-| [output/pdf/FloorSet-zh-v6.pdf](output/pdf/FloorSet-zh-v6.pdf) | **当前中文四页报告**，图 1 位于首页底部，表 5 对照主情景估分与决赛前三名成绩 |
+| [output/pdf/FloorSet-zh-v6.pdf](output/pdf/FloorSet-zh-v6.pdf) | 历史四页中文版，图 1 位于首页底部，表 5 对照主情景估分与决赛前三名成绩 |
+| [output/pdf/FloorSet-zh-v7.pdf](output/pdf/FloorSet-zh-v7.pdf) | **当前中文四页报告**，第 1 节单列成员分工，加粗源码、目录与快照索引 |
 | `output/pdf/FloorSet-zh-v2.pdf` | 早期中文报告，尚无第 4.5 节 |
 | `output/FloorSet-zh-LaTeX.zip` | 可直接上传 Overleaf 的中文四页版源码包，已包含参考文献库 |
 | [zh/main.tex](zh/main.tex) | 中文四页版入口，含项目目标、赛题要求、计分示例、训练及求解过程 |
