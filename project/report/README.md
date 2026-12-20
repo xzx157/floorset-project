@@ -1,8 +1,8 @@
 # The FloorSet Challenge 课程项目报告
 
-本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。成员分工按仓库中可追踪的工作归纳。
+本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。徐子翔负责 Transformer、训练、合法化与验收。郦查德负责几何投影、局部搜索与动作排序。
 
-**课程提交版 v8**　[中文 PDF](output/pdf/FloorSet-zh-v8-factors.pdf) · [English PDF](output/pdf/FloorSet-v8.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
+**课程提交版 v8**　[中文 PDF](output/pdf/FloorSet-zh-v8-roles.pdf) · [English PDF](output/pdf/FloorSet-v8.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
 
 两版均为 ACM 双栏四页，含图表与参考文献。第 1 页从项目目标、评分讲到约束转图，页底的图 1 横跨两栏，展示完整求解流程。第 2 页左栏讲解 Transformer 的输入输出、损失函数和推理加速，右栏介绍几何合法化与计算加速。第 3 页左栏讲解 ECBL 房间、候选动作、拟合 Q 迭代与输出，右栏给出初值与排序实验，并介绍独立消融的设置。第 4 页给出消融结果与分析、计时和计分、官方基线、决赛成绩对照、项目总结与参考文献。其他 PDF 留作历史对照。六页版对应的源码保存在提交 `74af7e3`。
 
@@ -106,7 +106,8 @@
 | [output/pdf/FloorSet-zh-v8.pdf](output/pdf/FloorSet-zh-v8.pdf) | 中文 v8 初稿，第 4.3 节详解消融与布局表示对照，表 3 列出逐项代价和升降题数 |
 | [output/pdf/FloorSet-zh-v8-revised.pdf](output/pdf/FloorSet-zh-v8-revised.pdf) | 中文 v8 修订稿，第 5 节以接触组为例说明预测与验证的分工 |
 | [output/pdf/FloorSet-zh-v8-scoring.pdf](output/pdf/FloorSet-zh-v8-scoring.pdf) | 中文 v8 计分示例版，第 5 节汇总本地代价、含时估分与预估排名 |
-| [output/pdf/FloorSet-zh-v8-factors.pdf](output/pdf/FloorSet-zh-v8-factors.pdf) | **当前中文四页报告 v8**，表 4 按两种时间基准对照 P、Q、T 和 Cost，以第 1 题和第 57 题解释时间因子的变化 |
+| [output/pdf/FloorSet-zh-v8-factors.pdf](output/pdf/FloorSet-zh-v8-factors.pdf) | 中文 v8 计分对照版，表 4 按两种时间基准对照 P、Q、T 和 Cost，以第 1 题和第 57 题解释时间因子的变化 |
+| [output/pdf/FloorSet-zh-v8-roles.pdf](output/pdf/FloorSet-zh-v8-roles.pdf) | **当前中文四页报告 v8**，第 1 节列明徐子翔负责的合法化工作 |
 | `output/pdf/FloorSet-zh-v2.pdf` | 早期中文报告，尚无第 4.5 节 |
 | `output/FloorSet-zh-v8-LaTeX.zip` | 中文 v8 源码包，含参考文献库，可直接上传 Overleaf |
 | `output/FloorSet-zh-LaTeX.zip` | 中文源码包的无版本号副本 |
