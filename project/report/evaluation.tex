@@ -14,9 +14,9 @@ Following the \href{https://drive.google.com/file/d/1OiKhswOKrlLNStzUHt1IDN6Ej2k
 
 The control uses Laplacian centers anchored by pins and preplaced blocks, square free shapes and zero pair scores. Replacing only this start with the Transformer raises clean solves from 42 to 229, cuts cost by \textbf{46.9\%} and saves \textbf{35.5\%} of total time (Table~\ref{tab:main}).
 
-\subsection{Test 2. Search and action ranking}\label{sec:paired}
+\subsection{Test 2. Refinement and local search}\label{sec:paired}
 
-On each saved parent we tested the same candidates in rule or $Q_k$ order, allowing up to 12 trials per method.
+We replayed identical candidates per parent, allowing up to 12 trials in rule or $Q_k$ order.
 
 \par\smallskip\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table,skip=4pt}
@@ -26,7 +26,7 @@ On each saved parent we tested the same candidates in rule or $Q_k$ order, allow
 \input{paired-table}
 \end{minipage}\par\smallskip
 
-In 60 searches over 3,801 candidates (Table~\ref{tab:paired}), the rule accepted 21 of 522 trials and Q accepted 25 of 519. The rule saved 0.000909. Q saved another 0.000434, improving three cases and tying 97.
+Refinement cut cost 10.40\%, or 98.9\% of the drop from legalization through Q ranking (Table~\ref{tab:paired}). Group violations fell 80.95\%, while wall misses rose from 78 to 81. Q beat rule order by 0.000434, with three wins and 97 ties.
 
 On 125 internal cases the rule led, 1.193546 to 1.195367.
 
@@ -43,7 +43,7 @@ In Figure~\ref{fig:exchange}, Q succeeds on the first of 78 candidates and the r
 
 \subsection{Test 3. Component ablations}\label{sec:modules}
 
-We froze the weights and ran the control and eight single changes on the same 100 public cases. When masking attention channels, we kept node features and constraints. We scored layouts before refinement at $T=1$. All 900 were feasible. Positive changes from the control in Table~\ref{tab:modules} indicate higher cost.
+With frozen weights, we tested eight single changes against the control on 100 public cases. All 900 layouts were legal before refinement. Table~\ref{tab:modules} uses $T=1$. Channel masks preserve node features and constraints.
 
 \clearpage\newcommand{\ablationtopic}[1]{\par\addvspace{.3\baselineskip}\noindent\textit{#1}\enspace}
 
@@ -94,7 +94,7 @@ On 300 parents (Table~\ref{tab:paired}), we fixed rule order, acceptance and the
 \label{fig:time}
 \end{minipage}\par\smallskip
 
-With CUDA synchronization, input and legalization took 10.14\,s of 17.25\,s, refinement 5.62, prediction 0.98 and other work 0.50. See Table~\ref{tab:main} for full runs. On the largest 20 cases (81.13\% of weight, Figure~\ref{fig:time}), refinement cut cost from 1.181722 to 1.051502. Case 86 accounted for 77.8\% of the paired gain from Q ranking.
+With CUDA synchronization, input and legalization took 10.14\,s of 17.25\,s, refinement 5.62 (32.6\%), prediction 0.98 and other work 0.50. See Table~\ref{tab:main} for full runs. On the largest 20 cases (81.13\% of weight, Figure~\ref{fig:time}), refinement cut cost from 1.181722 to 1.051502. Case 86 accounted for 77.8\% of the paired gain from Q ranking.
 
 \subsection{Time factor and estimated cost}\label{sec:timing}
 
@@ -166,6 +166,6 @@ Est. & \textbf{Our solver (v160)} & \textbf{0.741502} & \textbf{18.25}\\
 
 \section{Project summary}
 
-Our FloorSet solver combines a Transformer, geometric projection and local search. All public cases passed legality checks. Weighted cost and runtime fell relative to analytic initialization.
+We combined Transformer placement, legalization, geometric refinement and local search. All public layouts were legal. Cost and runtime fell relative to the analytic start.
 
 Local cost was \textbf{1.054746}. Our estimate of \textbf{0.741502} ranks \textbf{first} in Table~\ref{tab:finals}. Different test sets preclude an official rank.

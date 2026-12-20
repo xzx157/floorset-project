@@ -49,7 +49,7 @@ def formal():
 def paired():
     lines = [r'\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}',
              r'\toprule',r'Output & $\cost$ & Wall & Group & MIB \\', r'\midrule']
-    for key, label in [('legal','After legalization'), ('geometry','After refinement'),
+    for key, label in [('legal','After legalization'), ('geometry','After geometric refinement'),
                        ('parent','After base search'), ('ordered','Parent + rule'), ('final','Parent + Q')]:
         if key == 'ordered':
             lines.append(r'\midrule')

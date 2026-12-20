@@ -70,7 +70,7 @@ Lower is better. Local cost $\cost$ fixes $T=1$. The contest floor for $T$ is 0.
 
 \section{Solver implementation}
 
-In stage one a Transformer predicts rectangles from a constraint graph, then geometry enforces feasibility. In stage two a separately trained policy ranks local edits. Geometric checks decide acceptance (Figure~\ref{fig:pipeline}).
+A Transformer maps the constraint graph to rectangles. After legalization, geometric refinement adjusts positions, sizes and contacts. A learned policy then ranks ECBL moves for testing (Figure~\ref{fig:pipeline}).
 
 \subsection{Input relation graph}
 
@@ -94,7 +94,7 @@ Sum duplicate weights on valid edges and divide by each table's maximum. In $E$,
 \centering
 \input{pipeline}
 \caption{Solver pipeline.}
-\Description{A graph becomes overlapping predictions, then non-overlapping rectangles.}
+\Description{After prediction and legalization, refinement restores a shared edge. ECBL search then tests a move to the top wall before output.}
 \label{fig:pipeline}
 \end{minipage}%
 }\par
@@ -144,19 +144,15 @@ In \texttt{inference\_mode}, one FP32 pass serves all restarts. We project $E$ o
 \subsection{Geometric legalization}
 
 \paragraph{Continuous relaxation.}
-We use L-BFGS-B on normalized centers, box dimensions and one log-ratio increment $\delta$ per free shape. Scaling width and height by $e^{\delta/2}$ and $e^{-\delta/2}$ preserves area. Groups share increments. Fixed sizes stay constant. Equal bounds lock preplaced centers.
-
-Let $d_x,d_y$ be the shifts needed to separate a pair along each axis. The overlap penalty is
+We run L-BFGS-B on normalized centers, box size and log aspect ratios. Scaling a free shape by $e^{\delta/2}$ in width and $e^{-\delta/2}$ in height preserves area. Shape groups share $\delta$. We lock fixed sizes and preplaced centers. For separating shifts $d_x,d_y$ the overlap penalty is
 \[
  d_x=\tfrac{w_i+w_j}{2}-|c_{ix}-c_{jx}|,\qquad
  \Phi_{ij}=\mu\,\pos{\min(d_x,d_y)}^2 .
 \]
-Separation on either axis gives zero. For $d_x=0.02$, $d_y=0.05$ and $\mu=30$, we get $\Phi_{ij}=30\times0.02^2=0.012$. The gradient pushes horizontally. We smooth wire distances $|d|$ as $\sqrt{d^2+10^{-8}}$ and penalize box area, overflow, wall gaps and group separation. Successive passes use $\mu=30,300,3000$ with limits of 80, 120 and 140 iterations, each starting from the last result.
+Separation on either axis gives zero. With $d_x=0.02$, $d_y=0.05$ and $\mu=30$, the penalty is 0.012 and the gradient pushes horizontally. We smooth $|d|$ to $\sqrt{d^2+10^{-8}}$ for wires and penalize box area, overflow, wall gaps and group separation. Successive warm starts use $\mu=30,300,3000$ for up to 80, 120 and 140 iterations.
 
 \paragraph{Ordering and contacts.}
-We compute four signed gaps per pair, e.g., $x_j-x_i-w_i$ for $i$ left of $j$. We mask conflicts with strict boundary requests and choose the largest remaining gap. The direction head provides auxiliary supervision. Projection uses geometry alone to select directions.
-
-Contact scores directly affect edge selection. For minimum rectangle distance $d_{ij}^{\rm box}$ the edge weight is
+For each pair, take the largest signed gap allowed by wall constraints, e.g., $x_j-x_i-w_i$ for $i$ left of $j$. The direction head only aids training. With rectangle distance $d_{ij}^{\rm box}$, the contact score enters the tree weight
 \[
  d_{ij}^{\rm box}+0.005\|c_i-c_j\|_2-0.0002\,S_{ij}.
 \]
@@ -173,57 +169,50 @@ Each shared shape uses one pair of size variables. For numerical margin set the 
 Squaring the first gives $wh\ge\ell$. Since $w/\rho+\rho h\ge2\sqrt{wh}$, the second ensures $wh\le u$ but may exclude large shape changes.
 
 \paragraph{Recovery.}
-On failure we relax contacts, then boundaries, preserving hard constraints. A relaxed wall gap $d$ costs $2d+12d^2$. We rescale projected and scanline candidates and keep the feasible one with lowest estimated cost. For residual violations we refine positions at fixed sizes by quadratic programming, then try joint refinement. Failure restores the legal start.
+We relax contacts, then walls if needed, retaining all hard constraints. A relaxed wall gap $d$ costs $2d+12d^2$. We rescale projected and scanline candidates, check feasibility and keep the lowest estimated cost.
 
 \paragraph{Acceleration.}
-Numba caches code for the cost and its gradient. We skip the vertical test for horizontally disjoint pairs. Where SciPy permits, we call the L-BFGS-B kernel directly. For each axis we use a topological sort and bit sets for reachability. If $i$ precedes $j$ and $j$ precedes $k$, we drop the implied $i$ to $k$ row.
+Numba caches cost and gradient kernels. Horizontal separation skips vertical checks. We call SciPy's L-BFGS-B kernel directly where supported. Topological sorting and bit sets remove edges implied by paths. If no feasible start exists, try two more in parallel. If cost exceeds 1.15 times our lower bound, try one.
 
-Failure triggers two parallel retries. A cost above 1.15 times our lower bound triggers one. Position and joint refinement get $(4+0.5n)$ and $2.8n$ milliseconds, with at most one joint pass.
+\subsection{Geometric refinement}\label{sec:refine}
+
+\paragraph{Position refinement.}
+For missed walls or disconnected groups, we fix sizes and preplaced blocks, preserving separation and existing tree contacts. Each shift is limited to $0.04s$ per axis, with $s=\sqrt{\sum_i a_i}$. A quadratic program models wirelength by weighted squared distances and penalizes box growth, wall gaps and missing contacts. We allow up to four solves in $(4+0.5n)$ ms. We check both the raw solution and a version snapped to tree contacts. If neither improves the layout, we lower the gap penalty from 2 to 0.2, then to zero.
 
 \clearpage
-\subsection{Local search}
-
-\paragraph{ECBL representation.}
-We grid the layout at block edges to build an extended corner block list (ECBL)~\cite{dong2002ecbl}. Matching gaps in adjacent rows merge into empty rooms. We remove the top-right room and extend its left or lower neighbors. Reversing these steps gives room order, insertion side (right or top) and count of rooms covered. Replay restores shared walls. We propagate coordinates in topological order on both axes to get room bounds.
-
-\paragraph{Candidate generation.}
-Up to 48 swaps or repartitions yield a parent. We select up to ten movable blocks with boundary or contact violations, prioritizing boundary misses, then smaller area and lower ID.
-
-Rooms must align with a requested wall or overlap a peer edge in another group component. We exclude the source and preplaced blocks. We rank actions (block, room, axis, side, coordinate, peer) by distance, fit, corner gap and constraint risk, keeping up to 96.
-
-We vacate both rooms, expand into free strips and insert the target. Any occupant moves to the source or a residual slice. We preserve fixed and shared sizes, align the edge and clip the weighted median of wire endpoints to the free interval.
-
-\paragraph{Reinforcement learning.}
-For a fixed parent, $s=(\mathcal A,k)$ records untried edits and trials left. We estimate return for action $a$ from 98 inputs using its 24 standardized features $z$ and the other edits' mean $\bar z$.
+\paragraph{Joint refinement.}
+We vary positions, shared sizes and box limits, bounding center shifts by $0.015s$ per axis. We preserve satisfied walls and active tree contacts. The area bounds in Section 3.3 now use factors 0.990005 and 1.009995. For center gaps $d$ of uncertain sign, $z\ge\pm d$ models $|d|$. One Clarabel pass with a $2.8n$ ms budget targets excess wirelength and area. Using references $\hat L,\hat A$ estimated from inputs and predictions, we score each layout by
 \[
- \phi(s,a)=[z,|z|,\bar z,z\odot\bar z,\log|\mathcal A|,1],
- \quad Q_k(s,a)=\theta_k^\top\phi(s,a).
+ \hat C=\left[1+\tfrac12\bigl(\pos{L/\hat L-1}+\pos{A/\hat A-1}\bigr)\right]e^{2V/M}.
 \]
 
-\paragraph{Reward and Q update.}
-Success ends search with $r=100(1-B)$ for the bound below. Failure earns $-0.01$ and leaves $s'=(\mathcal A',k-1)$ with $\mathcal A'=\mathcal A\setminus\{a\}$. At termination $v'=0$. Otherwise $v'$ is $\max_{b\in\mathcal A'}Q_{k-1}(s',b)$ clipped between the return of repeated failures and the best training gain. Fitted Q iteration~\cite{ernst2005fqi} uses ridge regression with a free intercept.
-\begin{align*}
- y_k&=r+0.9\,v',\\
- \theta_k&=\arg\min_{\theta}\left\{
- \sum_{s,a}(\theta^\top\phi(s,a)-y_k)^2+5\|\theta_{1:97}\|_2^2\right\}.
-\end{align*}
+We sweep $x,y,x,y$. Tied blocks move together by the weighted median shift of external wires, clipped to the feasible range. Wirelength, area and violations must not increase.
 
-\paragraph{Offline training.}
-With stage one frozen, 432 layouts yield 77 sets. Of 5,388 edits, 201 pass. We fit $Q_1$ through $Q_{12}$ in order on full sets and subsets formed by randomly dropping failed edits.
+\paragraph{Contact repair.}
+We target short gaps to walls or between components within a group. Slide tangentially for overlap, then close the normal gap. Shortest paths sum clearances in the separation graph. For example, moving 3 units across a gap of 1 pushes the neighbor at least 2 units. We try up to 12 targets per round for at most two rounds, budgeting $\min(45\,\mathrm{ms},0.035t_0)$ for prior runtime $t_0$.
 
-\paragraph{Inference.}
-Starting at $k=12$, we try the largest $Q_k$. On failure we remove the action, update means and rerank with $Q_{k-1}$. We stop on success or keep the parent when trials or actions run out.
-
-\paragraph{Acceptance.}
-Check moved blocks and nonnegative positions. No count may rise. Total violations must fall. For a trial (primed),
+\paragraph{Acceptance and rollback.}
+For legal trials (primed), the cost ratio before timing is bounded by
 \[
- B=\max(1,L'/L,A'/A)\exp\!\bigl(2(V'-V)/M\bigr)<1 .
+ B=\max(1,L'/L,A'/A)\exp\!\bigl(2(V'-V)/M\bigr).
 \]
-This bound excludes time. If $L=0$, require $L'=0$ and use ratio 1. Recheck every hard constraint.
+If $L=0$, require $L'=0$ and use ratio one. Position updates need $B\le1$ and a gain. Joint refinement ranks legal trials by $\hat C$ without increasing $V$. If $B>1$, $\hat C$ must drop by over 0.0005. A gain in group connectivity can thus offset a wall miss. Repair must lower $V$ each round. Relative to the layout before repair, require $B(1+\Delta t/t_0)^{0.3}\le1$ for repair time $\Delta t$. Rejected trials leave the layout unchanged. A failed final hard check restores the legal start.
+
+\subsection{ECBL local search and \mbox{reinforcement learning}}
+
+\paragraph{Rooms and moves.}
+An extended corner block list (ECBL)~\cite{dong2002ecbl} encodes blocks and empty rooms by reversing corner removals. Up to 48 swaps or repartitions yield a parent. For up to ten blocks missing wall or group contacts, we align rooms with target edges. We keep up to 96 insertions or swaps by distance, fit and risk.
+
+\paragraph{Training and inference.}
+State $s=(\mathcal A,k)$ tracks untried moves and trials left. We combine 24 move features with set statistics into 98 inputs for linear $Q_k$. We tested 5,388 edits on 432 training layouts. Success earns $r=100(1-B)$ and failure earns $-0.01$. Fitted Q iteration~\cite{ernst2005fqi} uses ridge regression from $Q_1$ to $Q_{12}$ with targets
+\[
+ y_k=r+0.9\,v',\qquad v'=\max_{b\in\mathcal A\setminus\{a\}} Q_{k-1}(s',b).
+\]
+Set $v'=0$ at termination. Otherwise clip it between the return from repeated failures and the highest training reward. Start at $k=12$ and try the highest $Q_k$. On failure, remove it and rerank with $k-1$ trials left. Accept the first legal edit with $B<1$, lower $V$ and no higher count in any category. Otherwise keep the parent.
 
 \subsection{Output layout}
 
-Return $(x_i,y_i,w_i,h_i)$ in input order and original units. Center $(8,6)$ and size $(4,2)$ give $(6,5,4,2)$. Omit empty rooms.
+Return $(x_i,y_i,w_i,h_i)$ in original units and input order. Use lower-left coordinates and omit empty rooms.
 
 \newpage
 \input{evaluation}
