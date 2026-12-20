@@ -2,6 +2,20 @@
 
 本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。成员分工按仓库中可追踪的工作归纳。
 
+## 按图 1 查阅第 3 节的实现
+
+两版报告的第 2 页从左到右介绍 v160 的两个阶段。先看[求解器入口](../ml/initial_placement/experiments/versions/v160_ecbl_room_q/my_optimizer.py)和[完整调用顺序](../ml/initial_placement/experiments/versions/v160_ecbl_room_q/DESIGN.md)。入口继承已有的几何求解流程，下表链接到 v160 实际调用的文件。
+
+| 图 1 与报告小节 | 代码与训练资料 | 如何减少求解时间 |
+|---|---|---|
+| 3.1 输入关系图 | [input.py](../ml/initial_placement/experiments/versions/v020_refined_reference/input.py) 构造节点、五类关系和同形组的尺寸映射 | 去掉填充引脚和无效边，所有编码层复用同一份关系偏置 |
+| 3.2 Transformer 预测与训练 | [model.py](../ml/initial_placement/experiments/versions/v020_refined_reference/model.py) 定义编码器和解码器，[output.py](../ml/initial_placement/experiments/versions/v020_refined_reference/output.py) 恢复尺寸与坐标，[loss.py](../ml/initial_placement/experiments/versions/v020_refined_reference/loss.py) 实现监督和几何损失。[训练记录](../docs/TRANSFORMER_TRAINING.md)给出损失权重、数据核查与检查点选择 | 仅模块需要位置查询，每题只做一次网络前向计算 |
+| 3.3 几何合法化 | [energy.py](../ml/initial_placement/experiments/versions/v157_lean_legalization/energy.py) 计算目标和梯度，[projection.py](../ml/initial_placement/experiments/versions/v158_sparse_projection/projection.py) 联合求解位置和形状，[legalize.py](../ml/initial_placement/experiments/versions/v142_single_quality17/legalize.py) 决定是否重试 | 编译并缓存几何内核，删除冗余分离约束，按需增加起点 |
+| 3.4 局部搜索 | [基础搜索](../ml/initial_placement/experiments/versions/v050_ecbl_slot_search/search.py) 产生父布局，[rooms.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/rooms.py) 构造并解码候选，[train.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/train.py) 与 [policy.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/policy.py) 拟合线性 Q 模型并给动作排序 | 基础搜索至多 48 次。仅在贴边或接触仍有问题时追加至多 12 次试探，父布局未变时复用房间划分 |
+| 3.5 输出布局 | [search.py](../ml/layout_refinement/experiments/versions/v067_ecbl_room_q/search.py) 的 `probe` 和 `refine` 验收追加动作并保留可行布局 | 先检查移动模块、软违反和质量上界，再做完整硬约束检查。首次成功即停 |
+
+第 4 节的分阶段计时统计各模块的实际用时。没有逐项关闭上述优化进行计时，因此不能据此给单项优化分配加速比。
+
 ## 赛题与分数从哪里核对
 
 两版第 1 页的第 2 节给出完整规则，第 3 页的第 4.2 节以第 57 题演示单题计算，第 4 页的第 4.4 节给出全套测试的时间估算，第 4.5 节分别比较官方算法基线和决赛前三名。表 1 和表 2 均使用官方本地口径。表 3 同时列出本地结果和两种含时估算。计分公式中的 $Q$ 表示布局质量，实验表中的“Q 排序”指第二阶段的动作价值模型。
@@ -71,7 +85,7 @@
 
 ## 复现与编译
 
-从仓库根目录运行以下命令，复核全套实验和三题基线，再生成前两个数据表与耗时图。原有的 12 月 16 日发布数据只作历史参照。课程报告主表使用 12 月 20 日的独立复测。开发阶段的 GroupFlow 起点来自[原始独立测试摘要](../traditional/experiments/versions/v002_groupflow/runs/v002_groupflow__my_optimizer__cases_all100__20261121_025014_148377_seed20261011/summary.json)，只作项目进展背景。
+从仓库根目录运行以下命令，复核全套实验和三题基线，再生成前两个数据表与耗时图。原有的 12 月 16 日发布数据只作历史参照。课程报告主表使用 12 月 20 日的独立复测。
 
 ```sh
 python project/model_test/report_a100/summarize.py
