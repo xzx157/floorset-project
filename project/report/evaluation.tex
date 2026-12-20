@@ -52,9 +52,7 @@ In Figure~\ref{fig:exchange}, both methods find a repair among 78 candidates. Q 
 \label{fig:time}
 \end{figure}
 
-With CUDA synchronized around the forward pass, a diagnostic run averaged 17.25\,s. Input and legalization took 10.14\,s (58.8\%), refinement 5.62\,s (32.6\%), prediction 0.98\,s (5.7\%) and other work about 0.50\,s. Synchronization affects the refinement budget, so Table~\ref{tab:main} uses uninstrumented runs.
-
-The 20 largest designs carry 81.13\% of the weight (Figure~\ref{fig:time}). Refinement cut their cost from 1.181722 to 1.051502. Case 86 alone contributed 77.8\% of the paired advantage of Q over the rule.
+With CUDA synchronization, input and legalization took 10.14\,s of 17.25\,s, refinement 5.62, prediction 0.98 and other work 0.50. See Table~\ref{tab:main} for full runs. On the largest 20 cases (81.13\% of weight, Figure~\ref{fig:time}), refinement cut cost from 1.181722 to 1.051502. Case 86 accounted for 77.8\% of the paired gain from Q ranking.
 
 \subsection{Time factor and estimated cost}\label{sec:timing}
 
@@ -80,19 +78,12 @@ Estimated cost with scaled medians & 0.741502 \\
 \end{tabular*}
 \end{minipage}\par\medskip
 
-Table~\ref{tab:terms} uses Alpha medians, then scales each by $25.17/96.4283$ ($26.1\%$), the ratio of the fastest totals among the final top three and Alpha top five~\cite{contest2026}. We multiply factors before weighting. With scaling the rule scores 0.740433, slightly below v160, but its runtime SD is 2.29\,s. The time factor hit its floor in 273/300 solves.
-
-In the first timed run, case 57 took 0.2173\,s against an estimated median of 1.2902\,s, giving $T=0.7$. Only wirelength exceeded its reference, by $0.5535\%$. The estimated cost was
-\[
- QPT=(1+0.005535/2)\times1\times0.7\approx0.701937 .
-\]
+Table~\ref{tab:terms} scales Alpha medians by $25.17/96.4283$ (26.1\%), the ratio of the fastest totals among the final top three and Alpha top five~\cite{contest2026}. We multiply before weighting. The rule scored 0.740433. v160 hit $T=0.7$ in 273/300 solves. Case 57 took 0.2173\,s against a median estimate of 1.2902\,s. Only wirelength exceeded its target, giving $(1+0.005535/2)\times0.7\approx0.701937$.
 
 \subsection{Official baseline and contest finalists}
 
-\paragraph{Matched cases.}
-We ran the official \href{https://github.com/IntelLabs/FloorSet/blob/main/iccad2026contest/optimizer_template.py}{B$^*$-tree annealing template} on the same host. It tests 880 rotations or reinsertions per case to minimize $L+0.01A$. It allows fixed shapes to rotate and leaves preplaced blocks unlocked. Overlap and area checks passed, but moving 1, 4 and 6 preplaced blocks respectively incurred cost 10 in each case. All three v160 layouts were legal.
+The official \href{https://github.com/IntelLabs/FloorSet/blob/main/iccad2026contest/optimizer_template.py}{B$^*$-tree annealer} tried 880 rotations or reinsertions for $L+0.01A$. Area and overlap checks passed, but it moved 1, 4 and 6 preplaced blocks, costing 10 each. v160 passed all three (Table~\ref{tab:bstar}).
 
-\newpage
 \par\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table}
 \caption{One run per solver on each full-size case. Both used two CPU threads. Only v160 used the A100.}
@@ -111,11 +102,11 @@ ID & Blocks & B$^*$-tree & v160 & B$^*$-tree & v160 \\
 \end{tabular*}
 \end{minipage}\par\medskip
 
-Table~\ref{tab:bstar} covers these three cases only.
+\newpage
 
-\par\smallskip\noindent\begin{minipage}{\columnwidth}
+\par\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table}
-\caption{\href{https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit}{Official top three} on 100 hidden designs. The last row shows estimated cost and measured time on 100 public designs.}
+\caption{\href{https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit}{Finalists} on 100 hidden cases. Last row shows estimated cost and measured time on 100 public cases.}
 \label{tab:finals}
 \centering\small
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
@@ -124,17 +115,42 @@ Rank & Team & Cost $\downarrow$ & Time (s)\\
 \midrule
 1 & National Taiwan University & 0.7495 & 28.20\\
 2 & Yuan Ze University & 0.7530 & 25.17\\
-3 & National Yang Ming & 0.7573 & 31.07\\
- & Chiao Tung University & &\\
+3 & NYCU & 0.7573 & 31.07\\
 \midrule
 Est. & \textbf{Our solver (v160)} & \textbf{0.741502} & \textbf{18.25}\\
 \bottomrule
 \end{tabular*}
 \end{minipage}\par\smallskip
 
-\paragraph{Score comparison.}
-Our estimate ranks \textbf{first} among the four values in Table~\ref{tab:finals}, 0.0080 below the winner. Different test sets and timing baselines preclude an official rank.
+Our estimate ranks \textbf{first} in Table~\ref{tab:finals} by 0.0080. Different tests and timing baselines preclude an official rank.
+
+\subsection{Component ablations}
+
+We froze weights and varied one step per run on 100 cases. All 900 layouts were legal when scored before refinement (Table~\ref{tab:modules}).
+
+\par\smallskip\noindent\begin{minipage}{\columnwidth}
+\captionsetup{type=table}
+\caption{Weighted cost change from the 1.179017 control.}
+\label{tab:modules}
+\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrlr@{}}
+\toprule
+Mask & $\Delta\cost$ & Single change & $\Delta\cost$ \\
+\midrule
+Wire weight & $+0.28767$ & Mask global links & $+0.03166$ \\
+Shape group & $+0.02748$ & No $S_{ij}$ in MST & $-0.01030$ \\
+Contact group & $+0.06758$ & One pass, $\mu=3000$ & $+0.09539$ \\
+Membership & $+0.03323$ & Fixed-size scanline & $+1.95473$ \\
+\bottomrule
+\end{tabular*}
+\end{minipage}\par\smallskip
+
+Wire weights mattered most. Omitting $S_{ij}$ from both trees helped 22 cases and hurt 21. With the same 340-iteration cap per start, three penalty stages beat one in 90 cases. Clarabel cut cost by 62.4\% over fixed-size scanline repair.
+
+\paragraph{Layout representation.}
+On 300 shared parents we kept rule ordering and a 12-probe cap. Occupied slots, ECBL and vertical whitespace strips accepted 16, 21 and 25 edits at costs 1.055493, 1.055436 and 1.054911. Strips beat ECBL only on cases 74 and 86.
 
 \section{Project summary}
 
-Our solver combines Transformer placement, geometric legalization and ranked local repairs. All 300 public solves passed every hard check and 229 met all soft constraints. We averaged 18.25\,s per 100 cases and 1.054746 local cost. Initialization and geometric refinement contributed most of the gain. Ranking added a smaller benefit in paired replay.
+Transformer placement, geometric repair and local search yielded 300 legal layouts, 229 free of soft violations. Mean local cost was 1.054746 and mean time was 18.25\,s per 100 cases.

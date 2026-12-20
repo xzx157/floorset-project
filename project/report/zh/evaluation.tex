@@ -52,9 +52,7 @@
 \label{fig:time}
 \end{figure}
 
-诊断运行在网络前后同步 CUDA，平均每轮 17.25 秒。输入与合法化占 10.14 秒（58.8\%），精修占 5.62 秒（32.6\%），前向占 0.98 秒（5.7\%），搜索及其他约 0.50 秒。同步会改变精修预算，正式用时以表~\ref{tab:main} 的无插桩测试为准。
-
-最大的 20 题占总权重的 81.13\%（图~\ref{fig:time}），精修将其代价从 1.181722 降至 1.051502。第 86 题就占 Q 排序相对规则排序配对收益的 77.8\%。
+同步 CUDA 后，诊断每轮 17.25 秒，输入与合法化占 10.14 秒，精修 5.62 秒，前向 0.98 秒，其余 0.50 秒。同步影响精修预算，正式计时见表~\ref{tab:main}。最大 20 题占权重的 81.13\%（图~\ref{fig:time}），精修将其代价从 1.181722 降至 1.051502。第 86 题贡献了 Q 排序相对规则排序配对收益的 77.8\%。
 
 \subsection{时间因子与估算代价}\label{sec:timing}
 
@@ -80,19 +78,12 @@
 \end{tabular*}
 \end{minipage}\par\medskip
 
-表~\ref{tab:terms} 先按 Alpha 逐题中位时间估分，再以决赛前三和 Alpha 前五中最快总用时之比 $25.17/96.4283\approx26.1\%$ 缩放中位时间~\cite{contest2026}。各因子先逐题相乘再加权。缩放后规则排序为 0.740433，略低于 v160，但其用时标准差达 2.29 秒。
-
-v160 有 273/300 次触及时间因子下限。例如第 57 题首轮独立计时为 0.2173 秒，中位时间估计为 1.2902 秒，故 $T=0.7$。仅线长超出参考值 $0.5535\%$，该题含时估算为
-\[
- QPT=(1+0.005535/2)\times1\times0.7\approx0.701937 .
-\]
+表~\ref{tab:terms} 将 Alpha 中位时间乘以 $25.17/96.4283\approx26.1\%$，比例取自决赛前三和 Alpha 前五的最短总用时~\cite{contest2026}。逐题相乘后加权。规则排序估分 0.740433，略低于 v160。v160 有 273/300 次达到 $T=0.7$。第 57 题首轮用时 0.2173 秒，估计中位时间 1.2902 秒，仅线长超出参考值，含时估分为 $(1+0.005535/2)\times0.7\approx0.701937$。
 
 \subsection{与官方基线和决赛前三名的比较}
 
-\topic{基线实测}
-同机独立运行\href{https://github.com/IntelLabs/FloorSet/blob/main/iccad2026contest/optimizer_template.py}{官方 B$^*$ 树模拟退火模板}。它以旋转和重插入优化 $L+0.01A$，每题试探 880 次。模板允许旋转固定模块，且未锁定预放置坐标。三题均通过重叠与面积检查，但分别移动 1、4、6 个预放置模块，均因硬约束违规得 10 分。v160 三题均合法。
+官方 \href{https://github.com/IntelLabs/FloorSet/blob/main/iccad2026contest/optimizer_template.py}{B$^*$ 树模拟退火}每题试 880 次旋转或重插入，优化 $L+0.01A$。三题均通过重叠和面积检查，但分别移动了 1、4、6 个预放置模块，各得 10 分。v160 三题均合法。用时仅供三题对照（表~\ref{tab:bstar}）。
 
-\newpage
 \par\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table}
 \caption{三道原规模公开题，各独立运行一次，$T=1$。均用两个 CPU 线程，v160 另用一张 A100。}
@@ -111,11 +102,11 @@ v160 有 273/300 次触及时间因子下限。例如第 57 题首轮独立计�
 \end{tabular*}
 \end{minipage}\par\medskip
 
-表~\ref{tab:bstar} 的用时仅对应三道题，不能外推整套加速比。
+\newpage
 
-\par\smallskip\noindent\begin{minipage}{\columnwidth}
+\par\noindent\begin{minipage}{\columnwidth}
 \captionsetup{type=table}
-\caption{\href{https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit}{官方决赛前三名}与本项目。前三行是 100 道隐藏题实测，末行为 100 道公开题的含时估分与实测用时。}
+\caption{\href{https://docs.google.com/presentation/d/1bCZjtqhRrpI9rVWQosctad_-6BBl6i9E/edit}{决赛前三名}为 100 道隐藏题实测，末行为 100 道公开题的含时估分与实测用时。}
 \label{tab:finals}
 \centering\small
 \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrr@{}}
@@ -131,9 +122,35 @@ v160 有 273/300 次触及时间因子下限。例如第 57 题首轮独立计�
 \end{tabular*}
 \end{minipage}\par\smallskip
 
-\topic{成绩对照}
-表~\ref{tab:finals} 中，主情景估分比冠军低约 $0.0080$，在四组数值中排\textbf{第 1 位}。因测试集和时间基准不同，以上仅为分数对照，实际比赛名次未知。
+仅按表~\ref{tab:finals} 的四个数值排序，估分排\textbf{第 1 位}，比冠军低约 0.0080。题目和时间基准不同，无法据此确定正式名次。
+
+\subsection{关键模块的独立消融}
+
+冻结权重，每次只改变一项推理设置，测完 100 道公开题。表~\ref{tab:modules} 在合法化后、精修前计分，900 个布局均合法。
+
+\par\smallskip\noindent\begin{minipage}{\columnwidth}
+\captionsetup{type=table}
+\caption{八项独立消融的加权代价变化，基准为 1.179017。}
+\label{tab:modules}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrlr@{}}
+\toprule
+屏蔽通道 & $\Delta\cost$ & 单项改动 & $\Delta\cost$ \\
+\midrule
+连线权重 & $+0.28767$ & 屏蔽全局连接 & $+0.03166$ \\
+同形组 & $+0.02748$ & MST 不用 $S_{ij}$ & $-0.01030$ \\
+接触组 & $+0.06758$ & 单轮 $\mu=3000$ & $+0.09539$ \\
+组与成员 & $+0.03323$ & 固定尺寸扫描线 & $+1.95473$ \\
+\bottomrule
+\end{tabular*}
+\end{minipage}\par\smallskip
+
+五个关系通道中，线权影响最大。两次构树都去掉接触分数后，22 题改善、21 题变差，未见稳定收益。每个起点最多迭代 340 次，三轮递增惩罚在 90 题上更优。相比扫描线平移，Clarabel 联合调整位置和尺寸使代价降低 62.4\%。
+
+\topic{布局表示}
+对表~\ref{tab:paired} 的 300 个父布局，按相同规则排序，最多试 12 次。仅用模块槽、采用 ECBL、沿模块边界竖切空白，分别接受 16、21、25 次动作，代价依次为 1.055493、1.055436、1.054911。竖切法仅在第 74、86 题优于 ECBL，其余持平。
 
 \section{项目总结}
 
-我们实现了从约束图到合法矩形的两阶段求解器。Transformer 给出全局初值，几何投影保证可行性，局部搜索修复残留的贴边与接触问题。三轮公开验证中，v160 的 300 个布局均通过硬约束检查，其中 229 个同时满足全部软约束。平均每轮用时 18.25 秒，本地代价为 1.054746。对照实验表明，主要收益来自网络初值和几何精修，动作排序在相同父布局上带来小幅增益。
+Transformer 提供初值，几何合法化与精修承担主要修复，局部搜索处理剩余违反。300 次求解全部合法，229 次满足全部软约束。每轮平均 18.25 秒，本地代价 1.054746。

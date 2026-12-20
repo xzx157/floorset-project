@@ -2,9 +2,9 @@
 
 本报告面向 VLSI CAD 课程。中英文两版均采用 ACM 会议双栏模板，保留中文署名。首页给出[源代码仓库](https://github.com/xzx157/floorset-project)、默认分支 `main` 和[固定的求解器快照](https://github.com/xzx157/floorset-project/tree/992a37b781728974d245b9457718aaacd8de6a82/project)。成员分工按仓库中可追踪的工作归纳。
 
-**课程提交版**　[中文 PDF](output/pdf/FloorSet-zh-v7.pdf) · [English PDF](output/pdf/FloorSet.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
+**课程提交版**　[中文 PDF](output/pdf/FloorSet-zh-v7-ablation.pdf) · [English PDF](output/pdf/FloorSet.pdf) · [中文源码](zh/main.tex) · [English source](main.tex)
 
-两版均为 ACM 双栏四页，含图表与参考文献。第 1 页从项目目标、评分讲到约束转图，页底的图 1 横跨两栏，展示完整求解流程。第 2 页左栏讲解 Transformer 的输入输出、损失函数和推理加速，右栏介绍几何合法化与计算加速。第 3 页左栏讲解 ECBL 房间、候选动作、拟合 Q 迭代与输出，右栏给出初值与排序实验。第 4 页包含计时、官方基线、决赛成绩对照、项目总结和参考文献。其他 PDF 留作历史对照。六页版对应的源码保存在提交 `74af7e3`。
+两版均为 ACM 双栏四页，含图表与参考文献。第 1 页从项目目标、评分讲到约束转图，页底的图 1 横跨两栏，展示完整求解流程。第 2 页左栏讲解 Transformer 的输入输出、损失函数和推理加速，右栏介绍几何合法化与计算加速。第 3 页左栏讲解 ECBL 房间、候选动作、拟合 Q 迭代与输出，右栏给出初值与排序实验。第 4 页包含计时、官方基线、决赛成绩对照、关键模块消融、项目总结和参考文献。其他 PDF 留作历史对照。六页版对应的源码保存在提交 `74af7e3`。
 
 ## 第 3 节与实现文件
 
@@ -41,7 +41,7 @@
 
 ## 赛题与分数从哪里核对
 
-第 2 节给出核心约束和评分公式，第 4.2 节以第 57 题演示接触修复，第 4.4 节复算其含时得分并给出全套测试的时间估算，第 4.5 节分别比较官方算法基线和决赛前三名。表 1 和表 2 均使用官方本地口径。表 3 同时列出本地结果和两种含时估算。计分公式中的 $Q$ 表示布局质量，实验表中的“Q 排序”指第二阶段的动作价值模型。
+第 2 节给出核心约束和评分公式，第 4.2 节以第 57 题演示接触修复，第 4.4 节复算其含时得分并给出全套测试的时间估算，第 4.5 节分别比较官方算法基线和决赛前三名。第 4.6 节用表 6 汇总八项独立消融，并在相同父布局上比较三种布局表示。表 1 和表 2 均使用官方本地口径。表 3 同时列出本地结果和两种含时估算。计分公式中的 $Q$ 表示布局质量，实验表中的“Q 排序”指第二阶段的动作价值模型。
 
 | 要核对的内容 | 原始依据 |
 |---|---|
@@ -68,6 +68,10 @@
 
 保持 300 次 v160 的布局与用时不变，仅调整 Alpha 逐题时间中位数的倍率。[时间分析脚本](../model_test/timing_reference/score_scenarios.py)按主情景倍率 $25.17/96.4282608$ 逐题重算并加权，得到估算代价 0.741502。其中 273 次触及时间因子下限。若全部 300 次都触及下限，固定布局的估算代价下限为 $0.7\times1.05474591\approx0.738322$，从主情景还能降低约 0.00318。
 
+### 如何阅读第 4.6 节
+
+表 6 的各项改动单独运行，增量均相对于同一模型在合法化后的本地代价 1.179017。正值表示改动使代价升高。布局表示的比较取自表 2 的 300 个父布局，保持相同的排序、试探上限和验收逻辑。详见[实验方法与局限](../model_test/report_a100/README.md)、[逐题代价和动作数](../model_test/report_a100/evidence/modules.csv)及[复算脚本](../model_test/report_a100/module_scores.py)。
+
 ## 文件介绍
 
 ### 中文版
@@ -82,12 +86,13 @@
 | [output/pdf/FloorSet-zh-v4.pdf](output/pdf/FloorSet-zh-v4.pdf) | 上一版中文报告，补充构图过程、损失公式、合法化与加速 |
 | [output/pdf/FloorSet-zh-v5.pdf](output/pdf/FloorSet-zh-v5.pdf) | 历史四页中文版，展开 ECBL、动作生成和拟合 Q 迭代 |
 | [output/pdf/FloorSet-zh-v6.pdf](output/pdf/FloorSet-zh-v6.pdf) | 历史四页中文版，图 1 位于首页底部，表 5 对照主情景估分与决赛前三名成绩 |
-| [output/pdf/FloorSet-zh-v7.pdf](output/pdf/FloorSet-zh-v7.pdf) | **当前中文四页报告**，第 1 节单列成员分工，加粗源码、目录与快照索引 |
+| [output/pdf/FloorSet-zh-v7.pdf](output/pdf/FloorSet-zh-v7.pdf) | 消融前的中文四页报告，当前报告沿用其前三页 |
+| [output/pdf/FloorSet-zh-v7-ablation.pdf](output/pdf/FloorSet-zh-v7-ablation.pdf) | **当前中文四页报告**，第 4.6 节新增关键模块消融和布局表示对照 |
 | [output/pdf/FloorSet-zh-v8.pdf](output/pdf/FloorSet-zh-v8.pdf) | 历史四页中文版，包含注意力偏置的计算示例，源码见提交 `2bdec66` |
 | `output/pdf/FloorSet-zh-v2.pdf` | 早期中文报告，尚无第 4.5 节 |
 | `output/FloorSet-zh-LaTeX.zip` | 可直接上传 Overleaf 的中文四页版源码包，已包含参考文献库 |
 | [zh/main.tex](zh/main.tex) | 中文四页版入口，含项目目标、赛题要求、计分示例、训练及求解过程 |
-| [zh/evaluation.tex](zh/evaluation.tex) | 测试设置与复现链接、第 57 题示例、含时估算、算法基线、前三名成绩对照和项目总结 |
+| [zh/evaluation.tex](zh/evaluation.tex) | 测试设置与复现链接、第 57 题示例、含时估算、算法基线、前三名成绩对照、独立消融和项目总结 |
 | [zh/pipeline.tex](zh/pipeline.tex) | 布局求解流程图 |
 | [zh/exchange.tex](zh/exchange.tex) | 第 57 题模块交换前后的局部图 |
 | [zh/timing.tex](zh/timing.tex) | 五个规模区间的阶段耗时与计分权重 |
@@ -108,7 +113,7 @@
 | [main.tex](main.tex) | 英文四页版入口，包含课程任务、团队工作、计分规则与实现过程 |
 | [outcome.tex](outcome.tex) | 首页的最终验收结果 |
 | [pipeline.tex](pipeline.tex) | 从输入图到输出矩形的示意图 |
-| [evaluation.tex](evaluation.tex) | 测试设置与复现链接、第 57 题示例、含时估算、算法基线、前三名成绩对照和项目总结 |
+| [evaluation.tex](evaluation.tex) | 测试设置与复现链接、第 57 题示例、含时估算、算法基线、前三名成绩对照、独立消融和项目总结 |
 | [exchange.tex](exchange.tex) | 诊断第一轮第 57 题的同尺度局部图，平移与裁剪后保留三位小数 |
 | [figures.py](figures.py) | 从实测摘要生成结果表、配对表和分规模耗时图 |
 | [main-table.tex](main-table.tex) | 独立完整运行的三轮得分、无违反数量与实际用时 |
@@ -120,11 +125,12 @@
 
 ## 复现与编译
 
-从仓库根目录运行以下命令，复核全套实验和三题基线，再生成前两个数据表与耗时图。原有的 12 月 16 日发布数据只作历史参照。课程报告主表使用 12 月 20 日的独立复测。
+从仓库根目录运行以下命令，复核全套实验、独立消融和三题基线，再生成前两个数据表与耗时图。原有的 12 月 16 日发布数据只作历史参照。课程报告主表使用 12 月 20 日的独立复测。
 
 ```sh
 python project/model_test/report_a100/summarize.py
 python project/model_test/report_a100/bstar.py
+python project/model_test/report_a100/module_scores.py
 python project/report/figures.py
 ```
 

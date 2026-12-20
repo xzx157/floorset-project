@@ -1,0 +1,21 @@
+{
+  "gpu": "GPU-c2c5e4f7-22e8-2a82-841a-5b2c9d208821",
+  "seed": 20261011,
+  "threads": 2,
+  "entry_sha256": "f98b74907b8580163364dbe810e90d9efa3eec3c12dbe52c36eea12022b915b7",
+  "launcher_sha256": "b6aa317ae739635105c352c2ca9f24095be3e99ccb96e82be2bae9556e765c9b",
+  "matched": 907,
+  "samples": 73,
+  "foreign": 0,
+  "hashes_rechecked": true,
+  "control_matches_prior": 100,
+  "ecbl_exact_replays": 300,
+  "csv_sha256": "a49119f683e0f76d110a29ebc1acdb1e9a3c471f428a920dad02a5e36fedd448",
+  "replay_sha256": "b5c61fe87d2b6efdded16f996e40ade10a395d06d470d34eedac8ffdce19cdd4",
+  "trace_sha256": "474b2db3641f23aa5ecdb511a7e1b17d1f342896755eecd755e696e1c839e196",
+  "parents_sha256": [
+    "9221446862a2de10aa453930c02a72da011c736c03f5f41a7c105dba2c2c260e",
+    "98ad4a75fd3e6e7745f1638ef6b91966fc23e1ef62e1edeb498fd796553adc11",
+    "25d301b2743e1aa360ab61129e29940d4fa2cf0c9582020628a1d375f9fb4b2c"
+  ]
+}

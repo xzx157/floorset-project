@@ -68,10 +68,52 @@ run_three_cases --optimizer project/ml/initial_placement/experiments/versions/v1
 
 补测时复用了相同三题的 v160 结果。复用时将最后一条命令中的第二个输入目录改为 `"$D/runs/report01/smoke/v160/run"`，跳过 v160 运行命令即可。原始 `summary.json`、`solutions.json` 和 `rescore.json` 留在私有课程目录。提交的标量证据不含布局坐标。
 
+## 第 4.6 节的独立消融
+
+冻结 v160 的权重，在同一张 A100 80 GB PCIe 上跑完整控制和八个单项变体。先检查 0、49、99 题，另开进程做 100 题配对测试。每题只读取官方输入，先求解，再由独立脚本对保存的矩形调用官方评测器。所有实验固定 $T=1$，按 $\exp(n/12)$ 加权，代价越低越好。73 次单卡采样未见其他计算进程，测试前后指纹相同。插桩运行包含多份布局回放，不进入正式计时。
+
+### 第一阶段
+
+在合法化结束、几何精修开始前取结果。100 个控制布局与原诊断第一轮逐坐标一致。所有 900 个布局均通过硬约束。下表的增量相对于同阶段控制，升降按逐题差超过 $10^{-6}$ 统计。
+
+| 单项改动 | 加权代价 | 增量 | 升 / 降 / 平 |
+|---|---:|---:|---:|
+| 完整配置 | 1.179017 | 0 | 0 / 0 / 100 |
+| 屏蔽归一化连线权重 | 1.466683 | +0.287666 | 89 / 11 / 0 |
+| 屏蔽共享同形组 | 1.206494 | +0.027477 | 52 / 48 / 0 |
+| 屏蔽共享接触组 | 1.246599 | +0.067582 | 60 / 40 / 0 |
+| 屏蔽组与成员关系 | 1.212244 | +0.033228 | 45 / 55 / 0 |
+| 屏蔽全局连接 | 1.210677 | +0.031661 | 52 / 48 / 0 |
+| 两次构树均去掉接触分数 | 1.168717 | −0.010299 | 21 / 22 / 57 |
+| 单轮固定惩罚 3000 | 1.274405 | +0.095388 | 90 / 10 / 0 |
+| 定尺寸扫描线替代 Clarabel 投影 | 3.133746 | +1.954730 | 100 / 0 / 0 |
+
+- **关系注意力**　每次仅在前向时把关系张量的一个通道置零，保留节点特征、类型、解码器和几何约束。测得的是冻结模型对该通道的依赖，不能相加或外推至重新训练。组与成员通道被屏蔽时，更多题变好，但按题目规模加权后总体变差。
+- **接触树**　保留距离项，在连续优化前后构造 MST 时都将接触分数置零。加权结果略优，其中第 99 题从 1.143123 降至 1.045009，约占总差值的 76%。现有证据不足以认定该分数必需。接触组关系通道是另一项输入。
+- **惩罚与投影**　单轮从相同起点直接用 3000，最多 340 次迭代，对照按 30、300、3000 分配 80、120、140 次。扫描线版对连续解只平移模块，保留原有初值保底、合法性复查、接触修复和自适应重试。因此各组实际迭代数和重启次数可以不同。相对这一修复流程，Clarabel 联合投影的加权代价降低 62.4%，比较包含约束建模及尺寸自由度的影响。
+
+### 局部搜索表示
+
+取表 2 的三轮共 300 个基础搜索后父布局，每种表示重用相同父布局、触发条件、规则排序、每次至多 96 个候选、12 次试探和相同验收代码。只替换可选目标空间，保留共同解码器。第一个对照仅把实际模块矩形当作可交换的槽。第二个对照保留这些槽，并在每个模块的左右边界处竖切外框，逐条提取未占用区间作为空槽。按题先对三轮求平均再比较。
+
+| 表示 | 候选 | 试探 | 接受 | 加权代价 |
+|---|---:|---:|---:|---:|
+| 无追加动作 | 0 | 0 | 0 | 1.056345 |
+| 仅模块槽 | 2765 | 531 | 16 | 1.055493 |
+| ECBL | 3801 | 522 | 21 | 1.055436 |
+| 模块槽加竖切空白 | 4020 | 509 | 25 | 1.054911 |
+
+ECBL 的 300 次规则回放全部复现原坐标。相对仅模块槽，ECBL 在 4 题更优、2 题更差。竖切法只在 74、86 题优于 ECBL，其他 98 题持平。该比较反映追加搜索的空间表示差异，不能推广到完整的 B* 树或序列对求解器。三轮复用同一组题目。
+
 ## 文件介绍
 
 | 文件 | 用途 |
 |---|---|
+| [module_run.py](module_run.py) | 单卡运行第一阶段对照与消融，校验指纹并监测 GPU |
+| [module_replay.py](module_replay.py) | 构造两种替代槽表示，对每个父布局回放并调用官方评测器 |
+| [module_scores.py](module_scores.py) | 校验代码、数据和父布局代价，复算消融增量、升降题数与接受数 |
+| [evidence/modules.csv](evidence/modules.csv) | 900 个第一阶段布局、300 个父布局和 900 个搜索结果的逐题标量 |
+| [evidence/modules.json](evidence/modules.json) | GPU、种子、采样、原始记录及脚本校验和、精确复现次数 |
 | [bstar.py](bstar.py) | 从两组已保存输出核对布局、导出标量，或仅用标准库复算第 4.5 节的三题对照和时间敏感性 |
 | [evidence/bstar.json](evidence/bstar.json) | 三道原规模题两种求解器的实测代价、用时、违规原因、重评分结果及校验值 |
 | [run.py](run.py) | 固定单卡与环境、入口、权重和数据指纹，轮转启动官方测试并记录监控结果 |
@@ -84,13 +126,14 @@ run_three_cases --optimizer project/ml/initial_placement/experiments/versions/v1
 | [.gitattributes](.gitattributes) | 统一逐题数据和脚本换行符，支持跨平台校验 |
 | [.gitignore](.gitignore) | 排除原坐标、临时回放及运行日志 |
 
-三个实验入口在 `project/ml/initial_placement/experiments/versions/` 下，与发布入口同级。每个入口的 `DESIGN.md` 说明改动范围，`CHECKPOINTS.json` 引用原权重。
+四个实验入口在 `project/ml/initial_placement/experiments/versions/` 下，与发布入口同级。每个入口的 `DESIGN.md` 说明改动范围，`CHECKPOINTS.json` 引用原权重。
 
 | 实验 | 代码 | 设计 | 权重清单 |
 |---|---|---|---|
 | 解析初值 | [my_optimizer.py](../../ml/initial_placement/experiments/versions/report_laplacian/my_optimizer.py) | [DESIGN.md](../../ml/initial_placement/experiments/versions/report_laplacian/DESIGN.md) | [CHECKPOINTS.json](../../ml/initial_placement/experiments/versions/report_laplacian/CHECKPOINTS.json) |
 | 规则排序 | [my_optimizer.py](../../ml/initial_placement/experiments/versions/report_rule/my_optimizer.py) | [DESIGN.md](../../ml/initial_placement/experiments/versions/report_rule/DESIGN.md) | [CHECKPOINTS.json](../../ml/initial_placement/experiments/versions/report_rule/CHECKPOINTS.json) |
 | 分段诊断 | [my_optimizer.py](../../ml/initial_placement/experiments/versions/report_profile/my_optimizer.py) | [DESIGN.md](../../ml/initial_placement/experiments/versions/report_profile/DESIGN.md) | [CHECKPOINTS.json](../../ml/initial_placement/experiments/versions/report_profile/CHECKPOINTS.json) |
+| 模块消融 | [my_optimizer.py](../../ml/initial_placement/experiments/versions/report_modules/my_optimizer.py) | [DESIGN.md](../../ml/initial_placement/experiments/versions/report_modules/DESIGN.md) | [CHECKPOINTS.json](../../ml/initial_placement/experiments/versions/report_modules/CHECKPOINTS.json) |
 
 ## 复算与复现
 
@@ -98,6 +141,7 @@ run_three_cases --optimizer project/ml/initial_placement/experiments/versions/v1
 
 ```sh
 python project/model_test/report_a100/summarize.py
+python project/model_test/report_a100/module_scores.py
 python project/report/figures.py
 ```
 
@@ -111,3 +155,12 @@ PYTHONPATH=../environments/a100-official-deps ../.venv/bin/python -B "$D/extract
 ```
 
 服务器端 `runs/<批次>/` 内的 `config.json` 保存原始输入和程序指纹，`monitor.json` 保存时序采样，`completed.json` 标志通过校验。`r1/` 至 `r3/` 各含四个进程子目录。`run/solutions.json`、`run/summary.json`、`run/diagnostics.json`、`run/rescore.json` 和 `profile/trace.jsonl` 供复查，`example.json` 只用于核对报告插图。只有 `export/` 中的四份标量文件进入本仓库。
+
+模块消融使用私有目录下原有的 `runs/report01/config.json` 和三轮 `profile/trace.jsonl`。以下为复用该批父布局的重测命令。若只需核对已报告数值，使用上面的标准库复算脚本即可。原始消融批次为 `modules01`，新的批次写入独立目录。
+
+```sh
+D=project/model_test/report_a100
+../.venv/bin/python -B "$D/module_run.py" repeat_modules
+../.venv/bin/python -B "$D/module_replay.py" repeat_modules
+../.venv/bin/python -B "$D/module_scores.py" "$D/runs/repeat_modules"
+```
